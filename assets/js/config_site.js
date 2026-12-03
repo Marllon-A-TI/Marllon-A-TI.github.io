@@ -1,0 +1,28 @@
+/* Configuração do site do Fluxo. Edite SÓ estes valores antes de publicar.
+ * Nenhum segredo, token ou telefone fica no código. Campo vazio = o site mostra um aviso honesto.
+ */
+(function () {
+  "use strict";
+
+  window.FLUXO_SITE_CONFIG = Object.freeze({
+    /* ÚNICO lugar do endereço do instalador. Aceita:
+     *   - https://.../Instalador_Fluxo_PetShop_0.1.0.exe  (página de downloads publicada), ou
+     *   - caminho relativo ao site terminando em .exe       (ex.: "downloads/Instalador_Fluxo_PetShop_0.1.0.exe").
+     * Vazio = o botão abre uma janela explicando onde está o .exe gerado + guia + demonstração (nunca clique morto). */
+    urlInstaladorPetShop: "",
+    /* Onde o gerador local deixa o .exe (mostrado só enquanto não há endereço público). */
+    caminhoLocalInstaladorPetShop: "entregas_instalacao\\Fluxo_PetShop\\Instalador_Fluxo_PetShop_0.1.0.exe",
+    versaoInstaladorPetShop: "0.1.0",
+    tamanhoInstaladorPetShop: "cerca de 60 MB",
+    /* Endereço da nuvem que recebe avaliações verificadas. Vazio = formulário em modo prévia. */
+    urlApiAvaliacoes: "",
+    /* E-mail de contato opcional (nunca obrigatório para comprar ou instalar). */
+    emailContato: "",
+    /* Vídeos reais (MP4). Coloque o arquivo em assets/videos/ e escreva o caminho relativo aqui. */
+    videos: Object.freeze({
+      vendaRapida: "",
+      granelUmClique: "",
+      instalacao: ""
+    })
+  });
+})();

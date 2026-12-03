@@ -1,0 +1,18 @@
+{
+  "name": "Fluxo Pet Shop — Demonstração",
+  "short_name": "Fluxo Demo",
+  "description": "Site e demonstração do Fluxo Pet Shop, funcionando mesmo sem internet depois de instalado.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d6efd",
+  "icons": [
+    { "src": "assets/img/icone-app.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/img/icone-app-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Abrir demonstração", "url": "./demo/petshop/index.html" }
+  ]
+}

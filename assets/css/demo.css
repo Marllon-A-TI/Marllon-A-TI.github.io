@@ -1,0 +1,482 @@
+/* Demonstração do Fluxo Pet Shop — SÓ a "cola" da demo.
+ * O visual vem do ERP real, carregado antes deste arquivo:
+ *   assets/vendor/bootstrap/bootstrap.min.css  (Bootstrap 5.3.3 local, o mesmo do sistema)
+ *   assets/vendor/fluxo-erp/app.css            (cópia fiel de fluxo_core/static/fluxo_core/css/app.css)
+ * Aqui ficam apenas: estados que o ERP faz com Bootstrap JS (menu/diálogos), gráficos simples em SVG,
+ * a faixa "Demonstração" e o comprovante desenhado pelo demo.js.
+ */
+:root {
+  --z-navbar: 1030;
+  --z-dialogo: 1060;
+  --z-toast: 1080;
+}
+
+/* `hidden` sempre vence utilitários `d-flex`/`d-grid` do Bootstrap (este arquivo carrega depois dele). */
+[hidden] {
+  display: none !important;
+}
+
+.text-money,
+.kpi-valor,
+.pcard-qtd {
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-valor {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* Menu: no ERP quem abre/fecha é o Bootstrap JS; na demo é o demo.js (classe .show). */
+.fluxo-navbar .nav-link {
+  white-space: nowrap;
+}
+
+.fluxo-navbar .navbar-direita .btn-nav-app {
+  font-size: 0.85rem;
+}
+
+/* Entre 1200 e 1599 px o menu inteiro precisa caber numa linha (11 telas + botões da demonstração). */
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+  .fluxo-navbar > .container-fluid {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    gap: 0.3rem !important;
+  }
+  .fluxo-navbar .navbar-brand {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .fluxo-navbar .navbar-nav {
+    gap: 0 !important;
+  }
+  .fluxo-navbar .navbar-nav .nav-link {
+    font-size: 0.74rem;
+    padding: 0.35rem 0.22rem;
+  }
+  .fluxo-navbar .navbar-direita {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: 0.25rem !important;
+  }
+  .fluxo-navbar .navbar-direita .btn {
+    font-size: 0.72rem;
+    padding: 0.18rem 0.38rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .fluxo-navbar .navbar-collapse.show {
+    padding-bottom: 0.5rem;
+  }
+}
+
+.faixa-demo {
+  position: relative;
+}
+
+/* Botões "ativos" que o ERP marca trocando a classe no servidor. */
+.btn-outline-primary.ativo,
+.btn-outline-secondary.btn-forma.ativo,
+.largura-papel .btn.ativo {
+  color: #fff;
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.pcard .pcard-qtd {
+  text-align: center;
+}
+
+.pcard-preco small {
+  font-weight: 400;
+}
+
+/* Itens do pedido (mesma estrutura list-group do app.js do ERP). */
+.lista-pedido .list-group-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 0.5rem;
+  align-items: center;
+}
+
+.lista-pedido .item-nome {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lista-pedido .item-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.lista-pedido .item-sub {
+  grid-column: 1 / -1;
+}
+
+.lista-parcelas .list-group-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tabela-vazia {
+  text-align: center;
+  color: var(--bs-secondary-color);
+  padding: 1rem;
+}
+
+/* Gráficos (o ERP usa Chart.js; a demo desenha barras simples em SVG, sem dependência). */
+.grafico-barras {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.barra-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.barra-linha .barra-nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barra-linha svg {
+  width: 100%;
+  height: 14px;
+  display: block;
+}
+
+.barra-fundo {
+  fill: #e9eef5;
+}
+
+.barra-valor {
+  fill: var(--bs-primary);
+}
+
+.barra-valor.cor-2 {
+  fill: var(--bs-success);
+}
+
+/* Pet Shop: abrir saco em 1 clique. */
+.par-saco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.par-saco:last-child {
+  border-bottom: 0;
+}
+
+.par-saco .seta {
+  font-size: 0.85rem;
+  color: var(--bs-secondary-color);
+}
+
+/* Rádio da loja. */
+.radio-visor strong {
+  display: block;
+}
+
+.lista-avisos {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.aviso-pronto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  font-size: 0.88rem;
+}
+
+/* Diálogos: o ERP usa .modal do Bootstrap JS; a demo usa <dialog> com as mesmas partes modal-*. */
+dialog.janela-dialogo {
+  border: 0;
+  border-radius: var(--bs-border-radius-lg);
+  padding: 0;
+  width: min(640px, 94vw);
+  max-height: 92vh;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  box-shadow: var(--bs-box-shadow-lg);
+  z-index: var(--z-dialogo);
+}
+
+dialog.janela-dialogo::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+dialog.janela-dialogo .modal-body {
+  max-height: calc(92vh - 8rem);
+  overflow-y: auto;
+}
+
+/* Miolo do comprovante (as larguras 58/80 mm vêm do app.css do ERP). */
+.comprovante-papel {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.82rem;
+  margin: 0 auto;
+}
+
+.comprovante-papel header {
+  text-align: center;
+  border-bottom: 1px dashed #9ca3af;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.comprovante-papel .linha-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem;
+  padding: 0.15rem 0;
+}
+
+.comprovante-papel .linha-item span:first-child {
+  overflow-wrap: anywhere;
+}
+
+.comprovante-papel .separador {
+  border-top: 1px dashed #9ca3af;
+  margin: 0.4rem 0;
+}
+
+.comprovante-papel .total-comp {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.comprovante-papel footer {
+  text-align: center;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+/* Aviso flutuante (posição do .fluxo-toast do ERP). */
+.aviso-flutuante {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  background: #1e293b;
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  max-width: min(92vw, 520px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Ilustrações dos produtos (assets/img/produtos/*.svg ou foto real com o mesmo nome). */
+.pcard .pcard-foto {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.pcard.recem-cadastrado {
+  box-shadow: 0 0 0 3px var(--bs-success), var(--bs-box-shadow-sm);
+}
+
+/* "Sugerir fotos pelo nome": galeria de 4 sugestões com zoom e botão Usar. */
+.sugestao-card .sugestao-foto {
+  width: 100%;
+  height: auto;
+  max-width: 140px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.sugestao-card.escolhida {
+  border-color: var(--bs-success);
+  box-shadow: 0 0 0 2px var(--bs-success);
+}
+
+.btn-zoom-foto:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+#foto-selecionada-aviso .thumb-prod {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--bs-border-color);
+  background: #fff;
+}
+
+dialog.foto-janela {
+  width: min(420px, 94vw);
+}
+
+.foto-zoom {
+  width: min(320px, 80vw);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+/* Tour guiado: convite no topo da página + balão fixo embaixo; o ponto destacado ganha um "holofote". */
+.tour-convite-texto {
+  min-width: min(100%, 260px);
+}
+
+.tour-balao {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: var(--z-dialogo);
+  width: min(560px, calc(100vw - 1.5rem));
+  border: 2px solid var(--bs-primary);
+}
+
+body.tour-ativo {
+  padding-bottom: 70vh; /* sempre dá para rolar o ponto destacado para cima do balão */
+}
+
+body.tour-ativo .aviso-flutuante {
+  bottom: auto;
+  top: 4.5rem;
+}
+
+.tour-alvo {
+  position: relative;
+  z-index: 1035;
+  scroll-margin-top: 4.5rem;
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: 0 0 0 4px #fbbf24, 0 0 0 100vmax rgba(15, 23, 42, 0.5);
+  transition: box-shadow 0.2s ease;
+}
+
+.tour-pontos {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.tour-pontos span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bs-secondary-bg);
+  border: 1px solid var(--bs-border-color);
+}
+
+.tour-pontos span.ativo {
+  background: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+@media (max-width: 575.98px) {
+  .tour-balao {
+    bottom: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-alvo {
+    transition: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .barra-linha {
+    grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) auto;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #dialogo-comprovante,
+  #dialogo-comprovante * {
+    visibility: visible;
+  }
+
+  #dialogo-comprovante {
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-shadow: none;
+  }
+
+  #dialogo-comprovante .modal-header,
+  #dialogo-comprovante .modal-footer {
+    display: none;
+  }
+}
+
+/* P1-C: Configurações — simulador de taxas e prévia das mensagens no celular */
+.simulador-taxa {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+}
+
+.celular-previa {
+  background: #e7efe9;
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+  max-width: 28rem;
+  overflow: hidden;
+}
+
+.celular-topo {
+  background: #0b1930;
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+}
+
+.celular-mensagens {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.celular-msg {
+  background: #fff;
+  border-radius: 0.75rem 0.75rem 0.75rem 0.25rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  padding: 0.5rem 0.75rem;
+}
+
+.celular-hora {
+  color: #64748b;
+  display: block;
+  font-size: 0.6875rem;
+  text-align: right;
+}

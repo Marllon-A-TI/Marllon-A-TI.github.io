@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Demonstração — Fluxo Banho &amp; Tosa</title>
+  <meta name="description" content="Demonstração interativa do Fluxo Banho &amp; Tosa com tutores e pets de exemplo: agenda, ficha com alergias, envio ao caixa sem cobrança duplicada, lembretes de retorno e Rádio da Loja.">
+  <link rel="canonical" href="https://erpfluxo.com.br/demo/banho-tosa/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/demo/banho-tosa/">
+  <meta property="og:title" content="Demonstração — Fluxo Banho &amp; Tosa">
+  <meta property="og:description" content="Demonstração interativa do Fluxo Banho &amp; Tosa com tutores e pets de exemplo: agenda, ficha com alergias, envio ao caixa sem cobrança duplicada, lembretes de retorno e Rádio da Loja.">
+  <meta name="theme-color" content="#0d6efd">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <!-- Mesmo visual do ERP: Bootstrap 5.3.3 local + app.css copiados do sistema real (assets/vendor/). -->
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/fluxo-erp/app.css">
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <script src="../../assets/js/config_site.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/demo_banho_tosa.js" defer></script>
+</head>
+<body class="bg-body-tertiary">
+  <nav class="navbar navbar-expand-xl navbar-dark bg-primary sticky-top shadow-sm fluxo-navbar" aria-label="Navegação principal">
+    <div class="container-fluid px-2 px-lg-4 gap-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold me-0" href="index.html">
+        <img src="../../assets/vendor/fluxo-erp/logo.svg" alt="" width="28" height="28">
+        <span>Fluxo Banho &amp; Tosa</span>
+      </a>
+      <button type="button" class="navbar-toggler" id="navbar-toggler" aria-controls="navbar-linha" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-linha">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
+          <li class="nav-item"><button type="button" class="nav-link fw-semibold active" data-tela="agenda">Banho e Tosa</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="tutores">Tutores &amp; Pets</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="pdv">Vender <span class="badge rounded-pill text-bg-warning ms-1" id="badge-caixa-pendente" hidden>0</span></button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="automacoes">Automações</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="radio">Rádio da Loja</button></li>
+        </ul>
+        <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2 navbar-direita">
+          <button type="button" class="btn btn-sm btn-warning fw-semibold" id="btn-ver-tour">Ver tour</button>
+          <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar" title="Reiniciar demonstração">Reiniciar demo</button>
+          <a class="btn btn-sm btn-nav-app" href="../../banho-tosa/index.html" title="Sair da demonstração">Sair da demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="alert alert-warning rounded-0 border-0 border-bottom mb-0 py-2 faixa-demo" role="note">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-lg-3">
+      <span class="small"><strong>Demonstração</strong> com tutores e pets de exemplo. Tudo fica só neste navegador e some ao fechar a aba.</span>
+      <a class="btn btn-sm btn-outline-dark" href="../../banho-tosa/index.html#download">Baixar o sistema de verdade</a>
+    </div>
+  </div>
+
+  <main class="container-fluid px-2 px-lg-4 py-3">
+    <aside class="tour-convite alert alert-primary d-flex flex-wrap align-items-center gap-2 gap-md-3 py-2 mb-3" id="tour-convite" aria-labelledby="tour-convite-titulo" hidden>
+      <div class="flex-grow-1 tour-convite-texto">
+        <h2 class="h6 fw-bold mb-0" id="tour-convite-titulo">Conheça o Banho &amp; Tosa em 1 minuto</h2>
+        <p class="small mb-0">Um passeio curto: agendar, atender, cobrar sem duplicar e chamar o cliente de volta. Você clica em tudo de verdade.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-iniciar">Iniciar tour (5 passos)</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-pular">Pular e explorar livre</button>
+      </div>
+    </aside>
+
+    <!-- ===================== BANHO E TOSA (= fluxo_petshop/agenda.html do ERP) ===================== -->
+    <section data-painel="agenda" aria-labelledby="titulo-agenda">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-agenda">Banho e Tosa</h1>
+          <div class="small text-muted" id="agenda-subtitulo"></div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 agenda-navegacao">
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="agenda-anterior" aria-label="Anterior">&larr;</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="agenda-hoje">Hoje</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="agenda-seguinte" aria-label="Seguinte">&rarr;</button>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Visão">
+            <button type="button" class="btn btn-primary" id="agenda-visao-dia">Dia</button>
+            <button type="button" class="btn btn-outline-primary" id="agenda-visao-semana">Semana</button>
+          </div>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-4 order-lg-2">
+          <div class="card shadow-sm" id="card-novo-agendamento">
+            <div class="card-header bg-white"><h2 class="h6 mb-0">Novo agendamento</h2></div>
+            <div class="card-body">
+              <form id="form-agenda" class="row g-2" novalidate>
+                <div class="col-12"><label class="form-label small mb-0" for="ag-pet">Pet (tutor)</label>
+                  <select class="form-select form-select-sm" id="ag-pet" required></select></div>
+                <div class="col-12 small text-danger fw-semibold" id="ag-alergia" role="note" hidden></div>
+                <div class="col-7"><label class="form-label small mb-0" for="ag-servico">Serviço</label>
+                  <select class="form-select form-select-sm" id="ag-servico"></select></div>
+                <div class="col-5"><label class="form-label small mb-0" for="ag-valor">Valor (R$)</label>
+                  <input class="form-control form-control-sm" id="ag-valor" inputmode="decimal" value="55,00" autocomplete="off"></div>
+                <div class="col-6"><label class="form-label small mb-0" for="ag-data">Data</label>
+                  <input class="form-control form-control-sm" id="ag-data" type="date"></div>
+                <div class="col-6"><label class="form-label small mb-0" for="ag-hora">Horário</label>
+                  <input class="form-control form-control-sm" id="ag-hora" type="time" value="15:00" step="900"></div>
+                <div class="col-7"><label class="form-label small mb-0" for="ag-prof">Profissional</label>
+                  <input class="form-control form-control-sm" id="ag-prof" maxlength="60" value="Bia" autocomplete="off"></div>
+                <div class="col-5"><label class="form-label small mb-0" for="ag-dur">Duração</label>
+                  <select class="form-select form-select-sm" id="ag-dur"><option value="30">30 min</option><option value="60" selected>1 h</option><option value="90">1 h 30</option><option value="120">2 h</option><option value="180">3 h</option></select></div>
+                <div class="col-12"><label class="form-label small mb-0" for="ag-obs">Observações</label>
+                  <input class="form-control form-control-sm" id="ag-obs" maxlength="300" placeholder="Ex.: tosa na máquina 4" autocomplete="off"></div>
+                <div class="col-12 small text-danger" id="ag-erro" role="alert" hidden></div>
+                <div class="col-12 d-grid"><button class="btn btn-success" type="submit" id="btn-agendar">Agendar</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8 order-lg-1"><div id="agenda-dias"></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== TUTORES & PETS (= tutores.html + tutor_ficha.html do ERP) ===================== -->
+    <section data-painel="tutores" aria-labelledby="titulo-tutores" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-tutores">Tutores &amp; Pets</h1>
+          <div class="small text-muted">Ache pelo nome do tutor, pelo nome do pet ou por parte do telefone.</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-primary" data-ir="agenda">Ir para Banho e Tosa</button>
+      </div>
+      <div class="input-group mb-3 shadow-sm">
+        <span class="input-group-text bg-white">Buscar</span>
+        <input type="search" class="form-control" id="tutores-busca" placeholder="Ex.: Ana, Thor ou 4321" autocomplete="off" aria-label="Buscar tutor, pet ou telefone">
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="card shadow-sm mb-3">
+            <div class="card-header bg-white"><h2 class="h6 mb-0">Tutores</h2></div>
+            <ul class="list-group list-group-flush" id="lista-tutores"></ul>
+          </div>
+          <div class="card shadow-sm" id="ficha-tutor" hidden>
+            <div class="card-header bg-white d-flex flex-wrap justify-content-between gap-2">
+              <h2 class="h6 mb-0" id="ficha-titulo">Ficha</h2>
+              <button type="button" class="btn btn-sm btn-primary" id="ficha-agendar">Agendar banho</button>
+            </div>
+            <div class="card-body" id="ficha-corpo"></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white"><h2 class="h6 mb-0">Cadastro rápido</h2></div>
+            <div class="card-body">
+              <form id="form-tutor" class="row g-2" novalidate>
+                <div class="col-12"><label class="form-label small mb-0" for="t-nome">Nome do tutor</label>
+                  <input class="form-control" id="t-nome" maxlength="120" autocomplete="off"></div>
+                <div class="col-12"><label class="form-label small mb-0" for="t-tel">Telefone</label>
+                  <input class="form-control" id="t-tel" inputmode="tel" maxlength="20" placeholder="DDD + número" autocomplete="off"></div>
+                <div class="col-6"><label class="form-label small mb-0" for="p-nome">Nome do pet</label>
+                  <input class="form-control" id="p-nome" maxlength="60" autocomplete="off"></div>
+                <div class="col-6"><label class="form-label small mb-0" for="p-especie">Espécie</label>
+                  <select class="form-select" id="p-especie"><option value="Cão">Cão</option><option value="Gato">Gato</option><option value="Outro">Outro</option></select></div>
+                <div class="col-12"><label class="form-label small mb-0" for="p-alergias">Alergias / restrições</label>
+                  <input class="form-control" id="p-alergias" maxlength="300" autocomplete="off"></div>
+                <div class="col-12 small text-danger" id="t-erro" role="alert" hidden></div>
+                <div class="col-12 d-grid mt-1"><button type="submit" class="btn btn-success">Salvar tutor</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VENDER (= fluxo_core/pdv.html do ERP, sem as telas de granel) ===================== -->
+    <section data-painel="pdv" aria-labelledby="titulo-pdv" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <h1 class="h4 mb-0" id="titulo-pdv">Balcão de Vendas (PDV)</h1>
+          <span class="badge text-bg-success py-2 px-3 text-money">Caixa #1 aberto</span>
+        </div>
+        <span class="small text-muted" id="pdv-vendas-dia"></span>
+      </div>
+
+      <div class="alert alert-success py-2 mb-3" id="aviso-venda" role="status" hidden></div>
+
+      <div class="row g-3 align-items-start">
+        <div class="col-lg-8">
+          <section class="card border-start border-4 border-info shadow-sm mb-3" id="pdv-pre-vendas" aria-labelledby="titulo-pre-vendas">
+            <div class="card-header bg-white py-2"><h2 class="h6 mb-0" id="titulo-pre-vendas">Serviços aguardando pagamento</h2></div>
+            <ul class="list-group list-group-flush" id="lista-pre-vendas"></ul>
+          </section>
+          <h2 class="h6 text-muted">Itens simples</h2>
+          <div class="balcao-grade" id="grade-itens"></div>
+        </div>
+
+        <aside class="col-lg-4" aria-label="Pedido atual">
+          <div class="card shadow-sm balcao-pedido-card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+              <h2 class="h5 mb-0">Pedido</h2>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-limpar">Limpar</button>
+            </div>
+            <div class="card-body">
+              <p class="small text-muted mb-2" id="carrinho-vazio">Adicione um serviço da agenda ou clique em <strong>+</strong> num item.</p>
+              <ul class="list-group list-group-flush mb-3 lista-pedido" id="lista-pedido"></ul>
+              <div class="bg-light border rounded p-2 mb-2 small">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="fw-semibold">Total a pagar</span>
+                  <span class="fs-4 fw-bold text-primary text-money" id="v-total">R$ 0,00</span>
+                </div>
+              </div>
+              <label class="form-label small mb-1" for="pdv-forma">Forma de pagamento</label>
+              <select class="form-select form-select-sm mb-2" id="pdv-forma">
+                <option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="debito">Cartão de débito</option><option value="credito">Cartão de crédito</option>
+              </select>
+              <div class="alert alert-danger py-2 px-3 small mb-2" id="alerta-balcao" role="alert" hidden></div>
+              <div class="d-grid"><button type="button" class="btn btn-success btn-lg fw-semibold" id="btn-finalizar">Finalizar e Receber</button></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== AUTOMAÇÕES (= fluxo_core/automacoes.html do ERP) ===================== -->
+    <section data-painel="automacoes" aria-labelledby="titulo-automacoes" hidden>
+      <div class="mb-3">
+        <h1 class="h4 mb-0" id="titulo-automacoes">Automações</h1>
+        <div class="small text-muted">Rodam no computador da loja, sem custo por uso. Nada é enviado sozinho: você decide quem chamar.</div>
+      </div>
+      <div class="card shadow-sm" id="card-lembretes">
+        <div class="card-header bg-white"><h2 class="h6 mb-0">Lembretes de retorno (banho na época)</h2></div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead><tr><th scope="col">Pet</th><th scope="col">Tutor</th><th scope="col">Último banho</th><th scope="col">Costume</th><th scope="col">Situação</th><th scope="col"></th></tr></thead>
+            <tbody id="tabela-lembretes"></tbody>
+          </table>
+        </div>
+        <div class="card-footer bg-white small text-muted" id="lembrete-mensagem">Clique em "Preparar recado" para ver a mensagem pronta.</div>
+      </div>
+    </section>
+
+    <!-- ===================== RÁDIO DA LOJA (= fluxo_core/som_loja.html do ERP) ===================== -->
+    <section data-painel="radio" aria-labelledby="titulo-radio" hidden>
+      <div class="mb-3">
+        <h1 class="h4 mb-0" id="titulo-radio">Rádio da Loja</h1>
+        <div class="small text-muted">Anúncios prontos para a caixa de som da loja. Na demonstração não sai som: o visor mostra o que tocaria.</div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-5">
+          <div class="card shadow-sm radio-visor">
+            <div class="card-body">
+              <div class="small text-muted">Tocando agora</div>
+              <strong class="d-block fs-5" id="radio-tocando">Playlist da loja</strong>
+              <div class="small text-muted mt-1" id="radio-detalhe">Música ambiente, volume baixo.</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white"><h2 class="h6 mb-0">Anúncios prontos</h2></div>
+            <ul class="list-group list-group-flush lista-avisos" id="lista-anuncios"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tour guiado curto (5 passos) -->
+  <section class="tour-balao card shadow-lg" id="tour-balao" role="dialog" aria-modal="false" aria-labelledby="tour-titulo" hidden>
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <span class="small text-muted fw-semibold" id="tour-contador">Passo 1 de 5</span>
+        <button type="button" class="btn-close" id="tour-fechar" aria-label="Sair do tour"></button>
+      </div>
+      <h2 class="h6 fw-bold mb-1" id="tour-titulo">Tour</h2>
+      <p class="small mb-2" id="tour-texto"></p>
+      <div class="alert alert-success small py-2 mb-2" id="tour-final" hidden>
+        <span>Pronto! Isso é o dia a dia da estética no Fluxo. Instale grátis e use 24 horas sem pagar.</span>
+        <a class="btn btn-success btn-sm fw-semibold mt-2 d-block" href="../../banho-tosa/index.html#download">Baixar o Fluxo Banho &amp; Tosa</a>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="tour-pontos ms-auto" id="tour-pontos"></span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-voltar">Voltar</button>
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-proximo">Próximo</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="fluxo-toast aviso-flutuante" id="aviso-flutuante" role="status" hidden></div>
+</body>
+</html>

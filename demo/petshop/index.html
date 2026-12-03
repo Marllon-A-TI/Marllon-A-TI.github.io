@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Demonstração — Fluxo Pet Shop</title>
+  <meta name="description" content="Demonstração interativa do Fluxo Pet Shop com produtos de exemplo: venda no balcão, granel, fiados, boletos, dashboard e rádio da loja.">
+  <link rel="canonical" href="https://erpfluxo.com.br/demo/petshop/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/demo/petshop/">
+  <meta property="og:title" content="Demonstração — Fluxo Pet Shop">
+  <meta property="og:description" content="Demonstração interativa do Fluxo Pet Shop com produtos de exemplo: venda no balcão, granel, fiados, boletos, dashboard e rádio da loja.">
+  <meta name="theme-color" content="#0d6efd">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <!-- Mesmo visual do ERP: Bootstrap 5.3.3 local + app.css copiados do sistema real (assets/vendor/). -->
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/fluxo-erp/app.css">
+  <link rel="stylesheet" href="../../assets/css/demo.css">
+  <script src="../../assets/js/config_site.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/fotos_produtos.js" defer></script>
+  <script src="../../assets/js/demo.js" defer></script>
+</head>
+<body class="bg-body-tertiary">
+  <nav class="navbar navbar-expand-xl navbar-dark bg-primary sticky-top shadow-sm fluxo-navbar" aria-label="Navegação principal">
+    <div class="container-fluid px-2 px-lg-4 gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold me-0" href="index.html">
+          <img src="../../assets/vendor/fluxo-erp/logo.svg" alt="" width="28" height="28">
+          <span>Fluxo Pet Shop</span>
+        </a>
+      </div>
+      <button type="button" class="navbar-toggler" id="navbar-toggler" aria-controls="navbar-linha" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-linha">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
+          <li class="nav-item"><button type="button" class="nav-link fw-semibold active" data-tela="pdv">Vender</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="fiados">A receber <span class="badge rounded-pill text-bg-warning ms-1" id="badge-fiados" hidden>0</span></button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="dashboard">Dashboard</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="pet">Granel &amp; Lotes</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="agenda">Banho e Tosa</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="tutores">Tutores &amp; Pets</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="automacoes">Automações</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="financeiro">Dívidas &amp; Boletos</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="som">Som da Loja</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="cadastro">Novo produto</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="config">Configurações</button></li>
+        </ul>
+        <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2 navbar-direita">
+          <button type="button" class="btn btn-sm btn-warning fw-semibold" id="btn-ver-tour">Ver tour</button>
+          <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar" title="Reiniciar demonstração">Reiniciar demo</button>
+          <a class="btn btn-sm btn-nav-app" href="../../petshop/index.html" title="Sair da demonstração">Sair da demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="alert alert-warning rounded-0 border-0 border-bottom mb-0 py-2 faixa-demo" role="note">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-lg-3">
+      <span class="small"><strong>Demonstração</strong> com produtos de exemplo. Tudo fica só neste navegador e some ao fechar a aba.</span>
+      <a class="btn btn-sm btn-outline-dark" href="../../petshop/index.html#download">Baixar o sistema de verdade</a>
+    </div>
+  </div>
+
+  <main class="container-fluid px-2 px-lg-4 py-3">
+    <!-- Tour guiado opcional ("Conheça o Fluxo em 2 minutos"): convite na 1.ª visita da aba; reabre pelo "Ver tour". -->
+    <aside class="tour-convite alert alert-primary d-flex flex-wrap align-items-center gap-2 gap-md-3 py-2 mb-3" id="tour-convite" aria-labelledby="tour-convite-titulo" hidden>
+      <div class="flex-grow-1 tour-convite-texto">
+        <h2 class="h6 fw-bold mb-0" id="tour-convite-titulo">Conheça o Fluxo em 2 minutos</h2>
+        <p class="small mb-0">Um passeio pelas 8 coisas que mais ajudam no dia a dia do pet shop. Você clica em tudo de verdade.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-iniciar">Iniciar tour (8 passos)</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-pular">Pular e explorar livre</button>
+      </div>
+    </aside>
+    <!-- ===================== VENDER (PDV) ===================== -->
+    <section data-painel="pdv" aria-labelledby="titulo-pdv">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <h1 class="h4 mb-0" id="titulo-pdv">Balcão de Vendas (PDV)</h1>
+          <span class="badge text-bg-success py-2 px-3 text-money" id="badge-caixa">Caixa #1 aberto</span>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-ir="cadastro">+ Novo produto</button>
+          <button type="button" class="btn btn-sm btn-outline-info fw-semibold" id="btn-abrir-saco">Abrir saco</button>
+          <button type="button" class="btn btn-sm btn-outline-primary" data-ir="fiados">A receber (Fiados)</button>
+        </div>
+      </div>
+
+      <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 mb-3" id="aviso-venda" role="status" hidden>
+        <span id="aviso-venda-texto">Venda concluída!</span>
+        <button type="button" class="btn btn-sm btn-success fw-semibold" id="btn-ver-comprovante">Imprimir comprovante</button>
+      </div>
+
+      <div class="row g-3 align-items-start">
+        <div class="col-lg-8">
+          <!-- Cobranças vindas da agenda de banho e tosa (preço vem da agenda; o caixa só escolhe como receber) -->
+          <section class="card border-start border-4 border-info shadow-sm mb-3" id="pdv-pre-vendas" aria-labelledby="titulo-pre-vendas" hidden>
+            <div class="card-header bg-white py-2"><h2 class="h6 mb-0" id="titulo-pre-vendas">Serviços aguardando pagamento</h2></div>
+            <ul class="list-group list-group-flush" id="lista-pre-vendas"></ul>
+          </section>
+          <form class="input-group mb-2 shadow-sm" id="form-busca">
+            <span class="input-group-text bg-white">Buscar</span>
+            <input type="search" class="form-control" id="pdv-busca" placeholder="Nome do produto, código ou leitor de barras (Enter adiciona)..." autocomplete="off">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+          </form>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtros do PDV">
+              <button type="button" class="btn btn-sm btn-outline-primary ativo" data-filtro="todos"><span>Todas (<span id="qtd-todos">0</span>)</span></button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-filtro="granel">Granel (KG)</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-filtro="unidade">Embalagem / Unidade</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-filtro="baixo">Estoque baixo</button>
+            </div>
+            <span class="small text-muted" id="pdv-mostrando"></span>
+          </div>
+          <div class="balcao-grade" id="grade-produtos"></div>
+        </div>
+
+        <aside class="col-lg-4" aria-label="Pedido atual">
+          <div class="card shadow-sm balcao-pedido-card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+              <h2 class="h5 mb-0">Pedido</h2>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-limpar">Limpar</button>
+            </div>
+            <div class="card-body">
+              <p class="small text-muted mb-2" id="carrinho-vazio">Clique em <strong>+</strong> nos cards ao lado para montar o pedido.</p>
+              <ul class="list-group list-group-flush mb-3 lista-pedido" id="lista-pedido"></ul>
+
+              <div class="bg-light border rounded p-2 mb-2 small">
+                <div class="d-flex justify-content-between"><span class="text-muted">Subtotal</span><span class="text-money" id="v-subtotal">R$ 0,00</span></div>
+                <div class="d-flex justify-content-between" id="linha-desconto" hidden><span class="text-muted">Desconto</span><span class="text-money text-warning" id="v-desconto">- R$ 0,00</span></div>
+                <div class="d-flex justify-content-between align-items-center border-top mt-1 pt-1">
+                  <span class="fw-semibold">Total a pagar</span>
+                  <span class="fs-4 fw-bold text-primary text-money" id="v-total">R$ 0,00</span>
+                </div>
+              </div>
+
+              <div class="alert alert-danger py-2 px-3 small mb-2" id="alerta-balcao" role="alert" hidden></div>
+
+              <div class="mb-2">
+                <label class="form-label small mb-1" for="pdv-identificacao">Cliente / identificação</label>
+                <input type="text" class="form-control form-control-sm" id="pdv-identificacao" maxlength="120" placeholder="Ex.: Maria Silva, Balcão 1..." autocomplete="off">
+              </div>
+              <div class="row g-2 mb-2">
+                <div class="col-6">
+                  <label class="form-label small mb-1" for="pdv-vencimento">Venc. fiado (opc.)</label>
+                  <input type="date" class="form-control form-control-sm" id="pdv-vencimento">
+                </div>
+                <div class="col-6">
+                  <label class="form-label small mb-1" for="pdv-desconto">Desconto <span class="text-muted">(Admin)</span></label>
+                  <div class="input-group input-group-sm">
+                    <select class="form-select form-select-sm pdv-desconto-tipo-select" id="pdv-desconto-tipo" aria-label="Tipo de desconto">
+                      <option value="valor">R$</option>
+                      <option value="pct">%</option>
+                    </select>
+                    <input type="text" inputmode="decimal" class="form-control text-money" id="pdv-desconto" value="0,00" autocomplete="off">
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-2">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="form-label small mb-0">Forma de pagamento</span>
+                  <button type="button" class="btn btn-link btn-sm p-0" id="btn-dividir">+ Dividir pagamento</button>
+                </div>
+                <div id="box-pagamento-unico">
+                  <div class="d-flex flex-wrap gap-1 mb-2" id="formas-unico"></div>
+                  <div class="mb-2" id="box-parcelas-unico" hidden>
+                    <label class="form-label small mb-1" for="parcelas-unico">Parcelas</label>
+                    <select class="form-select form-select-sm" id="parcelas-unico"></select>
+                  </div>
+                  <div class="mb-2" id="box-recebido">
+                    <label class="form-label small mb-1" for="valor-recebido">Valor recebido (R$)</label>
+                    <input type="text" inputmode="decimal" class="form-control form-control-sm text-money" id="valor-recebido" value="0,00" autocomplete="off">
+                  </div>
+                </div>
+                <div class="border rounded p-2 mb-2 bg-light" id="box-pagamento-misto" hidden>
+                  <ul class="list-group list-group-flush small mb-2 lista-parcelas" id="lista-parcelas"></ul>
+                  <div class="row g-2 align-items-end">
+                    <div class="col-6">
+                      <label class="form-label small mb-1" for="parcela-forma">Forma</label>
+                      <select class="form-select form-select-sm" id="parcela-forma"></select>
+                    </div>
+                    <div class="col-6" id="col-parcela-vezes" hidden>
+                      <label class="form-label small mb-1" for="parcela-vezes">Parcelas</label>
+                      <select class="form-select form-select-sm" id="parcela-vezes"></select>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label small mb-1" for="parcela-valor">Valor (R$)</label>
+                      <div class="input-group input-group-sm">
+                        <input type="text" inputmode="decimal" class="form-control text-money" id="parcela-valor" placeholder="0,00" autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="btn-add-parcela" aria-label="Adicionar parcela">+</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between small mb-3"><span class="text-muted" id="troco-rotulo">Troco estimado</span><strong class="text-money" id="v-troco">R$ 0,00</strong></div>
+
+              <div class="d-grid gap-2">
+                <button type="button" class="btn btn-success fw-semibold" id="btn-finalizar">Finalizar e Receber (Ctrl+Enter)</button>
+                <button type="button" class="btn btn-outline-primary" id="btn-fiado">Confirmar Pedido — receber depois / Fiado (Ctrl+Shift+Enter)</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <details class="guia-tela mt-4">
+        <summary>Como usar esta tela (Passo a passo de venda rápida e Fiado)</summary>
+        <ol>
+          <li>Busque pelo nome ou código e use <strong>−</strong> / <strong>+</strong> nos cards. Na ração a granel, cada <strong>+</strong> soma 0,500 kg; você também pode digitar o peso.</li>
+          <li>Para abrir um saco fechado e lançar o peso no granel sem sair da tela, clique em <strong>Abrir saco</strong>.</li>
+          <li>Escolha a forma de pagamento ou clique em <strong>+ Dividir pagamento</strong> para misturar Pix, dinheiro e cartão.</li>
+          <li>Clique em <strong>Finalizar e Receber</strong>, ou escreva o nome do cliente e clique em <strong>Fiado</strong> para receber depois.</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- ===================== A RECEBER (FIADOS) ===================== -->
+    <section data-painel="fiados" aria-labelledby="titulo-fiados" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="h4 mb-0" id="titulo-fiados">Pedidos a receber (Fiados)</h1>
+        <button type="button" class="btn btn-sm btn-primary" data-ir="pdv">+ Novo pedido no PDV</button>
+      </div>
+      <div class="card shadow-sm" id="cartao-fiados">
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>#</th><th>Data</th><th>Cliente / Identificação</th><th>Vencimento</th><th class="text-end">Total</th><th>Situação</th><th class="text-end">Ações</th></tr></thead>
+            <tbody id="tabela-fiados"></tbody>
+          </table>
+        </div>
+      </div>
+      <details class="guia-tela mt-4">
+        <summary>Como usar esta tela</summary>
+        <ol>
+          <li>Todo pedido confirmado como <strong>Fiado</strong> no PDV aparece aqui, com o vencimento.</li>
+          <li>Ao receber, escolha a forma e clique em <strong>Receber</strong>. O valor entra no caixa aberto.</li>
+          <li>Pedidos vencidos ficam em vermelho e contam no aviso da barra azul.</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section data-painel="dashboard" aria-labelledby="titulo-dashboard" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-dashboard">Dashboard e Fechamento Diário</h1>
+          <div class="small text-muted">Referência: hoje · calculado com as vendas desta demonstração</div>
+        </div>
+      </div>
+      <h2 class="h6 text-uppercase text-muted fw-semibold mb-2">Vendas</h2>
+      <div class="row g-3 mb-3" id="linha-kpis-vendas">
+        <div class="col-sm-6 col-xl-3"><div class="card border-start border-4 border-success shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Vendas pagas hoje</div><div class="kpi-valor" id="k-vendas">0</div></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card border-start border-4 border-primary shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Entradas hoje</div><div class="kpi-valor text-money text-success" id="k-entradas">R$ 0,00</div></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card border-start border-4 border-warning shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Ticket médio</div><div class="kpi-valor text-money" id="k-ticket">R$ 0,00</div></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card kpi border-start border-4 border-info shadow-sm h-100" id="kpi-fiados"><div class="card-body py-3"><div class="small text-muted">Pedidos a receber (Fiados)</div><div class="kpi-valor text-money" id="k-fiados">R$ 0,00</div><div class="small" id="k-fiados-qtd">0 em aberto</div></div></div></div>
+      </div>
+      <h2 class="h6 text-uppercase text-muted fw-semibold mb-2">Financeiro &amp; Estoque</h2>
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Caixa disponível (gaveta)</div><div class="kpi-valor text-money" id="k-caixa">R$ 0,00</div></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Compromissos (7 dias)</div><div class="kpi-valor text-money text-warning" id="k-compromissos">R$ 0,00</div></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Ração a granel em estoque</div><div class="kpi-valor text-money" id="k-granel">0 kg</div></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Produtos com estoque baixo</div><div class="kpi-valor" id="k-baixo">0</div></div></div></div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-header bg-white fw-semibold">Top Produtos Vendidos (hoje)</div><div class="card-body"><div class="grafico-barras" id="grafico-top"></div></div></div></div>
+        <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-header bg-white fw-semibold">Distribuição por Forma de Pagamento (hoje)</div><div class="card-body"><div class="grafico-barras" id="grafico-formas"></div></div></div></div>
+      </div>
+      <div class="card shadow-sm">
+        <div class="card-header bg-white"><h2 class="h6 mb-0">Produtos com estoque baixo</h2></div>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Código</th><th>Produto</th><th class="text-end">Saldo atual</th><th class="text-end">Mínimo</th></tr></thead>
+            <tbody id="tabela-baixo"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PET SHOP ===================== -->
+    <section data-painel="pet" aria-labelledby="titulo-pet" hidden>
+      <h1 class="h4 mb-3" id="titulo-pet">Pet Shop — Granel, Lotes e Balança</h1>
+      <div class="row g-3 align-items-start">
+        <div class="col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Abrir saco fechado para venda a granel (KG) — 1 clique</div>
+            <div class="card-body">
+              <div class="alert alert-info small py-2">O saco fechado entra por unidade (UN). Ao abrir 1 saco, o sistema baixa 1 unidade e soma os quilos no produto a granel, com o custo por quilo calculado.</div>
+              <div id="lista-sacos"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-sm mb-3">
+            <div class="card-header bg-white fw-semibold">Histórico de aberturas de saco</div>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th>Origem</th><th>Destino</th><th class="text-end">Total KG</th><th class="text-end">Custo/KG</th></tr></thead>
+                <tbody id="tabela-aberturas"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Alertas de validade (lote mais próximo primeiro)</div>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th>Lote</th><th>Produto</th><th>Validade</th><th>Situação</th></tr></thead>
+                <tbody id="tabela-lotes"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BANHO E TOSA (= fluxo_petshop/agenda.html do ERP) ===================== -->
+    <section data-painel="agenda" aria-labelledby="titulo-agenda" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-agenda">Banho e Tosa</h1>
+          <div class="small text-muted" id="agenda-subtitulo"></div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 agenda-navegacao">
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="agenda-anterior" aria-label="Anterior">&larr;</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="agenda-hoje">Hoje</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="agenda-seguinte" aria-label="Seguinte">&rarr;</button>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Visão">
+            <button type="button" class="btn btn-primary" id="agenda-visao-dia">Dia</button>
+            <button type="button" class="btn btn-outline-primary" id="agenda-visao-semana">Semana</button>
+          </div>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-4 order-lg-2">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white"><h2 class="h6 mb-0">Novo agendamento</h2></div>
+            <div class="card-body">
+              <form id="form-agenda" class="row g-2" novalidate>
+                <div class="col-12"><label class="form-label small mb-0" for="ag-pet">Pet (tutor)</label>
+                  <select class="form-select form-select-sm" id="ag-pet" required></select></div>
+                <div class="col-7"><label class="form-label small mb-0" for="ag-servico">Serviço</label>
+                  <select class="form-select form-select-sm" id="ag-servico"></select></div>
+                <div class="col-5"><label class="form-label small mb-0" for="ag-valor">Valor (R$)</label>
+                  <input class="form-control form-control-sm" id="ag-valor" inputmode="decimal" value="65,00"></div>
+                <div class="col-6"><label class="form-label small mb-0" for="ag-data">Data</label>
+                  <input class="form-control form-control-sm" id="ag-data" type="date"></div>
+                <div class="col-6"><label class="form-label small mb-0" for="ag-hora">Horário</label>
+                  <input class="form-control form-control-sm" id="ag-hora" type="time" value="14:00" step="900"></div>
+                <div class="col-7"><label class="form-label small mb-0" for="ag-prof">Profissional</label>
+                  <input class="form-control form-control-sm" id="ag-prof" maxlength="60" value="Bia"></div>
+                <div class="col-5"><label class="form-label small mb-0" for="ag-dur">Duração</label>
+                  <select class="form-select form-select-sm" id="ag-dur"><option value="30">30 min</option><option value="60" selected>1 h</option><option value="90">1 h 30</option><option value="120">2 h</option><option value="180">3 h</option></select></div>
+                <div class="col-12"><label class="form-label small mb-0" for="ag-obs">Observações</label>
+                  <input class="form-control form-control-sm" id="ag-obs" maxlength="300" placeholder="Ex.: tosa na máquina 4"></div>
+                <div class="col-12 small text-danger" id="ag-erro" role="alert" hidden></div>
+                <div class="col-12 d-grid"><button class="btn btn-success" type="submit">Agendar</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8 order-lg-1"><div id="agenda-dias"></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== TUTORES & PETS (= fluxo_petshop/tutores.html + tutor_ficha.html do ERP) ===================== -->
+    <section data-painel="tutores" aria-labelledby="titulo-tutores" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-tutores">Tutores &amp; Pets</h1>
+          <div class="small text-muted">Ache pelo nome do tutor, pelo nome do pet ou por parte do telefone.</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-primary" data-ir="agenda">Ir para Banho e Tosa</button>
+      </div>
+      <div class="input-group mb-3 shadow-sm">
+        <span class="input-group-text bg-white">Buscar</span>
+        <input type="search" class="form-control" id="tutores-busca" placeholder="Ex.: Ana, Rex ou 9999" autocomplete="off" aria-label="Buscar tutor, pet ou telefone">
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="card shadow-sm mb-3">
+            <div class="card-header bg-white"><h2 class="h6 mb-0" id="tutores-titulo-lista">Atendidos recentemente</h2></div>
+            <ul class="list-group list-group-flush" id="lista-tutores"></ul>
+          </div>
+          <div class="card shadow-sm" id="ficha-tutor" hidden>
+            <div class="card-header bg-white d-flex flex-wrap justify-content-between gap-2">
+              <h2 class="h6 mb-0" id="ficha-titulo">Ficha</h2>
+              <button type="button" class="btn btn-sm btn-primary" id="ficha-agendar">Agendar banho</button>
+            </div>
+            <div class="card-body" id="ficha-corpo"></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white"><h2 class="h6 mb-0">Cadastro rápido</h2></div>
+            <div class="card-body">
+              <form id="form-tutor" class="row g-2" novalidate>
+                <div class="col-12"><label class="form-label small mb-0" for="t-nome">Nome do tutor</label>
+                  <input class="form-control" id="t-nome" maxlength="120" autocomplete="off"></div>
+                <div class="col-12"><label class="form-label small mb-0" for="t-tel">Telefone / WhatsApp</label>
+                  <input class="form-control" id="t-tel" inputmode="tel" maxlength="20" placeholder="DDD + número" autocomplete="off"></div>
+                <div class="col-12 form-check ms-1">
+                  <input class="form-check-input" type="checkbox" id="t-consent">
+                  <label class="form-check-label small" for="t-consent">O tutor autorizou guardar o telefone e receber avisos da loja (LGPD).</label>
+                </div>
+                <div class="col-6"><label class="form-label small mb-0" for="p-nome">Nome do pet</label>
+                  <input class="form-control" id="p-nome" maxlength="60"></div>
+                <div class="col-6"><label class="form-label small mb-0" for="p-especie">Espécie</label>
+                  <select class="form-select" id="p-especie"><option value="Cão">Cão</option><option value="Gato">Gato</option><option value="Ave">Ave</option><option value="Roedor">Roedor</option><option value="Outro">Outro</option></select></div>
+                <div class="col-6"><label class="form-label small mb-0" for="p-porte">Porte</label>
+                  <select class="form-select" id="p-porte"><option>Mini</option><option>Pequeno</option><option selected>Médio</option><option>Grande</option><option>Gigante</option></select></div>
+                <div class="col-6"><label class="form-label small mb-0" for="p-peso">Peso (kg)</label>
+                  <input class="form-control" id="p-peso" inputmode="decimal" placeholder="8,5"></div>
+                <div class="col-12"><label class="form-label small mb-0" for="p-alergias">Alergias / restrições</label>
+                  <input class="form-control" id="p-alergias" maxlength="300"></div>
+                <div class="col-12 small text-danger" id="t-erro" role="alert" hidden></div>
+                <div class="col-12 d-grid mt-1"><button type="submit" class="btn btn-success">Salvar tutor</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AUTOMAÇÕES (= fluxo_core/automacoes.html do ERP) ===================== -->
+    <section data-painel="automacoes" aria-labelledby="titulo-automacoes" hidden>
+      <h1 class="h4 mb-0" id="titulo-automacoes">Automações da Loja</h1>
+      <div class="small text-muted mb-3">Calculado aqui no computador da loja, com as suas vendas. Sem custo extra e sem enviar nada sozinho.</div>
+      <ul class="nav nav-tabs mb-3 automacoes-abas" role="tablist">
+        <li class="nav-item"><button type="button" class="nav-link active" data-aut="perdas">Perdas</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-aut="reposicao">O que comprar</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-aut="recompra">Recompra</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-aut="radio">Rádio da Loja</button></li>
+      </ul>
+      <div id="automacoes-corpo"></div>
+    </section>
+
+    <!-- ===================== FINANCEIRO ===================== -->
+    <section data-painel="financeiro" aria-labelledby="titulo-financeiro" hidden>
+      <h1 class="h4 mb-3" id="titulo-financeiro">Financeiro — Dívidas &amp; Boletos</h1>
+      <div class="row g-3 align-items-start">
+        <div class="col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Cadastrar boleto pelo código de barras</div>
+            <div class="card-body">
+              <form id="form-boleto" novalidate>
+                <div class="mb-2">
+                  <label class="form-label small mb-1" for="boleto-codigo">Linha digitável (47 números)</label>
+                  <input type="text" inputmode="numeric" class="form-control" id="boleto-codigo" placeholder="Bipe o código ou digite os números" autocomplete="off">
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                  <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-boleto-exemplo">Usar um código de exemplo</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="btn-boleto-ler">Ler código</button>
+                </div>
+                <div class="alert alert-info small py-2" id="boleto-leitura" hidden></div>
+                <div class="row g-2 mb-2">
+                  <div class="col-sm-6">
+                    <label class="form-label small mb-1" for="boleto-fornecedor">Fornecedor / origem</label>
+                    <input type="text" class="form-control form-control-sm" id="boleto-fornecedor" maxlength="80" placeholder="Ex.: Distribuidora" autocomplete="off">
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label small mb-1" for="boleto-valor">Valor (R$)</label>
+                    <input type="text" inputmode="decimal" class="form-control form-control-sm text-money" id="boleto-valor" placeholder="0,00" autocomplete="off">
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small mb-1" for="boleto-vencimento">Vencimento</label>
+                  <input type="date" class="form-control form-control-sm" id="boleto-vencimento">
+                </div>
+                <div class="d-grid"><button type="submit" class="btn btn-success fw-semibold">Cadastrar dívida</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Dívidas e boletos</div>
+            <div class="table-responsive">
+              <table class="table table-sm table-hover align-middle mb-0">
+                <thead class="table-light"><tr><th>Vencimento</th><th>Fornecedor</th><th class="text-end">Valor</th><th>Situação</th><th class="text-end">Ação</th></tr></thead>
+                <tbody id="tabela-dividas"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOM & ANÚNCIOS ===================== -->
+    <section data-painel="som" aria-labelledby="titulo-som" hidden>
+      <h1 class="h4 mb-3" id="titulo-som">Som &amp; Anúncios — Rádio da Loja</h1>
+      <div class="row g-3 align-items-start">
+        <div class="col-lg-6">
+          <div class="card shadow-sm" id="cartao-radio">
+            <div class="card-header bg-white fw-semibold">Falar um aviso agora</div>
+            <div class="card-body">
+              <div class="som-visor radio-visor mb-3" id="radio-visor"><strong>Rádio da Loja</strong><span id="radio-status">Pronto para falar.</span></div>
+              <div class="mb-2">
+                <label class="form-label small mb-1" for="radio-texto">Texto do aviso</label>
+                <textarea class="form-control" id="radio-texto" rows="3" maxlength="300">Atenção, clientes: hoje tem ração a granel fresquinha, direto do saco!</textarea>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label class="form-label small mb-1" for="radio-voz">Voz</label>
+                  <select class="form-select form-select-sm" id="radio-voz"></select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small mb-1" for="radio-velocidade">Velocidade</label>
+                  <select class="form-select form-select-sm" id="radio-velocidade">
+                    <option value="0.9">Calma</option>
+                    <option value="1" selected>Normal</option>
+                    <option value="1.15">Rápida</option>
+                  </select>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-primary" id="btn-falar">Falar aviso</button>
+                <button type="button" class="btn btn-outline-secondary" id="btn-parar">Parar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">Avisos prontos</div>
+            <div class="card-body">
+              <div class="lista-avisos" id="lista-avisos"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONFIGURAÇÕES (Taxas da Maquininha = financeiro_taxas.html do ERP; Avisos no celular) ===================== -->
+    <section data-painel="config" aria-labelledby="titulo-config" hidden>
+      <h1 class="h4 mb-3" id="titulo-config">Configurações</h1>
+      <div class="row g-3 align-items-start">
+        <div class="col-xl-6">
+          <div class="card shadow-sm" id="cartao-taxas">
+            <div class="card-header bg-white fw-semibold">Taxas da Maquininha</div>
+            <div class="card-body">
+              <p class="small text-muted mb-3">Informe quanto a maquininha cobra em cada forma. O sistema mostra o valor que realmente cai na sua conta em cada venda e desconta das contas de lucro.</p>
+              <form id="form-taxas" novalidate>
+                <div class="row g-2 mb-3">
+                  <div class="col-6 col-md-3">
+                    <label class="form-label small fw-semibold mb-1" for="taxa-debito">Débito (%)</label>
+                    <input type="text" inputmode="decimal" class="form-control form-control-sm text-money" id="taxa-debito" autocomplete="off">
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="form-label small fw-semibold mb-1" for="taxa-credito">Crédito à vista (%)</label>
+                    <input type="text" inputmode="decimal" class="form-control form-control-sm text-money" id="taxa-credito" autocomplete="off">
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="form-label small fw-semibold mb-1" for="taxa-parcelado">Crédito parcelado (%)</label>
+                    <input type="text" inputmode="decimal" class="form-control form-control-sm text-money" id="taxa-parcelado" autocomplete="off">
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="form-label small fw-semibold mb-1" for="taxa-pix">Pix (%)</label>
+                    <input type="text" inputmode="decimal" class="form-control form-control-sm text-money" id="taxa-pix" autocomplete="off">
+                  </div>
+                </div>
+                <div class="simulador-taxa p-3 mb-2">
+                  <div class="row g-2 align-items-end mb-2">
+                    <div class="col-sm-6">
+                      <label class="form-label small fw-semibold mb-1" for="sim-valor">Valor de uma venda (R$)</label>
+                      <input type="text" inputmode="decimal" class="form-control form-control-sm text-money" id="sim-valor" value="100,00" autocomplete="off">
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label small fw-semibold mb-1" for="sim-forma">Forma de pagamento</label>
+                      <select class="form-select form-select-sm" id="sim-forma">
+                        <option value="debito">Débito</option>
+                        <option value="credito">Crédito à vista</option>
+                        <option value="parcelado">Crédito parcelado</option>
+                        <option value="pix">Pix</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-wrap justify-content-between gap-2 small">
+                    <span>Taxa da maquininha: <strong class="text-money text-danger" id="sim-taxa">R$ 0,00</strong></span>
+                    <span>Cai na sua conta: <strong class="text-money text-success fs-6" id="sim-liquido">R$ 0,00</strong></span>
+                  </div>
+                </div>
+                <div class="alert alert-danger small py-2 mb-2" id="taxas-erro" hidden></div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="submit" class="btn btn-primary btn-sm fw-semibold">Salvar taxas</button>
+                  <span class="small text-muted align-self-center">No sistema instalado as taxas começam em 0,00% até você preencher.</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-6">
+          <div class="card shadow-sm" id="cartao-alertas">
+            <div class="card-header bg-white fw-semibold d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <span>Avisos automáticos no celular</span>
+              <span class="badge text-bg-success">Incluso no Plano Básico</span>
+            </div>
+            <div class="card-body">
+              <p class="small text-muted mb-2">O sistema manda sozinho, para o Telegram ou o WhatsApp do dono, os avisos que você ligar abaixo.</p>
+              <div class="d-flex flex-wrap gap-3 mb-3">
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="alerta-resumo" checked><label class="form-check-label small" for="alerta-resumo">Resumo do dia</label></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="alerta-estoque" checked><label class="form-check-label small" for="alerta-estoque">Estoque baixo</label></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="alerta-contas" checked><label class="form-check-label small" for="alerta-contas">Contas vencendo</label></div>
+              </div>
+              <div class="celular-previa" aria-live="polite">
+                <div class="celular-topo small fw-semibold">Fluxo Pet Shop · mensagens de hoje</div>
+                <div class="celular-mensagens" id="lista-mensagens-alerta"></div>
+              </div>
+              <p class="small text-muted mt-2 mb-0">Na demonstração nada é enviado: as mensagens acima usam os dados de exemplo desta tela. No sistema instalado você liga o seu Telegram ou WhatsApp em Configurações.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NOVO PRODUTO (mesma estrutura do produto_form.html do ERP) ===================== -->
+    <section data-painel="cadastro" aria-labelledby="titulo-cadastro" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="h4 mb-0" id="titulo-cadastro">Novo produto</h1>
+        <span class="small text-muted"><span id="cadastro-total">25</span> produtos no catálogo desta demonstração</span>
+      </div>
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <form id="form-produto" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="prod-nome-input">Nome do produto *</label>
+                <input type="text" id="prod-nome-input" class="form-control" maxlength="120" placeholder="Ex.: Ração cão adulto 15 kg" autocomplete="off">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="prod-categoria">Categoria</label>
+                <select id="prod-categoria" class="form-select">
+                  <option value="Rações">Rações</option>
+                  <option value="Petiscos">Petiscos</option>
+                  <option value="Higiene">Higiene</option>
+                  <option value="Saúde">Saúde</option>
+                  <option value="Acessórios">Acessórios</option>
+                  <option value="Brinquedos">Brinquedos</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label fw-semibold" for="prod-preco-venda">Preço de venda (R$) *</label>
+                <input type="text" id="prod-preco-venda" class="form-control text-money" inputmode="decimal" placeholder="0,00" autocomplete="off">
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label" for="prod-estoque">Estoque inicial</label>
+                <input type="text" id="prod-estoque" class="form-control text-money" inputmode="decimal" value="0" autocomplete="off">
+              </div>
+              <div class="col-md-6">
+                <div class="form-check mt-md-4">
+                  <input class="form-check-input" type="checkbox" id="chkPesavel">
+                  <label class="form-check-label" for="chkPesavel">Vendido por peso / granel (KG)</label>
+                </div>
+              </div>
+
+              <div class="col-12" id="bloco-foto-produto">
+                <label class="form-label fw-semibold" for="btn-sugerir-fotos">Foto do produto</label>
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                  <button type="button" id="btn-sugerir-fotos" class="btn btn-primary fw-semibold">Sugerir fotos pelo nome</button>
+                  <div id="foto-selecionada-aviso" class="small text-success fw-semibold d-flex align-items-center gap-2" hidden></div>
+                </div>
+                <div class="alert alert-info small py-2 mb-2" role="note">Na versão instalada no seu computador, este botão busca fotos reais direto na internet pelo nome do produto e também aceita colar imagem com Ctrl+V ou enviar do PC.</div>
+                <div id="box-sugestoes-fotos" class="border rounded bg-light p-3" hidden>
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <strong class="small">Sugestões de fotos encontradas</strong>
+                    <button type="button" id="btn-nenhuma-foto" class="btn btn-sm btn-outline-secondary">Nenhuma dessas</button>
+                  </div>
+                  <div id="msg-sugestoes-fotos" class="small text-muted mb-2" role="status"></div>
+                  <div id="grade-sugestoes-fotos" class="row g-2"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-danger py-2 px-3 small mt-3 mb-0" id="alerta-cadastro" role="alert" hidden></div>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <button type="submit" class="btn btn-primary">Salvar produto</button>
+              <button type="button" class="btn btn-outline-secondary" id="btn-cancelar-cadastro">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <details class="guia-tela mt-4">
+        <summary>Como usar esta tela (Cadastro de Produto e Fotos)</summary>
+        <ol>
+          <li>Escreva o nome do produto, a categoria, o preço e o estoque inicial.</li>
+          <li>Clique em <strong>Sugerir fotos pelo nome</strong>, amplie a imagem com um clique e escolha com <strong>Usar</strong>.</li>
+          <li>Clique em <strong>Salvar produto</strong>: ele entra na hora no Balcão de Vendas.</li>
+        </ol>
+      </details>
+    </section>
+  </main>
+
+  <!-- Prévia ampliada da foto sugerida (mesmo id do ERP: dialogFotoZoom) -->
+  <dialog class="janela-dialogo foto-janela" id="dialogFotoZoom" aria-labelledby="zoomFotoTitulo">
+    <div class="modal-header">
+      <strong id="zoomFotoTitulo" class="modal-title h6 mb-0">Prévia da foto</strong>
+      <button type="button" class="btn-close ms-auto" data-fechar aria-label="Fechar"></button>
+    </div>
+    <div class="modal-body text-center">
+      <img id="zoomFotoImg" src="../../assets/img/produtos/racao-premium-caes-saco-15kg.svg" alt="Prévia ampliada" class="img-fluid rounded border d-block mx-auto foto-zoom" width="320" height="320">
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-secondary" data-fechar>Fechar</button>
+      <button type="button" class="btn btn-success" id="btnUsarZoom">Usar esta foto</button>
+    </div>
+  </dialog>
+
+  <section class="tour-balao card shadow-lg" id="tour-balao" role="dialog" aria-modal="false" aria-labelledby="tour-titulo" hidden>
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <span class="small text-muted fw-semibold" id="tour-contador">Passo 1 de 8</span>
+        <button type="button" class="btn-close" id="tour-fechar" aria-label="Sair do tour"></button>
+      </div>
+      <h2 class="h6 fw-bold mb-1" id="tour-titulo">Tour</h2>
+      <p class="small mb-2" id="tour-texto"></p>
+      <div class="alert alert-success small py-2 mb-2" id="tour-final" hidden>
+        <span id="tour-final-texto"></span>
+        <a class="btn btn-success btn-sm fw-semibold mt-2 d-block" href="../../petshop/index.html#download">Baixar o Fluxo Pet Shop</a>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <button type="button" class="btn btn-outline-primary btn-sm" id="tour-acao" hidden>Experimentar</button>
+        <span class="tour-pontos ms-auto" id="tour-pontos"></span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-voltar">Voltar</button>
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-proximo">Próximo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comprovante 58/80 mm (mesmas classes comprovante-* do ERP) -->
+  <dialog class="janela-dialogo" id="dialogo-comprovante" aria-labelledby="titulo-comprovante">
+    <div class="modal-header gap-2">
+      <h2 class="modal-title h5" id="titulo-comprovante">Comprovante</h2>
+      <div class="btn-group btn-group-sm ms-auto largura-papel" role="group" aria-label="Largura do papel">
+        <button type="button" class="btn btn-outline-secondary" data-largura="58">58 mm</button>
+        <button type="button" class="btn btn-outline-secondary ativo" data-largura="80">80 mm</button>
+      </div>
+      <button type="button" class="btn-close ms-2" data-fechar aria-label="Fechar"></button>
+    </div>
+    <div class="modal-body">
+      <article class="comprovante-papel comprovante-80mm" id="papel-comprovante"></article>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-secondary" data-fechar>Fechar</button>
+      <button type="button" class="btn btn-primary" id="btn-imprimir">Imprimir agora</button>
+    </div>
+  </dialog>
+
+  <!-- Abrir saco -->
+  <dialog class="janela-dialogo" id="dialogo-saco" aria-labelledby="titulo-saco">
+    <div class="modal-header">
+      <h2 class="modal-title h5" id="titulo-saco">Abrir saco fechado para venda a granel (KG)</h2>
+      <button type="button" class="btn-close" data-fechar aria-label="Fechar"></button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info small py-2">Ao abrir 1 saco, o sistema baixa 1 unidade e soma os quilos no produto a granel, que tem seu próprio preço por quilo.</div>
+      <div class="mb-2">
+        <label class="form-label" for="saco-origem">Saco fechado (origem)</label>
+        <select class="form-select" id="saco-origem"></select>
+      </div>
+      <div class="row g-2 mb-2">
+        <div class="col-6">
+          <label class="form-label" for="saco-qtd">Qtd. sacos</label>
+          <input type="text" inputmode="numeric" class="form-control text-money" id="saco-qtd" value="1" autocomplete="off">
+        </div>
+        <div class="col-6">
+          <label class="form-label" for="saco-peso">Peso do saco (kg)</label>
+          <input type="text" inputmode="decimal" class="form-control text-money" id="saco-peso" value="15,000" autocomplete="off">
+        </div>
+      </div>
+      <p class="small text-muted mb-0" id="saco-previa"></p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-fechar>Cancelar</button>
+      <button type="button" class="btn btn-sm btn-primary" id="btn-converter-saco">Converter saco em granel</button>
+    </div>
+  </dialog>
+
+  <div class="fluxo-toast aviso-flutuante" id="aviso-flutuante" role="status" hidden></div>
+</body>
+</html>

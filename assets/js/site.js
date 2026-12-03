@@ -1,0 +1,257 @@
+/* Comportamento do site (JS externo; só createElement/textContent; sem dependências). */
+(function () {
+  "use strict";
+
+  var cfg = window.FLUXO_SITE_CONFIG || {};
+  var protocoloWeb = window.location.protocol === "http:" || window.location.protocol === "https:";
+  var raiz = document.documentElement.getAttribute("data-raiz") || "./";
+
+  function el(tag, classe, texto) {
+    var n = document.createElement(tag);
+    if (classe) {
+      n.className = classe;
+    }
+    if (texto !== undefined && texto !== null) {
+      n.textContent = texto;
+    }
+    return n;
+  }
+
+  /* PWA: o manifesto e o modo offline só fazem sentido quando o site está publicado (http/https).
+     Aberto direto do disco (file:///) o navegador bloqueia ambos; então nem tentamos, e nada dá erro. */
+  function ligarPwa() {
+    if (!protocoloWeb) {
+      return;
+    }
+    var link = document.createElement("link");
+    link.rel = "manifest";
+    link.href = raiz + "manifest.webmanifest";
+    document.head.appendChild(link);
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register(raiz + "sw.js").catch(function () {
+          /* Sem modo offline neste navegador: o site continua funcionando normalmente. */
+        });
+      });
+    }
+  }
+
+  function ligarMenu() {
+    var botao = document.querySelector("[data-menu-botao]");
+    var menu = document.getElementById("menu-principal");
+    if (!botao || !menu) {
+      return;
+    }
+    botao.addEventListener("click", function () {
+      var aberto = menu.classList.toggle("aberto");
+      botao.setAttribute("aria-expanded", aberto ? "true" : "false");
+    });
+    menu.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.tagName === "A") {
+        menu.classList.remove("aberto");
+        botao.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* Endereço do instalador vindo de config_site.js: https://...exe ou caminho relativo do site terminando em .exe.
+     Qualquer outra coisa (vazio, javascript:, outra extensão, "..") é ignorada e o botão abre a janela explicativa. */
+  function urlInstaladorValida(bruta) {
+    var url = String(bruta || "").trim();
+    if (/^https:\/\/[^\s"'<>]+\.exe(\?[^\s"'<>]*)?$/i.test(url)) {
+      return url;
+    }
+    if (/^(\.\/)?[A-Za-z0-9_\-/]+\.exe$/.test(url) && url.indexOf("..") < 0 && url.charAt(0) !== "/") {
+      return raiz + url.replace(/^\.\//, "");
+    }
+    return "";
+  }
+
+  function abrirDialogoDownload(modo) {
+    var d = document.getElementById("dialogo-download");
+    if (!d) {
+      return false;
+    }
+    var partes = d.querySelectorAll("[data-modo-download]");
+    for (var i = 0; i < partes.length; i += 1) {
+      partes[i].hidden = partes[i].getAttribute("data-modo-download") !== modo;
+    }
+    var titulo = d.querySelector("[data-download-titulo]");
+    if (titulo) {
+      titulo.textContent = modo === "baixando" ? "Seu download começou"
+        : (titulo.getAttribute("data-titulo-local") || "Como baixar o Fluxo Pet Shop");
+    }
+    var caminho = d.querySelector("[data-caminho-local]");
+    if (caminho && cfg.caminhoLocalInstaladorPetShop) {
+      caminho.textContent = String(cfg.caminhoLocalInstaladorPetShop);
+    }
+    if (typeof d.showModal === "function") {
+      if (!d.open) {
+        d.showModal();
+      }
+    } else {
+      d.setAttribute("open", "");
+    }
+    return true;
+  }
+
+  function ligarDialogoDownload() {
+    var d = document.getElementById("dialogo-download");
+    if (!d) {
+      return;
+    }
+    var fechar = d.querySelectorAll("[data-fechar-dialogo]");
+    for (var i = 0; i < fechar.length; i += 1) {
+      fechar[i].addEventListener("click", function () {
+        d.close();
+      });
+    }
+    d.addEventListener("click", function (ev) {
+      if (ev.target === d) {
+        d.close(); /* clique fora da caixa fecha */
+      }
+    });
+  }
+
+  function ligarDownload() {
+    var url = urlInstaladorValida(cfg.urlInstaladorPetShop);
+    var botoes = document.querySelectorAll("[data-download-petshop]");
+    var status = document.querySelectorAll("[data-download-status]");
+    var i;
+    var versoes = document.querySelectorAll("[data-versao-instalador]");
+    for (i = 0; i < versoes.length; i += 1) {
+      versoes[i].textContent = cfg.versaoInstaladorPetShop || "-";
+    }
+    var tamanhos = document.querySelectorAll("[data-tamanho-instalador]");
+    for (i = 0; i < tamanhos.length; i += 1) {
+      tamanhos[i].textContent = cfg.tamanhoInstaladorPetShop || "-";
+    }
+    for (i = 0; i < status.length; i += 1) {
+      status[i].textContent = url
+        ? "Download direto e gratuito. Depois de instalar, você tem 24 horas para usar tudo sem pagar nada."
+        : "Clique em Baixar instalador para ver onde pegar o arquivo, baixar o guia completo ou testar a demonstração.";
+    }
+    for (i = 0; i < botoes.length; i += 1) {
+      if (url) {
+        botoes[i].setAttribute("href", url);
+        botoes[i].setAttribute("download", "");
+        botoes[i].setAttribute("rel", "noopener");
+      }
+      botoes[i].addEventListener("click", function (ev) {
+        if (url) {
+          /* O navegador baixa o arquivo; a janela mostra o passo a passo logo em seguida. */
+          window.setTimeout(function () {
+            abrirDialogoDownload("baixando");
+          }, 50);
+          return;
+        }
+        if (abrirDialogoDownload("local")) {
+          ev.preventDefault();
+        }
+      });
+    }
+  }
+
+  function ligarVideos() {
+    var videos = cfg.videos || {};
+    var slots = document.querySelectorAll("[data-video]");
+    for (var i = 0; i < slots.length; i += 1) {
+      var chave = slots[i].getAttribute("data-video");
+      var caminho = String(videos[chave] || "").trim();
+      if (!caminho || /^[a-z]+:|^\/\//i.test(caminho)) {
+        continue;
+      }
+      var quadro = slots[i].querySelector(".video-quadro");
+      var v = document.createElement("video");
+      v.controls = true;
+      v.preload = "metadata";
+      v.setAttribute("playsinline", "");
+      v.src = raiz + caminho.replace(/^\.\//, "");
+      while (quadro.firstChild) {
+        quadro.removeChild(quadro.firstChild);
+      }
+      quadro.appendChild(v);
+    }
+  }
+
+  function estrelas(n) {
+    var s = "";
+    for (var i = 0; i < 5; i += 1) {
+      s += i < n ? "★" : "☆";
+    }
+    return s;
+  }
+
+  function mostrarAvaliacoes(lista, alvo, vazio) {
+    var validas = [];
+    for (var i = 0; i < lista.length; i += 1) {
+      var a = lista[i] || {};
+      var nota = parseInt(a.nota, 10);
+      if (nota >= 1 && nota <= 5 && typeof a.comentario === "string" && a.comentario.trim().length >= 10) {
+        validas.push(a);
+      }
+    }
+    if (!validas.length) {
+      return;
+    }
+    vazio.hidden = true;
+    alvo.hidden = false;
+    for (var j = 0; j < validas.length && j < 9; j += 1) {
+      var item = el("article", "avaliacao");
+      var est = el("div", "estrelas", estrelas(parseInt(validas[j].nota, 10)));
+      est.setAttribute("aria-label", validas[j].nota + " de 5 estrelas");
+      item.appendChild(est);
+      item.appendChild(el("blockquote", "", validas[j].comentario));
+      var rod = el("footer", "", String(validas[j].nome_exibicao || "Cliente") + (validas[j].cidade ? " · " + validas[j].cidade : ""));
+      item.appendChild(rod);
+      item.appendChild(el("span", "avaliacao-selo", "Cliente verificado"));
+      alvo.appendChild(item);
+    }
+  }
+
+  function ligarAvaliacoes() {
+    var alvo = document.getElementById("avaliacoes-lista");
+    var vazio = document.getElementById("avaliacoes-vazio");
+    if (!alvo || !vazio || !protocoloWeb || !window.fetch) {
+      return; /* No disco (file:///) o navegador não deixa ler o arquivo: fica a mensagem honesta. */
+    }
+    fetch(raiz + "dados/avaliacoes.json", { cache: "no-store" })
+      .then(function (r) {
+        return r.ok ? r.json() : [];
+      })
+      .then(function (dados) {
+        var lista = Array.isArray(dados) ? dados : (dados && Array.isArray(dados.avaliacoes) ? dados.avaliacoes : []);
+        mostrarAvaliacoes(lista, alvo, vazio);
+      })
+      .catch(function () {
+        /* Sem conexão: mantém a mensagem padrão. */
+      });
+  }
+
+  function ligarImprimir() {
+    var botoes = document.querySelectorAll("[data-imprimir]");
+    for (var i = 0; i < botoes.length; i += 1) {
+      botoes[i].addEventListener("click", function () {
+        window.print();
+      });
+    }
+  }
+
+  function ligarAno() {
+    var alvos = document.querySelectorAll("[data-ano]");
+    for (var i = 0; i < alvos.length; i += 1) {
+      alvos[i].textContent = String(new Date().getFullYear());
+    }
+  }
+
+  ligarPwa();
+  document.addEventListener("DOMContentLoaded", function () {
+    ligarMenu();
+    ligarDialogoDownload();
+    ligarDownload();
+    ligarVideos();
+    ligarAvaliacoes();
+    ligarImprimir();
+    ligarAno();
+  });
+})();

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https:; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <meta name="robots" content="noindex">
+  <title>Avaliar o Fluxo — Avaliação verificada</title>
+  <link rel="canonical" href="https://erpfluxo.com.br/avaliar/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/avaliar/">
+  <meta property="og:title" content="Avaliar o Fluxo — Avaliação verificada">
+  <meta name="theme-color" content="#0d6efd">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/config_site.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/avaliar.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="recipiente topo-linha">
+      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="34" height="34"> Fluxo</a>
+      <ul class="menu" id="menu-principal">
+        <li><a href="../petshop/index.html">Fluxo Pet Shop</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="secao" id="conteudo">
+    <div class="recipiente">
+      <div class="secao-cabeca">
+        <span class="sobretitulo">Avaliação verificada</span>
+        <h1>Conte como o Fluxo está na sua loja</h1>
+        <p>Sua avaliação é conferida antes de aparecer no site. Só lojas que usam o Fluxo de verdade recebem este link.</p>
+      </div>
+
+      <form class="form-cartao" id="form-avaliacao" novalidate>
+        <div class="aviso-status aviso-info" id="aviso-token" role="status">Conferindo o seu convite...</div>
+
+        <div class="campo">
+          <span class="rotulo" id="rotulo-nota">Sua nota</span>
+          <div class="estrelas-escolha" role="group" aria-labelledby="rotulo-nota">
+            <button type="button" class="estrela-botao" data-estrela="1" aria-label="1 estrela" aria-pressed="false">★</button>
+            <button type="button" class="estrela-botao" data-estrela="2" aria-label="2 estrelas" aria-pressed="false">★</button>
+            <button type="button" class="estrela-botao" data-estrela="3" aria-label="3 estrelas" aria-pressed="false">★</button>
+            <button type="button" class="estrela-botao" data-estrela="4" aria-label="4 estrelas" aria-pressed="false">★</button>
+            <button type="button" class="estrela-botao" data-estrela="5" aria-label="5 estrelas" aria-pressed="false">★</button>
+          </div>
+          <input type="hidden" id="campo-nota" value="0">
+        </div>
+
+        <div class="campo">
+          <label for="campo-comentario">Seu comentário</label>
+          <textarea id="campo-comentario" maxlength="600" placeholder="O que mudou no seu dia a dia com o Fluxo?"></textarea>
+          <small>Mínimo de 10 caracteres. Não escreva telefone, CPF ou endereço.</small>
+        </div>
+
+        <div class="campo">
+          <label for="campo-nome">Como você quer aparecer</label>
+          <input type="text" id="campo-nome" maxlength="40" placeholder="Ex.: Ana, da Casa de Ração Bom Pasto" autocomplete="off">
+        </div>
+
+        <div class="campo">
+          <label for="campo-cidade">Cidade</label>
+          <input type="text" id="campo-cidade" maxlength="60" placeholder="Ex.: Niterói - RJ" autocomplete="off">
+        </div>
+
+        <label class="campo-check" for="campo-lgpd">
+          <input type="checkbox" id="campo-lgpd">
+          <span>Autorizo o Fluxo a publicar no site a minha nota, o comentário, o nome que escolhi e a cidade. Posso pedir a retirada quando quiser (Lei Geral de Proteção de Dados).</span>
+        </label>
+
+        <div class="aviso-status" id="retorno-avaliacao" role="status" hidden></div>
+
+        <button type="submit" class="botao botao-primario" id="botao-enviar">Enviar avaliação</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="recipiente">
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo. <a href="../index.html">Página inicial</a></div>
+    </div>
+  </footer>
+</body>
+</html>
