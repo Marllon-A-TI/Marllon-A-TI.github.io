@@ -9,7 +9,7 @@
      *   - https://.../Instalador_Fluxo_PetShop_0.1.0.exe  (página de downloads publicada), ou
      *   - caminho relativo ao site terminando em .exe       (ex.: "downloads/Instalador_Fluxo_PetShop_0.1.0.exe").
      * Vazio = o botão abre uma janela explicando onde está o .exe gerado + guia + demonstração (nunca clique morto). */
-    urlInstaladorPetShop: "",
+    urlInstaladorPetShop: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.12.2-petshop/Instalador_Fluxo_PetShop_0.1.0.exe",
     /* Onde o gerador local deixa o .exe (mostrado só enquanto não há endereço público). */
     caminhoLocalInstaladorPetShop: "entregas_instalacao\\Fluxo_PetShop\\Instalador_Fluxo_PetShop_0.1.0.exe",
     versaoInstaladorPetShop: "0.1.0",
