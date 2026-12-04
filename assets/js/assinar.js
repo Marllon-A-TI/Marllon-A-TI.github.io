@@ -125,6 +125,65 @@
       .replace(/(\d{4})(\d)/, "$1-$2");
   }
 
+  /* v0.13.7: extrai uma mensagem legível de QUALQUER formato de erro (string, {erro: {codigo, mensagem}},
+     {erro: "..."}, {mensagem}, {detail}, Error de rede/CORS). Nunca devolve "[object Object]". */
+  var MSG_ERRO_PADRAO = "Não foi possível iniciar o pagamento agora. Tente novamente em instantes.";
+
+  function textoLimpo(valor) {
+    if (typeof valor !== "string") {
+      return "";
+    }
+    var t = valor.replace(/\s+/g, " ").trim();
+    return t && t.indexOf("[object") < 0 ? t.slice(0, 300) : "";
+  }
+
+  function extrairMensagemErro(dados, padrao) {
+    var reserva = textoLimpo(padrao) || MSG_ERRO_PADRAO;
+    if (dados === null || dados === undefined) {
+      return reserva;
+    }
+    if (typeof dados === "string") {
+      return textoLimpo(dados) || reserva;
+    }
+    if (typeof dados !== "object") {
+      return reserva;
+    }
+    var candidatos = [];
+    var erro = dados.erro !== undefined ? dados.erro : dados.error;
+    if (erro && typeof erro === "object") {
+      candidatos.push(erro.mensagem, erro.message, erro.detail);
+    } else {
+      candidatos.push(erro);
+    }
+    candidatos.push(dados.mensagem, dados.message);
+    if (typeof dados.detail === "string") {
+      candidatos.push(dados.detail);
+    } else if (Array.isArray(dados.detail) && dados.detail.length && dados.detail[0] && typeof dados.detail[0] === "object") {
+      candidatos.push(dados.detail[0].msg);
+    }
+    for (var i = 0; i < candidatos.length; i += 1) {
+      var t = textoLimpo(candidatos[i]);
+      if (t) {
+        return t;
+      }
+    }
+    return reserva;
+  }
+
+  function mostrarErro(caixa, dados, padrao) {
+    caixa.textContent = extrairMensagemErro(dados, padrao);
+    caixa.hidden = false;
+  }
+
+  /* Higiene antes do envio: espaços extras no nome, só dígitos no documento, cupom em maiúsculas sem espaços. */
+  function limparNome(bruto) {
+    return String(bruto || "").replace(/\s+/g, " ").trim();
+  }
+
+  function limparCupom(bruto) {
+    return String(bruto || "").replace(/\s+/g, "").trim().toUpperCase();
+  }
+
   function urlAsaasSegura(url) {
     var limpa = String(url || "").trim();
     if (!limpa || limpa.length > 512) {
@@ -189,6 +248,13 @@
     $("res-total").textContent = estado.pedido && typeof estado.pedido.valor_centavos === "number"
       ? formatarCentavos(estado.pedido.valor_centavos)
       : formatarCentavos(totalCentavos);
+
+    var cupomDigitado = estado.pedido ? "" : limparCupom($("ck-cupom") ? $("ck-cupom").value : "");
+    var cupomPedido = estado.pedido && typeof estado.pedido.cupom === "string" ? estado.pedido.cupom : "";
+    var cupomVisivel = cupomPedido || cupomDigitado;
+    $("res-cupom-linha").hidden = !cupomVisivel;
+    $("res-cupom").textContent = cupomVisivel ? cupomVisivel.slice(0, 24) : "";
+    $("res-cupom-aviso").hidden = !cupomDigitado;
 
     if (estado.edicao === "banho_tosa") {
       $("desc-plano-basico").textContent = "Gestão completa da estética: agenda, pets e tutores, pacotes, caixa, recibo e financeiro (R$ 49,99/mês). NFS-e do serviço no portal da prefeitura.";
@@ -326,10 +392,8 @@
       })
       .then(function (res) {
         if (!res.ok) {
-          var msg = (res.dados && (res.dados.mensagem || res.dados.erro)) || "Não foi possível consultar o pagamento agora.";
           if (manual) {
-            $("pag-erro").textContent = msg;
-            $("pag-erro").hidden = false;
+            mostrarErro($("pag-erro"), res.dados, "Não foi possível consultar o pagamento agora.");
           }
           return;
         }
@@ -385,9 +449,11 @@
     var erroBox = $("ck-erro");
     erroBox.hidden = true;
 
-    var nome = String($("ck-nome").value || "").trim();
-    var doc = String($("ck-doc").value || "").trim();
-    var cupom = String($("ck-cupom").value || "").trim().toUpperCase();
+    var nome = limparNome($("ck-nome").value);
+    var doc = somenteDigitos($("ck-doc").value);
+    var cupom = limparCupom($("ck-cupom").value);
+    $("ck-nome").value = nome;
+    $("ck-cupom").value = cupom;
 
     if (nome.length < 3) {
       erroBox.textContent = "Informe seu nome completo (pelo menos 3 letras).";
@@ -395,8 +461,16 @@
       $("ck-nome").focus();
       return;
     }
+    if (doc.length !== 11 && doc.length !== 14) {
+      erroBox.textContent = "O CPF tem 11 números e o CNPJ tem 14. Você digitou " + doc.length + (doc.length === 1 ? " número." : " números.");
+      erroBox.hidden = false;
+      $("ck-doc").focus();
+      return;
+    }
     if (!documentoValido(doc)) {
-      erroBox.textContent = "Confira o CPF (11 números) ou CNPJ (14 números).";
+      erroBox.textContent = doc.length === 11
+        ? "Este CPF não confere. Revise os 11 números (inclusive os 2 últimos)."
+        : "Este CNPJ não confere. Revise os 14 números (inclusive os 2 últimos).";
       erroBox.hidden = false;
       $("ck-doc").focus();
       return;
@@ -419,7 +493,7 @@
       forma: estado.forma,
       adicionais: estado.edicao === "petshop_completo" ? ["banho_tosa"] : [],
       nome: nome,
-      cpf_cnpj: somenteDigitos(doc)
+      cpf_cnpj: doc
     };
     if (cupom) {
       payload.cupom = cupom;
@@ -439,9 +513,7 @@
       })
       .then(function (res) {
         if (!res.ok) {
-          var msg = (res.dados && (res.dados.mensagem || res.dados.erro)) || "Não foi possível iniciar o pagamento agora. Tente novamente em instantes.";
-          erroBox.textContent = msg;
-          erroBox.hidden = false;
+          mostrarErro(erroBox, res.dados, MSG_ERRO_PADRAO);
           return;
         }
         var d = res.dados || {};
@@ -506,6 +578,8 @@
     $("ck-doc").addEventListener("input", function (ev) {
       ev.target.value = formatarDocumento(ev.target.value);
     });
+
+    $("ck-cupom").addEventListener("input", atualizarResumo);
 
     $("form-checkout").addEventListener("submit", enviarCheckout);
 

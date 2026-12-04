@@ -67,6 +67,29 @@
     padding: 0.18rem 0.38rem;
     white-space: nowrap;
   }
+  /* v0.13.7: os 4 botões da direita com a mesma altura (antes 25 px x 32 px) e folga da borda direita. */
+  .fluxo-navbar .navbar-direita .btn,
+  .fluxo-navbar .navbar-direita .btn.btn-nav-app {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    min-width: 0;
+    line-height: 1.2;
+  }
+  .fluxo-navbar .navbar-direita {
+    margin-right: 0.25rem;
+  }
+}
+
+/* v0.13.7: de 1200 a 1365 px (ex.: notebook 1280) o menu ainda estourava ~12 px para a direita. */
+@media (min-width: 1200px) and (max-width: 1365.98px) {
+  .fluxo-navbar .navbar-nav .nav-link {
+    font-size: 0.7rem;
+    padding: 0.35rem 0.16rem;
+  }
+  .fluxo-navbar .navbar-brand {
+    font-size: 0.85rem;
+  }
 }
 
 @media (max-width: 1199.98px) {

@@ -2090,10 +2090,16 @@ kbd {
   font-size: 0.92rem;
 }
 
+.rodape-legal .rodape-sep {
+  opacity: 0.55;
+  user-select: none;
+}
+
 .rodape-fornecedor {
   margin: 10px 0 0;
   font-size: 0.86rem;
   opacity: 0.85;
+  overflow-wrap: anywhere;
 }
 
 .rodape-legal + .rodape-fornecedor + .rodape-base {

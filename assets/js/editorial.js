@@ -239,58 +239,103 @@
     video.src = srcVideo;
   }
 
+  /* v0.13.7: a página vem do atributo data-videos-reais; sem ele, da rota (aceita "/", "/index.html", "/petshop/",
+     "/petshop/index.html", "/banho-tosa/" e "/banho-tosa/index.html"). */
+  function paginaDaRota() {
+    var p = String(window.location.pathname || "/").replace(/index\.html$/i, "");
+    if (/\/banho-tosa\/?$/i.test(p)) {
+      return "banho-tosa";
+    }
+    if (/\/petshop\/?$/i.test(p)) {
+      return "petshop";
+    }
+    return "inicio";
+  }
+
+  /* Confere (só o cabeçalho, sem baixar o vídeo) se o arquivo existe de verdade no servidor. */
+  function arquivoExiste(url) {
+    return window.fetch(url, { method: "HEAD", cache: "no-cache", credentials: "same-origin" })
+      .then(function (r) {
+        return r.ok;
+      })
+      .catch(function () {
+        return false;
+      });
+  }
+
+  function mostrarBlocoVideos(bloco, visivel) {
+    bloco.classList.toggle("vr-vazio", !visivel);
+    bloco.hidden = !visivel;
+    document.querySelectorAll("[data-link-videos]").forEach(function (li) {
+      li.hidden = !visivel;
+    });
+  }
+
   function montarVideosReais(dados, base) {
     var bloco = document.querySelector("[data-videos-reais]");
     var grade = bloco ? bloco.querySelector("[data-videos-reais-grade]") : null;
-    var pagina = bloco ? bloco.getAttribute("data-videos-reais") || "" : "";
+    if (!bloco || !grade) {
+      return;
+    }
+    var pagina = bloco.getAttribute("data-videos-reais") || paginaDaRota();
     /* v0.13.4: cada vídeo diz em que páginas aparece ("paginas"); sem a lista, aparece em todas. Assim o vídeo
        de NFC-e (Pet Shop, RJ) nunca aparece na página do Banho & Tosa (serviço: recibo + NFS-e na prefeitura). */
     var lista = (Array.isArray(dados.videos_reais) ? dados.videos_reais : []).filter(function (item) {
-      return !item || !Array.isArray(item.paginas) || !pagina || item.paginas.indexOf(pagina) >= 0;
-    }).slice(0, 3);
-    if (!grade || !lista.length) {
+      return item && typeof item === "object" && (!Array.isArray(item.paginas) || item.paginas.indexOf(pagina) >= 0);
+    }).slice(0, 3).map(function (item) {
+      return { item: item, video: urlMidia(base, item.video, ["webm", "mp4"]), poster: urlMidia(base, item.poster, ["webp"]) };
+    }).filter(function (c) {
+      return c.video && c.poster;
+    });
+    mostrarBlocoVideos(bloco, false);
+    if (!lista.length) {
       return; /* lista vazia: o bloco segue oculto (zero espaço morto) */
     }
-    var montados = 0;
-    lista.forEach(function (item) {
-      if (!item || typeof item !== "object") {
-        return;
-      }
-      var srcVideo = urlMidia(base, item.video, ["webm", "mp4"]);
-      var srcPoster = urlMidia(base, item.poster, ["webp"]);
-      if (!srcVideo || !srcPoster) {
-        return;
-      }
-      var titulo = typeof item.titulo === "string" ? item.titulo.slice(0, 80) : "Sistema em uso";
-      var cartao = document.createElement("article");
-      cartao.className = "vr-cartao";
-      var video = document.createElement("video");
-      video.controls = true;
-      video.preload = "none";
-      video.playsInline = true;
-      video.setAttribute("playsinline", "");
-      video.poster = srcPoster;
-      video.src = srcVideo;
-      video.setAttribute("aria-label", titulo);
-      var h3 = document.createElement("h3");
-      h3.textContent = titulo;
-      cartao.appendChild(video);
-      cartao.appendChild(h3);
-      if (typeof item.descricao === "string" && item.descricao) {
-        var p = document.createElement("p");
-        p.textContent = item.descricao.slice(0, 160);
-        cartao.appendChild(p);
-      }
-      grade.appendChild(cartao);
-      montados += 1;
-    });
-    if (montados) {
-      bloco.classList.remove("vr-vazio");
-      /* Atalho "Vídeos" do menu só aparece quando há vídeo de verdade no bloco (nunca leva a um vazio). */
-      document.querySelectorAll("[data-link-videos]").forEach(function (li) {
-        li.hidden = false;
+    /* Só monta o cartão cujo vídeo E poster existem no servidor: nunca um título com buraco branco embaixo. */
+    Promise.all(lista.map(function (c) {
+      return Promise.all([arquivoExiste(c.video), arquivoExiste(c.poster)]).then(function (r) {
+        return r[0] && r[1] ? c : null;
       });
-    }
+    })).then(function (prontos) {
+      prontos.forEach(function (c) {
+        if (!c) {
+          return;
+        }
+        var item = c.item;
+        var titulo = typeof item.titulo === "string" ? item.titulo.slice(0, 80) : "Sistema em uso";
+        var cartao = document.createElement("article");
+        cartao.className = "vr-cartao";
+        var video = document.createElement("video");
+        video.controls = true;
+        video.preload = "none";
+        video.playsInline = true;
+        video.setAttribute("playsinline", "");
+        video.poster = c.poster;
+        video.src = c.video;
+        video.setAttribute("aria-label", titulo);
+        video.addEventListener("error", function () {
+          /* Vídeo que falhou sai da tela; sem nenhum cartão, o bloco e o atalho "Vídeos" somem de novo. */
+          if (cartao.parentNode) {
+            cartao.parentNode.removeChild(cartao);
+          }
+          if (!grade.querySelector("video")) {
+            mostrarBlocoVideos(bloco, false);
+          }
+        });
+        var h3 = document.createElement("h3");
+        h3.textContent = titulo;
+        cartao.appendChild(video);
+        cartao.appendChild(h3);
+        if (typeof item.descricao === "string" && item.descricao) {
+          var p = document.createElement("p");
+          p.textContent = item.descricao.slice(0, 160);
+          cartao.appendChild(p);
+        }
+        grade.appendChild(cartao);
+      });
+      /* Atalho "Vídeos" do menu e o bloco só aparecem com ao menos 1 <video> montado (nunca levam a um vazio). */
+      mostrarBlocoVideos(bloco, !!grade.querySelector("video"));
+    });
   }
 
   function ligarMidia() {

@@ -1,11 +1,14 @@
 /* Modo offline do site do Fluxo (PWA). Guarda só arquivos estáticos do próprio site.
  * Dados vivos (dados/avaliacoes.json) nunca são guardados: sempre vêm da rede.
  * Mídia (assets/media/: manifesto, .webm/.mp4 e posters) NUNCA entra no precache nem no cache: só baixa no play (4G).
- * Ao mudar qualquer arquivo, troque a VERSAO para os celulares baixarem a cópia nova.
+ * v0.13.7: páginas, .js, .css e .json vêm SEMPRE da rede primeiro (o cache só cobre o modo offline). Antes, o cache
+ * respondia primeiro e o visitante antigo via HTML/JS/CSS de versões passadas misturados (vídeos sumindo, rodapé
+ * sem o fornecedor). A nova versão assume na hora (skipWaiting + clients.claim) e apaga os caches antigos.
+ * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-04-dl032105";
+var VERSAO = "fluxo-site-v2026-12-04-dlca76a2";
 var ARQUIVOS = [
   "./assets/vendor/bootstrap/bootstrap.min.css",
   "./assets/vendor/fluxo-erp/app.css",
@@ -104,12 +107,13 @@ var ARQUIVOS = [
   "./assets/img/produtos/tapete-higienico-30un.webp"
 ];
 
+var RE_SEMPRE_REDE = /(\.html|\.js|\.css|\.json|\.webmanifest|\/)$/i;
+
 self.addEventListener("install", function (ev) {
+  self.skipWaiting();
   ev.waitUntil(
     caches.open(VERSAO).then(function (cache) {
       return cache.addAll(ARQUIVOS);
-    }).then(function () {
-      return self.skipWaiting();
     })
   );
 });
@@ -128,6 +132,30 @@ self.addEventListener("activate", function (ev) {
   );
 });
 
+function guardar(req, resp) {
+  if (resp && resp.ok && resp.type === "basic") {
+    var copia = resp.clone();
+    caches.open(VERSAO).then(function (cache) {
+      return cache.put(req, copia);
+    }).catch(function () {
+      /* sem espaço: segue sem cache */
+    });
+  }
+  return resp;
+}
+
+function doCache(req) {
+  return caches.match(req, { ignoreSearch: true }).then(function (guardado) {
+    if (guardado) {
+      return guardado;
+    }
+    if (req.mode === "navigate") {
+      return caches.match("./index.html");
+    }
+    return Response.error();
+  });
+}
+
 self.addEventListener("fetch", function (ev) {
   var req = ev.request;
   if (req.method !== "GET") {
@@ -140,20 +168,24 @@ self.addEventListener("fetch", function (ev) {
   if (url.pathname.indexOf("/assets/media/") >= 0 || /\.(webm|mp4)$/i.test(url.pathname)) {
     return; /* vídeo e manifesto de mídia: sempre da rede, nunca guardados no celular */
   }
+  if (req.mode === "navigate" || RE_SEMPRE_REDE.test(url.pathname)) {
+    /* Rede primeiro: o visitante sempre vê a versão publicada; o cache só entra sem internet. */
+    ev.respondWith(
+      fetch(req.mode === "navigate" ? new Request(req.url, { cache: "no-cache", credentials: "same-origin" })
+        : new Request(req, { cache: "no-cache" })).then(function (resp) {
+        return guardar(req, resp);
+      }).catch(function () {
+        return doCache(req);
+      })
+    );
+    return;
+  }
+  /* Imagens e ícones: cache primeiro (não mudam de conteúdo sem mudar a VERSAO). */
   ev.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (guardado) {
-      var daRede = fetch(req).then(function (resp) {
-        if (resp && resp.ok && resp.type === "basic") {
-          var copia = resp.clone();
-          caches.open(VERSAO).then(function (cache) {
-            cache.put(req, copia);
-          });
-        }
-        return resp;
-      }).catch(function () {
-        return guardado || caches.match("./index.html");
+      return guardado || fetch(req).then(function (resp) {
+        return guardar(req, resp);
       });
-      return guardado || daRede;
     })
   );
 });
