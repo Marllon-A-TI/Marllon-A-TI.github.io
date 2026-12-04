@@ -4,7 +4,7 @@
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-03-r0127";
+var VERSAO = "fluxo-site-v2026-12-04-r0128-3ofertas";
 var ARQUIVOS = [
   "./assets/vendor/bootstrap/bootstrap.min.css",
   "./assets/vendor/fluxo-erp/app.css",

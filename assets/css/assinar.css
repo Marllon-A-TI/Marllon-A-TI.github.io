@@ -125,6 +125,42 @@
   line-height: 1.35;
 }
 
+.opcao-selo {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--esmeralda-fundo);
+  color: var(--esmeralda);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.plano-explicacao {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: var(--raio-p);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  font-size: 0.88rem;
+  color: var(--texto-2);
+  line-height: 1.45;
+}
+
+.plano-explicacao strong {
+  color: var(--texto);
+}
+
+.resumo-ilimitado {
+  padding: 10px 12px;
+  border-radius: var(--raio-p);
+  background: var(--esmeralda-fundo);
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  color: #064e3b;
+  font-size: 0.86rem;
+  margin-bottom: 14px;
+}
+
 .resumo-lista {
   list-style: none;
   margin: 0 0 16px;

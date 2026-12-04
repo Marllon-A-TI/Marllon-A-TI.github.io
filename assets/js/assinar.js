@@ -12,12 +12,17 @@
 
   /* Tabela espelho apenas para prévia visual; o valor cobrado é sempre calculado no servidor. */
   var PRECOS_MENSAL_CENTAVOS = {
+    banho_tosa: { basico: 4999, pro: 9999 },
     petshop: { basico: 6999, pro: 11999 },
-    banho_tosa: { basico: 4999, pro: 9999 }
+    petshop_completo: { basico: 8999, pro: 13999 }
   };
   var MESES_CICLO = { MENSAL: 1, SEMESTRAL: 6, ANUAL: 12 };
-  var ROTULO_EDICAO = { petshop: "Fluxo Pet Shop & Casa de Ração", banho_tosa: "Fluxo Banho & Tosa" };
-  var ROTULO_PLANO = { basico: "Plano Básico", pro: "Plano Pro (Camada Pro)" };
+  var ROTULO_EDICAO = {
+    banho_tosa: "Fluxo Banho & Tosa",
+    petshop: "Fluxo Pet Shop & Casa de Ração",
+    petshop_completo: "Fluxo Pet Shop + Banho & Tosa (Combo)"
+  };
+  var ROTULO_PLANO = { basico: "Plano Básico", pro: "Plano Pro (+ Copiloto, Leitor Foto/PDF e Espelho)" };
   var ROTULO_CICLO = { MENSAL: "Mensal (1 mês)", SEMESTRAL: "Semestral (6 meses)", ANUAL: "Anual (12 meses)" };
   var ROTULO_FORMA = { pix: "Pix", cartao: "Cartão de crédito" };
 
@@ -186,11 +191,14 @@
       : formatarCentavos(totalCentavos);
 
     if (estado.edicao === "banho_tosa") {
-      $("desc-plano-basico").textContent = "Agenda, ficha do pet com alergias, caixa e NFC-e (R$ 49,99/mês).";
-      $("desc-plano-pro").textContent = "Tudo do Banho & Tosa + IA e Espelho Remoto (R$ 99,99/mês).";
+      $("desc-plano-basico").textContent = "Agenda, ficha do pet com alergias, 3 relatórios prontos e NFC-e (R$ 49,99/mês).";
+      $("desc-plano-pro").textContent = "Tudo do Banho & Tosa + Copiloto, Leitor Foto/PDF e Espelho Remoto (R$ 99,99/mês).";
+    } else if (estado.edicao === "petshop_completo") {
+      $("desc-plano-basico").textContent = "Pet Shop + Banho & Tosa completos, 3 relatórios prontos e NFC-e (R$ 89,99/mês · economize R$ 29,99).";
+      $("desc-plano-pro").textContent = "Tudo do Combo + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (R$ 139,99/mês).";
     } else {
-      $("desc-plano-basico").textContent = "PDV, granel, lotes, agenda, fiados e NFC-e (R$ 69,99/mês).";
-      $("desc-plano-pro").textContent = "Tudo do Pet Shop + Copiloto, Leitor de nota e Espelho Remoto (R$ 119,99/mês).";
+      $("desc-plano-basico").textContent = "PDV, granel, lotes, fiados, 3 relatórios prontos e NFC-e (R$ 69,99/mês · sem banho e tosa).";
+      $("desc-plano-pro").textContent = "Tudo do Pet Shop + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (R$ 119,99/mês).";
     }
   }
 
@@ -403,6 +411,7 @@
       plano: estado.plano,
       ciclo: estado.ciclo,
       forma: estado.forma,
+      adicionais: estado.edicao === "petshop_completo" ? ["banho_tosa"] : [],
       nome: nome,
       cpf_cnpj: somenteDigitos(doc)
     };
@@ -451,7 +460,10 @@
       return;
     }
     var prod = String(params.get("produto") || params.get("edicao") || "").trim().toLowerCase();
-    if (prod === "banho_tosa" || prod === "banho-tosa" || prod === "banhotosa") {
+    var adic = String(params.get("adicional") || "").trim().toLowerCase();
+    if (prod === "petshop_completo" || prod === "combo" || prod === "petshop+banho_tosa" || prod === "petshop_banho_tosa" || (prod === "petshop" && adic === "banho_tosa")) {
+      estado.edicao = "petshop_completo";
+    } else if (prod === "banho_tosa" || prod === "banho-tosa" || prod === "banhotosa") {
       estado.edicao = "banho_tosa";
     } else if (prod === "petshop") {
       estado.edicao = "petshop";

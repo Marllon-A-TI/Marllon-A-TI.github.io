@@ -1811,19 +1811,90 @@ kbd {
   }
 }
 
-/* ---------- P8: vitrine modular (Pet Shop + Banho & Tosa + Camada Pro transversal) ---------- */
+/* ---------- P8: vitrine modular (3 ofertas: Banho & Tosa, Pet Shop, Combo + Camada Pro transversal) ---------- */
 .ofertas {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+  align-items: stretch;
 }
 
 .oferta {
   display: flex;
   flex-direction: column;
-  padding: 32px;
+  padding: 28px;
   box-shadow: var(--sombra-2);
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.oferta-combo {
+  border: 2px solid var(--royal);
+  box-shadow: 0 1px 2px rgba(29, 78, 216, 0.12), 0 20px 44px rgba(29, 78, 216, 0.14);
+}
+
+.selo-economia {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--esmeralda-fundo);
+  color: var(--esmeralda);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.oferta-pro-linha {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border-radius: var(--raio-p);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  font-size: 0.9rem;
+  color: var(--texto);
+}
+
+.bloco-ilimitado {
+  padding: 16px 20px;
+  border-radius: var(--raio);
+  background: var(--esmeralda-fundo);
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  color: #064e3b;
+  margin-bottom: 24px;
+  font-size: 1rem;
+}
+
+.planos-subtitulo {
+  margin: 28px 0 12px;
+  font-size: 1.2rem;
+  color: var(--marinho);
+}
+
+.planos-subtitulo-primeiro {
+  margin-top: 0;
+}
+
+.pro-lista-detalhe {
+  margin: 0 0 18px;
+  padding-left: 20px;
+}
+
+.pro-lista-detalhe li {
+  margin-bottom: 10px;
+  color: var(--texto-2);
+}
+
+.pro-lista-detalhe strong {
+  color: var(--texto);
+}
+
+.pro-cota-aviso {
+  padding: 12px 14px;
+  border-radius: var(--raio-p);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  font-size: 0.92rem;
+  color: var(--texto);
+  margin-bottom: 14px;
 }
 
 .oferta:hover {
@@ -1981,14 +2052,14 @@ kbd {
   grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1040px) {
+  .ofertas,
   .planos-grade-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 900px) {
-  .ofertas,
   .local-pro {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1999,6 +2070,7 @@ kbd {
 }
 
 @media (max-width: 720px) {
+  .ofertas,
   .planos-grade-3,
   .rodape-grade.rodape-grade-4 {
     grid-template-columns: minmax(0, 1fr);

@@ -6,14 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Assinar Fluxo — Pix ou Cartão com ativação na hora</title>
-  <meta name="description" content="Assine o Fluxo Pet Shop (a partir de R$ 69,99/mês) ou o Fluxo Banho &amp; Tosa (a partir de R$ 49,99/mês) direto no site, com Pix ou cartão e Código de Ativação liberado na hora.">
+  <meta name="description" content="Assine o Fluxo Banho &amp; Tosa (R$ 49,99/mês), Fluxo Pet Shop &amp; Casa de Ração (R$ 69,99/mês) ou Combo Pet Shop + Banho &amp; Tosa (R$ 89,99/mês) direto no site, com Pix ou cartão e Código de Ativação na hora.">
   <link rel="canonical" href="https://erpfluxo.com.br/assinar/">
   <meta property="og:site_name" content="Fluxo">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://erpfluxo.com.br/assinar/">
   <meta property="og:title" content="Assinar Fluxo — Pix ou Cartão com ativação na hora">
-  <meta property="og:description" content="Assine o Fluxo Pet Shop ou Banho &amp; Tosa com instalação R$ 0,00 e ativação imediata no computador da loja.">
+  <meta property="og:description" content="Assine Banho &amp; Tosa, Pet Shop ou Combo completo com instalação R$ 0,00 e ativação imediata no computador da loja.">
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -57,30 +57,39 @@
             <h2>1. Escolha seu plano e informe seus dados</h2>
             <form id="form-checkout" novalidate>
               <div class="campo-grupo">
-                <span class="campo-rotulo">Qual sistema você quer assinar?</span>
-                <div class="opcoes-grade" role="group" aria-label="Sistema">
-                  <button type="button" class="opcao-card ativo" data-edicao="petshop" aria-pressed="true">
-                    <strong>Fluxo Pet Shop &amp; Casa de Ração</strong>
-                    <small>Básico R$ 69,99/mês · Pro R$ 119,99/mês</small>
-                  </button>
+                <span class="campo-rotulo">Qual oferta você quer assinar?</span>
+                <div class="opcoes-grade-3" role="group" aria-label="Sistema">
                   <button type="button" class="opcao-card" data-edicao="banho_tosa" aria-pressed="false">
                     <strong>Fluxo Banho &amp; Tosa</strong>
-                    <small>Básico R$ 49,99/mês · Pro R$ 99,99/mês</small>
+                    <small>Sem varejo/ração · Básico R$ 49,99/mês · Pro R$ 99,99/mês</small>
+                  </button>
+                  <button type="button" class="opcao-card ativo" data-edicao="petshop" aria-pressed="true">
+                    <strong>Fluxo Pet Shop &amp; Casa de Ração</strong>
+                    <small>Sem banho e tosa · Básico R$ 69,99/mês · Pro R$ 119,99/mês</small>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="petshop_completo" aria-pressed="false">
+                    <span class="opcao-selo">Economize R$ 29,99</span>
+                    <strong>Fluxo Pet Shop + Banho &amp; Tosa</strong>
+                    <small>Combo completo · Básico R$ 89,99/mês · Pro R$ 139,99/mês</small>
                   </button>
                 </div>
               </div>
 
               <div class="campo-grupo">
-                <span class="campo-rotulo">Plano</span>
+                <span class="campo-rotulo">Plano (vendas, caixa, estoque, agendamentos, clientes e NFC-e são 100% ilimitados nos dois)</span>
                 <div class="opcoes-grade" role="group" aria-label="Plano">
                   <button type="button" class="opcao-card ativo" data-plano="basico" aria-pressed="true">
                     <strong>Plano Básico</strong>
-                    <small id="desc-plano-basico">Sistema completo + NFC-e própria inclusa.</small>
+                    <small id="desc-plano-basico">Tudo do sistema local + 3 relatórios prontos em 1 clique + NFC-e própria inclusa.</small>
                   </button>
                   <button type="button" class="opcao-card" data-plano="pro" aria-pressed="false">
-                    <strong>Plano Pro (com Camada Pro)</strong>
-                    <small id="desc-plano-pro">Tudo do Básico + Copiloto, Leitor de nota e Espelho Remoto.</small>
+                    <strong>Plano Pro (+ R$ 50,00/mês)</strong>
+                    <small id="desc-plano-pro">Tudo do Básico + Copiloto Financeiro, Leitor de Nota por Foto/PDF e Espelho Remoto no Celular.</small>
                   </button>
+                </div>
+                <div class="plano-explicacao">
+                  <strong>Diferença clara do Pro:</strong>
+                  <span id="detalhe-plano-atual">No <strong>Básico</strong>, vendas, caixa, produtos, estoque, agendamentos, clientes e NFC-e são 100% ilimitados, com 3 relatórios prontos em 1 clique. No <strong>Pro (+ R$ 50,00/mês)</strong> entram o Copiloto Financeiro, o Leitor de Nota por Foto ou PDF e o Espelho Remoto no Celular (link temporário de 1h, 12h ou 24h só com números, sem nome/CPF, desligado por padrão). A cota mensal vale apenas para as chamadas de IA na nuvem; se acabar no mês, apenas Copiloto e Leitor por Foto/PDF pausam até o mês seguinte.</span>
                 </div>
               </div>
 
@@ -214,9 +223,12 @@
             <span>Total</span>
             <strong id="res-total">R$ 69,99</strong>
           </div>
+          <div class="resumo-ilimitado">
+            <strong>100% ilimitado em todos os planos:</strong> vendas, caixa, produtos, estoque, agendamentos, clientes e NFC-e.
+          </div>
           <ul class="lista-check">
             <li>Instalação grátis e 100% autônoma</li>
-            <li>NFC-e própria inclusa em todos os planos</li>
+            <li>NFC-e própria inclusa em todas as ofertas</li>
             <li>Uma assinatura por loja (outros PCs e celulares sem taxa extra)</li>
             <li>Código de Ativação liberado na hora após confirmação</li>
           </ul>
@@ -278,7 +290,7 @@
       </div>
       <div data-modo-download="local" hidden>
         <p>O instalador fica nesta pasta local:</p>
-        <code class="caminho-arquivo" data-caminho-local>entregas_instalacao\Fluxo_PetShop\Instalador_Fluxo_PetShop_0.1.0.exe</code>
+        <code class="caminho-arquivo" data-caminho-local>entregas_instalacao\Fluxo_PetShop\Instalador_Fluxo_PetShop_0.12.7.exe</code>
       </div>
     </div>
     <div class="dialogo-acoes">
