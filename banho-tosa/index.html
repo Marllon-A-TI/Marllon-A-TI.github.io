@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https:; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https:; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Fluxo Banho &amp; Tosa — Agenda, ficha do pet e cobrança para estética pet</title>
   <meta name="description" content="Fluxo Banho &amp; Tosa: agenda do dia e da semana, ficha do tutor e do pet com alergias, cobrança rápida no Pix ou cartão e lembrete de retorno. A partir de R$ 49,99/mês, instalação grátis e 24 horas de teste.">
@@ -32,6 +32,7 @@
       <ul class="menu" id="menu-principal">
         <li><a href="#dia-a-dia">Dia a dia</a></li>
         <li><a href="#planos">Planos</a></li>
+        <li data-link-videos hidden><a href="#na-pratica">Vídeos</a></li>
         <li><a href="../assinar/index.html?produto=banho_tosa">Assinar</a></li>
         <li><a href="#download">Baixar</a></li>
         <li><a href="#perguntas">Dúvidas</a></li>
@@ -54,7 +55,7 @@
           <ul class="heroi-notas">
             <li>A partir de R$ 49,99/mês</li>
             <li>Instalação R$ 0,00</li>
-            <li>NFC-e própria inclusa</li>
+            <li>Recibo e relatórios financeiros completos</li>
           </ul>
         </div>
 
@@ -121,10 +122,21 @@
           </li>
           <li>
             <span class="icone-redondo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
-            <h3>NFC-e e contador</h3>
-            <p>A nota do consumidor sai do próprio sistema. No fim do mês, o Pacote do Contador junta as notas num arquivo só, mesmo sem internet.</p>
+            <h3>Recibo, relatórios e contador</h3>
+            <p>Cada atendimento gera um recibo não fiscal e entra nos relatórios financeiros. Banho e tosa são serviço (ISS): a nota de serviço (NFS-e) é emitida no portal da prefeitura ou no Emissor Nacional, como o seu contador orientar.</p>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="secao videos-reais vr-vazio" id="na-pratica" data-videos-reais="banho-tosa" aria-labelledby="t-na-pratica">
+      <div class="recipiente">
+        <div class="secao-cabeca">
+          <span class="sobretitulo">Gravado no sistema real</span>
+          <h2 id="t-na-pratica">Veja o sistema rodando na prática</h2>
+          <p>Vídeos curtos da tela do Fluxo, sem montagem. Só carregam quando você aperta o play.</p>
+        </div>
+        <div class="vr-grade" data-videos-reais-grade></div>
       </div>
     </section>
 
@@ -137,20 +149,20 @@
         </div>
 
         <div class="bloco-ilimitado">
-          <strong>100% ILIMITADOS em todos os planos (Básico e Pro):</strong> vendas, caixa, produtos, estoque, agendamentos, clientes e NFC-e não têm limite de uso.
+          <strong>100% ILIMITADOS em todos os planos (Básico e Pro):</strong> vendas, caixa, produtos, estoque, agendamentos e clientes não têm limite de uso.
         </div>
 
         <div class="planos-grade-3">
           <article class="plano">
             <div class="plano-topo"><h3>Banho &amp; Tosa — Básico</h3></div>
-            <p class="plano-descricao">Gestão completa da estética pet: agenda, pets e tutores, pacotes, caixa, financeiro e NFC-e.</p>
+            <p class="plano-descricao">Gestão completa da estética pet: agenda, pets e tutores, pacotes, caixa, recibo e financeiro.</p>
             <div class="preco"><span class="preco-moeda">R$</span><span class="preco-valor">49,99</span><span class="preco-periodo">por mês</span></div>
             <ul class="lista-check">
               <li>Agenda de Banho e Tosa (dia e semana) e cobrança sem duplicar</li>
               <li>Tutores &amp; Pets com alergias em destaque</li>
               <li>3 relatórios prontos em 1 clique + lembrete de retorno e Rádio da Loja</li>
               <li>Pacote do Contador e backup trancado na nuvem</li>
-              <li class="incluso-nfce">NFC-e própria inclusa (100% ilimitada)</li>
+              <li>Recibo não fiscal do atendimento (NFS-e do serviço no portal da prefeitura)</li>
             </ul>
             <div class="plano-acoes">
               <a class="botao botao-primario" href="../assinar/index.html?produto=banho_tosa&amp;plano=basico">Assinar Básico</a>
@@ -167,7 +179,7 @@
               <li><strong>Copiloto Financeiro:</strong> pergunte em português sobre o caixa e serviços direto dos dados locais (no Básico já vêm 3 relatórios prontos em 1 clique)</li>
               <li><strong>Leitor de Nota por Foto ou PDF:</strong> quando o fornecedor não envia XML, a foto ou o PDF da nota vira um rascunho para você só conferir antes de entrar no estoque</li>
               <li><strong>Espelho Remoto no Celular:</strong> link temporário (1h, 12h ou 24h) fora do Wi-Fi com resumo numérico, sem nome nem CPF de clientes</li>
-              <li class="incluso-nfce">NFC-e própria inclusa</li>
+              <li>Recibo não fiscal e relatórios financeiros completos</li>
             </ul>
             <div class="plano-acoes">
               <a class="botao botao-primario" href="../assinar/index.html?produto=banho_tosa&amp;plano=pro">Assinar Pro</a>
@@ -276,7 +288,7 @@
           </div>
         </div>
         <div class="bloco-ilimitado">
-          <strong>100% ILIMITADOS em todos os planos (Básico e Pro):</strong> vendas, caixa, produtos, estoque, agenda, clientes e NFC-e. A cota mensal do Pro vale apenas para as chamadas de IA na nuvem (perguntas livres ao Copiloto e leituras de nota por Foto/PDF).
+          <strong>100% ILIMITADOS em todos os planos (Básico e Pro):</strong> vendas, caixa, produtos, estoque, agenda e clientes. A cota mensal do Pro vale apenas para as chamadas de IA na nuvem (perguntas livres ao Copiloto e leituras de nota por Foto/PDF).
         </div>
       </div>
     </section>
@@ -294,7 +306,7 @@
             <h3>Instalador do Fluxo</h3>
             <p>Para computadores com Windows 10 ou Windows 11.</p>
             <ul class="download-dados">
-              <li><span>Versão</span><span data-versao-instalador>0.12.7</span></li>
+              <li><span>Versão</span><span data-versao-instalador>0.13.5</span></li>
               <li><span>Tamanho</span><span data-tamanho-instalador>cerca de 18 MB</span></li>
               <li><span>Custo da instalação</span><span>R$ 0,00</span></li>
               <li><span>Teste grátis</span><span>24 horas</span></li>
@@ -351,7 +363,7 @@
         <div class="faq">
           <details>
             <summary>Qual a diferença para o Fluxo Pet Shop?</summary>
-            <p>É o mesmo sistema, com as telas de venda de ração escondidas: abrir saco para granel, lotes e validade de ração. Agenda, ficha do pet, caixa, NFC-e, automações e Pacote do Contador são iguais.</p>
+            <p>É o mesmo sistema, com as telas de venda de ração escondidas: abrir saco para granel, lotes e validade de ração. Agenda, ficha do pet, caixa, automações e Pacote do Contador são iguais. A NFC-e própria (venda de produtos, RJ) vem no Pet Shop e no Combo; no Banho &amp; Tosa o atendimento sai com recibo não fiscal.</p>
           </details>
           <details>
             <summary>Se eu começar a vender ração, preciso reinstalar?</summary>
@@ -359,7 +371,7 @@
           </details>
           <details>
             <summary>Preciso de internet para atender?</summary>
-            <p>Não para agendar, atender e cobrar. O sistema roda no computador da loja. A internet é usada para o backup na nuvem, a assinatura e o envio das notas à Secretaria da Fazenda; quando ela volta, isso acontece sozinho.</p>
+            <p>Não para agendar, atender e cobrar. O sistema roda no computador da loja. A internet é usada para o backup na nuvem, a assinatura e as atualizações; quando ela volta, isso acontece sozinho.</p>
           </details>
           <details>
             <summary>Por que o Windows mostra um aviso ao instalar?</summary>
@@ -424,6 +436,11 @@
           </ul>
         </div>
       </div>
+      <div class="rodape-legal">
+        <a href="../privacidade/index.html">Política de Privacidade</a>
+        <a href="../termos/index.html">Termos de Uso</a>
+      </div>
+      <p class="rodape-fornecedor" data-fornecedor>Fornecedor identificado nos Termos de Uso.</p>
       <div class="rodape-base">© <span data-ano>2026</span> Fluxo. Todos os direitos reservados.</div>
     </div>
   </footer>
@@ -446,8 +463,6 @@
       </div>
       <div data-modo-download="local" hidden>
         <p>O instalador ainda não tem um endereço público de download neste site.</p>
-        <p>Se você é o dono do Fluxo e está testando no seu computador, o instalador gerado fica nesta pasta (o mesmo para as duas edições):</p>
-        <code class="caminho-arquivo" data-caminho-local>entregas_instalacao\Fluxo_PetShop\Instalador_Fluxo_PetShop_0.12.7.exe</code>
         <p>Enquanto isso, baixe o guia completo de instalação ou teste a demonstração agora mesmo.</p>
       </div>
     </div>

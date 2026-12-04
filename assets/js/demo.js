@@ -1820,11 +1820,11 @@
     },
     {
       tela: "som", alvo: "#cartao-radio", titulo: "Rádio da Loja + NFC-e própria + caixa sem internet",
-      texto: "Anuncie promoções com a voz da loja. No sistema instalado a NFC-e própria vem inclusa, e se a internet cair o caixa continua vendendo: a nota sai em contingência e é enviada depois, sozinha.",
+      texto: "Anuncie promoções com a voz da loja. No sistema instalado a NFC-e própria vem inclusa (lojas do RJ; demais estados em breve), e se a internet cair o caixa continua vendendo: a nota sai em contingência e é enviada depois, sozinha.",
       acao: "Ouvir a voz da loja", fazer: function () {
         falar($("radio-texto").value.trim() || AVISOS[0]);
       },
-      final: "Instalação R$ 0,00 com guia passo a passo, 24 horas grátis no seu computador e planos a partir de R$ 69,99/mês com NFC-e inclusa."
+      final: "Instalação R$ 0,00 com guia passo a passo, 24 horas grátis no seu computador e Pet Shop a partir de R$ 69,99/mês com NFC-e própria inclusa (RJ)."
     }
   ];
 

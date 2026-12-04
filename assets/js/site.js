@@ -81,10 +81,6 @@
       titulo.textContent = modo === "baixando" ? "Seu download começou"
         : (titulo.getAttribute("data-titulo-local") || "Como baixar o Fluxo Pet Shop");
     }
-    var caminho = d.querySelector("[data-caminho-local]");
-    if (caminho && cfg.caminhoLocalInstaladorPetShop) {
-      caminho.textContent = String(cfg.caminhoLocalInstaladorPetShop);
-    }
     if (typeof d.showModal === "function") {
       if (!d.open) {
         d.showModal();
@@ -152,25 +148,36 @@
     }
   }
 
-  function ligarVideos() {
-    var videos = cfg.videos || {};
-    var slots = document.querySelectorAll("[data-video]");
-    for (var i = 0; i < slots.length; i += 1) {
-      var chave = slots[i].getAttribute("data-video");
-      var caminho = String(videos[chave] || "").trim();
-      if (!caminho || /^[a-z]+:|^\/\//i.test(caminho)) {
-        continue;
+  /* Decreto 7.962/2013: identificação do fornecedor no rodapé de todas as páginas (dados só no config_site.js). */
+  function ligarFornecedor() {
+    var f = cfg.fornecedor || {};
+    var alvos = document.querySelectorAll("[data-fornecedor]");
+    for (var i = 0; i < alvos.length; i += 1) {
+      var partes = [];
+      if (f.responsavel) {
+        partes.push("Responsável: " + String(f.responsavel));
       }
-      var quadro = slots[i].querySelector(".video-quadro");
-      var v = document.createElement("video");
-      v.controls = true;
-      v.preload = "metadata";
-      v.setAttribute("playsinline", "");
-      v.src = raiz + caminho.replace(/^\.\//, "");
-      while (quadro.firstChild) {
-        quadro.removeChild(quadro.firstChild);
+      if (f.documento) {
+        partes.push(String(f.documento));
       }
-      quadro.appendChild(v);
+      if (f.cidade) {
+        partes.push(String(f.cidade));
+      }
+      while (alvos[i].firstChild) {
+        alvos[i].removeChild(alvos[i].firstChild);
+      }
+      alvos[i].appendChild(document.createTextNode(partes.join(" · ")));
+      var email = String(f.email || "").trim();
+      if (/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) {
+        alvos[i].appendChild(document.createTextNode(" · "));
+        var a = document.createElement("a");
+        a.href = "mailto:" + email;
+        a.textContent = email;
+        alvos[i].appendChild(a);
+      }
+      if (f.atendimento) {
+        alvos[i].appendChild(document.createTextNode(" · " + String(f.atendimento)));
+      }
     }
   }
 
@@ -249,7 +256,7 @@
     ligarMenu();
     ligarDialogoDownload();
     ligarDownload();
-    ligarVideos();
+    ligarFornecedor();
     ligarAvaliacoes();
     ligarImprimir();
     ligarAno();

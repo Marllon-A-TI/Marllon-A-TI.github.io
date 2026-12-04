@@ -99,7 +99,7 @@
       }
       var url = String(cfg.urlApiAvaliacoes || "").trim();
       if (!/^https:\/\//.test(url)) {
-        return avisar(retorno, "sucesso", "Formulário conferido. O envio de avaliações ainda está sendo ligado; tente de novo em breve pelo mesmo link.");
+        return avisar(retorno, "erro", "O envio de avaliações está desligado neste momento. Nada foi enviado; tente de novo mais tarde pelo mesmo link.");
       }
       botao.disabled = true;
       avisar(retorno, "info", "Enviando...");
@@ -113,15 +113,17 @@
         .then(function (r) {
           botao.disabled = false;
           if (!r.ok) {
-            throw new Error("falha");
+            throw new Error(r.status === 400 || r.status === 403 || r.status === 409 ? "recusado" : "falha");
           }
           avisar(retorno, "sucesso", "Obrigado! Sua avaliação foi recebida e aparece no site depois de conferida.");
           form.reset();
           marcar(0);
         })
-        .catch(function () {
+        .catch(function (err) {
           botao.disabled = false;
-          avisar(retorno, "erro", "Não foi possível enviar agora. Confira a internet e tente de novo.");
+          avisar(retorno, "erro", err && err.message === "recusado"
+            ? "A avaliação não foi aceita: o link pode ter vencido ou já ter sido usado. Peça um novo link pelo próprio sistema."
+            : "Não foi possível enviar agora. Nada foi registrado; confira a internet e tente de novo.");
         });
     });
   });

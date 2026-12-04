@@ -1,10 +1,11 @@
 /* Modo offline do site do Fluxo (PWA). Guarda só arquivos estáticos do próprio site.
  * Dados vivos (dados/avaliacoes.json) nunca são guardados: sempre vêm da rede.
+ * Mídia (assets/media/: manifesto, .webm/.mp4 e posters) NUNCA entra no precache nem no cache: só baixa no play (4G).
  * Ao mudar qualquer arquivo, troque a VERSAO para os celulares baixarem a cópia nova.
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v0.12.9-onda-b-editorial";
+var VERSAO = "fluxo-site-v2026-12-04-dl032105";
 var ARQUIVOS = [
   "./assets/vendor/bootstrap/bootstrap.min.css",
   "./assets/vendor/fluxo-erp/app.css",
@@ -17,6 +18,8 @@ var ARQUIVOS = [
   "./banho-tosa/index.html",
   "./demo/banho-tosa/index.html",
   "./avaliar/index.html",
+  "./privacidade/index.html",
+  "./termos/index.html",
   "./manifest.webmanifest",
   "./assets/css/site.css",
   "./assets/css/assinar.css",
@@ -27,6 +30,7 @@ var ARQUIVOS = [
   "./assets/js/qrcode_svg.js",
   "./assets/js/assinar.js",
   "./assets/js/fotos_produtos.js",
+  "./assets/js/creditos_fotos.js",
   "./assets/js/demo.js",
   "./assets/js/demo_banho_tosa.js",
   "./assets/js/avaliar.js",
@@ -66,7 +70,38 @@ var ARQUIVOS = [
   "./assets/img/produtos/sache-gato-salmao-85g.svg",
   "./assets/img/produtos/shampoo-neutro-500ml.svg",
   "./assets/img/produtos/tapete-higienico-30un.svg",
-  "./assets/img/produtos/vermifugo-4-comprimidos.svg"
+  "./assets/img/produtos/vermifugo-4-comprimidos.svg",
+  "./assets/img/produtos/arranhador-gato.webp",
+  "./assets/img/produtos/bandana-pet.webp",
+  "./assets/img/produtos/bebedouro-automatico-2l.webp",
+  "./assets/img/produtos/bifinho-carne-65g.webp",
+  "./assets/img/produtos/bolinha-borracha.webp",
+  "./assets/img/produtos/cama-pet-m.webp",
+  "./assets/img/produtos/coleira-nylon-m.webp",
+  "./assets/img/produtos/comedouro-inox-22cm.webp",
+  "./assets/img/produtos/escova-rasqueadeira.webp",
+  "./assets/img/produtos/guia-retratil-3m.webp",
+  "./assets/img/produtos/laco-pelucia.webp",
+  "./assets/img/produtos/mistura-passaros-granel.webp",
+  "./assets/img/produtos/ossinho-no-15cm.webp",
+  "./assets/img/produtos/perfume-pet-60ml.webp",
+  "./assets/img/produtos/petisco-dental-bastao.webp",
+  "./assets/img/produtos/racao-economica-caes-granel.webp",
+  "./assets/img/produtos/racao-economica-caes-saco-25kg.webp",
+  "./assets/img/produtos/racao-gatos-castrados-granel.webp",
+  "./assets/img/produtos/racao-gatos-castrados-saco-10kg.webp",
+  "./assets/img/produtos/racao-premium-caes-granel.webp",
+  "./assets/img/produtos/racao-premium-caes-saco-15kg.webp",
+  "./assets/img/produtos/racao-premium-filhotes-granel.webp",
+  "./assets/img/produtos/racao-premium-filhotes-saco-15kg.webp",
+  "./assets/img/produtos/sache-gato-salmao-85g.webp",
+  "./assets/img/produtos/servico-banho-tosa.webp",
+  "./assets/img/produtos/servico-banho.webp",
+  "./assets/img/produtos/servico-hidratacao.webp",
+  "./assets/img/produtos/servico-tosa-higienica.webp",
+  "./assets/img/produtos/servico-tosa.webp",
+  "./assets/img/produtos/shampoo-neutro-500ml.webp",
+  "./assets/img/produtos/tapete-higienico-30un.webp"
 ];
 
 self.addEventListener("install", function (ev) {
@@ -101,6 +136,9 @@ self.addEventListener("fetch", function (ev) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin || url.pathname.indexOf("/dados/") >= 0) {
     return; /* fora do site ou dado vivo: vai direto para a rede */
+  }
+  if (url.pathname.indexOf("/assets/media/") >= 0 || /\.(webm|mp4)$/i.test(url.pathname)) {
+    return; /* vídeo e manifesto de mídia: sempre da rede, nunca guardados no celular */
   }
   ev.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (guardado) {

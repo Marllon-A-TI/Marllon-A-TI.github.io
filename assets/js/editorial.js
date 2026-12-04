@@ -1,7 +1,8 @@
 /* Onda B (v0.12.9) — microinterações leves do site do Fluxo. JS externo puro, CSP estrita.
  * - Revelação suave ao rolar (IntersectionObserver). Sem JS ou sem suporte: tudo já aparece.
  * - Inclinação sutil do cartão do herói ao ponteiro (só desktop com mouse).
- * - Vitrine: legendas sincronizadas com a rolagem; `data-media` pronto para um clipe WebM no futuro.
+ * - Vitrine: legendas sincronizadas com a rolagem. Onda C (v0.13.1): motor de mídia lê assets/media/manifesto_midia.json
+ *   (clipe da vitrine com scrub pela rolagem + bloco 'Veja o sistema rodando na prática'), sem 404 e sem peso inicial.
  * - Prévia do Plano Pro: abas, perguntas do Copiloto (contas em centavos inteiros sobre DADOS DE EXEMPLO)
  *   e o Espelho Remoto no celular (validade 1h / 12h / 24h).
  * Tudo desligado em `prefers-reduced-motion: reduce`. Só createElement/textContent.
@@ -97,32 +98,209 @@
         obs.observe(p);
       });
     }
-    /* Futuro: um clipe WebM (< 1,5 MB) entra só preenchendo data-media no palco, sem refazer o layout. */
-    var palco = vitrine.querySelector("[data-media]");
-    var media = palco ? (palco.getAttribute("data-media") || "").trim() : "";
-    if (palco && media && !semMovimento && /^[A-Za-z0-9_\-./]+\.webm$/.test(media) && media.indexOf("..") === -1) {
-      var video = document.createElement("video");
-      video.muted = true;
-      video.loop = true;
-      video.autoplay = true;
-      video.playsInline = true;
-      video.preload = "metadata";
-      video.className = "vitrine-video";
-      video.src = media;
-      var quadro = palco.querySelector(".vitrine-quadro");
-      video.addEventListener("loadeddata", function () {
-        if (quadro) {
-          quadro.hidden = true;
-        }
-      });
-      video.addEventListener("error", function () {
-        video.remove();
-        if (quadro) {
-          quadro.hidden = false;
-        }
-      });
-      palco.insertBefore(video, palco.firstChild);
+  }
+
+  /* ---------- Motor de mídia plug-and-play (assets/media/manifesto_midia.json) ---------- */
+  /* Endereço da pasta de mídia a partir do próprio editorial.js (funciona na raiz e nas subpáginas). */
+  var SCRIPT_ATUAL = document.currentScript && document.currentScript.src ? document.currentScript.src : "";
+  var RE_MIDIA = /^[a-z0-9][a-z0-9_-]*(\/[a-z0-9][a-z0-9_-]*)*\.(webm|mp4|webp)$/;
+
+  function urlMidia(base, rel, extensoes) {
+    if (typeof rel !== "string" || !RE_MIDIA.test(rel)) {
+      return "";
     }
+    var ext = rel.slice(rel.lastIndexOf(".") + 1);
+    return extensoes.indexOf(ext) >= 0 ? new URL(rel, base).href : "";
+  }
+
+  function lerManifestoMidia(aoLer) {
+    /* Aberto do disco (file:///) o navegador bloqueia fetch: fica a composição estática, sem erro. */
+    if (!SCRIPT_ATUAL || window.location.protocol === "file:" || !window.fetch) {
+      return;
+    }
+    var base = new URL("../media/", SCRIPT_ATUAL).href;
+    window.fetch(base + "manifesto_midia.json", { cache: "no-cache", credentials: "same-origin" })
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (dados) {
+        if (dados && typeof dados === "object") {
+          aoLer(dados, base);
+        }
+      })
+      .catch(function () {
+        /* sem manifesto: nada muda na página */
+      });
+  }
+
+  function ligarScrubRolagem(vitrine, video) {
+    var alvo = 0;
+    var atual = 0;
+    var pedido = 0;
+    function progresso() {
+      var r = vitrine.getBoundingClientRect();
+      var total = r.height + window.innerHeight;
+      var p = total > 0 ? (window.innerHeight - r.top) / total : 0;
+      return Math.max(0, Math.min(1, p));
+    }
+    function passo() {
+      pedido = 0;
+      if (!video.duration || !isFinite(video.duration)) {
+        return;
+      }
+      alvo = progresso() * Math.max(0, video.duration - 0.05);
+      atual += (alvo - atual) * 0.18;
+      if (Math.abs(alvo - atual) < 0.02) {
+        atual = alvo;
+      }
+      if (!video.seeking && Math.abs(video.currentTime - atual) > 0.015) {
+        video.currentTime = atual;
+      }
+      if (atual !== alvo) {
+        pedido = window.requestAnimationFrame(passo);
+      }
+    }
+    function agendar() {
+      if (!pedido) {
+        pedido = window.requestAnimationFrame(passo);
+      }
+    }
+    window.addEventListener("scroll", agendar, { passive: true });
+    window.addEventListener("resize", agendar, { passive: true });
+    video.addEventListener("loadedmetadata", agendar);
+  }
+
+  function montarVitrineVideo(dados, base) {
+    var vitrine = document.querySelector("[data-vitrine]");
+    var palco = vitrine ? vitrine.querySelector("[data-media]") : null;
+    var cfg = dados.vitrine_scroll;
+    if (!palco || !cfg || typeof cfg !== "object") {
+      return; /* null: composição editorial estática intacta */
+    }
+    var srcVideo = urlMidia(base, cfg.video, ["webm", "mp4"]);
+    var srcPoster = urlMidia(base, cfg.poster, ["webp"]);
+    if (!srcVideo || !srcPoster) {
+      return;
+    }
+    var quadro = palco.querySelector(".vitrine-quadro");
+    var video = document.createElement("video");
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.preload = "metadata";
+    video.poster = srcPoster;
+    video.className = "vitrine-video";
+    video.setAttribute("aria-label", typeof cfg.legenda === "string" ? cfg.legenda.slice(0, 120) : "Clipe do sistema");
+    function desfazer() {
+      if (video.parentNode) {
+        video.parentNode.removeChild(video);
+      }
+      palco.classList.remove("com-video", "video-manual");
+      var b = palco.querySelector(".vitrine-play");
+      if (b) {
+        b.parentNode.removeChild(b);
+      }
+      if (quadro) {
+        quadro.hidden = false;
+      }
+    }
+    video.addEventListener("loadeddata", function () {
+      if (quadro) {
+        quadro.hidden = true;
+      }
+    });
+    video.addEventListener("error", desfazer);
+    palco.classList.add("com-video");
+    palco.insertBefore(video, palco.firstChild);
+    if (semMovimento) {
+      /* Movimento reduzido: poster nítido parado + botão manual (nada anda sozinho com a rolagem). */
+      palco.classList.add("video-manual");
+      if (quadro) {
+        quadro.hidden = true;
+      }
+      var botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "vitrine-play";
+      botao.textContent = "Ver o clipe";
+      botao.addEventListener("click", function () {
+        video.controls = true;
+        botao.hidden = true;
+        var tocar = video.play();
+        if (tocar && tocar.catch) {
+          tocar.catch(function () {});
+        }
+      });
+      palco.appendChild(botao);
+    } else {
+      ligarScrubRolagem(vitrine, video);
+    }
+    video.src = srcVideo;
+  }
+
+  function montarVideosReais(dados, base) {
+    var bloco = document.querySelector("[data-videos-reais]");
+    var grade = bloco ? bloco.querySelector("[data-videos-reais-grade]") : null;
+    var pagina = bloco ? bloco.getAttribute("data-videos-reais") || "" : "";
+    /* v0.13.4: cada vídeo diz em que páginas aparece ("paginas"); sem a lista, aparece em todas. Assim o vídeo
+       de NFC-e (Pet Shop, RJ) nunca aparece na página do Banho & Tosa (serviço: recibo + NFS-e na prefeitura). */
+    var lista = (Array.isArray(dados.videos_reais) ? dados.videos_reais : []).filter(function (item) {
+      return !item || !Array.isArray(item.paginas) || !pagina || item.paginas.indexOf(pagina) >= 0;
+    }).slice(0, 3);
+    if (!grade || !lista.length) {
+      return; /* lista vazia: o bloco segue oculto (zero espaço morto) */
+    }
+    var montados = 0;
+    lista.forEach(function (item) {
+      if (!item || typeof item !== "object") {
+        return;
+      }
+      var srcVideo = urlMidia(base, item.video, ["webm", "mp4"]);
+      var srcPoster = urlMidia(base, item.poster, ["webp"]);
+      if (!srcVideo || !srcPoster) {
+        return;
+      }
+      var titulo = typeof item.titulo === "string" ? item.titulo.slice(0, 80) : "Sistema em uso";
+      var cartao = document.createElement("article");
+      cartao.className = "vr-cartao";
+      var video = document.createElement("video");
+      video.controls = true;
+      video.preload = "none";
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.poster = srcPoster;
+      video.src = srcVideo;
+      video.setAttribute("aria-label", titulo);
+      var h3 = document.createElement("h3");
+      h3.textContent = titulo;
+      cartao.appendChild(video);
+      cartao.appendChild(h3);
+      if (typeof item.descricao === "string" && item.descricao) {
+        var p = document.createElement("p");
+        p.textContent = item.descricao.slice(0, 160);
+        cartao.appendChild(p);
+      }
+      grade.appendChild(cartao);
+      montados += 1;
+    });
+    if (montados) {
+      bloco.classList.remove("vr-vazio");
+      /* Atalho "Vídeos" do menu só aparece quando há vídeo de verdade no bloco (nunca leva a um vazio). */
+      document.querySelectorAll("[data-link-videos]").forEach(function (li) {
+        li.hidden = false;
+      });
+    }
+  }
+
+  function ligarMidia() {
+    if (!document.querySelector("[data-vitrine] [data-media]") && !document.querySelector("[data-videos-reais]")) {
+      return;
+    }
+    lerManifestoMidia(function (dados, base) {
+      montarVitrineVideo(dados, base);
+      montarVideosReais(dados, base);
+    });
   }
 
   /* ---------- Prévia do Plano Pro ---------- */
@@ -280,6 +458,7 @@
     ligarRevelacao();
     ligarInclinacao();
     ligarVitrine();
+    ligarMidia();
     ligarProPrevia();
   }
 

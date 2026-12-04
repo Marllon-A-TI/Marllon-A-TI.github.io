@@ -9,22 +9,25 @@
      *   - https://.../Instalador_Fluxo_PetShop_0.12.7.exe  (página de downloads publicada), ou
      *   - caminho relativo ao site terminando em .exe       (ex.: "downloads/Instalador_Fluxo_PetShop_0.12.7.exe").
      * Vazio = o botão abre uma janela explicando onde está o .exe gerado + guia + demonstração (nunca clique morto). */
-    urlInstaladorPetShop: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.12.7-petshop-instalador/Instalador_Fluxo_PetShop_0.12.7.exe",
-    /* Onde o gerador local deixa o .exe (mostrado só enquanto não há endereço público). */
-    caminhoLocalInstaladorPetShop: "entregas_instalacao\\Fluxo_PetShop\\Instalador_Fluxo_PetShop_0.12.7.exe",
-    versaoInstaladorPetShop: "0.12.7",
+    urlInstaladorPetShop: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.13.5-release-petshop/Instalador_Fluxo_PetShop_0.13.5.exe",
+    /* Uso interno do Hub (botão de Release). NUNCA aparece para o visitante do site. */
+    caminhoLocalInstaladorPetShop: "entregas_instalacao\\Fluxo_PetShop\\Instalador_Fluxo_PetShop_0.13.5.exe",
+    versaoInstaladorPetShop: "0.13.5",
     tamanhoInstaladorPetShop: "cerca de 18 MB",
-    /* Endereço da nuvem que recebe avaliações verificadas. Vazio = formulário em modo prévia. */
-    urlApiAvaliacoes: "",
+    /* Rota pública já existente na fluxo-api-cliente (POST /public/v1/avaliacoes, CORS travado na origem do site).
+     * Vazio = o formulário avisa com honestidade que o envio está desligado (nunca finge sucesso). */
+    urlApiAvaliacoes: "https://fluxo-api-cliente-45065395815.southamerica-east1.run.app/public/v1/avaliacoes",
     /* Endereço da API pública do checkout web (Cloud Run). */
     urlApiCheckout: "https://fluxo-api-cliente-45065395815.southamerica-east1.run.app",
-    /* E-mail de contato opcional (nunca obrigatório para comprar ou instalar). */
-    emailContato: "",
-    /* Vídeos reais (MP4). Coloque o arquivo em assets/videos/ e escreva o caminho relativo aqui. */
-    videos: Object.freeze({
-      vendaRapida: "",
-      granelUmClique: "",
-      instalacao: ""
+    /* Identificação do fornecedor (Decreto 7.962/2013), mostrada no rodapé de TODAS as páginas.
+     * TROQUE AQUI quando o e-mail oficial e o CNPJ estiverem prontos (preencha `documento` com o CNPJ);
+     * nenhuma outra página precisa ser editada. */
+    fornecedor: Object.freeze({
+      responsavel: "Marllon",
+      documento: "",
+      cidade: "São Gonçalo – RJ",
+      email: "marllon.araujo.ti@gmail.com",
+      atendimento: "Robôs 24h · atendimento humano das 10h às 20h (horário de Brasília)"
     })
   });
 })();

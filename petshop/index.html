@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https:; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https:; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Fluxo Pet Shop &amp; Casa de Ração — Sistema para pet shop e casa de ração</title>
   <meta name="description" content="Fluxo Pet Shop &amp; Casa de Ração (a partir de R$ 69,99/mês) e Combo com Banho &amp; Tosa (a partir de R$ 89,99/mês): balcão rápido, ração a granel em 1 clique, NFC-e própria ilimitada e Plano Pro opcional. Instalação grátis e 24h de teste.">
@@ -31,8 +31,8 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="#recursos">Recursos</a></li>
-        <li><a href="#videos">Vídeos</a></li>
         <li><a href="#planos">Planos</a></li>
+        <li data-link-videos hidden><a href="#na-pratica">Vídeos</a></li>
         <li><a href="../assinar/index.html?produto=petshop">Assinar</a></li>
         <li><a href="#download">Baixar</a></li>
         <li><a href="#perguntas">Dúvidas</a></li>
@@ -146,45 +146,14 @@
       </div>
     </section>
 
-    <section class="secao secao-alt" id="videos">
+    <section class="secao videos-reais vr-vazio" id="na-pratica" data-videos-reais="petshop" aria-labelledby="t-na-pratica">
       <div class="recipiente">
         <div class="secao-cabeca">
-          <span class="sobretitulo">Veja funcionando</span>
-          <h2>3 vídeos curtos, gravados no sistema real</h2>
-          <p>Cada vídeo mostra uma tarefa do começo ao fim, sem cortes de mentira.</p>
+          <span class="sobretitulo">Gravado no sistema real</span>
+          <h2 id="t-na-pratica">Veja o sistema rodando na prática</h2>
+          <p>Vídeos curtos da tela do Fluxo, sem montagem. Só carregam quando você aperta o play.</p>
         </div>
-        <div class="grade-3">
-          <article class="video-slot" data-video="vendaRapida">
-            <div class="video-quadro">
-              <div class="video-aguardando"><span class="video-play"></span><small>Vídeo em gravação. Enquanto isso, teste a demonstração.</small></div>
-            </div>
-            <div class="video-texto">
-              <span class="duracao">cerca de 1 min</span>
-              <h3>Uma venda completa no balcão</h3>
-              <p>Busca, leitor de código, pagamento dividido e comprovante.</p>
-            </div>
-          </article>
-          <article class="video-slot" data-video="granelUmClique">
-            <div class="video-quadro">
-              <div class="video-aguardando"><span class="video-play"></span><small>Vídeo em gravação. Enquanto isso, teste a demonstração.</small></div>
-            </div>
-            <div class="video-texto">
-              <span class="duracao">cerca de 1 min</span>
-              <h3>Abrir saco e vender a granel</h3>
-              <p>Do saco fechado de 15 kg até a venda por quilo na balança.</p>
-            </div>
-          </article>
-          <article class="video-slot" data-video="instalacao">
-            <div class="video-quadro">
-              <div class="video-aguardando"><span class="video-play"></span><small>Vídeo em gravação. O guia escrito abaixo já está completo.</small></div>
-            </div>
-            <div class="video-texto">
-              <span class="duracao">cerca de 3 min</span>
-              <h3>Instalando do zero</h3>
-              <p>Download, aviso do Windows, primeiro acesso e primeira venda.</p>
-            </div>
-          </article>
-        </div>
+        <div class="vr-grade" data-videos-reais-grade></div>
       </div>
     </section>
 
@@ -301,7 +270,7 @@
           </div>
         </div>
 
-        <p class="nota-rodape">Pagamento com Pix ou cartão, direto no sistema, nos ciclos mensal, semestral ou anual. A licença é liberada automaticamente quando o pagamento é confirmado. Para emitir NFC-e, a loja precisa do próprio Certificado Digital A1 e do código CSC, fornecidos pela Secretaria da Fazenda do seu estado.</p>
+        <p class="nota-rodape">Pagamento com Pix ou cartão, direto no sistema, nos ciclos mensal, semestral ou anual. A licença é liberada automaticamente quando o pagamento é confirmado. A NFC-e própria funciona hoje para lojas do <strong>Rio de Janeiro</strong> (demais estados em breve); para emitir, a loja precisa do próprio Certificado Digital A1 e do código CSC fornecido pela Secretaria da Fazenda do RJ.</p>
       </div>
     </section>
 
@@ -381,7 +350,7 @@
             <h3>Instalador do Fluxo Pet Shop</h3>
             <p>Para computadores com Windows 10 ou Windows 11.</p>
             <ul class="download-dados">
-              <li><span>Versão</span><span data-versao-instalador>0.12.7</span></li>
+              <li><span>Versão</span><span data-versao-instalador>0.13.5</span></li>
               <li><span>Tamanho</span><span data-tamanho-instalador>cerca de 18 MB</span></li>
               <li><span>Custo da instalação</span><span>R$ 0,00</span></li>
               <li><span>Teste grátis</span><span>24 horas</span></li>
@@ -475,7 +444,7 @@
           </details>
           <details>
             <summary>O que preciso para emitir NFC-e?</summary>
-            <p>O Certificado Digital A1 da loja e o código CSC, que a Secretaria da Fazenda do seu estado fornece. Você cadastra os dois uma vez no computador principal e eles ficam guardados de forma trancada. A NFC-e vem inclusa nos dois planos.</p>
+            <p>O Certificado Digital A1 da loja e o código CSC, que a Secretaria da Fazenda fornece. Você cadastra os dois uma vez no computador principal e eles ficam guardados de forma trancada. A NFC-e vem inclusa nos dois planos e hoje funciona para lojas do Rio de Janeiro (demais estados em breve).</p>
           </details>
           <details>
             <summary>Como uso um cupom de desconto?</summary>
@@ -542,6 +511,11 @@
           </ul>
         </div>
       </div>
+      <div class="rodape-legal">
+        <a href="../privacidade/index.html">Política de Privacidade</a>
+        <a href="../termos/index.html">Termos de Uso</a>
+      </div>
+      <p class="rodape-fornecedor" data-fornecedor>Fornecedor identificado nos Termos de Uso.</p>
       <div class="rodape-base">© <span data-ano>2026</span> Fluxo. Todos os direitos reservados.</div>
     </div>
   </footer>
@@ -564,8 +538,6 @@
       </div>
       <div data-modo-download="local" hidden>
         <p>O instalador ainda não tem um endereço público de download neste site.</p>
-        <p>Se você é o dono do Fluxo e está testando no seu computador, o instalador gerado fica nesta pasta:</p>
-        <code class="caminho-arquivo" data-caminho-local>entregas_instalacao\Fluxo_PetShop\Instalador_Fluxo_PetShop_0.12.7.exe</code>
         <p>Enquanto isso, baixe o guia completo de instalação ou teste a demonstração agora mesmo.</p>
       </div>
     </div>

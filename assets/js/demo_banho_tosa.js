@@ -15,13 +15,23 @@
   var ROTULO_STATUS = { agendado: "Agendado", em_atendimento: "Em atendimento", pronto: "Pronto", entregue: "Entregue", cancelado: "Cancelado" };
   var FORMAS = { pix: "Pix", dinheiro: "Dinheiro", debito: "Cartão de débito", credito: "Cartão de crédito" };
   var ITENS = [
-    { id: "laco", nome: "Laço de pelúcia", preco: 600 },
-    { id: "perfume", nome: "Perfume pet 60 ml", preco: 2490 },
-    { id: "shampoo", nome: "Shampoo neutro 500 ml", preco: 2990 },
-    { id: "bandana", nome: "Bandana pet", preco: 1200 },
-    { id: "escova", nome: "Escova rasqueadeira", preco: 3490 },
-    { id: "petisco", nome: "Petisco dental", preco: 890 }
+    { id: "laco", nome: "Laço de pelúcia", preco: 600, foto: "laco-pelucia" },
+    { id: "perfume", nome: "Perfume pet 60 ml", preco: 2490, foto: "perfume-pet-60ml" },
+    { id: "shampoo", nome: "Shampoo neutro 500 ml", preco: 2990, foto: "shampoo-neutro-500ml" },
+    { id: "bandana", nome: "Bandana pet", preco: 1200, foto: "bandana-pet" },
+    { id: "escova", nome: "Escova rasqueadeira", preco: 3490, foto: "escova-rasqueadeira" },
+    { id: "petisco", nome: "Petisco dental", preco: 890, foto: "petisco-dental-bastao" }
   ];
+  /* Fotos de exemplo (assets/img/produtos/, mapa em fotos_produtos.js). Só nomes conhecidos, nunca URL livre. */
+  var FOTO_SERVICO = {
+    banho: "servico-banho", tosa: "servico-tosa", banho_tosa: "servico-banho-tosa",
+    tosa_higienica: "servico-tosa-higienica", hidratacao: "servico-hidratacao"
+  };
+
+  function srcFoto(slug) {
+    var m = (window.FLUXO_FOTOS_PRODUTOS || {}).fotos || {};
+    return slug && Object.prototype.hasOwnProperty.call(m, slug) ? "../../assets/img/produtos/" + m[slug] : "";
+  }
   var DIAS_SEMANA = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
 
   var E = null; /* estado salvo */
@@ -433,7 +443,7 @@
         return;
       }
     }
-    var pv = { id: novoId(), ref: ref, ag: ag.id, descricao: nomeServico(ag.servico) + " · " + pet(ag.pet).nome, valor: ag.valor, venda: null };
+    var pv = { id: novoId(), ref: ref, ag: ag.id, descricao: nomeServico(ag.servico) + " · " + pet(ag.pet).nome, servico: ag.servico, valor: ag.valor, venda: null };
     E.prevendas.push(pv);
     ag.cobranca = pv.id;
     salvar();
@@ -603,8 +613,12 @@
         b.disabled = true;
       }
       b.addEventListener("click", adicionarPrevenda.bind(null, pv.id));
+      var fotoSrv = srcFoto(FOTO_SERVICO[pv.servico]);
       lista.appendChild(h("li", { class: "list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2" }, [
-        h("span", {}, [pv.descricao + " · ", h("span", { class: "text-money fw-semibold", text: moeda(pv.valor) })]), b
+        h("span", { class: "d-flex align-items-center gap-2" }, [
+          fotoSrv ? h("img", { src: fotoSrv, alt: "", width: "40", height: "40", class: "bt-foto-servico" }) : null,
+          h("span", {}, [pv.descricao + " · ", h("span", { class: "text-money fw-semibold", text: moeda(pv.valor) })])
+        ]), b
       ]));
     }
 
@@ -663,7 +677,9 @@
     var mais = h("button", { type: "button", class: "btn btn-primary btn-mais", "aria-label": "Adicionar " + it.nome, "data-item": it.id, text: "+" });
     menos.addEventListener("click", ajustarItem.bind(null, it.id, -1));
     mais.addEventListener("click", ajustarItem.bind(null, it.id, 1));
+    var foto = srcFoto(it.foto);
     return h("article", { class: "card shadow-sm pcard" + (qtd > 0 ? " no-pedido" : "") }, [
+      foto ? h("div", { class: "pcard-topo" }, [h("img", { src: foto, alt: "", width: "64", height: "64", class: "pcard-foto" })]) : null,
       h("div", { class: "card-body p-2" }, [
         h("div", { class: "fw-semibold pcard-nome", text: it.nome }),
         h("div", { class: "fs-6 fw-bold text-primary text-money mt-1 pcard-preco" }, [moeda(it.preco) + " ", h("small", { class: "fw-normal text-muted", text: "/ UN" })])

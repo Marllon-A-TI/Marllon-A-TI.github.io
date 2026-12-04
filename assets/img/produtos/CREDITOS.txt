@@ -1,0 +1,35 @@
+Créditos das fotos de exemplo das demonstrações (fluxo-site/assets/img/produtos/).
+Fotos de acervo aberto via Openverse, com licença que permite uso comercial e adaptação.
+Adaptação: recorte quadrado 320x320 e conversão para WebP. Gerado por tools/baixar_fotos_demo.py.
+
+arranhador-gato.webp | "DIY Cat Scratch Post" por HackRVA | licença BY-SA 2.0 | https://www.flickr.com/photos/102948369@N03/23932412365 | busca: cat scratching post
+bandana-pet.webp | "Dog Bandana" por Howard O. Young | licença BY 2.0 | https://www.flickr.com/photos/16947083@N06/5265120009 | busca: dog bandana
+bebedouro-automatico-2l.webp | "Rosie drinking fresh rain water from the lotus fountain with her delicate pink t" por Wonderlane | licença CC0 1.0 | https://www.flickr.com/photos/71401718@N00/12473761705 | busca: pet water fountain
+bifinho-carne-65g.webp | "Dirt Simple Peanut Butter Dog Treats" por mccun934 | licença BY 2.0 | https://www.flickr.com/photos/51035597937@N01/6662417481 | busca: dog treats
+bolinha-borracha.webp | "DOG&BALL" por helenacazaerck | licença BY 2.0 | https://www.flickr.com/photos/128526349@N07/15752853307 | busca: dog ball
+cama-pet-m.webp | "Upcycled Dog Bed" por Hey Paul Studios | licença BY 2.0 | https://www.flickr.com/photos/45257015@N03/6495139857 | busca: dog bed
+coleira-nylon-m.webp | "3123-boxer-dog-leash" por localpups | licença BY 2.0 | https://www.flickr.com/photos/133374862@N02/20500460345 | busca: dog leash
+comedouro-inox-22cm.webp | "dogbowl-header01-by-G.E.Sattler" por G & A Sattler | licença BY 2.0 | https://www.flickr.com/photos/9512074@N02/1255038909 | busca: stainless steel dog bowl
+escova-rasqueadeira.webp | "Dog brush" por Martin Cox Photography | licença BY 2.0 | https://www.flickr.com/photos/61102165@N07/5567312474 | busca: dog brushing
+guia-retratil-3m.webp | "Dog leashes" por Paris on Ponce & Le Maison Rouge | licença BY 2.0 | https://www.flickr.com/photos/93887713@N00/9843350783 | busca: dog leash
+laco-pelucia.webp | "The Yorkshire Terrier of show class" por djg0333 | licença BY-SA 2.0 | https://www.flickr.com/photos/34654978@N02/5305121283 | busca: dog hair bow
+mistura-passaros-granel.webp | "Birdseed Sensory Play" por emmacraig1 | licença BY 2.0 | https://www.flickr.com/photos/98925031@N08/9556996995 | busca: birdseed
+ossinho-no-15cm.webp | "Red Dog Bone" por dlg_images | licença BY 2.0 | https://www.flickr.com/photos/131260238@N08/16172033184 | busca: dog bone
+perfume-pet-60ml.webp | "Spray Bottle" por the.barb | licença BY 2.0 | https://www.flickr.com/photos/46439517@N00/402739799 | busca: spray bottle
+petisco-dental-bastao.webp | "Dog biscuits" por jacqui.brown33 | licença BY-SA 2.0 | https://www.flickr.com/photos/120600995@N07/14345200038 | busca: dog biscuit
+racao-economica-caes-granel.webp | "Blue Dog Food Bowl" por hbcwbssk74 | licença BY 2.0 | https://www.flickr.com/photos/186838138@N06/49496743107 | busca: dog food bowl
+racao-economica-caes-saco-25kg.webp | "Dog Food Bag" por Rusty Clark ~ 100K Photos | licença BY 2.0 | https://www.flickr.com/photos/23206546@N04/27078648044 | busca: dog food bag
+racao-gatos-castrados-granel.webp | "Dry cat food" por Matthew Paul Argall | licença BY 2.0 | https://www.flickr.com/photos/79157069@N03/22622097531 | busca: dry cat food
+racao-gatos-castrados-saco-10kg.webp | "Illuminati-owned cat food bowl" por mmechtley | licença BY-SA 2.0 | https://www.flickr.com/photos/34085067@N00/2813791136 | busca: cat food
+racao-premium-caes-granel.webp | "Puppy Food" por hbcwbssk74 | licença BY 2.0 | https://www.flickr.com/photos/186838138@N06/49496540606 | busca: puppy food
+racao-premium-caes-saco-15kg.webp | "dry dog food" por bionicteaching | licença BY-SA 2.0 | https://www.flickr.com/photos/29096601@N00/13320482985 | busca: dry dog food
+racao-premium-filhotes-granel.webp | "Dog Food Bowl" por JnL | licença BY-SA 2.0 | https://www.flickr.com/photos/27503925@N00/48331634 | busca: dog food bowl
+racao-premium-filhotes-saco-15kg.webp | "puppy food" por lastblink182fan | licença BY-SA 2.0 | https://www.flickr.com/photos/70697041@N00/89451372 | busca: puppy food
+sache-gato-salmao-85g.webp | "Hank The Cat Eating Tuna Fish" por Robert W. Howington | licença BY-SA 2.0 | https://www.flickr.com/photos/41158225@N08/4309808872 | busca: cat eating
+servico-banho.webp | "Dog Groom UK Coventry" por Dog Groom UK | licença BY 2.0 | https://www.flickr.com/photos/59352504@N08/5479159395 | busca: dog grooming
+servico-banho-tosa.webp | "Killeen-Dog-Grooming-1" por NormZC | licença BY 2.0 | https://www.flickr.com/photos/71410923@N03/6455931115 | busca: dog grooming
+servico-hidratacao.webp | "Dog Groom UK Coventry" por Dog Groom UK | licença BY 2.0 | https://www.flickr.com/photos/59352504@N08/5479762820 | busca: dog grooming
+servico-tosa.webp | "banhoetosadanilda Bob da Brenda" por banhoetosadanilda | licença BY 2.0 | https://www.flickr.com/photos/30630541@N06/3446384764 | busca: tosa cachorro
+servico-tosa-higienica.webp | "Getting clipped" por ccox888 | licença BY-SA 2.0 | https://www.flickr.com/photos/23352757@N08/4162719596 | busca: dog clippers
+shampoo-neutro-500ml.webp | "Bonito isso..." por fbobraga | licença BY 2.0 | https://www.flickr.com/photos/8863970@N02/5510585172 | busca: shampoo cachorro
+tapete-higienico-30un.webp | "puppy training pads" por djg0333 | licença BY-SA 2.0 | https://www.flickr.com/photos/34654978@N02/5284124949 | busca: puppy training pad

@@ -1,0 +1,23 @@
+Mídia do site (plug-and-play). Caminhos no manifesto são relativos a esta pasta (assets/media/).
+
+1) Clipe da vitrine (rolagem da página inicial)
+   - Solte aqui: vitrine.webm (<= 1,5 MB) + vitrine.webp (poster, <= 250 KB).
+   - No manifesto_midia.json:
+     "vitrine_scroll": {"video": "vitrine.webm", "poster": "vitrine.webp", "legenda": "Um dia na loja"}
+
+2) Vídeos reais do sistema (bloco "Veja o sistema rodando na prática", 1 a 3 vídeos)
+   - Solte aqui: pdv-granel.webm, banho-tosa.webm, nfce-relatorios.webm (<= 4 MB cada)
+     + um poster .webp de cada (<= 250 KB), ex.: pdv-granel.webp.
+   - No manifesto_midia.json:
+     "videos_reais": [
+       {"id": "pdv-granel", "titulo": "Venda a granel no PDV", "descricao": "Do saco aberto à venda por quilo.",
+        "video": "pdv-granel.webm", "poster": "pdv-granel.webp"}
+     ]
+
+   - Opcional (v0.13.4): "paginas": ["inicio", "petshop", "banho-tosa"] diz onde o vídeo aparece; "duracao" em segundos.
+     Vídeo que fala de NFC-e cita o RJ e NUNCA lista "banho-tosa" (serviço: recibo + NFS-e na prefeitura).
+   - Regravar com dados fictícios: python -X faulthandler tools/gravar_videos_erp.py --so site
+
+Enquanto "vitrine_scroll" for null e "videos_reais" for [], o site fica como está (nada vazio, nenhum pedido 404).
+Vídeos nunca entram no modo offline do celular (sw.js): só baixam quando a pessoa aperta o play.
+Depois de soltar os arquivos: python -X faulthandler tools/checar_site_estatico.py (confere nomes, caminhos e pesos).

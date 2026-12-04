@@ -346,3 +346,34 @@
     padding: 18px 16px;
   }
 }
+
+/* v0.13.3 — CDC art. 49 + aceite de Termos/Privacidade antes de gerar o pagamento. */
+.aviso-arrependimento {
+  padding: 12px 14px;
+  border-radius: var(--raio-p);
+  background: var(--esmeralda-fundo);
+  border: 1px solid #a7f3d0;
+  font-size: 0.93rem;
+  margin-bottom: 14px;
+}
+
+.campo-aceite {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.campo-aceite input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex: 0 0 auto;
+}
+
+#btn-gerar-pagamento:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

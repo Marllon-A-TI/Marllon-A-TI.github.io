@@ -78,11 +78,11 @@
               </div>
 
               <div class="campo-grupo">
-                <span class="campo-rotulo">Plano (vendas, caixa, estoque, agendamentos, clientes e NFC-e são 100% ilimitados nos dois)</span>
+                <span class="campo-rotulo">Plano (vendas, caixa, estoque, agendamentos e clientes são 100% ilimitados nos dois)</span>
                 <div class="opcoes-grade" role="group" aria-label="Plano">
                   <button type="button" class="opcao-card ativo" data-plano="basico" aria-pressed="true">
                     <strong>Plano Básico</strong>
-                    <small id="desc-plano-basico">Tudo do sistema local + 3 relatórios prontos em 1 clique + NFC-e própria inclusa.</small>
+                    <small id="desc-plano-basico">Tudo do sistema local + 3 relatórios prontos em 1 clique + NFC-e própria (RJ) no Pet Shop e no Combo.</small>
                   </button>
                   <button type="button" class="opcao-card" data-plano="pro" aria-pressed="false">
                     <strong>Plano Pro (+ R$ 50,00/mês)</strong>
@@ -91,7 +91,7 @@
                 </div>
                 <div class="plano-explicacao">
                   <strong>Diferença clara do Pro:</strong>
-                  <span id="detalhe-plano-atual">No <strong>Básico</strong>, vendas, caixa, produtos, estoque, agendamentos, clientes e NFC-e são 100% ilimitados, com 3 relatórios prontos em 1 clique. No <strong>Pro (+ R$ 50,00/mês)</strong> entram o Copiloto Financeiro, o Leitor de Nota por Foto ou PDF e o Espelho Remoto no Celular (link temporário de 1h, 12h ou 24h só com números, sem nome/CPF, desligado por padrão). A cota mensal vale apenas para as chamadas de IA na nuvem; se acabar no mês, apenas Copiloto e Leitor por Foto/PDF pausam até o mês seguinte.</span>
+                  <span id="detalhe-plano-atual">No <strong>Básico</strong>, vendas, caixa, produtos, estoque, agendamentos e clientes são 100% ilimitados, com 3 relatórios prontos em 1 clique. No <strong>Pro (+ R$ 50,00/mês)</strong> entram o Copiloto Financeiro, o Leitor de Nota por Foto ou PDF e o Espelho Remoto no Celular (link temporário de 1h, 12h ou 24h só com números, sem nome/CPF, desligado por padrão). A cota mensal vale apenas para as chamadas de IA na nuvem; se acabar no mês, apenas Copiloto e Leitor por Foto/PDF pausam até o mês seguinte.</span>
                 </div>
               </div>
 
@@ -143,10 +143,21 @@
                 <input type="text" class="campo-input" id="ck-cupom" maxlength="24" autocomplete="off" placeholder="Se tiver um cupom, digite aqui">
               </div>
 
+              <div class="aviso-arrependimento" id="aviso-arrependimento">
+                <strong>Direito de arrependimento (Art. 49 do Código de Defesa do Consumidor):</strong>
+                você pode desistir em até 7 dias depois do pagamento e recebe o valor de volta, integral, pelo mesmo meio de pagamento.
+                Basta pedir pelos contatos do rodapé.
+              </div>
+
+              <label class="campo-aceite" for="ck-aceite">
+                <input type="checkbox" id="ck-aceite" required>
+                <span>Li e aceito os <a href="../termos/index.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../privacidade/index.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+              </label>
+
               <div class="alerta-erro" id="ck-erro" role="alert" hidden></div>
 
               <div class="assinar-acoes-full">
-                <button type="submit" class="botao botao-primario" id="btn-gerar-pagamento">Gerar pagamento</button>
+                <button type="submit" class="botao botao-primario" id="btn-gerar-pagamento" disabled>Gerar pagamento</button>
               </div>
               <p class="nota-pequena">Seus dados de cobrança vão direto para a processadora de pagamentos (Asaas). Preferindo testar antes, <a href="../petshop/index.html#download">baixe e use 24 horas grátis</a>.</p>
             </form>
@@ -226,11 +237,11 @@
             <strong id="res-total">R$ 69,99</strong>
           </div>
           <div class="resumo-ilimitado">
-            <strong>100% ilimitado em todos os planos:</strong> vendas, caixa, produtos, estoque, agendamentos, clientes e NFC-e.
+            <strong>100% ilimitado em todos os planos:</strong> vendas, caixa, produtos, estoque, agendamentos e clientes.
           </div>
           <ul class="lista-check">
             <li>Instalação grátis e 100% autônoma</li>
-            <li>NFC-e própria inclusa em todas as ofertas</li>
+            <li>NFC-e própria para produtos no Pet Shop e no Combo (RJ; demais estados em breve). Banho &amp; Tosa: recibo não fiscal e NFS-e no portal da prefeitura</li>
             <li>Uma assinatura por loja (outros PCs e celulares sem taxa extra)</li>
             <li>Código de Ativação liberado na hora após confirmação</li>
           </ul>
@@ -271,6 +282,11 @@
           </ul>
         </div>
       </div>
+      <div class="rodape-legal">
+        <a href="../privacidade/index.html">Política de Privacidade</a>
+        <a href="../termos/index.html">Termos de Uso</a>
+      </div>
+      <p class="rodape-fornecedor" data-fornecedor>Fornecedor identificado nos Termos de Uso.</p>
       <div class="rodape-base">© <span data-ano>2026</span> Fluxo. Todos os direitos reservados.</div>
     </div>
   </footer>
@@ -291,8 +307,7 @@
         </ol>
       </div>
       <div data-modo-download="local" hidden>
-        <p>O instalador fica nesta pasta local:</p>
-        <code class="caminho-arquivo" data-caminho-local>entregas_instalacao\Fluxo_PetShop\Instalador_Fluxo_PetShop_0.12.7.exe</code>
+        <p>O instalador ainda não tem um endereço público de download neste site. Enquanto isso, use a demonstração ou o guia de instalação.</p>
       </div>
     </div>
     <div class="dialogo-acoes">

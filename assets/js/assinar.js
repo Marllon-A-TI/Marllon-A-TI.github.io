@@ -191,13 +191,13 @@
       : formatarCentavos(totalCentavos);
 
     if (estado.edicao === "banho_tosa") {
-      $("desc-plano-basico").textContent = "Gestão completa da estética: agenda, pets e tutores, pacotes, caixa, financeiro e NFC-e (R$ 49,99/mês).";
+      $("desc-plano-basico").textContent = "Gestão completa da estética: agenda, pets e tutores, pacotes, caixa, recibo e financeiro (R$ 49,99/mês). NFS-e do serviço no portal da prefeitura.";
       $("desc-plano-pro").textContent = "Tudo do Banho & Tosa + Copiloto, Leitor Foto/PDF e Espelho Remoto (R$ 99,99/mês).";
     } else if (estado.edicao === "petshop_completo") {
-      $("desc-plano-basico").textContent = "Pet Shop + Banho & Tosa completos, 3 relatórios prontos e NFC-e (R$ 89,99/mês · economize R$ 29,99).";
+      $("desc-plano-basico").textContent = "Pet Shop + Banho & Tosa completos, 3 relatórios prontos e NFC-e própria dos produtos, RJ (R$ 89,99/mês · economize R$ 29,99).";
       $("desc-plano-pro").textContent = "Tudo do Combo + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (R$ 139,99/mês).";
     } else {
-      $("desc-plano-basico").textContent = "Operação completa da loja: PDV, granel, lotes, fiados, XML de compra, financeiro e NFC-e (R$ 69,99/mês).";
+      $("desc-plano-basico").textContent = "Operação completa da loja: PDV, granel, lotes, fiados, XML de compra, financeiro e NFC-e própria, RJ (R$ 69,99/mês).";
       $("desc-plano-pro").textContent = "Tudo do Pet Shop + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (R$ 119,99/mês).";
     }
   }
@@ -401,6 +401,12 @@
       $("ck-doc").focus();
       return;
     }
+    if (!$("ck-aceite").checked) {
+      erroBox.textContent = "Para continuar, marque que leu e aceita os Termos de Uso e a Política de Privacidade.";
+      erroBox.hidden = false;
+      $("ck-aceite").focus();
+      return;
+    }
 
     var btn = $("btn-gerar-pagamento");
     btn.disabled = true;
@@ -447,7 +453,7 @@
         erroBox.hidden = false;
       })
       .finally(function () {
-        btn.disabled = false;
+        btn.disabled = !$("ck-aceite").checked;
         btn.textContent = "Gerar pagamento";
       });
   }
@@ -502,6 +508,13 @@
     });
 
     $("form-checkout").addEventListener("submit", enviarCheckout);
+
+    /* CDC + LGPD: o botão só libera depois do aceite dos Termos e da Política de Privacidade. */
+    function sincronizarAceite() {
+      $("btn-gerar-pagamento").disabled = !$("ck-aceite").checked;
+    }
+    $("ck-aceite").addEventListener("change", sincronizarAceite);
+    sincronizarAceite();
 
     $("btn-copiar-pix").addEventListener("click", function () {
       copiarTexto($("pix-copia-cola").value, $("msg-copiar-pix"));

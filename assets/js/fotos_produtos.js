@@ -1,6 +1,7 @@
 /* GERADO por tools/gerar_ilustracoes_produtos.py — não edite à mão.
  * fotos: produtos com foto real na pasta assets/img/produtos/ (valem no lugar do desenho .svg).
- * busca: palavras de cada ilustração, usadas pelo "Sugerir fotos pelo nome" da demonstração. */
+ * busca: palavras de cada ilustração, usadas pelo "Sugerir fotos pelo nome" da demonstração.
+ * creditos: autor, licença e origem de cada foto real ("créditos das fotos" nas demos). */
 window.FLUXO_FOTOS_PRODUTOS = {
   "busca": {
     "antipulgas-caes-10-20kg": "antipulgas pulga carrapato remedio cao cachorro",
@@ -29,5 +30,70 @@ window.FLUXO_FOTOS_PRODUTOS = {
     "tapete-higienico-30un": "tapete higienico xixi cao cachorro",
     "vermifugo-4-comprimidos": "vermifugo verme comprimido remedio saude"
   },
-  "fotos": {}
+  "creditos": {
+    "arranhador-gato": "\"DIY Cat Scratch Post\" por HackRVA · licença BY-SA 2.0 · https://www.flickr.com/photos/102948369@N03/23932412365",
+    "bandana-pet": "\"Dog Bandana\" por Howard O. Young · licença BY 2.0 · https://www.flickr.com/photos/16947083@N06/5265120009",
+    "bebedouro-automatico-2l": "\"Rosie drinking fresh rain water from the lotus fountain with her delicate pink t\" por Wonderlane · licença CC0 1.0 · https://www.flickr.com/photos/71401718@N00/12473761705",
+    "bifinho-carne-65g": "\"Dirt Simple Peanut Butter Dog Treats\" por mccun934 · licença BY 2.0 · https://www.flickr.com/photos/51035597937@N01/6662417481",
+    "bolinha-borracha": "\"DOG&BALL\" por helenacazaerck · licença BY 2.0 · https://www.flickr.com/photos/128526349@N07/15752853307",
+    "cama-pet-m": "\"Upcycled Dog Bed\" por Hey Paul Studios · licença BY 2.0 · https://www.flickr.com/photos/45257015@N03/6495139857",
+    "coleira-nylon-m": "\"3123-boxer-dog-leash\" por localpups · licença BY 2.0 · https://www.flickr.com/photos/133374862@N02/20500460345",
+    "comedouro-inox-22cm": "\"dogbowl-header01-by-G.E.Sattler\" por G & A Sattler · licença BY 2.0 · https://www.flickr.com/photos/9512074@N02/1255038909",
+    "escova-rasqueadeira": "\"Dog brush\" por Martin Cox Photography · licença BY 2.0 · https://www.flickr.com/photos/61102165@N07/5567312474",
+    "guia-retratil-3m": "\"Dog leashes\" por Paris on Ponce & Le Maison Rouge · licença BY 2.0 · https://www.flickr.com/photos/93887713@N00/9843350783",
+    "laco-pelucia": "\"The Yorkshire Terrier of show class\" por djg0333 · licença BY-SA 2.0 · https://www.flickr.com/photos/34654978@N02/5305121283",
+    "mistura-passaros-granel": "\"Birdseed Sensory Play\" por emmacraig1 · licença BY 2.0 · https://www.flickr.com/photos/98925031@N08/9556996995",
+    "ossinho-no-15cm": "\"Red Dog Bone\" por dlg_images · licença BY 2.0 · https://www.flickr.com/photos/131260238@N08/16172033184",
+    "perfume-pet-60ml": "\"Spray Bottle\" por the.barb · licença BY 2.0 · https://www.flickr.com/photos/46439517@N00/402739799",
+    "petisco-dental-bastao": "\"Dog biscuits\" por jacqui.brown33 · licença BY-SA 2.0 · https://www.flickr.com/photos/120600995@N07/14345200038",
+    "racao-economica-caes-granel": "\"Blue Dog Food Bowl\" por hbcwbssk74 · licença BY 2.0 · https://www.flickr.com/photos/186838138@N06/49496743107",
+    "racao-economica-caes-saco-25kg": "\"Dog Food Bag\" por Rusty Clark ~ 100K Photos · licença BY 2.0 · https://www.flickr.com/photos/23206546@N04/27078648044",
+    "racao-gatos-castrados-granel": "\"Dry cat food\" por Matthew Paul Argall · licença BY 2.0 · https://www.flickr.com/photos/79157069@N03/22622097531",
+    "racao-gatos-castrados-saco-10kg": "\"Illuminati-owned cat food bowl\" por mmechtley · licença BY-SA 2.0 · https://www.flickr.com/photos/34085067@N00/2813791136",
+    "racao-premium-caes-granel": "\"Puppy Food\" por hbcwbssk74 · licença BY 2.0 · https://www.flickr.com/photos/186838138@N06/49496540606",
+    "racao-premium-caes-saco-15kg": "\"dry dog food\" por bionicteaching · licença BY-SA 2.0 · https://www.flickr.com/photos/29096601@N00/13320482985",
+    "racao-premium-filhotes-granel": "\"Dog Food Bowl\" por JnL · licença BY-SA 2.0 · https://www.flickr.com/photos/27503925@N00/48331634",
+    "racao-premium-filhotes-saco-15kg": "\"puppy food\" por lastblink182fan · licença BY-SA 2.0 · https://www.flickr.com/photos/70697041@N00/89451372",
+    "sache-gato-salmao-85g": "\"Hank The Cat Eating Tuna Fish\" por Robert W. Howington · licença BY-SA 2.0 · https://www.flickr.com/photos/41158225@N08/4309808872",
+    "servico-banho": "\"Dog Groom UK Coventry\" por Dog Groom UK · licença BY 2.0 · https://www.flickr.com/photos/59352504@N08/5479159395",
+    "servico-banho-tosa": "\"Killeen-Dog-Grooming-1\" por NormZC · licença BY 2.0 · https://www.flickr.com/photos/71410923@N03/6455931115",
+    "servico-hidratacao": "\"Dog Groom UK Coventry\" por Dog Groom UK · licença BY 2.0 · https://www.flickr.com/photos/59352504@N08/5479762820",
+    "servico-tosa": "\"banhoetosadanilda Bob da Brenda\" por banhoetosadanilda · licença BY 2.0 · https://www.flickr.com/photos/30630541@N06/3446384764",
+    "servico-tosa-higienica": "\"Getting clipped\" por ccox888 · licença BY-SA 2.0 · https://www.flickr.com/photos/23352757@N08/4162719596",
+    "shampoo-neutro-500ml": "\"Bonito isso...\" por fbobraga · licença BY 2.0 · https://www.flickr.com/photos/8863970@N02/5510585172",
+    "tapete-higienico-30un": "\"puppy training pads\" por djg0333 · licença BY-SA 2.0 · https://www.flickr.com/photos/34654978@N02/5284124949"
+  },
+  "fotos": {
+    "arranhador-gato": "arranhador-gato.webp",
+    "bandana-pet": "bandana-pet.webp",
+    "bebedouro-automatico-2l": "bebedouro-automatico-2l.webp",
+    "bifinho-carne-65g": "bifinho-carne-65g.webp",
+    "bolinha-borracha": "bolinha-borracha.webp",
+    "cama-pet-m": "cama-pet-m.webp",
+    "coleira-nylon-m": "coleira-nylon-m.webp",
+    "comedouro-inox-22cm": "comedouro-inox-22cm.webp",
+    "escova-rasqueadeira": "escova-rasqueadeira.webp",
+    "guia-retratil-3m": "guia-retratil-3m.webp",
+    "laco-pelucia": "laco-pelucia.webp",
+    "mistura-passaros-granel": "mistura-passaros-granel.webp",
+    "ossinho-no-15cm": "ossinho-no-15cm.webp",
+    "perfume-pet-60ml": "perfume-pet-60ml.webp",
+    "petisco-dental-bastao": "petisco-dental-bastao.webp",
+    "racao-economica-caes-granel": "racao-economica-caes-granel.webp",
+    "racao-economica-caes-saco-25kg": "racao-economica-caes-saco-25kg.webp",
+    "racao-gatos-castrados-granel": "racao-gatos-castrados-granel.webp",
+    "racao-gatos-castrados-saco-10kg": "racao-gatos-castrados-saco-10kg.webp",
+    "racao-premium-caes-granel": "racao-premium-caes-granel.webp",
+    "racao-premium-caes-saco-15kg": "racao-premium-caes-saco-15kg.webp",
+    "racao-premium-filhotes-granel": "racao-premium-filhotes-granel.webp",
+    "racao-premium-filhotes-saco-15kg": "racao-premium-filhotes-saco-15kg.webp",
+    "sache-gato-salmao-85g": "sache-gato-salmao-85g.webp",
+    "servico-banho": "servico-banho.webp",
+    "servico-banho-tosa": "servico-banho-tosa.webp",
+    "servico-hidratacao": "servico-hidratacao.webp",
+    "servico-tosa": "servico-tosa.webp",
+    "servico-tosa-higienica": "servico-tosa-higienica.webp",
+    "shampoo-neutro-500ml": "shampoo-neutro-500ml.webp",
+    "tapete-higienico-30un": "tapete-higienico-30un.webp"
+  }
 };

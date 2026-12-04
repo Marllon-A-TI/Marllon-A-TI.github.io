@@ -1,0 +1,33 @@
+{
+  "versao": 1,
+  "vitrine_scroll": null,
+  "videos_reais": [
+    {
+      "id": "pdv-granel",
+      "titulo": "Saco aberto, granel e venda dividida",
+      "descricao": "Abre o saco de 15 kg em 1 clique, vende ração a granel no peso e recebe parte no Pix, parte em dinheiro.",
+      "video": "pdv-granel.webm",
+      "poster": "pdv-granel.webp",
+      "duracao": 25.4,
+      "paginas": ["inicio", "petshop"]
+    },
+    {
+      "id": "banho-tosa",
+      "titulo": "Banho & Tosa: da ficha do pet ao caixa",
+      "descricao": "Alerta de alergia na ficha, agenda até Pronto e cobrança no caixa com recibo. A NFS-e do serviço sai na prefeitura.",
+      "video": "banho-tosa.webm",
+      "poster": "banho-tosa.webp",
+      "duracao": 24.8,
+      "paginas": ["inicio", "petshop", "banho-tosa"]
+    },
+    {
+      "id": "nfce-relatorios",
+      "titulo": "Dashboard, avisos e NFC-e (RJ)",
+      "descricao": "Lucro real com taxas da maquininha, Rádio da Loja, resumo no celular, NFC-e própria no RJ e Copiloto Financeiro.",
+      "video": "nfce-relatorios.webm",
+      "poster": "nfce-relatorios.webp",
+      "duracao": 24.1,
+      "paginas": ["inicio", "petshop"]
+    }
+  ]
+}

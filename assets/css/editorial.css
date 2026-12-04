@@ -538,6 +538,90 @@
   }
 }
 
+/* ---------- Onda C (v0.13.1): motor de mídia plug-and-play ---------- */
+.vitrine-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--ed-tinta);
+}
+
+.vitrine-palco.com-video .vitrine-quadro[hidden] {
+  display: none;
+}
+
+.vitrine-play {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: var(--royal);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.vitrine-play:hover,
+.vitrine-play:focus-visible {
+  background: #1e40af;
+}
+
+.vitrine-play[hidden] {
+  display: none;
+}
+
+.videos-reais.vr-vazio {
+  display: none;
+}
+
+.vr-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+}
+
+.vr-cartao {
+  margin: 0;
+  border: 1px solid var(--ed-linha);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.vr-cartao:only-child {
+  justify-self: center;
+  width: 100%;
+  max-width: 760px;
+}
+
+.vr-cartao video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--ed-tinta);
+}
+
+.vr-cartao h3 {
+  margin: 14px 16px 4px;
+  font-size: 1.05rem;
+}
+
+.vr-cartao p {
+  margin: 0 16px 16px;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
 @media (max-width: 900px) {
   .vitrine,
   .pro-previa {
