@@ -4,12 +4,13 @@
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-03-dlb46949";
+var VERSAO = "fluxo-site-v2026-12-03-r0127";
 var ARQUIVOS = [
   "./assets/vendor/bootstrap/bootstrap.min.css",
   "./assets/vendor/fluxo-erp/app.css",
   "./assets/vendor/fluxo-erp/logo.svg",
   "./index.html",
+  "./assinar/index.html",
   "./petshop/index.html",
   "./petshop/guia-instalacao-petshop.html",
   "./demo/petshop/index.html",
@@ -18,9 +19,12 @@ var ARQUIVOS = [
   "./avaliar/index.html",
   "./manifest.webmanifest",
   "./assets/css/site.css",
+  "./assets/css/assinar.css",
   "./assets/css/demo.css",
   "./assets/js/config_site.js",
   "./assets/js/site.js",
+  "./assets/js/qrcode_svg.js",
+  "./assets/js/assinar.js",
   "./assets/js/fotos_produtos.js",
   "./assets/js/demo.js",
   "./assets/js/demo_banho_tosa.js",

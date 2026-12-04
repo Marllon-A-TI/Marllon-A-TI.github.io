@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Assinar Fluxo — Pix ou Cartão com ativação na hora</title>
+  <meta name="description" content="Assine o Fluxo Pet Shop (a partir de R$ 69,99/mês) ou o Fluxo Banho &amp; Tosa (a partir de R$ 49,99/mês) direto no site, com Pix ou cartão e Código de Ativação liberado na hora.">
+  <link rel="canonical" href="https://erpfluxo.com.br/assinar/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/assinar/">
+  <meta property="og:title" content="Assinar Fluxo — Pix ou Cartão com ativação na hora">
+  <meta property="og:description" content="Assine o Fluxo Pet Shop ou Banho &amp; Tosa com instalação R$ 0,00 e ativação imediata no computador da loja.">
+  <meta name="theme-color" content="#0b1930">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/assinar.css">
+  <script src="../assets/js/config_site.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/qrcode_svg.js" defer></script>
+  <script src="../assets/js/assinar.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="recipiente topo-linha">
+      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo <small>Assinar</small></a>
+      <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
+      <ul class="menu" id="menu-principal">
+        <li><a href="../petshop/index.html">Pet Shop</a></li>
+        <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
+        <li><a href="../demo/petshop/index.html">Demo Pet Shop</a></li>
+        <li><a href="../demo/banho-tosa/index.html">Demo Banho &amp; Tosa</a></li>
+        <li><a href="../petshop/guia-instalacao-petshop.html">Guia de instalação</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="assinar-heroi">
+      <div class="recipiente">
+        <span class="selo">Instalação R$ 0,00 · Ativação automática</span>
+        <h1>Assine o Fluxo direto pelo site</h1>
+        <p class="lead">Escolha o sistema, o plano e pague com Pix ou cartão. Assim que o pagamento for confirmado, o Código de Ativação aparece aqui na tela para liberar o sistema no computador da sua loja na hora.</p>
+      </div>
+    </section>
+
+    <section class="assinar-secao">
+      <div class="recipiente assinar-grade">
+        <div>
+          <!-- ETAPA 1: FORMULÁRIO -->
+          <div class="assinar-cartao" id="etapa-formulario">
+            <h2>1. Escolha seu plano e informe seus dados</h2>
+            <form id="form-checkout" novalidate>
+              <div class="campo-grupo">
+                <span class="campo-rotulo">Qual sistema você quer assinar?</span>
+                <div class="opcoes-grade" role="group" aria-label="Sistema">
+                  <button type="button" class="opcao-card ativo" data-edicao="petshop" aria-pressed="true">
+                    <strong>Fluxo Pet Shop &amp; Casa de Ração</strong>
+                    <small>Básico R$ 69,99/mês · Pro R$ 119,99/mês</small>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="banho_tosa" aria-pressed="false">
+                    <strong>Fluxo Banho &amp; Tosa</strong>
+                    <small>Básico R$ 49,99/mês · Pro R$ 99,99/mês</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="campo-grupo">
+                <span class="campo-rotulo">Plano</span>
+                <div class="opcoes-grade" role="group" aria-label="Plano">
+                  <button type="button" class="opcao-card ativo" data-plano="basico" aria-pressed="true">
+                    <strong>Plano Básico</strong>
+                    <small id="desc-plano-basico">Sistema completo + NFC-e própria inclusa.</small>
+                  </button>
+                  <button type="button" class="opcao-card" data-plano="pro" aria-pressed="false">
+                    <strong>Plano Pro (com Camada Pro)</strong>
+                    <small id="desc-plano-pro">Tudo do Básico + Copiloto, Leitor de nota e Espelho Remoto.</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="campo-grupo">
+                <span class="campo-rotulo">Ciclo de pagamento</span>
+                <div class="opcoes-grade-3" role="group" aria-label="Ciclo">
+                  <button type="button" class="opcao-card ativo" data-ciclo="MENSAL" aria-pressed="true">
+                    <strong>Mensal</strong>
+                    <small>1 mês</small>
+                  </button>
+                  <button type="button" class="opcao-card" data-ciclo="SEMESTRAL" aria-pressed="false">
+                    <strong>Semestral</strong>
+                    <small>6 meses</small>
+                  </button>
+                  <button type="button" class="opcao-card" data-ciclo="ANUAL" aria-pressed="false">
+                    <strong>Anual</strong>
+                    <small>12 meses</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="campo-grupo">
+                <span class="campo-rotulo">Forma de pagamento</span>
+                <div class="opcoes-grade" role="group" aria-label="Forma de pagamento">
+                  <button type="button" class="opcao-card ativo" data-forma="pix" aria-pressed="true">
+                    <strong>Pix</strong>
+                    <small>QR Code na tela e confirmação em segundos.</small>
+                  </button>
+                  <button type="button" class="opcao-card" data-forma="cartao" aria-pressed="false">
+                    <strong>Cartão de crédito</strong>
+                    <small>Pagamento na página segura da Asaas.</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="campo-linha-2">
+                <div class="campo-grupo">
+                  <label class="campo-rotulo" for="ck-nome">Nome completo (ou razão social)</label>
+                  <input type="text" class="campo-input" id="ck-nome" maxlength="120" required autocomplete="name" placeholder="Ex.: Maria Oliveira">
+                </div>
+                <div class="campo-grupo">
+                  <label class="campo-rotulo" for="ck-doc">CPF ou CNPJ</label>
+                  <input type="text" class="campo-input" id="ck-doc" inputmode="numeric" maxlength="18" required autocomplete="off" placeholder="000.000.000-00">
+                </div>
+              </div>
+
+              <div class="campo-grupo">
+                <label class="campo-rotulo" for="ck-cupom">Cupom de desconto (opcional)</label>
+                <input type="text" class="campo-input" id="ck-cupom" maxlength="24" autocomplete="off" placeholder="Se tiver um cupom, digite aqui">
+              </div>
+
+              <div class="alerta-erro" id="ck-erro" role="alert" hidden></div>
+
+              <div class="assinar-acoes-full">
+                <button type="submit" class="botao botao-primario" id="btn-gerar-pagamento">Gerar pagamento</button>
+              </div>
+              <p class="nota-pequena">Seus dados de cobrança vão direto para a processadora de pagamentos (Asaas). Preferindo testar antes, <a href="../petshop/index.html#download">baixe e use 24 horas grátis</a>.</p>
+            </form>
+          </div>
+
+          <!-- ETAPA 2: AGUARDANDO PAGAMENTO -->
+          <div class="assinar-cartao" id="etapa-pagamento" hidden>
+            <h2>2. Conclua o pagamento</h2>
+            <div class="alerta-info" id="pag-status-msg" role="status">Aguardando confirmação do pagamento. Esta página verifica automaticamente a cada 16 segundos.</div>
+
+            <div class="pix-bloco" id="bloco-pix" hidden>
+              <strong>Escaneie o QR Code Pix no aplicativo do seu banco</strong>
+              <div class="qr-pix-caixa" id="qr-pix-container"></div>
+              <label class="campo-rotulo" for="pix-copia-cola">Ou use o Pix Copia e Cola</label>
+              <textarea class="pix-codigo" id="pix-copia-cola" readonly></textarea>
+              <div class="assinar-acoes">
+                <button type="button" class="botao botao-primario" id="btn-copiar-pix">Copiar Pix</button>
+                <span class="nota-pequena" id="msg-copiar-pix" role="status"></span>
+              </div>
+            </div>
+
+            <div class="pix-bloco" id="bloco-cartao" hidden>
+              <strong>Pague com cartão na página segura da Asaas</strong>
+              <p class="nota-pequena">A cobrança abre em uma nova aba segura (`asaas.com`). Depois de concluir, volte para esta página.</p>
+              <a class="botao botao-primario" id="btn-link-asaas" href="#conteudo" target="_blank" rel="noopener noreferrer">Abrir pagamento seguro (Asaas)</a>
+            </div>
+
+            <div class="alerta-erro" id="pag-erro" role="alert" hidden></div>
+
+            <div class="assinar-acoes">
+              <button type="button" class="botao botao-primario" id="btn-verificar-agora">Já paguei — verificar agora</button>
+              <button type="button" class="botao botao-secundario" id="btn-novo-pedido">Voltar e escolher outro plano</button>
+            </div>
+          </div>
+
+          <!-- ETAPA 3: PAGO (CÓDIGO DE ATIVAÇÃO) -->
+          <div class="assinar-cartao" id="etapa-pago" hidden>
+            <h2>Pagamento confirmado!</h2>
+            <div class="alerta-ok" role="status">Sua assinatura está ativa. Copie o Código de Ativação abaixo para liberar o sistema no computador da loja.</div>
+
+            <div class="codigo-ativacao-caixa">
+              <span class="codigo-ativacao-rotulo">Seu Código de Ativação</span>
+              <code class="codigo-ativacao-valor" id="codigo-ativacao-texto">FLX-0000-0000-0000</code>
+              <div class="assinar-acoes">
+                <button type="button" class="botao botao-primario" id="btn-copiar-codigo">Copiar código</button>
+                <span class="nota-pequena" id="msg-copiar-codigo" role="status"></span>
+              </div>
+            </div>
+
+            <h3>Como ativar no Fluxo em 3 passos</h3>
+            <ol class="passos-ativacao">
+              <li>Se ainda não instalou o programa, clique abaixo para baixar o instalador grátis (Windows 10 ou 11).</li>
+              <li>Abra o Fluxo no computador principal da loja e acesse <strong>Backup, Licença &amp; Ajuda → Licença &amp; Status</strong> (ou clique em <strong>Ativar código</strong>).</li>
+              <li>Cole o código acima e confirme: a licença é liberada na hora, sem depender de ninguém.</li>
+            </ol>
+
+            <div class="assinar-acoes">
+              <a class="botao botao-primario" href="../petshop/index.html#download" data-download-petshop>Baixar instalador (.exe)</a>
+              <a class="botao botao-secundario" href="../petshop/guia-instalacao-petshop.html">Guia de instalação</a>
+              <button type="button" class="botao botao-secundario" id="btn-fazer-outra">Fazer outra assinatura</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESUMO LATERAL -->
+        <aside class="assinar-cartao" aria-label="Resumo do pedido">
+          <h2>Resumo da assinatura</h2>
+          <ul class="resumo-lista">
+            <li><span>Sistema</span><strong id="res-edicao">Fluxo Pet Shop</strong></li>
+            <li><span>Plano</span><strong id="res-plano">Básico</strong></li>
+            <li><span>Ciclo</span><strong id="res-ciclo">Mensal (1 mês)</strong></li>
+            <li><span>Forma</span><strong id="res-forma">Pix</strong></li>
+            <li><span>Instalação</span><strong>R$ 0,00</strong></li>
+          </ul>
+          <div class="resumo-total">
+            <span>Total</span>
+            <strong id="res-total">R$ 69,99</strong>
+          </div>
+          <ul class="lista-check">
+            <li>Instalação grátis e 100% autônoma</li>
+            <li>NFC-e própria inclusa em todos os planos</li>
+            <li>Uma assinatura por loja (outros PCs e celulares sem taxa extra)</li>
+            <li>Código de Ativação liberado na hora após confirmação</li>
+          </ul>
+          <p class="nota-pequena">Quer testar antes de assinar? <a href="../petshop/index.html#download">Baixe grátis e use 24 horas completas</a> ou abra a <a href="../demo/petshop/index.html">demonstração no navegador</a>.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="recipiente">
+      <div class="rodape-grade rodape-grade-4">
+        <div>
+          <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+          <p>Sistemas de gestão simples e honestos para o comércio de bairro.</p>
+        </div>
+        <div>
+          <h4>Fluxo Pet Shop</h4>
+          <ul>
+            <li><a href="../petshop/index.html">Conhecer</a></li>
+            <li><a href="../demo/petshop/index.html">Demonstração</a></li>
+            <li><a href="../petshop/index.html#planos">Planos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Fluxo Banho &amp; Tosa</h4>
+          <ul>
+            <li><a href="../banho-tosa/index.html">Conhecer</a></li>
+            <li><a href="../demo/banho-tosa/index.html">Demonstração</a></li>
+            <li><a href="../banho-tosa/index.html#planos">Planos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ajuda</h4>
+          <ul>
+            <li><a href="../petshop/guia-instalacao-petshop.html">Guia de instalação</a></li>
+            <li><a href="../petshop/index.html#perguntas">Perguntas frequentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <dialog class="dialogo-download" id="dialogo-download" aria-labelledby="dialogo-download-titulo">
+    <div class="dialogo-cabeca">
+      <h2 id="dialogo-download-titulo" data-download-titulo>Seu download começou</h2>
+      <button type="button" class="dialogo-fechar" data-fechar-dialogo aria-label="Fechar">×</button>
+    </div>
+    <div class="dialogo-corpo">
+      <div data-modo-download="baixando" hidden>
+        <p><strong>O download começou.</strong> O arquivo vai para a pasta Downloads. Depois:</p>
+        <ol class="dialogo-passos">
+          <li>Abra o arquivo <strong>Instalador_Fluxo_PetShop</strong>.</li>
+          <li>Se o Windows mostrar o aviso azul, clique em <strong>Mais informações</strong> e em <strong>Executar assim mesmo</strong>.</li>
+          <li>Clique em <strong>Avançar</strong>, <strong>Instalar</strong> e <strong>Concluir</strong>.</li>
+          <li>No sistema, abra <strong>Licença &amp; Status</strong> e cole seu Código de Ativação.</li>
+        </ol>
+      </div>
+      <div data-modo-download="local" hidden>
+        <p>O instalador fica nesta pasta local:</p>
+        <code class="caminho-arquivo" data-caminho-local>entregas_instalacao\Fluxo_PetShop\Instalador_Fluxo_PetShop_0.1.0.exe</code>
+      </div>
+    </div>
+    <div class="dialogo-acoes">
+      <a class="botao botao-primario" href="../petshop/guia-instalacao-petshop.html">Abrir guia de instalação</a>
+      <button type="button" class="botao botao-secundario" data-fechar-dialogo>Fechar</button>
+    </div>
+  </dialog>
+</body>
+</html>

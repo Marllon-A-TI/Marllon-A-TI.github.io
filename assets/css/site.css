@@ -983,6 +983,13 @@ kbd {
   width: 100%;
 }
 
+.plano-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
 .incluso-nfce {
   font-weight: 600;
   color: var(--esmeralda);

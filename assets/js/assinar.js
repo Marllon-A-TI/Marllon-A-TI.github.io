@@ -1,0 +1,528 @@
+/* Checkout público (/assinar/) — integração real com /v1/web/checkout/iniciar e /v1/web/checkout/status.
+ * Somente DOM seguro (createElement/textContent), zero estilo inline, valores em centavos inteiros.
+ */
+(function () {
+  "use strict";
+
+  var cfg = window.FLUXO_SITE_CONFIG || {};
+  var API_BASE = String(cfg.urlApiCheckout || "https://fluxo-api-cliente-45065395815.southamerica-east1.run.app").replace(/\/+$/, "");
+  var STORAGE_KEY = "fluxo_checkout_web_pedido_v1";
+  var INTERVALO_POLL_MS = 16000;
+  var MAX_POLLS = 112;
+
+  /* Tabela espelho apenas para prévia visual; o valor cobrado é sempre calculado no servidor. */
+  var PRECOS_MENSAL_CENTAVOS = {
+    petshop: { basico: 6999, pro: 11999 },
+    banho_tosa: { basico: 4999, pro: 9999 }
+  };
+  var MESES_CICLO = { MENSAL: 1, SEMESTRAL: 6, ANUAL: 12 };
+  var ROTULO_EDICAO = { petshop: "Fluxo Pet Shop & Casa de Ração", banho_tosa: "Fluxo Banho & Tosa" };
+  var ROTULO_PLANO = { basico: "Plano Básico", pro: "Plano Pro (Camada Pro)" };
+  var ROTULO_CICLO = { MENSAL: "Mensal (1 mês)", SEMESTRAL: "Semestral (6 meses)", ANUAL: "Anual (12 meses)" };
+  var ROTULO_FORMA = { pix: "Pix", cartao: "Cartão de crédito" };
+
+  var estado = {
+    edicao: "petshop",
+    plano: "basico",
+    ciclo: "MENSAL",
+    forma: "pix",
+    pedido: null,
+    timerPoll: null,
+    tentativasPoll: 0,
+    consultando: false
+  };
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function formatarCentavos(centavos) {
+    var c = Math.max(0, Math.round(Number(centavos) || 0));
+    var reais = Math.floor(c / 100);
+    var resto = c % 100;
+    var rStr = String(reais).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return "R$ " + rStr + "," + (resto < 10 ? "0" + resto : String(resto));
+  }
+
+  function somenteDigitos(txt) {
+    return String(txt || "").replace(/\D+/g, "");
+  }
+
+  function validarCpf(digitos) {
+    if (digitos.length !== 11 || /^(\d)\1{10}$/.test(digitos)) {
+      return false;
+    }
+    var soma = 0;
+    var i;
+    for (i = 0; i < 9; i += 1) {
+      soma += parseInt(digitos.charAt(i), 10) * (10 - i);
+    }
+    var d1 = (soma * 10) % 11;
+    if (d1 === 10) {
+      d1 = 0;
+    }
+    if (d1 !== parseInt(digitos.charAt(9), 10)) {
+      return false;
+    }
+    soma = 0;
+    for (i = 0; i < 10; i += 1) {
+      soma += parseInt(digitos.charAt(i), 10) * (11 - i);
+    }
+    var d2 = (soma * 10) % 11;
+    if (d2 === 10) {
+      d2 = 0;
+    }
+    return d2 === parseInt(digitos.charAt(10), 10);
+  }
+
+  function validarCnpj(digitos) {
+    if (digitos.length !== 14 || /^(\d)\1{13}$/.test(digitos)) {
+      return false;
+    }
+    var pesos1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    var pesos2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    var soma = 0;
+    var i;
+    for (i = 0; i < 12; i += 1) {
+      soma += parseInt(digitos.charAt(i), 10) * pesos1[i];
+    }
+    var r1 = soma % 11;
+    var d1 = r1 < 2 ? 0 : 11 - r1;
+    if (d1 !== parseInt(digitos.charAt(12), 10)) {
+      return false;
+    }
+    soma = 0;
+    for (i = 0; i < 13; i += 1) {
+      soma += parseInt(digitos.charAt(i), 10) * pesos2[i];
+    }
+    var r2 = soma % 11;
+    var d2 = r2 < 2 ? 0 : 11 - r2;
+    return d2 === parseInt(digitos.charAt(13), 10);
+  }
+
+  function documentoValido(bruto) {
+    var d = somenteDigitos(bruto);
+    return d.length === 11 ? validarCpf(d) : (d.length === 14 ? validarCnpj(d) : false);
+  }
+
+  function formatarDocumento(bruto) {
+    var d = somenteDigitos(bruto).slice(0, 14);
+    if (d.length <= 11) {
+      return d
+        .replace(/^(\d{3})(\d)/, "$1.$2")
+        .replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3")
+        .replace(/\.(\d{3})(\d)/, ".$1-$2");
+    }
+    return d
+      .replace(/^(\d{2})(\d)/, "$1.$2")
+      .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+      .replace(/\.(\d{3})(\d)/, ".$1/$2")
+      .replace(/(\d{4})(\d)/, "$1-$2");
+  }
+
+  function urlAsaasSegura(url) {
+    var limpa = String(url || "").trim();
+    if (!limpa || limpa.length > 512) {
+      return "";
+    }
+    try {
+      var u = new URL(limpa);
+      if (u.protocol !== "https:") {
+        return "";
+      }
+      var host = u.hostname.toLowerCase();
+      if (host === "asaas.com" || host.slice(-10) === ".asaas.com") {
+        return u.toString();
+      }
+    } catch (_err) {
+      return "";
+    }
+    return "";
+  }
+
+  function copiarTexto(texto, alvoMsg) {
+    function avisar(msg) {
+      if (alvoMsg) {
+        alvoMsg.textContent = msg;
+      }
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(texto).then(function () {
+        avisar("Copiado!");
+      }).catch(function () {
+        avisar("Selecione e copie o texto acima.");
+      });
+      return;
+    }
+    avisar("Selecione e copie o texto acima.");
+  }
+
+  function atualizarBotoesGrupo(attr, valorAtual) {
+    var botoes = document.querySelectorAll("[" + attr + "]");
+    for (var i = 0; i < botoes.length; i += 1) {
+      var ativo = botoes[i].getAttribute(attr) === valorAtual;
+      botoes[i].classList.toggle("ativo", ativo);
+      botoes[i].setAttribute("aria-pressed", ativo ? "true" : "false");
+    }
+  }
+
+  function atualizarResumo() {
+    atualizarBotoesGrupo("data-edicao", estado.edicao);
+    atualizarBotoesGrupo("data-plano", estado.plano);
+    atualizarBotoesGrupo("data-ciclo", estado.ciclo);
+    atualizarBotoesGrupo("data-forma", estado.forma);
+
+    var tabela = PRECOS_MENSAL_CENTAVOS[estado.edicao] || PRECOS_MENSAL_CENTAVOS.petshop;
+    var mensal = tabela[estado.plano] || tabela.basico;
+    var meses = MESES_CICLO[estado.ciclo] || 1;
+    var totalCentavos = mensal * meses;
+
+    $("res-edicao").textContent = ROTULO_EDICAO[estado.edicao] || estado.edicao;
+    $("res-plano").textContent = ROTULO_PLANO[estado.plano] || estado.plano;
+    $("res-ciclo").textContent = ROTULO_CICLO[estado.ciclo] || estado.ciclo;
+    $("res-forma").textContent = ROTULO_FORMA[estado.forma] || estado.forma;
+    $("res-total").textContent = estado.pedido && typeof estado.pedido.valor_centavos === "number"
+      ? formatarCentavos(estado.pedido.valor_centavos)
+      : formatarCentavos(totalCentavos);
+
+    if (estado.edicao === "banho_tosa") {
+      $("desc-plano-basico").textContent = "Agenda, ficha do pet com alergias, caixa e NFC-e (R$ 49,99/mês).";
+      $("desc-plano-pro").textContent = "Tudo do Banho & Tosa + IA e Espelho Remoto (R$ 99,99/mês).";
+    } else {
+      $("desc-plano-basico").textContent = "PDV, granel, lotes, agenda, fiados e NFC-e (R$ 69,99/mês).";
+      $("desc-plano-pro").textContent = "Tudo do Pet Shop + Copiloto, Leitor de nota e Espelho Remoto (R$ 119,99/mês).";
+    }
+  }
+
+  function mostrarEtapa(nome) {
+    $("etapa-formulario").hidden = nome !== "formulario";
+    $("etapa-pagamento").hidden = nome !== "pagamento";
+    $("etapa-pago").hidden = nome !== "pago";
+  }
+
+  function pararPolling() {
+    if (estado.timerPoll !== null) {
+      window.clearInterval(estado.timerPoll);
+      estado.timerPoll = null;
+    }
+  }
+
+  function salvarPedidoSessao(pedido) {
+    try {
+      if (pedido) {
+        window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(pedido));
+      } else {
+        window.sessionStorage.removeItem(STORAGE_KEY);
+      }
+    } catch (_err) {
+      /* Navegador em modo restrito: segue só em memória. */
+    }
+  }
+
+  function lerPedidoSessao() {
+    try {
+      var bruto = window.sessionStorage.getItem(STORAGE_KEY);
+      if (!bruto) {
+        return null;
+      }
+      var dados = JSON.parse(bruto);
+      if (dados && dados.pedido_id && dados.pedido_token) {
+        return dados;
+      }
+    } catch (_err) {
+      return null;
+    }
+    return null;
+  }
+
+  function renderizarPago(codigo) {
+    pararPolling();
+    $("codigo-ativacao-texto").textContent = String(codigo || "");
+    $("msg-copiar-codigo").textContent = "";
+    mostrarEtapa("pago");
+    atualizarResumo();
+  }
+
+  function renderizarPagamento(pedido) {
+    estado.pedido = pedido;
+    estado.edicao = pedido.edicao || estado.edicao;
+    estado.plano = pedido.plano || estado.plano;
+    estado.ciclo = pedido.ciclo || estado.ciclo;
+    estado.forma = pedido.forma || estado.forma;
+    atualizarResumo();
+
+    if (pedido.estado === "PAGO" && pedido.codigo_ativacao) {
+      renderizarPago(pedido.codigo_ativacao);
+      return;
+    }
+
+    var blocoPix = $("bloco-pix");
+    var blocoCartao = $("bloco-cartao");
+    var qrBox = $("qr-pix-container");
+    while (qrBox.firstChild) {
+      qrBox.removeChild(qrBox.firstChild);
+    }
+
+    var temPix = Boolean(pedido.pix_copia_cola);
+    blocoPix.hidden = !temPix;
+    if (temPix) {
+      $("pix-copia-cola").value = String(pedido.pix_copia_cola);
+      $("msg-copiar-pix").textContent = "";
+      if (window.FluxoQR && typeof window.FluxoQR.criarSvg === "function") {
+        try {
+          qrBox.appendChild(window.FluxoQR.criarSvg(String(pedido.pix_copia_cola), "QR Code Pix para pagamento da assinatura Fluxo"));
+        } catch (_err) {
+          var aviso = document.createElement("p");
+          aviso.className = "nota-pequena";
+          aviso.textContent = "Use o botão Copiar Pix abaixo para pagar no aplicativo do seu banco.";
+          qrBox.appendChild(aviso);
+        }
+      }
+    }
+
+    var linkSeguro = urlAsaasSegura(pedido.link_pagamento_asaas);
+    blocoCartao.hidden = !linkSeguro;
+    if (linkSeguro) {
+      $("btn-link-asaas").setAttribute("href", linkSeguro);
+    }
+
+    $("pag-erro").hidden = true;
+    $("pag-status-msg").textContent = "Aguardando confirmação do pagamento. Verificamos automaticamente a cada 16 segundos.";
+    mostrarEtapa("pagamento");
+    iniciarPolling();
+  }
+
+  function consultarStatus(manual) {
+    if (!estado.pedido || !estado.pedido.pedido_id || !estado.pedido.pedido_token || estado.consultando) {
+      return;
+    }
+    estado.consultando = true;
+    var btn = $("btn-verificar-agora");
+    if (manual) {
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+      $("pag-erro").hidden = true;
+    }
+    var url = API_BASE + "/v1/web/checkout/status?pedido_id=" + encodeURIComponent(estado.pedido.pedido_id);
+    fetch(url, {
+      method: "GET",
+      headers: { "X-Fluxo-Pedido-Token": estado.pedido.pedido_token },
+      cache: "no-store"
+    })
+      .then(function (resp) {
+        return resp.json().catch(function () {
+          return {};
+        }).then(function (dados) {
+          return { ok: resp.ok, status: resp.status, dados: dados };
+        });
+      })
+      .then(function (res) {
+        if (!res.ok) {
+          var msg = (res.dados && (res.dados.mensagem || res.dados.erro)) || "Não foi possível consultar o pagamento agora.";
+          if (manual) {
+            $("pag-erro").textContent = msg;
+            $("pag-erro").hidden = false;
+          }
+          return;
+        }
+        var d = res.dados || {};
+        if (d.estado === "PAGO" && d.codigo_ativacao) {
+          estado.pedido.estado = "PAGO";
+          estado.pedido.codigo_ativacao = d.codigo_ativacao;
+          salvarPedidoSessao(estado.pedido);
+          renderizarPago(d.codigo_ativacao);
+          return;
+        }
+        if (d.estado === "REVOGADO" || d.estado === "EM_DISPUTA") {
+          pararPolling();
+          $("pag-erro").textContent = "Este pedido foi cancelado ou estornado. Inicie um novo pedido se precisar.";
+          $("pag-erro").hidden = false;
+          return;
+        }
+        if (manual) {
+          $("pag-status-msg").textContent = "Ainda aguardando a confirmação do banco. Se acabou de pagar, aguarde alguns segundos e tente novamente.";
+        }
+      })
+      .catch(function () {
+        if (manual) {
+          $("pag-erro").textContent = "Sem conexão com o servidor de pagamentos agora. Verifique sua internet e tente novamente.";
+          $("pag-erro").hidden = false;
+        }
+      })
+      .finally(function () {
+        estado.consultando = false;
+        if (manual) {
+          btn.disabled = false;
+          btn.textContent = "Já paguei — verificar agora";
+        }
+      });
+  }
+
+  function iniciarPolling() {
+    pararPolling();
+    estado.tentativasPoll = 0;
+    estado.timerPoll = window.setInterval(function () {
+      estado.tentativasPoll += 1;
+      if (estado.tentativasPoll > MAX_POLLS) {
+        pararPolling();
+        $("pag-status-msg").textContent = "A verificação automática pausou. Clique em \"Já paguei — verificar agora\" quando concluir o pagamento.";
+        return;
+      }
+      consultarStatus(false);
+    }, INTERVALO_POLL_MS);
+  }
+
+  function enviarCheckout(ev) {
+    ev.preventDefault();
+    var erroBox = $("ck-erro");
+    erroBox.hidden = true;
+
+    var nome = String($("ck-nome").value || "").trim();
+    var doc = String($("ck-doc").value || "").trim();
+    var cupom = String($("ck-cupom").value || "").trim().toUpperCase();
+
+    if (nome.length < 3) {
+      erroBox.textContent = "Informe seu nome completo (pelo menos 3 letras).";
+      erroBox.hidden = false;
+      $("ck-nome").focus();
+      return;
+    }
+    if (!documentoValido(doc)) {
+      erroBox.textContent = "Confira o CPF (11 números) ou CNPJ (14 números).";
+      erroBox.hidden = false;
+      $("ck-doc").focus();
+      return;
+    }
+
+    var btn = $("btn-gerar-pagamento");
+    btn.disabled = true;
+    btn.textContent = "Gerando cobrança...";
+
+    var payload = {
+      edicao: estado.edicao,
+      plano: estado.plano,
+      ciclo: estado.ciclo,
+      forma: estado.forma,
+      nome: nome,
+      cpf_cnpj: somenteDigitos(doc)
+    };
+    if (cupom) {
+      payload.cupom = cupom;
+    }
+
+    fetch(API_BASE + "/v1/web/checkout/iniciar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (resp) {
+        return resp.json().catch(function () {
+          return {};
+        }).then(function (dados) {
+          return { ok: resp.ok, status: resp.status, dados: dados };
+        });
+      })
+      .then(function (res) {
+        if (!res.ok) {
+          var msg = (res.dados && (res.dados.mensagem || res.dados.erro)) || "Não foi possível iniciar o pagamento agora. Tente novamente em instantes.";
+          erroBox.textContent = msg;
+          erroBox.hidden = false;
+          return;
+        }
+        var d = res.dados || {};
+        salvarPedidoSessao(d);
+        renderizarPagamento(d);
+      })
+      .catch(function () {
+        erroBox.textContent = "Não foi possível conectar ao servidor de pagamentos. Verifique sua internet ou tente novamente em instantes.";
+        erroBox.hidden = false;
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = "Gerar pagamento";
+      });
+  }
+
+  function lerQueryString() {
+    var params;
+    try {
+      params = new URLSearchParams(window.location.search);
+    } catch (_err) {
+      return;
+    }
+    var prod = String(params.get("produto") || params.get("edicao") || "").trim().toLowerCase();
+    if (prod === "banho_tosa" || prod === "banho-tosa" || prod === "banhotosa") {
+      estado.edicao = "banho_tosa";
+    } else if (prod === "petshop") {
+      estado.edicao = "petshop";
+    }
+    var pl = String(params.get("plano") || "").trim().toLowerCase();
+    if (pl === "pro" || pl === "basico") {
+      estado.plano = pl;
+    }
+    var ci = String(params.get("ciclo") || "").trim().toUpperCase();
+    if (ci === "MENSAL" || ci === "SEMESTRAL" || ci === "ANUAL") {
+      estado.ciclo = ci;
+    }
+    var fo = String(params.get("forma") || "").trim().toLowerCase();
+    if (fo === "pix" || fo === "cartao") {
+      estado.forma = fo;
+    }
+  }
+
+  function ligarEventos() {
+    function ligarGrupo(attr, chave) {
+      var botoes = document.querySelectorAll("[" + attr + "]");
+      for (var i = 0; i < botoes.length; i += 1) {
+        botoes[i].addEventListener("click", function (ev) {
+          estado[chave] = ev.currentTarget.getAttribute(attr);
+          atualizarResumo();
+        });
+      }
+    }
+    ligarGrupo("data-edicao", "edicao");
+    ligarGrupo("data-plano", "plano");
+    ligarGrupo("data-ciclo", "ciclo");
+    ligarGrupo("data-forma", "forma");
+
+    $("ck-doc").addEventListener("input", function (ev) {
+      ev.target.value = formatarDocumento(ev.target.value);
+    });
+
+    $("form-checkout").addEventListener("submit", enviarCheckout);
+
+    $("btn-copiar-pix").addEventListener("click", function () {
+      copiarTexto($("pix-copia-cola").value, $("msg-copiar-pix"));
+    });
+
+    $("btn-copiar-codigo").addEventListener("click", function () {
+      copiarTexto($("codigo-ativacao-texto").textContent, $("msg-copiar-codigo"));
+    });
+
+    $("btn-verificar-agora").addEventListener("click", function () {
+      consultarStatus(true);
+    });
+
+    function reiniciar() {
+      pararPolling();
+      estado.pedido = null;
+      salvarPedidoSessao(null);
+      mostrarEtapa("formulario");
+      atualizarResumo();
+    }
+    $("btn-novo-pedido").addEventListener("click", reiniciar);
+    $("btn-fazer-outra").addEventListener("click", reiniciar);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    lerQueryString();
+    ligarEventos();
+    var salvo = lerPedidoSessao();
+    if (salvo && !window.location.search) {
+      renderizarPagamento(salvo);
+    } else {
+      mostrarEtapa("formulario");
+      atualizarResumo();
+    }
+  });
+})();

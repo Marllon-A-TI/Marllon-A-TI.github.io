@@ -2982,6 +2982,36 @@
     }
   }
 
+  function renderizarNfce() {
+    var tbody = $("tabela-nfce");
+    if (!tbody) {
+      return;
+    }
+    var vendas = (E.vendas || []).slice().reverse();
+    $("k-nfce-qtd").textContent = String(vendas.length);
+    limpar(tbody);
+    if (!vendas.length) {
+      var trVazio = el("tr");
+      var tdVazio = el("td", "text-muted small py-3", "Finalize uma venda no Balcão (PDV) para ver a NFC-e aparecer aqui na hora.");
+      tdVazio.setAttribute("colspan", "5");
+      trVazio.appendChild(tdVazio);
+      tbody.appendChild(trVazio);
+      return;
+    }
+    for (var i = 0; i < vendas.length; i += 1) {
+      var v = vendas[i];
+      var tr = el("tr");
+      tr.appendChild(el("td", "text-money fw-semibold", "NFC-e #" + String(1000 + (v.id || i + 1))));
+      tr.appendChild(el("td", "small text-muted", v.hora || "hoje"));
+      tr.appendChild(el("td", "", v.cliente || "Consumidor final"));
+      tr.appendChild(el("td", "text-end text-money", moeda(v.total || 0)));
+      var tdSit = el("td");
+      tdSit.appendChild(el("span", "badge text-bg-success", "Autorizada (demo)"));
+      tr.appendChild(tdSit);
+      tbody.appendChild(tr);
+    }
+  }
+
   function renderizarTudo() {
     atualizarBadgeFiados();
     if (ui.telaAtual === "pdv") {
@@ -2994,6 +3024,8 @@
       renderizarPet();
     } else if (ui.telaAtual === "financeiro") {
       renderizarFinanceiro();
+    } else if (ui.telaAtual === "nfce") {
+      renderizarNfce();
     } else if (ui.telaAtual === "som") {
       renderizarSom();
     } else if (ui.telaAtual === "cadastro") {
@@ -3143,6 +3175,15 @@
     $("btn-boleto-ler").addEventListener("click", lerBoleto);
     $("form-boleto").addEventListener("submit", cadastrarBoleto);
 
+    if ($("btn-pacote-contador")) {
+      $("btn-pacote-contador").addEventListener("click", function () {
+        var box = $("aviso-pacote-contador");
+        var total = (E.vendas || []).length;
+        box.textContent = "Pacote do Contador pronto (simulação): " + total + " nota(s) XML + relatório mensal em um único ZIP. No sistema instalado, baixa direto no PC mesmo sem internet.";
+        box.hidden = false;
+      });
+    }
+
     $("btn-falar").addEventListener("click", function () {
       falar($("radio-texto").value.trim() || AVISOS[0]);
     });
@@ -3168,7 +3209,7 @@
     ligarConfig();
     ligarP4();
     var inicial = (window.location.hash || "").replace("#", "");
-    var validas = ["pdv", "fiados", "dashboard", "pet", "financeiro", "som", "cadastro", "config", "agenda", "tutores", "automacoes"];
+    var validas = ["pdv", "fiados", "dashboard", "pet", "financeiro", "nfce", "som", "cadastro", "config", "agenda", "tutores", "automacoes"];
     mostrarTela(validas.indexOf(inicial) >= 0 ? inicial : "pdv");
     ligarCadastro();
     ligarTour();

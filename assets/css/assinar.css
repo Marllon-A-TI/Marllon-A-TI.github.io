@@ -1,0 +1,312 @@
+/* Checkout público (/assinar/) — CSS local, zero CDN, CSP estrita. */
+.assinar-heroi {
+  background: linear-gradient(155deg, var(--marinho) 0%, var(--marinho-2) 100%);
+  color: #fff;
+  padding: 44px 0 36px;
+}
+
+.assinar-heroi h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  margin: 10px 0 10px;
+}
+
+.assinar-heroi .lead {
+  max-width: 720px;
+  color: var(--texto-claro);
+  margin-bottom: 0;
+}
+
+.assinar-secao {
+  padding: 36px 0 64px;
+  background: var(--superficie);
+}
+
+.assinar-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.assinar-cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 24px;
+  box-shadow: var(--sombra-1);
+}
+
+.assinar-cartao h2 {
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+}
+
+.campo-grupo {
+  margin-bottom: 18px;
+}
+
+.campo-rotulo {
+  display: block;
+  font-weight: 600;
+  font-size: 0.94rem;
+  margin-bottom: 6px;
+  color: var(--texto);
+}
+
+.campo-input,
+.campo-select {
+  width: 100%;
+  padding: 11px 13px;
+  font: inherit;
+  font-size: 0.98rem;
+  color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-p);
+}
+
+.campo-input:focus,
+.campo-select:focus {
+  border-color: var(--royal);
+  outline: 3px solid #bfdbfe;
+  outline-offset: 1px;
+}
+
+.campo-linha-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.opcoes-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.opcoes-grade-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.opcao-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border: 2px solid var(--borda);
+  border-radius: var(--raio-p);
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--texto);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.opcao-card:hover {
+  border-color: var(--borda-forte);
+}
+
+.opcao-card.ativo {
+  border-color: var(--royal);
+  background: #eff6ff;
+}
+
+.opcao-card strong {
+  font-size: 0.98rem;
+}
+
+.opcao-card small {
+  color: var(--texto-2);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.resumo-lista {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.resumo-lista li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--borda);
+  font-size: 0.95rem;
+}
+
+.resumo-lista li:last-child {
+  border-bottom: 0;
+}
+
+.resumo-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--raio-p);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  margin-bottom: 16px;
+}
+
+.resumo-total strong {
+  font-size: 1.45rem;
+  color: var(--royal-escuro);
+  font-variant-numeric: tabular-nums;
+}
+
+.alerta-erro {
+  padding: 12px 14px;
+  border-radius: var(--raio-p);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.93rem;
+  margin-bottom: 16px;
+}
+
+.alerta-ok {
+  padding: 12px 14px;
+  border-radius: var(--raio-p);
+  background: var(--esmeralda-fundo);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.93rem;
+  margin-bottom: 16px;
+}
+
+.alerta-info {
+  padding: 12px 14px;
+  border-radius: var(--raio-p);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 0.93rem;
+  margin-bottom: 16px;
+}
+
+.pix-bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  margin-bottom: 18px;
+}
+
+.qr-pix-caixa {
+  width: 240px;
+  max-width: 100%;
+  background: #fff;
+  padding: 10px;
+  border-radius: var(--raio-p);
+  border: 1px solid var(--borda);
+}
+
+.qr-pix-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pix-codigo {
+  width: 100%;
+  min-height: 74px;
+  padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-p);
+  background: #fff;
+  color: var(--texto);
+  resize: vertical;
+  word-break: break-all;
+}
+
+.codigo-ativacao-caixa {
+  padding: 20px;
+  border-radius: var(--raio);
+  background: var(--esmeralda-fundo);
+  border: 2px solid var(--esmeralda);
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.codigo-ativacao-rotulo {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #065f46;
+  margin-bottom: 8px;
+}
+
+.codigo-ativacao-valor {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(1.35rem, 3.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #064e3b;
+  word-break: break-all;
+  margin-bottom: 14px;
+}
+
+.passos-ativacao {
+  margin: 0 0 18px;
+  padding-left: 20px;
+}
+
+.passos-ativacao li {
+  margin-bottom: 8px;
+}
+
+.nota-pequena {
+  font-size: 0.86rem;
+  color: var(--texto-2);
+  margin-bottom: 0;
+}
+
+.assinar-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.assinar-acoes-full {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.assinar-acoes-full .botao {
+  width: 100%;
+}
+
+@media (max-width: 880px) {
+  .assinar-grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .campo-linha-2,
+  .opcoes-grade,
+  .opcoes-grade-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .assinar-cartao {
+    padding: 18px 16px;
+  }
+}
