@@ -4,7 +4,7 @@
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-04-r0128-3ofertas";
+var VERSAO = "fluxo-site-v0.12.9-onda-b-editorial";
 var ARQUIVOS = [
   "./assets/vendor/bootstrap/bootstrap.min.css",
   "./assets/vendor/fluxo-erp/app.css",
@@ -21,6 +21,7 @@ var ARQUIVOS = [
   "./assets/css/site.css",
   "./assets/css/assinar.css",
   "./assets/css/demo.css",
+  "./assets/css/editorial.css",
   "./assets/js/config_site.js",
   "./assets/js/site.js",
   "./assets/js/qrcode_svg.js",
@@ -29,6 +30,7 @@ var ARQUIVOS = [
   "./assets/js/demo.js",
   "./assets/js/demo_banho_tosa.js",
   "./assets/js/avaliar.js",
+  "./assets/js/editorial.js",
   "./assets/img/logo-fluxo.svg",
   "./assets/img/favicon.svg",
   "./assets/img/icone-app.svg",

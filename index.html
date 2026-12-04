@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https:; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
-  <title>Fluxo — Sistemas simples para o comércio de bairro</title>
+  <title>Fluxo — Sistema completo de gestão para a sua loja</title>
   <meta name="description" content="Fluxo: sistemas de gestão para lojas de bairro. Fluxo Banho &amp; Tosa (R$ 49,99/mês), Fluxo Pet Shop &amp; Casa de Ração (R$ 69,99/mês) e Combo Pet Shop + Banho &amp; Tosa (R$ 89,99/mês), com NFC-e própria, instalação grátis e 24 horas de teste.">
   <link rel="canonical" href="https://erpfluxo.com.br/">
   <meta property="og:site_name" content="Fluxo">
@@ -17,8 +17,10 @@
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/editorial.css">
   <script src="assets/js/config_site.js" defer></script>
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/editorial.js" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -42,9 +44,9 @@
     <section class="heroi">
       <div class="recipiente heroi-grade">
         <div>
-          <span class="selo">3 ofertas: Banho &amp; Tosa, Pet Shop e Combo</span>
-          <h1>O caixa da sua loja, rápido no balcão e no seu computador.</h1>
-          <p class="lead">O Fluxo é uma família de sistemas de gestão para o comércio de bairro. Escolha exatamente o que sua loja usa: só Banho &amp; Tosa, só Pet Shop &amp; Casa de Ração, ou o Combo completo Pet Shop + Banho &amp; Tosa com economia de R$ 29,99.</p>
+          <span class="selo">Sistema completo de gestão · 3 ofertas</span>
+          <h1 class="ed-display">Muito mais que um caixa: a gestão completa da sua loja.</h1>
+          <p class="lead">O Fluxo é um sistema completo de gestão que roda no computador da loja: vendas e NFC-e, estoque, agenda, clientes, financeiro e backup cifrado na nuvem. Cada oferta entrega tudo o que o seu tipo de loja usa — Banho &amp; Tosa, Pet Shop &amp; Casa de Ração ou o Combo com os dois, que economiza R$ 29,99 todo mês.</p>
           <div class="botoes">
             <a class="botao botao-primario" href="#ofertas">Escolher o meu</a>
             <a class="botao botao-contorno-claro" href="petshop/index.html#download">Baixar grátis com 24h de teste</a>
@@ -54,9 +56,14 @@
             <li>24 horas de uso completo</li>
             <li>Sem cartão para testar</li>
           </ul>
+          <ul class="heroi-completo">
+            <li><strong>NFC-e própria</strong>inclusa em todos os planos</li>
+            <li><strong>Ilimitado</strong>vendas, estoque, agenda e clientes</li>
+            <li><strong>Backup cifrado</strong>na nuvem, todo dia</li>
+          </ul>
         </div>
 
-        <figure class="janela">
+        <figure class="janela" data-inclinar>
           <div class="janela-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="janela-barra" aria-hidden="true">
             <strong><img src="assets/vendor/fluxo-erp/logo.svg" alt="" width="20" height="20"> Fluxo Pet Shop</strong>
@@ -88,22 +95,23 @@
     <section class="secao" id="ofertas">
       <div class="recipiente">
         <div class="secao-cabeca">
-          <span class="sobretitulo">Disponível agora</span>
-          <h2>Três ofertas prontas. Pague só pelo que a sua loja usa.</h2>
-          <p>As três ofertas rodam no computador da loja com o mesmo sistema confiável por baixo. Comece pelo que precisa hoje e troque quando crescer, sem perder nenhum cadastro.</p>
+          <span class="ed-kicker">Disponível agora</span>
+          <h2 class="ed-titulo">Três ofertas completas, cada uma sob medida para a sua loja.</h2>
+          <p>As três rodam no computador da loja com o mesmo sistema confiável por baixo. Comece pela que combina com o seu negócio hoje e mude quando crescer, sem perder nenhum cadastro.</p>
         </div>
 
         <div class="ofertas">
           <article class="cartao oferta">
-            <span class="etiqueta">Estética pet · sem varejo/ração</span>
+            <span class="etiqueta">Estética pet · gestão completa e dedicada</span>
             <h3>Fluxo Banho &amp; Tosa</h3>
             <p class="oferta-preco">Básico <strong>R$ 49,99</strong>/mês · Pro R$ 99,99/mês</p>
-            <p>Para estéticas pet e banhistas que não vendem ração nem estoque de loja: foco total na agenda e no pet.</p>
+            <p class="oferta-entrega">Gestão completa e dedicada para estética pet, com o balcão limpo e focado no atendimento.</p>
             <ul class="lista-check">
               <li>Agenda do dia e da semana, do agendado ao entregue</li>
-              <li>Ficha do tutor e do pet, com alergias em destaque</li>
-              <li>Envia o banho ao caixa sem cobrar duas vezes</li>
-              <li>3 relatórios prontos em 1 clique + lembrete de retorno</li>
+              <li>Cadastro de pets e tutores, com alergias em destaque</li>
+              <li>Pacotes e recorrência com lembrete de retorno</li>
+              <li>Caixa rápido que recebe o banho sem cobrar duas vezes</li>
+              <li>Financeiro, 3 relatórios em 1 clique e backup cifrado na nuvem</li>
               <li class="incluso-nfce">NFC-e própria inclusa (100% ilimitada)</li>
             </ul>
             <p class="oferta-pro-linha"><strong>No Pro (+ R$ 50,00/mês):</strong> Copiloto Financeiro, Leitor de Nota por Foto/PDF e Espelho Remoto no Celular.</p>
@@ -117,15 +125,16 @@
           </article>
 
           <article class="cartao oferta">
-            <span class="etiqueta">Varejo · sem banho e tosa</span>
+            <span class="etiqueta">Varejo pet · operação completa de loja</span>
             <h3>Fluxo Pet Shop &amp; Casa de Ração</h3>
             <p class="oferta-preco">Básico <strong>R$ 69,99</strong>/mês · Pro R$ 119,99/mês</p>
-            <p>Para quem vende ração, produtos e acessórios e não faz banho e tosa: caixa rápido, granel e controle de lotes.</p>
+            <p class="oferta-entrega">Operação completa de loja de ração, produtos e acessórios, do balcão ao financeiro.</p>
             <ul class="lista-check">
-              <li>Caixa com leitor de código de barras e balança</li>
+              <li>PDV ágil com leitor de código de barras e balança</li>
               <li>Abrir saco fechado e vender a granel em 1 clique</li>
-              <li>Estoque, lotes, validade, fiados e boletos</li>
-              <li>3 relatórios prontos em 1 clique + avisos de recompra</li>
+              <li>Validade e lotes, fiados e entrada automática do XML de compra</li>
+              <li>Financeiro e boletos, Rádio e anúncios da loja</li>
+              <li>Rede local sem taxa por aparelho extra + backup na nuvem</li>
               <li class="incluso-nfce">NFC-e própria inclusa (100% ilimitada)</li>
             </ul>
             <p class="oferta-pro-linha"><strong>No Pro (+ R$ 50,00/mês):</strong> Copiloto Financeiro, Leitor de Nota por Foto/PDF e Espelho Remoto no Celular.</p>
@@ -142,7 +151,7 @@
             <span class="selo-economia">Combo completo · Economize R$ 29,99</span>
             <h3>Fluxo Pet Shop + Banho &amp; Tosa</h3>
             <p class="oferta-preco">Básico <strong>R$ 89,99</strong>/mês · Pro R$ 139,99/mês</p>
-            <p>Pet Shop &amp; Casa de Ração com o módulo de Banho &amp; Tosa por + R$ 20,00/mês — economia de R$ 29,99 frente aos dois separados.</p>
+            <p class="oferta-entrega">Varejo e estética pet integrados no mesmo sistema, com economia de R$ 29,99 todo mês frente às duas ofertas separadas.</p>
             <ul class="lista-check">
               <li>Tudo do Pet Shop: PDV, granel, estoque, lotes, fiados e boletos</li>
               <li>Tudo do Banho &amp; Tosa: Tutores &amp; Pets, alergias e Agenda integrada ao caixa</li>
@@ -163,11 +172,86 @@
       </div>
     </section>
 
+    <section class="secao faixa-clara" id="recursos" data-revelar>
+      <div class="recipiente">
+        <div class="secao-cabeca">
+          <span class="ed-kicker">O que vem no sistema</span>
+          <h2 class="ed-titulo">Uma loja inteira num único programa.</h2>
+          <p>Recursos reais do Fluxo, os mesmos da demonstração e do programa instalado.</p>
+        </div>
+        <div class="bento">
+          <article class="bento-item bento-largo bento-escuro">
+            <span class="bento-numero">PDV + NFC-e</span>
+            <h3>Caixa rápido que emite a nota sozinho</h3>
+            <p>Venda com leitor de código de barras e balança, pagamento dividido e NFC-e própria. Se a internet cair, a loja continua vendendo e a nota vai em contingência.</p>
+            <span class="bento-tag">Ilimitado em todos os planos</span>
+          </article>
+          <article class="bento-item">
+            <span class="bento-numero">1 clique</span>
+            <h3>Abrir saco e vender a granel</h3>
+            <p>O saco fechado vira quilos no estoque, com preço por kg.</p>
+          </article>
+          <article class="bento-item">
+            <span class="bento-numero">Agenda</span>
+            <h3>Banho e tosa do agendado ao entregue</h3>
+            <p>Ficha do pet com alergias e cobrança direto no caixa.</p>
+          </article>
+          <article class="bento-item">
+            <span class="bento-numero">XML</span>
+            <h3>Entrada de compra automática</h3>
+            <p>A nota do fornecedor alimenta estoque, custo e validade.</p>
+          </article>
+          <article class="bento-item">
+            <span class="bento-numero">R$</span>
+            <h3>Financeiro, fiados e boletos</h3>
+            <p>Contas a pagar e a receber e 3 relatórios prontos.</p>
+          </article>
+          <article class="bento-item bento-largo">
+            <span class="bento-numero">Backup cifrado</span>
+            <h3>Seus dados no computador da loja, cópia trancada na nuvem</h3>
+            <p>A cópia de segurança sobe já trancada com uma senha que só a sua loja tem. Outros computadores e celulares da loja entram pela rede local, sem taxa por aparelho.</p>
+          </article>
+          <article class="bento-item">
+            <span class="bento-numero">Rádio</span>
+            <h3>Rádio e anúncios da loja</h3>
+            <p>Avisos de promoção tocando no salão.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao faixa-escura" id="vitrine">
+      <div class="recipiente vitrine" data-vitrine>
+        <figure class="vitrine-palco" data-media="">
+          <div class="vitrine-quadro" aria-hidden="true">
+            <div class="vitrine-quadro-barra">Fluxo · um dia na loja</div>
+            <div class="vitrine-cena">
+              <div class="vitrine-bloco" data-bloco="abrir"><strong>Abrir o caixa</strong>Troco inicial conferido</div>
+              <div class="vitrine-bloco" data-bloco="vender"><strong>Vender</strong>1,500 kg de ração + bifinho</div>
+              <div class="vitrine-bloco" data-bloco="nota"><strong>NFC-e</strong>Nota emitida após a venda</div>
+              <div class="vitrine-bloco" data-bloco="fechar"><strong>Fechar o dia</strong>Relatório e backup cifrado</div>
+            </div>
+          </div>
+          <figcaption>Composição fiel às telas do sistema.</figcaption>
+        </figure>
+        <div>
+          <span class="ed-kicker">Um dia com o Fluxo</span>
+          <h2 class="ed-titulo">Do primeiro cliente ao fechamento, no mesmo lugar.</h2>
+          <ol class="vitrine-passos">
+            <li class="vitrine-passo" data-passo="abrir"><h3>Abra o caixa</h3><p>Informe o troco inicial e comece a vender em segundos.</p></li>
+            <li class="vitrine-passo" data-passo="vender"><h3>Venda no balcão</h3><p>Produtos por código de barras, ração a granel pela balança e pagamento em Pix, cartão, dinheiro ou fiado.</p></li>
+            <li class="vitrine-passo" data-passo="nota"><h3>A NFC-e sai depois da venda</h3><p>A venda é gravada primeiro; a nota é emitida sem segurar o cliente. Sem internet, vai em contingência e é enviada depois.</p></li>
+            <li class="vitrine-passo" data-passo="fechar"><h3>Feche o dia tranquilo</h3><p>Relatório de vendas por forma de pagamento, lucro e estoque em 1 clique, e a cópia de segurança sobe trancada.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <section class="secao secao-alt" id="local-e-pro">
       <div class="recipiente">
         <div class="secao-cabeca">
-          <span class="sobretitulo">Básico vs. Pro — zero dúvida</span>
-          <h2>O essencial nunca tem limite. O Pro é só IA e Espelho no celular.</h2>
+          <span class="ed-kicker">Básico vs. Pro — zero dúvida</span>
+          <h2 class="ed-titulo">O sistema completo vem no Básico. O Pro acrescenta IA e o Espelho no celular.</h2>
           <p>Nada do trabalho diário da loja fica bloqueado por plano. A diferença entre Básico e Pro é objetiva e transparente.</p>
         </div>
         <div class="bloco-ilimitado">
@@ -201,7 +285,70 @@
       </div>
     </section>
 
-    <section class="secao">
+    <section class="secao faixa-clara" id="plano-pro" data-revelar>
+      <div class="recipiente">
+        <div class="secao-cabeca">
+          <span class="ed-kicker">Plano Pro · + R$ 50,00 por mês, opcional</span>
+          <h2 class="ed-titulo">Veja o Plano Pro na prática</h2>
+          <p>Clique e experimente. O Pro acrescenta Copiloto Financeiro, Leitor de Nota por Foto/PDF e Espelho Remoto no Celular ao sistema completo que você já tem no Básico.</p>
+        </div>
+        <div class="pro-previa" data-pro-previa>
+          <div>
+            <div class="pro-abas" role="tablist" aria-label="Recursos do Plano Pro">
+              <button type="button" class="pro-aba" role="tab" id="aba-copiloto" aria-selected="true" aria-controls="painel-copiloto">Copiloto Financeiro</button>
+              <button type="button" class="pro-aba" role="tab" id="aba-espelho" aria-selected="false" aria-controls="painel-espelho" tabindex="-1">Espelho Remoto no Celular</button>
+            </div>
+            <div class="pro-painel" role="tabpanel" id="painel-copiloto" aria-labelledby="aba-copiloto">
+              <h3>Pergunte como você falaria no balcão</h3>
+              <p>O Copiloto lê os números da sua própria loja e responde com a conta feita, sem inventar valores.</p>
+              <div class="pro-perguntas">
+                <button type="button" class="pro-pergunta" data-pergunta="pix" aria-pressed="false">Quanto vendi no Pix esta semana?</button>
+                <button type="button" class="pro-pergunta" data-pergunta="racao" aria-pressed="false">Qual ração deu mais lucro no mês?</button>
+                <button type="button" class="pro-pergunta" data-pergunta="contas" aria-pressed="false">Quais contas vencem nos próximos 7 dias?</button>
+              </div>
+              <div class="pro-resposta" data-copiloto-resposta aria-live="polite">
+                <p>Escolha uma pergunta acima para ver a resposta.</p>
+              </div>
+              <p class="pro-aviso-exemplo">Exemplo com dados fictícios de uma loja de demonstração. No sistema, a conta é feita com os dados da sua loja.</p>
+            </div>
+            <div class="pro-painel" role="tabpanel" id="painel-espelho" aria-labelledby="aba-espelho" hidden>
+              <h3>Acompanhe o dia da loja de longe</h3>
+              <p>No computador principal, o dono gera um link temporário para abrir no celular, fora do Wi-Fi da loja.</p>
+              <ul class="pro-garantias">
+                <li>Só números consolidados do dia: vendas, caixa e alertas</li>
+                <li>Zero CPF e zero nome de cliente no celular</li>
+                <li>Desligado por padrão; você escolhe 1h, 12h ou 24h</li>
+                <li>Revogável em 1 clique a qualquer momento</li>
+              </ul>
+            </div>
+          </div>
+          <div class="celular-mock" aria-label="Exemplo do Espelho Remoto no celular">
+            <div class="celular-tela">
+              <div class="celular-topo"><span>Espelho da loja</span><span data-espelho-estado>Desligado</span></div>
+              <h4>Resumo de hoje</h4>
+              <ul class="celular-numeros">
+                <li><span>Vendas do dia</span><b>R$ 2.384,70</b></li>
+                <li><span>Atendimentos</span><b>37</b></li>
+                <li><span>Caixa aberto</span><b>R$ 412,30</b></li>
+                <li><span>Alertas</span><b>2 produtos acabando</b></li>
+              </ul>
+              <div class="celular-validade" role="group" aria-label="Validade do link">
+                <button type="button" data-validade="1h" aria-pressed="false">1h</button>
+                <button type="button" data-validade="12h" aria-pressed="false">12h</button>
+                <button type="button" data-validade="24h" aria-pressed="false">24h</button>
+                <button type="button" data-revogar>Revogar</button>
+              </div>
+              <p class="celular-nota" data-validade-texto>Escolha a validade para ligar o link. Números de exemplo.</p>
+            </div>
+          </div>
+        </div>
+        <div class="bloco-ilimitado">
+          <strong>100% ILIMITADOS em todos os planos (Básico e Pro):</strong> vendas, caixa, produtos, estoque, agenda, clientes e NFC-e. A cota mensal do Pro vale apenas para as chamadas de IA na nuvem (perguntas livres ao Copiloto e leituras de nota por Foto/PDF).
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" data-revelar>
       <div class="recipiente">
         <div class="secao-cabeca">
           <span class="sobretitulo">Como funciona</span>

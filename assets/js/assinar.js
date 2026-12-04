@@ -191,13 +191,13 @@
       : formatarCentavos(totalCentavos);
 
     if (estado.edicao === "banho_tosa") {
-      $("desc-plano-basico").textContent = "Agenda, ficha do pet com alergias, 3 relatórios prontos e NFC-e (R$ 49,99/mês).";
+      $("desc-plano-basico").textContent = "Gestão completa da estética: agenda, pets e tutores, pacotes, caixa, financeiro e NFC-e (R$ 49,99/mês).";
       $("desc-plano-pro").textContent = "Tudo do Banho & Tosa + Copiloto, Leitor Foto/PDF e Espelho Remoto (R$ 99,99/mês).";
     } else if (estado.edicao === "petshop_completo") {
       $("desc-plano-basico").textContent = "Pet Shop + Banho & Tosa completos, 3 relatórios prontos e NFC-e (R$ 89,99/mês · economize R$ 29,99).";
       $("desc-plano-pro").textContent = "Tudo do Combo + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (R$ 139,99/mês).";
     } else {
-      $("desc-plano-basico").textContent = "PDV, granel, lotes, fiados, 3 relatórios prontos e NFC-e (R$ 69,99/mês · sem banho e tosa).";
+      $("desc-plano-basico").textContent = "Operação completa da loja: PDV, granel, lotes, fiados, XML de compra, financeiro e NFC-e (R$ 69,99/mês).";
       $("desc-plano-pro").textContent = "Tudo do Pet Shop + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (R$ 119,99/mês).";
     }
   }
