@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Central de Ajuda — Fluxo</title>
+  <meta name="description" content="Central de Ajuda do Fluxo: tutoriais passo a passo para ligar impressora, leitor, balança, gaveta e celular, vender, fechar o caixa, emitir NFC-e (RJ) e muito mais.">
+  <link rel="canonical" href="https://erpfluxo.com.br/ajuda/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/ajuda/">
+  <meta property="og:title" content="Central de Ajuda — Fluxo">
+  <meta name="theme-color" content="#0b1930">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/editorial.css">
+  <link rel="stylesheet" href="../assets/css/ajuda.css">
+  <script src="../assets/js/config_site.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/editorial.js" defer></script>
+  <script src="../assets/js/ajuda.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="recipiente topo-linha">
+      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="34" height="34"> Fluxo</a>
+      <ul class="menu" id="menu-principal">
+        <li><a href="../petshop/index.html">Pet Shop</a></li>
+        <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
+        <li><a href="../assinar/index.html">Assinar</a></li>
+        <li><a href="../petshop/guia-instalacao-petshop.html">Guia de instalação</a></li>
+        <li><a href="index.html" aria-current="page">Ajuda</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="secao ajuda-pagina" id="conteudo">
+    <div class="recipiente" data-ajuda-central>
+      <div class="secao-cabeca">
+        <span class="sobretitulo">Central de Ajuda</span>
+        <h1>Como podemos ajudar?</h1>
+        <p>15 temas e 49 tutoriais passo a passo, em português simples. Começa pela instalação dos equipamentos do balcão. O mesmo conteúdo está dentro do sistema, em Ajuda, e funciona sem internet.</p>
+      </div>
+      <form class="ajuda-busca" role="search" action="index.html" method="get">
+        <label for="ajuda-busca">O que você precisa fazer?</label>
+        <div class="ajuda-busca-linha">
+          <input type="search" id="ajuda-busca" name="q" autocomplete="off" placeholder="Ex.: balança, impressora não imprime, abrir saco, fiado, NFC-e..." data-ajuda-busca>
+          <button type="button" class="botao botao-secundario" id="ajuda-limpar" data-ajuda-limpar>Limpar</button>
+        </div>
+        <p class="ajuda-contador" id="ajuda-contador" aria-live="polite" data-ajuda-contador>Digite uma palavra para filtrar na hora.</p>
+      </form>
+      <div class="ajuda-grade">
+        <nav class="ajuda-indice" aria-label="Temas da Central de Ajuda">
+          <h2>Temas</h2>
+          <ol>
+            <li data-ajuda-indice="secao-equipamentos"><a href="#secao-equipamentos">Instalação e Conexão de Equipamentos</a> <span class="ajuda-selo">Comece por aqui</span></li>
+            <li data-ajuda-indice="secao-primeiros-passos"><a href="#secao-primeiros-passos">Primeiros Passos e Instalação no Windows</a></li>
+            <li data-ajuda-indice="secao-vendas-pdv"><a href="#secao-vendas-pdv">Vendas e Balcão (PDV)</a></li>
+            <li data-ajuda-indice="secao-granel-lotes"><a href="#secao-granel-lotes">Abrir Saco para Granel e Lotes/Validade</a></li>
+            <li data-ajuda-indice="secao-caixa"><a href="#secao-caixa">Caixa e Fechamento</a></li>
+            <li data-ajuda-indice="secao-produtos"><a href="#secao-produtos">Produtos, Fotos e Importação de Planilha Excel</a></li>
+            <li data-ajuda-indice="secao-estoque"><a href="#secao-estoque">Estoque e Entrada de Mercadorias</a></li>
+            <li data-ajuda-indice="secao-financeiro"><a href="#secao-financeiro">Financeiro, Boletos e Lucro Real</a></li>
+            <li data-ajuda-indice="secao-clientes-fiados"><a href="#secao-clientes-fiados">Clientes e Fiados</a></li>
+            <li data-ajuda-indice="secao-banho-tosa"><a href="#secao-banho-tosa">Banho e Tosa</a></li>
+            <li data-ajuda-indice="secao-radio-avisos"><a href="#secao-radio-avisos">Rádio da Loja e Avisos no Celular</a></li>
+            <li data-ajuda-indice="secao-nfce-contador"><a href="#secao-nfce-contador">NFC-e e Portal do Contador</a></li>
+            <li data-ajuda-indice="secao-backup-seguranca"><a href="#secao-backup-seguranca">Backup, Segurança e Troca de Computador</a></li>
+            <li data-ajuda-indice="secao-plano-pro"><a href="#secao-plano-pro">Plano Pro (Copiloto, Leitor por Foto/PDF e Espelho Remoto)</a></li>
+            <li data-ajuda-indice="secao-assinatura-suporte"><a href="#secao-assinatura-suporte">Assinatura, Planos e Suporte</a></li>
+          </ol>
+        </nav>
+        <div class="ajuda-conteudo">
+          <p class="ajuda-vazio" id="ajuda-vazio" hidden data-ajuda-vazio>Nenhum tutorial com essas palavras. Tente outra palavra (ex.: "imprimir", "peso", "caixa").</p>
+          <section class="ajuda-secao" id="secao-equipamentos" data-ajuda-secao>
+            <h2>1. Instalação e Conexão de Equipamentos</h2>
+            <p class="ajuda-resumo">Impressora de cupom, leitor de código de barras, balanças, gaveta, celular da loja e certificado da nota fiscal.</p>
+            <details class="ajuda-artigo" id="artigo-impressora-termica" data-ajuda-artigo data-palavras="impressora térmica cupom comprovante imprimir não imprime 58mm 80mm usb bluetooth rede elgin epson bematech tanca driver papel">
+              <summary>Impressora de cupom (58 mm ou 80 mm): ligar e testar</summary>
+              <p>O Fluxo imprime em qualquer impressora instalada no Windows. Primeiro o Windows precisa enxergar a impressora; depois você escolhe a largura do papel e faz o teste.</p>
+              <ol>
+                <li>Ligue a impressora na tomada e no computador principal: pelo cabo USB, pelo Bluetooth (pareie em Configurações do Windows &gt; Bluetooth e dispositivos) ou pelo cabo de rede (ligada no mesmo roteador da loja).</li>
+                <li>Instale o programa da impressora (driver) que vem no CD ou no site do fabricante. Ao final, ela precisa aparecer em Configurações do Windows &gt; Impressoras e scanners.</li>
+                <li>No Fluxo, abra Backup, Licença &amp; Ajuda &gt; Equipamentos do Balcão. No Passo 1 aparece a lista de impressoras que o Windows encontrou; a de cupom ganha o selo &quot;Comprovante&quot;.</li>
+                <li>Em Testes rápidos, clique em Testar 58mm ou Testar 80mm, conforme a largura do seu rolo de papel (a maioria das impressoras de balcão usa 80 mm).</li>
+                <li>Na janela de impressão, escolha a impressora de cupom e marque &quot;usar como padrão&quot; para não precisar escolher de novo.</li>
+                <li>Ajuste o cabeçalho, o rodapé e a largura do comprovante no menu do seu usuário &gt; Impressora e comprovante e confira a prévia.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Saiu em branco? O papel térmico tem um lado certo: vire o rolo. Saiu cortado ou com letras grandes demais? Troque a largura entre 58 mm e 80 mm.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-leitor-codigo-barras" data-ajuda-artigo data-palavras="leitor bipar bip scanner código de barras pistola usb bluetooth não lê leitora">
+              <summary>Leitor de código de barras (USB ou Bluetooth)</summary>
+              <p>O leitor funciona como um teclado: não precisa instalar nada. É só ligar e bipar direto no caixa.</p>
+              <ol>
+                <li>Ligue o leitor no USB do computador (ou pareie pelo Bluetooth do Windows, se for sem fio).</li>
+                <li>Abra Backup, Licença &amp; Ajuda &gt; Equipamentos do Balcão e, em Testes rápidos, clique no campo Leitor de código de barras e bipe um produto. O número precisa aparecer no campo.</li>
+                <li>No caixa (F1), deixe o cursor no campo de busca e bipe: o produto entra na venda na hora.</li>
+                <li>Produto novo sem cadastro? Bipe na tela de Novo produto (tecla N) para preencher o código automaticamente.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Se o número aparece mas não confirma sozinho, o leitor está sem o &quot;Enter&quot; no final. No manual do leitor há um código de configuração para ligar o Enter automático.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-balanca-etiqueta" data-ajuda-artigo data-palavras="balança balanca etiqueta peso kg granel código 2 toledo filizola urano prix pesar">
+              <summary>Balança de etiqueta (código de barras de peso ou preço)</summary>
+              <p>A balança de etiqueta imprime um código de barras que começa com 2 e carrega o código do produto e o peso (ou o preço). No caixa, é só bipar a etiqueta.</p>
+              <ol>
+                <li>Na balança, cadastre o produto vendido por quilo com um código de até 5 números e anote esse código para o mesmo produto no Fluxo.</li>
+                <li>Configure a balança para imprimir etiquetas no padrão de peso (o mais comum em pet shop) ou de preço total.</li>
+                <li>Pese a ração, imprima a etiqueta e cole no saquinho.</li>
+                <li>No caixa (F1), bipe a etiqueta: o Fluxo encontra o produto, lê o peso e calcula o valor pelo preço do quilo cadastrado no sistema.</li>
+                <li>Para conferir, use Equipamentos do Balcão &gt; Testes rápidos &gt; Balança, ou a aba Balança do painel Pet, e cole o número da etiqueta.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O preço que vale é sempre o do Fluxo, nunca o impresso na etiqueta: se mudar o preço do quilo, mude também na balança para o cliente ver o mesmo valor.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-balanca-cabo" data-ajuda-artigo data-palavras="balança balanca cabo serial usb porta com com3 toledo filizola urano elgin peso automático pesar no caixa">
+              <summary>Balança ligada no computador por cabo (serial ou USB)</summary>
+              <p>Balanças de balcão como Toledo, Filizola, Urano e Elgin podem mandar o peso direto para o caixa pelo cabo.</p>
+              <ol>
+                <li>Ligue o cabo da balança no computador principal. Se o cabo for serial e o computador não tiver essa entrada, use um adaptador serial-USB e instale o programa que vem com ele.</li>
+                <li>Abra Backup, Licença &amp; Ajuda &gt; Equipamentos do Balcão. Em Conexões de balança, o Fluxo procura sozinho e mostra a porta encontrada (por exemplo, Porta COM3).</li>
+                <li>Em Testes rápidos &gt; Balança, coloque um peso conhecido no prato e confira se o número lido bate com o visor.</li>
+                <li>No caixa, escolha o produto vendido por quilo: o peso vem da balança e o valor é calculado com o preço do quilo.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Nenhuma porta aparece? Troque o cabo de entrada USB, confirme que a balança está ligada e veja se o adaptador aparece no Gerenciador de Dispositivos do Windows.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-gaveta-dinheiro" data-ajuda-artigo data-palavras="gaveta gaveta de dinheiro abrir gaveta dinheiro rj11 cabo da gaveta não abre">
+              <summary>Gaveta de dinheiro</summary>
+              <p>A gaveta é ligada na impressora de cupom (cabo parecido com o de telefone) e abre quando o comprovante é impresso.</p>
+              <ol>
+                <li>Ligue o cabo da gaveta na entrada própria atrás da impressora de cupom (geralmente marcada como DK ou Cash Drawer).</li>
+                <li>Nas propriedades da impressora no Windows (Impressoras e scanners &gt; sua impressora &gt; Preferências), ligue a opção de abrir a gaveta ao imprimir, se o programa da impressora tiver essa opção.</li>
+                <li>Faça uma venda de teste em dinheiro e imprima o comprovante: a gaveta deve abrir junto.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> A gaveta nunca é ligada direto no computador: sempre na impressora de cupom.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-celular-rede-local" data-ajuda-artigo data-palavras="celular tablet outro computador rede wi-fi wifi qr code parear pareamento segundo caixa fila de impressão rede na loja">
+              <summary>Celular e outros computadores na mesma loja (Rede na Loja)</summary>
+              <p>Celulares e outros computadores da mesma loja usam o Fluxo sem custo extra, ligados ao computador principal pela rede da loja.</p>
+              <ol>
+                <li>No computador principal, abra Backup, Licença &amp; Ajuda &gt; Rede na Loja.</li>
+                <li>Passo 1: escolha o endereço deste computador e o tamanho da rede da loja e clique em Ligar rede na loja.</li>
+                <li>Passo 2: clique em Pedir permissão ao Windows (só uma vez). A rede da loja precisa estar marcada como Privada no Windows.</li>
+                <li>Passo 3: gere o código de liberação e leia com a câmera do celular conectado no Wi-Fi da loja. Cada código libera um aparelho e vale por cerca de 5 minutos.</li>
+                <li>Entre com o usuário e a senha do funcionário. Aparelhos não liberados não conseguem abrir o sistema.</li>
+                <li>Comprovantes pedidos pelo celular entram na fila de impressão e saem na impressora do computador principal, que precisa estar ligado com o Fluxo aberto.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Use a rede da loja, nunca o Wi-Fi oferecido aos clientes. Telas de dono (licença, assinatura, backup, nota fiscal, rede) só abrem no computador principal.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-certificado-a1-csc" data-ajuda-artigo data-palavras="certificado certificado digital a1 pfx csc token sefaz nfc-e nota fiscal sefaz rj rio de janeiro">
+              <summary>Certificado Digital A1 e código CSC (nota fiscal do Pet Shop e Combo no RJ)</summary>
+              <p>Para emitir NFC-e (Pet Shop &amp; Casa de Ração e Combo, lojas do Rio de Janeiro), a loja precisa do próprio Certificado Digital A1 e do código CSC da Sefaz.</p>
+              <ol>
+                <li>Compre o Certificado Digital A1 (arquivo com senha) em uma certificadora, no CNPJ da loja.</li>
+                <li>Peça ao contador (ou gere no portal da Sefaz RJ) o código CSC e o número de identificação dele (ID do CSC).</li>
+                <li>No computador principal, abra Backup, Licença &amp; Ajuda &gt; Nota Fiscal (NFC-e).</li>
+                <li>Escolha o arquivo do certificado, digite a senha dele, informe o CSC e o ID do CSC e confirme com a sua senha do Fluxo.</li>
+                <li>Comece em homologação (ambiente de teste da Sefaz), faça uma venda de teste e, com tudo certo, mude para produção.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O certificado e a senha ficam guardados protegidos só neste computador. O Banho &amp; Tosa não emite NFC-e: serviço tem nota de serviço (NFS-e) na prefeitura.</p>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-primeiros-passos" data-ajuda-secao>
+            <h2>2. Primeiros Passos e Instalação no Windows</h2>
+            <p class="ajuda-resumo">Baixar, passar pelo aviso do Windows, criar o Administrador e começar as 24 horas grátis.</p>
+            <details class="ajuda-artigo" id="artigo-baixar-instalar" data-ajuda-artigo data-palavras="baixar download instalar instalação instalador aviso do windows windows protegeu smartscreen executar assim mesmo exe">
+              <summary>Baixar e instalar (e o aviso do Windows)</summary>
+              <p>A instalação é grátis e você mesmo faz em poucos minutos. O Windows mostra um aviso porque o programa é novo: é esperado.</p>
+              <ol>
+                <li>No site, clique em Baixar grátis e salve o instalador no computador principal da loja.</li>
+                <li>Abra o arquivo baixado. Se aparecer &quot;O Windows protegeu o computador&quot;, clique em Mais informações e depois em Executar assim mesmo.</li>
+                <li>Siga o instalador até o fim. O atalho do Fluxo aparece na área de trabalho.</li>
+                <li>Abra o Fluxo pelo atalho: ele abre no navegador do próprio computador.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Use o computador que fica no caixa como principal: é nele que ficam os dados, as cópias de segurança e as telas de dono.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-primeiro-acesso" data-ajuda-artigo data-palavras="primeiro acesso administrador admin criar usuário senha termos começar cadastro inicial">
+              <summary>Primeiro acesso: criar o Administrador</summary>
+              <p>No primeiro arranque você cria o usuário Administrador (dono) e aceita os Termos de Uso.</p>
+              <ol>
+                <li>Preencha nome da loja, usuário e uma senha forte para o Administrador.</li>
+                <li>Leia e marque a caixa de aceite dos Termos de Uso e da Política de Privacidade.</li>
+                <li>Depois, imprima e guarde o Código de Recuperação (Backup, Licença &amp; Ajuda &gt; Backup &amp; Restauração): ele serve para recuperar a loja em outro computador.</li>
+                <li>Depois, crie os usuários dos funcionários em Backup, Licença &amp; Ajuda &gt; Usuários &amp; Perfis.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-teste-gratis-ativacao" data-ajuda-artigo data-palavras="24 horas teste grátis grátis ativar ativação código flx flx licença liberar">
+              <summary>24 horas grátis e ativação com código FLX</summary>
+              <p>No primeiro uso, o sistema libera 24 horas completas sem cartão. Se você comprou pelo site, ativa com o código FLX-XXXX-XXXX-XXXX.</p>
+              <ol>
+                <li>No primeiro arranque, as 24 horas de uso completo começam sozinhas, sem cartão.</li>
+                <li>Já assinou no site? Na tela de assinatura (ou no Primeiro Acesso), digite o seu Código de Ativação FLX-XXXX-XXXX-XXXX que apareceu depois do pagamento.</li>
+                <li>Preferir pagar dentro do sistema: abra Assinar agora, escolha a oferta, o ciclo e Pix ou Cartão. A licença é liberada sozinha quando o pagamento é confirmado.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Reinstalar não reinicia o teste de 24 horas.</p>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-vendas-pdv" data-ajuda-secao>
+            <h2>3. Vendas e Balcão (PDV)</h2>
+            <p class="ajuda-resumo">Venda rápida, leitor, granel, pagamento dividido, troco, atalhos, impressão e devolução.</p>
+            <details class="ajuda-artigo" id="artigo-venda-rapida" data-ajuda-artigo data-palavras="vender venda pdv caixa balcão f1 buscar produto carrinho finalizar">
+              <summary>Fazer uma venda rápida</summary>
+              <p>A tela Vender (F1) foi feita para o balcão: busque pelo nome, pelo código ou bipe o produto.</p>
+              <ol>
+                <li>Aperte F1 (ou clique em Vender).</li>
+                <li>Digite parte do nome do produto ou bipe o código de barras. Ajuste a quantidade se precisar.</li>
+                <li>Confira o total, escolha a forma de pagamento e clique em Finalizar.</li>
+                <li>Imprima o comprovante ou siga para a próxima venda.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O caixa precisa estar aberto para vender (veja Caixa e Fechamento).</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-venda-peso-granel" data-ajuda-artigo data-palavras="peso granel quilo kg gramas ração solta fracionado vender por quilo">
+              <summary>Vender por peso (ração a granel)</summary>
+              <p>Produtos por quilo aceitam quantidade com casas decimais e o valor é calculado ao centavo.</p>
+              <ol>
+                <li>Busque o produto a granel no caixa.</li>
+                <li>Digite o peso (por exemplo 2,5 para dois quilos e meio), bipe a etiqueta da balança ou use a balança ligada no cabo.</li>
+                <li>O valor sai certinho ao centavo: 2,5 kg a R$ 17,33 o quilo dá R$ 43,33.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-pagamento-dividido-troco" data-ajuda-artigo data-palavras="pagamento dividir dividido duas formas troco dinheiro pix cartão débito crédito fiado">
+              <summary>Pagamento dividido e troco</summary>
+              <p>Uma venda pode ser paga com mais de uma forma (parte em dinheiro, parte no cartão, por exemplo).</p>
+              <ol>
+                <li>Na finalização, escolha a primeira forma e digite o valor dela.</li>
+                <li>Adicione a segunda forma com o valor que falta.</li>
+                <li>No dinheiro, digite quanto o cliente entregou: o troco aparece na hora.</li>
+                <li>Para vender fiado, escolha o cliente e a forma Fiado (veja Clientes e Fiados).</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-atalhos-teclado" data-ajuda-artigo data-palavras="atalho atalhos teclado f1 f2 f3 f4 f6 f7 f8 f9 alt+s tecla">
+              <summary>Atalhos de teclado</summary>
+              <p>Os atalhos aceleram o balcão e podem ser trocados por usuário em Personalizar atalhos.</p>
+              <ol>
+                <li>F1 Vender · F2 A receber (fiados) · F3 Caixa · F4 Produtos · F6 Estoque · F7 Reposição · F8 Histórico de vendas · F9 Painel.</li>
+                <li>N cria um novo produto e Alt+S abre um saco para granel direto no caixa.</li>
+                <li>Para mudar, abra o menu do seu usuário &gt; Personalizar atalhos, escolha a tecla nova (F1 a F12, letras, números ou combinações como Ctrl+Shift+P) e salve.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-imprimir-devolver" data-ajuda-artigo data-palavras="reimprimir segunda via comprovante devolução devolver troca estorno cancelar venda histórico">
+              <summary>Reimprimir comprovante e fazer devolução ou estorno</summary>
+              <p>Tudo fica no Histórico de vendas (F8).</p>
+              <ol>
+                <li>Aperte F8 e encontre a venda pela data, número ou valor.</li>
+                <li>Clique em Comprovante para imprimir de novo.</li>
+                <li>Para devolver, clique em Devolver, marque os itens e a quantidade e confirme. O estoque volta e o valor sai do caixa conforme a forma escolhida.</li>
+                <li>Se a venda tinha NFC-e, o sistema orienta o cancelamento ou a nota de devolução conforme o prazo.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-granel-lotes" data-ajuda-secao>
+            <h2>4. Abrir Saco para Granel e Lotes/Validade</h2>
+            <p class="ajuda-resumo">Transformar ração fechada em granel com 1 clique e receber aviso de vencimento.</p>
+            <details class="ajuda-artigo" id="artigo-abrir-saco" data-ajuda-artigo data-palavras="abrir saco granel saco fechado ração alt+s fracionar converter 15kg">
+              <summary>Abrir saco: de ração fechada para granel</summary>
+              <p>Ao abrir um saco de 15 kg para vender a granel, o estoque do saco fechado baixa 1 e o do granel sobe 15 kg.</p>
+              <ol>
+                <li>No cadastro do produto a granel, ligue-o ao produto do saco fechado e informe o peso do saco.</li>
+                <li>No caixa, aperte Alt+S (ou use Produtos &gt; Granel &amp; Lotes &gt; Abrir saco).</li>
+                <li>Escolha o saco e confirme: o estoque dos dois produtos é ajustado na hora e fica registrado.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-lotes-validade" data-ajuda-artigo data-palavras="lote lotes validade vencimento vencer vencido data de validade alerta">
+              <summary>Lotes e alerta de vencimento</summary>
+              <p>Cadastre o lote e a validade na entrada da mercadoria para receber aviso antes de vencer.</p>
+              <ol>
+                <li>Na entrada de mercadorias, informe lote e validade em cada item que tiver data.</li>
+                <li>Em Produtos &gt; Granel &amp; Lotes, veja os lotes que vencem nos próximos dias.</li>
+                <li>Use o aviso para fazer promoção antes do vencimento.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-caixa" data-ajuda-secao>
+            <h2>5. Caixa e Fechamento</h2>
+            <p class="ajuda-resumo">Abrir o caixa, sangria, suprimento, conferência por forma de pagamento e fechamento.</p>
+            <details class="ajuda-artigo" id="artigo-abrir-caixa" data-ajuda-artigo data-palavras="abrir caixa caixa fechado fundo de troco f3 sessão iniciar dia">
+              <summary>Abrir o caixa</summary>
+              <p>Toda venda acontece dentro de um caixa aberto.</p>
+              <ol>
+                <li>Aperte F3 (Caixa).</li>
+                <li>Clique em Abrir caixa e informe o dinheiro que está na gaveta para troco.</li>
+                <li>Pronto: o caixa (F1) já pode vender.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-sangria-suprimento" data-ajuda-artigo data-palavras="sangria suprimento retirar dinheiro colocar dinheiro reforço troco">
+              <summary>Sangria e suprimento</summary>
+              <p>Sangria é tirar dinheiro da gaveta (para o cofre, por exemplo). Suprimento é colocar mais troco.</p>
+              <ol>
+                <li>Em Caixa (F3), clique em Sangria ou Suprimento.</li>
+                <li>Informe o valor e o motivo e confirme.</li>
+                <li>O valor entra na conferência do fechamento automaticamente.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-fechar-caixa" data-ajuda-artigo data-palavras="fechar caixa fechamento conferência conferir diferença quebra de caixa fim do dia">
+              <summary>Conferir e fechar o caixa</summary>
+              <p>No fim do dia, conte o dinheiro e confira cada forma de pagamento.</p>
+              <ol>
+                <li>Em Caixa (F3), clique em Fechar caixa.</li>
+                <li>Digite o que você contou em dinheiro e confira os totais de Pix, cartão e fiado.</li>
+                <li>O sistema mostra se sobrou ou faltou. Confirme o fechamento e imprima o resumo se quiser.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-produtos" data-ajuda-secao>
+            <h2>6. Produtos, Fotos e Importação de Planilha Excel</h2>
+            <p class="ajuda-resumo">Cadastro, fotos automáticas ou coladas e importação em 3 passos.</p>
+            <details class="ajuda-artigo" id="artigo-cadastrar-produto" data-ajuda-artigo data-palavras="cadastrar cadastro produto novo produto preço custo código estoque mínimo tecla n">
+              <summary>Cadastrar um produto</summary>
+              <p>Nome, preço, custo e código de barras são o essencial.</p>
+              <ol>
+                <li>Aperte N (ou Produtos &gt; Novo produto).</li>
+                <li>Preencha nome, código de barras (pode bipar), preço de venda e custo.</li>
+                <li>Informe o estoque mínimo para receber aviso de reposição e salve.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-fotos-produto" data-ajuda-artigo data-palavras="foto fotos imagem colar ctrl+v buscar foto figura">
+              <summary>Foto do produto: busca automática ou colar imagem</summary>
+              <p>O Fluxo sugere fotos pelo nome do produto, ou você cola uma imagem copiada.</p>
+              <ol>
+                <li>No cadastro do produto, clique em Buscar foto e escolha uma das sugestões.</li>
+                <li>Ou copie uma imagem (no navegador ou em uma pasta) e aperte Ctrl+V no campo da foto.</li>
+                <li>Salve o produto: a foto aparece no caixa e na lista de produtos.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-importar-excel" data-ajuda-artigo data-palavras="importar excel planilha xlsx modelo lote fotos em lote migrar cadastro em massa">
+              <summary>Importar produtos por planilha Excel (3 passos)</summary>
+              <p>Traga a lista de produtos de outro sistema ou de uma planilha sua.</p>
+              <ol>
+                <li>Passo 1: em Produtos &gt; Importar Excel, baixe o modelo e preencha (ou envie a sua planilha).</li>
+                <li>Passo 2: confira a prévia. Linhas com problema aparecem marcadas para você corrigir antes de gravar.</li>
+                <li>Passo 3 (opcional): escolha fotos em lote para os produtos importados (sugestões, arquivo ou Ctrl+V). Pode pular e concluir.</li>
+                <li>Para levar a lista para fora, use Produtos &gt; Exportar Excel.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-calculadora-preco" data-ajuda-artigo data-palavras="margem preço de venda calcular preço markup lucro por produto calculadora">
+              <summary>Calculadora de preço e margem</summary>
+              <p>No cadastro do produto, a Calculadora de Preço e Margem Real considera custo e taxas da maquininha.</p>
+              <ol>
+                <li>Abra o produto e informe o custo.</li>
+                <li>Digite a margem desejada: o sistema sugere o preço de venda.</li>
+                <li>Veja a margem real já descontando as taxas da maquininha cadastradas.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-estoque" data-ajuda-secao>
+            <h2>7. Estoque e Entrada de Mercadorias</h2>
+            <p class="ajuda-resumo">Entrada pela nota, por foto/PDF (Plano Pro) ou manual, com conferência e boletos.</p>
+            <details class="ajuda-artigo" id="artigo-entrada-xml" data-ajuda-artigo data-palavras="entrada mercadoria xml nota do fornecedor compra receber mercadoria estoque">
+              <summary>Entrada pela nota do fornecedor (arquivo XML)</summary>
+              <p>O arquivo XML da nota traz os itens, as quantidades e os custos prontos.</p>
+              <ol>
+                <li>Abra Estoque &gt; Entrada de Mercadorias.</li>
+                <li>Envie o arquivo XML que o fornecedor mandou por e-mail.</li>
+                <li>Na conferência, ligue cada item a um produto seu (ou crie novo), ajuste o que precisar e confirme.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-entrada-foto-pdf" data-ajuda-artigo data-palavras="foto da nota pdf leitor de nota plano pro ler nota papel">
+              <summary>Entrada por foto ou PDF da nota (Plano Pro)</summary>
+              <p>No Plano Pro, tire uma foto da nota (ou envie o PDF) e o sistema prepara um rascunho para você conferir.</p>
+              <ol>
+                <li>Em Entrada de Mercadorias, escolha Foto/PDF.</li>
+                <li>Envie a imagem nítida da nota inteira.</li>
+                <li>Confira tudo: a conferência é 100% editável e nada entra no estoque sem a sua confirmação.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-entrada-manual-boletos" data-ajuda-artigo data-palavras="manual conferência boleto boletos parcelas duplicata contas a pagar">
+              <summary>Entrada manual, conferência e boletos da compra</summary>
+              <p>Sem nota em arquivo, lance item por item. Os boletos da compra podem entrar junto.</p>
+              <ol>
+                <li>Em Entrada de Mercadorias, escolha Manual e adicione os itens com quantidade e custo.</li>
+                <li>Na parte de boletos, leia o código de barras de cada boleto ou digite vencimento e valor.</li>
+                <li>Confirme: o estoque sobe e os boletos vão para Financeiro &gt; Dívidas &amp; Boletos.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-financeiro" data-ajuda-secao>
+            <h2>8. Financeiro, Boletos e Lucro Real</h2>
+            <p class="ajuda-resumo">Boletos por código de barras, taxas da maquininha, calculadora de preço e Relatório de Lucro Real.</p>
+            <details class="ajuda-artigo" id="artigo-boletos-codigo" data-ajuda-artigo data-palavras="boleto boletos código de barras linha digitável contas a pagar dívidas importar boletos">
+              <summary>Lançar boletos pelo código de barras</summary>
+              <p>A leitura do código de barras do boleto já traz o valor e o vencimento.</p>
+              <ol>
+                <li>Abra Financeiro &gt; Dívidas &amp; Boletos.</li>
+                <li>Bipe o código de barras do boleto ou cole a linha digitável.</li>
+                <li>Confira o fornecedor e salve. Para vários de uma vez, use Importar boletos em lote.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-taxas-maquininha" data-ajuda-artigo data-palavras="taxa taxas maquininha cartão débito crédito parcelado antecipação">
+              <summary>Taxas da maquininha</summary>
+              <p>Cadastre as taxas para ver quanto realmente entra de cada venda no cartão.</p>
+              <ol>
+                <li>Abra Financeiro &gt; Taxas da Maquininha.</li>
+                <li>Informe a taxa do débito, do crédito à vista e do parcelado.</li>
+                <li>Os relatórios e a calculadora de preço passam a descontar essas taxas.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-lucro-real" data-ajuda-artigo data-palavras="lucro lucro real relatório quanto lucrei resultado despesas fluxo de caixa">
+              <summary>Relatório de Lucro Real</summary>
+              <p>Mostra o lucro de verdade: vendas menos custo dos produtos, taxas e despesas.</p>
+              <ol>
+                <li>Abra Financeiro &gt; Relatório de Lucro Real.</li>
+                <li>Escolha o período.</li>
+                <li>Veja vendas, custo, taxas, despesas e o lucro final. O Fluxo de caixa mostra entradas e saídas dia a dia.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-clientes-fiados" data-ajuda-secao>
+            <h2>9. Clientes e Fiados</h2>
+            <p class="ajuda-resumo">Cadastro de clientes, venda fiada, recebimento e atrasos.</p>
+            <details class="ajuda-artigo" id="artigo-cadastro-cliente" data-ajuda-artigo data-palavras="cliente clientes cadastro telefone aniversário lgpd">
+              <summary>Cadastrar cliente</summary>
+              <p>Clientes cadastrados aparecem no caixa, nos fiados e no Banho &amp; Tosa.</p>
+              <ol>
+                <li>Abra Financeiro &gt; Clientes.</li>
+                <li>Clique em Novo cliente, preencha nome e contato e salve.</li>
+                <li>O cliente pode pedir para ver ou apagar os próprios dados: a tela atende esse pedido.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-venda-fiada" data-ajuda-artigo data-palavras="fiado fiados a receber caderninho pendura receber parcial atraso f2 devedor">
+              <summary>Vender fiado e receber depois</summary>
+              <p>A venda fiada fica em A receber (F2) até o cliente pagar.</p>
+              <ol>
+                <li>No caixa, escolha o cliente e a forma Fiado.</li>
+                <li>Para receber, aperte F2, encontre o cliente e clique em Receber.</li>
+                <li>Pode receber tudo ou só uma parte (recebimento parcial). O restante continua em aberto.</li>
+                <li>Os atrasados aparecem destacados para você cobrar.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-banho-tosa" data-ajuda-secao>
+            <h2>10. Banho e Tosa</h2>
+            <p class="ajuda-resumo">Tutores, pets, alergias, agenda, fila do dia e envio para o caixa.</p>
+            <details class="ajuda-artigo" id="artigo-tutores-pets" data-ajuda-artigo data-palavras="tutor pet cachorro gato animal alergia alergias restrição ficha">
+              <summary>Cadastrar tutor e pet (com alergias)</summary>
+              <p>Cada pet tem a ficha com raça, porte e alertas de alergia ou restrição.</p>
+              <ol>
+                <li>Abra o painel Pet e clique em Cadastrar tutor e pet.</li>
+                <li>Adicione os pets do tutor com nome, espécie, raça e porte.</li>
+                <li>Preencha Alergias/restrições: o alerta aparece sempre que o pet for agendado.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-agenda-banho" data-ajuda-artigo data-palavras="agenda agendar horário banho tosa semana dia marcar">
+              <summary>Agenda do dia e da semana</summary>
+              <p>Veja a agenda por dia ou por semana e marque os horários.</p>
+              <ol>
+                <li>Abra Banho &amp; Tosa &gt; Agenda.</li>
+                <li>Escolha o dia e o horário, o pet e os serviços.</li>
+                <li>Troque entre visão do dia e da semana para organizar a equipe.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-fila-caixa-banho" data-ajuda-artigo data-palavras="fila atendimento pronto enviar para o caixa cobrar banho recibo">
+              <summary>Fila de atendimento e envio para o caixa</summary>
+              <p>Acompanhe cada pet do chegou ao pronto e mande a conta para o caixa.</p>
+              <ol>
+                <li>Na fila do dia, mude o andamento (chegou, em banho, pronto).</li>
+                <li>Ao terminar, clique em Enviar para o caixa.</li>
+                <li>No caixa, a conta aparece pronta para receber. O Banho &amp; Tosa sai com recibo não fiscal; a nota de serviço (NFS-e) é feita na prefeitura.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-radio-avisos" data-ajuda-secao>
+            <h2>11. Rádio da Loja e Avisos no Celular</h2>
+            <p class="ajuda-resumo">Som ambiente, anúncios em voz, caixa Bluetooth e alertas no Telegram e WhatsApp.</p>
+            <details class="ajuda-artigo" id="artigo-som-ambiente" data-ajuda-artigo data-palavras="rádio som música anúncio voz propaganda caixa de som bluetooth volume">
+              <summary>Som ambiente e anúncios em voz</summary>
+              <p>Toque música ambiente e anúncios em voz automática ou áudio gravado.</p>
+              <ol>
+                <li>Abra Vendas &gt; Som &amp; Anúncios.</li>
+                <li>Escolha a música ambiente e crie anúncios (texto falado pelo sistema ou áudio gravado) com o horário.</li>
+                <li>Para usar caixa Bluetooth, pareie a caixa no Windows e ajuste os volumes na aba Bluetooth &amp; Volumes.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-alertas-telegram-whatsapp" data-ajuda-artigo data-palavras="telegram whatsapp aviso alerta notificação celular estoque baixo reposição">
+              <summary>Avisos automáticos no Telegram e WhatsApp</summary>
+              <p>Receba no celular avisos de estoque baixo, contas vencendo e outros alertas.</p>
+              <ol>
+                <li>Abra Reposição &amp; Avisos (F7).</li>
+                <li>Ligue o Telegram ou o WhatsApp e siga o passo a passo da tela para ligar o seu número.</li>
+                <li>Escolha quais avisos quer receber. O status mostra Ligado ou Desligado.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-nfce-contador" data-ajuda-secao>
+            <h2>12. NFC-e e Portal do Contador</h2>
+            <p class="ajuda-resumo">Emissão no Pet Shop e Combo (RJ), funcionamento sem internet e pacote mensal do contador.</p>
+            <details class="ajuda-artigo" id="artigo-emitir-nfce" data-ajuda-artigo data-palavras="nfc-e nfce nota fiscal cupom fiscal emitir nota sefaz rj imposto">
+              <summary>Emitir NFC-e (Pet Shop e Combo, RJ)</summary>
+              <p>Com o certificado e o CSC configurados, a NFC-e sai depois de cada venda, sem segurar o caixa.</p>
+              <ol>
+                <li>Configure o certificado e o CSC (veja Equipamentos &gt; Certificado Digital A1 e CSC).</li>
+                <li>Venda normalmente: a venda é gravada primeiro e a nota é emitida em seguida.</li>
+                <li>Acompanhe em Vendas &gt; Notas fiscais (NFC-e), onde também imprime o cupom da nota.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Hoje a NFC-e está disponível para lojas do Rio de Janeiro. O Banho &amp; Tosa não emite NFC-e.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-nfce-sem-internet" data-ajuda-artigo data-palavras="sem internet contingência internet caiu sefaz fora offline retransmitir">
+              <summary>Nota sem internet (contingência)</summary>
+              <p>Se a internet ou a Sefaz caírem, a loja continua vendendo e emitindo em contingência.</p>
+              <ol>
+                <li>Continue vendendo normalmente: a nota sai em contingência com QR Code válido.</li>
+                <li>Quando a internet voltar, o sistema envia as notas sozinho.</li>
+                <li>Confira em Notas fiscais se todas foram autorizadas.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-pacote-contador" data-ajuda-artigo data-palavras="contador pacote do contador xml mensal enviar contador link contabilidade">
+              <summary>Pacote do Contador e link seguro</summary>
+              <p>Todo mês, gere o pacote com os XMLs e relatórios para o contador.</p>
+              <ol>
+                <li>Abra Vendas &gt; Pacote do Contador.</li>
+                <li>Escolha o mês e baixe o pacote.</li>
+                <li>Se preferir, gere um link seguro com validade para o contador baixar direto.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Guarde os XMLs por 5 anos. Mesmo com a licença vencida, o pacote continua liberado no computador principal.</p>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-backup-seguranca" data-ajuda-secao>
+            <h2>13. Backup, Segurança e Troca de Computador</h2>
+            <p class="ajuda-resumo">Cópia automática protegida, Código de Recuperação e restauração.</p>
+            <details class="ajuda-artigo" id="artigo-copia-seguranca" data-ajuda-artigo data-palavras="backup cópia de segurança copia salvar dados perder dados nuvem">
+              <summary>Cópia de segurança automática</summary>
+              <p>O sistema faz cópias protegidas sozinho e guarda as mais recentes.</p>
+              <ol>
+                <li>Abra Backup, Licença &amp; Ajuda &gt; Backup &amp; Restauração para ver as cópias.</li>
+                <li>Clique em Gerar cópia de segurança agora quando quiser uma cópia na hora.</li>
+                <li>Atualizar o programa guarda cópias antes de mudar qualquer coisa.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-codigo-recuperacao" data-ajuda-artigo data-palavras="código de recuperação recuperar imprimir código esqueci perdi o computador">
+              <summary>Código de Recuperação</summary>
+              <p>O Código de Recuperação abre as suas cópias em outro computador. Imprima e guarde longe da loja.</p>
+              <ol>
+                <li>Abra Backup, Licença &amp; Ajuda &gt; Backup &amp; Restauração &gt; Código de Recuperação.</li>
+                <li>Confirme a sua senha e imprima.</li>
+                <li>Guarde em local seguro: sem ele, as cópias não podem ser abertas.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-troca-computador" data-ajuda-artigo data-palavras="trocar computador computador novo restaurar formatar mudar de pc migrar">
+              <summary>Trocar de computador e restaurar</summary>
+              <p>Instale no computador novo e restaure a última cópia com o Código de Recuperação.</p>
+              <ol>
+                <li>Gere uma cópia agora no computador antigo (se ele ainda liga).</li>
+                <li>Instale o Fluxo no computador novo.</li>
+                <li>Na tela de restauração, escolha a cópia e digite o Código de Recuperação.</li>
+                <li>Para transferir a licença para o computador novo, fale com o suporte.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-plano-pro" data-ajuda-secao>
+            <h2>14. Plano Pro (Copiloto, Leitor por Foto/PDF e Espelho Remoto)</h2>
+            <p class="ajuda-resumo">O que o Plano Pro adiciona e o que é ilimitado.</p>
+            <details class="ajuda-artigo" id="artigo-copiloto" data-ajuda-artigo data-palavras="copiloto pergunta assistente inteligência ia perguntar consultas rápidas">
+              <summary>Copiloto Financeiro</summary>
+              <p>Faça perguntas como &quot;quanto lucrei este mês?&quot; e receba a resposta com os números da loja.</p>
+              <ol>
+                <li>Abra Financeiro &gt; Copiloto Financeiro.</li>
+                <li>Os botões rápidos funcionam em todos os planos e sem internet.</li>
+                <li>No Plano Pro, ligue o assistente e escreva a pergunta. Dúvidas de uso do sistema são respondidas pela Central de Ajuda, sem gastar a cota.</li>
+                <li>O Copiloto só lê informações: ele nunca altera vendas, estoque ou cadastros.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-espelho-remoto" data-ajuda-artigo data-palavras="espelho espelho remoto celular ver de casa resumo do dia link">
+              <summary>Espelho Remoto (resumo no celular)</summary>
+              <p>Veja o resumo do dia da loja no celular, de qualquer lugar, por um link temporário.</p>
+              <ol>
+                <li>No computador principal, abra Financeiro &gt; Espelho Remoto.</li>
+                <li>Ligue o espelho e gere o link.</li>
+                <li>Abra o link no celular. Para parar, clique em Desligar: todos os links deixam de funcionar.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-cota-pro" data-ajuda-artigo data-palavras="cota limite ilimitado plano pro básico quantas perguntas">
+              <summary>O que é ilimitado e o que tem cota</summary>
+              <p>Vendas, caixa, estoque, agenda, clientes e NFC-e são ilimitados nos dois planos. A cota mensal do Pro vale só para as perguntas abertas e a leitura de nota por foto/PDF.</p>
+              <ol>
+                <li>O saldo da cota aparece no Copiloto depois de cada pergunta.</li>
+                <li>Botões rápidos e Central de Ajuda não gastam cota.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-assinatura-suporte" data-ajuda-secao>
+            <h2>15. Assinatura, Planos e Suporte</h2>
+            <p class="ajuda-resumo">Diferença entre as ofertas, pagamento e como falar com o suporte.</p>
+            <details class="ajuda-artigo" id="artigo-ofertas" data-ajuda-artigo data-palavras="plano planos oferta preço banho e tosa pet shop combo básico pro diferença">
+              <summary>Banho &amp; Tosa, Pet Shop ou Combo?</summary>
+              <p>Banho &amp; Tosa é para quem só atende serviço. Pet Shop &amp; Casa de Ração é para venda de produtos com NFC-e (RJ). O Combo tem os dois.</p>
+              <ol>
+                <li>Banho &amp; Tosa: agenda, fila, tutores e pets, recibo não fiscal.</li>
+                <li>Pet Shop &amp; Casa de Ração: caixa, estoque, granel, financeiro e NFC-e própria (RJ). Banho &amp; Tosa pode ser adicionado.</li>
+                <li>Combo: os dois módulos juntos.</li>
+                <li>Cada oferta tem Básico e Pro (Pro = Copiloto, Leitor de Nota por Foto/PDF e Espelho Remoto). Ciclos mensal, semestral ou anual.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-pagar-assinatura" data-ajuda-artigo data-palavras="pagar assinatura renovar pix cartão vencida cupom boleto da assinatura">
+              <summary>Pagar ou renovar a assinatura</summary>
+              <p>O pagamento é por Pix ou Cartão, dentro do sistema ou no site. A licença é liberada sozinha.</p>
+              <ol>
+                <li>Abra Backup, Licença &amp; Ajuda &gt; Assinatura &amp; Pagamento (ou Assinar agora).</li>
+                <li>Escolha a oferta, o ciclo e Pix ou Cartão. Tem cupom? Digite no campo do cupom.</li>
+                <li>Pague: quando o pagamento é confirmado, a licença é renovada sem você fazer nada.</li>
+                <li>Se o Pix estiver indisponível no momento, use o Cartão de Crédito ou tente o Pix mais tarde.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Arrependeu-se? Até 7 dias depois do pagamento, você pode desistir e receber o valor integral.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-falar-suporte" data-ajuda-artigo data-palavras="suporte ajuda atendimento contato falar chamado horário problema">
+              <summary>Falar com o suporte</summary>
+              <p>Central de Ajuda e Robôs de Suporte 24h. Equipe de Suporte das 10h às 20h (horário de Brasília).</p>
+              <ol>
+                <li>Pesquise aqui na Central de Ajuda: a maioria das dúvidas se resolve na hora.</li>
+                <li>No sistema, abra Backup, Licença &amp; Ajuda &gt; Central de Ajuda &gt; Assistente de Atendimento e descreva o problema.</li>
+                <li>Se não resolver, registre o pedido de atendimento: a Equipe de Suporte responde das 10h às 20h.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao ajuda-suporte">
+            <h2>Ainda precisa de ajuda?</h2>
+            <p><strong>Central de Ajuda e Robôs de Suporte:</strong> 24h por dia. <strong>Equipe de Suporte:</strong> das 10h às 20h (horário de Brasília). Veja os <a href="../termos/index.html">Termos de Uso</a>.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="recipiente">
+      <div class="rodape-legal">
+        <a href="../privacidade/index.html">Política de Privacidade</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../termos/index.html">Termos de Uso</a>
+      </div>
+      <p class="rodape-fornecedor" data-fornecedor>Responsável: Marllon · São Gonçalo – RJ · atendimento descrito nos Termos de Uso</p>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo. <a href="../index.html">Página inicial</a></div>
+    </div>
+  </footer>
+</body>
+</html>

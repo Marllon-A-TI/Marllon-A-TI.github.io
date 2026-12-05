@@ -4,11 +4,12 @@
  * v0.13.7: páginas, .js, .css e .json vêm SEMPRE da rede primeiro (o cache só cobre o modo offline). Antes, o cache
  * respondia primeiro e o visitante antigo via HTML/JS/CSS de versões passadas misturados (vídeos sumindo, rodapé
  * sem o fornecedor). A nova versão assume na hora (skipWaiting + clients.claim) e apaga os caches antigos.
+ * v0.13.9: Central de Ajuda (/ajuda/) no modo offline.
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-04-dlca76a2";
+var VERSAO = "fluxo-site-v2026-12-05-dl0f97ef";
 var ARQUIVOS = [
   "./assets/vendor/bootstrap/bootstrap.min.css",
   "./assets/vendor/fluxo-erp/app.css",
@@ -23,11 +24,13 @@ var ARQUIVOS = [
   "./avaliar/index.html",
   "./privacidade/index.html",
   "./termos/index.html",
+  "./ajuda/index.html",
   "./manifest.webmanifest",
   "./assets/css/site.css",
   "./assets/css/assinar.css",
   "./assets/css/demo.css",
   "./assets/css/editorial.css",
+  "./assets/css/ajuda.css",
   "./assets/js/config_site.js",
   "./assets/js/site.js",
   "./assets/js/qrcode_svg.js",
@@ -38,6 +41,7 @@ var ARQUIVOS = [
   "./assets/js/demo_banho_tosa.js",
   "./assets/js/avaliar.js",
   "./assets/js/editorial.js",
+  "./assets/js/ajuda.js",
   "./assets/img/logo-fluxo.svg",
   "./assets/img/favicon.svg",
   "./assets/img/icone-app.svg",

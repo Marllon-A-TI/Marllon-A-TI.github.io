@@ -1,0 +1,29 @@
+/* Central de Ajuda do site (v0.13.9). CSP estrita: só classes, nada inline. */
+.ajuda-busca { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra-1); padding: 1rem 1.25rem; margin: 0 0 1.5rem; }
+.ajuda-busca label { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--texto); }
+.ajuda-busca-linha { display: flex; gap: .5rem; }
+.ajuda-busca input[type="search"] { flex: 1 1 auto; min-width: 0; font: inherit; padding: .65rem .8rem; border: 1px solid var(--borda-forte); border-radius: var(--raio-p); }
+.ajuda-busca input[type="search"]:focus { outline: 2px solid var(--royal); outline-offset: 1px; }
+.ajuda-contador { margin: .5rem 0 0; color: var(--texto-2); font-size: .92rem; }
+.ajuda-grade { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.ajuda-indice { position: sticky; top: 5rem; background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1rem; }
+.ajuda-indice h2 { font-size: 1rem; margin: 0 0 .5rem; }
+.ajuda-indice ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; font-size: .93rem; }
+.ajuda-selo { display: inline-block; margin-left: .25rem; padding: .05rem .45rem; border-radius: 999px; background: var(--royal-claro); color: var(--royal-escuro); font-size: .75rem; font-weight: 600; }
+.ajuda-secao { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.1rem 1.25rem; margin-bottom: 1rem; box-shadow: var(--sombra-1); }
+.ajuda-secao h2 { font-size: 1.2rem; margin: 0 0 .25rem; }
+.ajuda-resumo { color: var(--texto-2); margin: 0 0 .75rem; }
+.ajuda-artigo { border: 1px solid var(--borda); border-radius: var(--raio-p); padding: .6rem .85rem; margin-top: .5rem; background: var(--superficie); }
+.ajuda-artigo > summary { cursor: pointer; font-weight: 600; color: var(--texto); }
+.ajuda-artigo[open] { background: var(--cartao); }
+.ajuda-artigo ol { padding-left: 1.3rem; }
+.ajuda-artigo li { margin-bottom: .3rem; line-height: 1.5; }
+.ajuda-dica { background: var(--esmeralda-fundo); border-left: 3px solid var(--esmeralda); padding: .45rem .7rem; border-radius: 6px; font-size: .93rem; }
+.ajuda-vazio { background: var(--ambar-fundo); border: 1px solid var(--borda); border-radius: var(--raio-p); padding: .8rem 1rem; color: var(--ambar); }
+[data-ajuda-central] [hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .ajuda-grade { grid-template-columns: minmax(0, 1fr); }
+  .ajuda-indice { position: static; }
+  .ajuda-busca-linha { flex-wrap: wrap; }
+  .ajuda-busca-linha .botao { flex: 1 1 100%; }
+}
