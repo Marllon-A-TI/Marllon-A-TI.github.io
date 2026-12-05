@@ -5,11 +5,12 @@
  * respondia primeiro e o visitante antigo via HTML/JS/CSS de versões passadas misturados (vídeos sumindo, rodapé
  * sem o fornecedor). A nova versão assume na hora (skipWaiting + clients.claim) e apaga os caches antigos.
  * v0.13.9: Central de Ajuda (/ajuda/) no modo offline.
+ * v0.13.11: aviso do Edge ("Manter mesmo assim") na janela de download e no guia.
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-05-dl0f97ef";
+var VERSAO = "fluxo-site-v2026-12-05-dlc39f33";
 var ARQUIVOS = [
   "./assets/vendor/bootstrap/bootstrap.min.css",
   "./assets/vendor/fluxo-erp/app.css",
