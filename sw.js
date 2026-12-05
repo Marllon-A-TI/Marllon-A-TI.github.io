@@ -10,7 +10,7 @@
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-05-dlc39f33";
+var VERSAO = "fluxo-site-v0.13.14";
 var ARQUIVOS = [
   "./assets/vendor/bootstrap/bootstrap.min.css",
   "./assets/vendor/fluxo-erp/app.css",

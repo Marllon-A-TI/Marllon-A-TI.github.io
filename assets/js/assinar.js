@@ -12,11 +12,59 @@
 
   /* Tabela espelho apenas para prévia visual; o valor cobrado é sempre calculado no servidor. */
   var PRECOS_MENSAL_CENTAVOS = {
-    banho_tosa: { basico: 4999, pro: 9999 },
+    banho_tosa: { basico: 5999, pro: 9999 },
     petshop: { basico: 6999, pro: 11999 },
     petshop_completo: { basico: 8999, pro: 13999 }
   };
   var MESES_CICLO = { MENSAL: 1, SEMESTRAL: 6, ANUAL: 12 };
+  var TETO_PRECO_CENTAVOS = 1000000;
+
+  /* v0.13.14: preço vigente ao vivo (GET /public/v1/catalogo, só leitura). Sem internet ou resposta estranha, a
+     tabela estática acima continua valendo. O valor cobrado continua sendo calculado SÓ no servidor. */
+  function centavosValidos(v) {
+    return typeof v === "number" && v > 0 && v <= TETO_PRECO_CENTAVOS && Math.floor(v) === v;
+  }
+
+  function aplicarCatalogoAoVivo(dados) {
+    var ofertas = dados && typeof dados === "object" ? dados.ofertas : null;
+    if (!ofertas || typeof ofertas !== "object") {
+      return false;
+    }
+    var novos = {};
+    var edicoes = ["banho_tosa", "petshop", "petshop_completo"];
+    for (var i = 0; i < edicoes.length; i += 1) {
+      var o = ofertas[edicoes[i]];
+      if (!o || !centavosValidos(o.basico) || !centavosValidos(o.pro) || o.pro < o.basico) {
+        return false;
+      }
+      novos[edicoes[i]] = { basico: o.basico, pro: o.pro };
+    }
+    PRECOS_MENSAL_CENTAVOS = novos;
+    return true;
+  }
+
+  function carregarCatalogoAoVivo(aoTerminar) {
+    if (typeof fetch !== "function") {
+      return;
+    }
+    // A nuvem só libera o catálogo ao vivo para o domínio oficial (CORS); fora dele vale a tabela estática.
+    var host = String(window.location.hostname || "").toLowerCase();
+    if (window.location.protocol !== "https:" || (host !== "erpfluxo.com.br" && host !== "www.erpfluxo.com.br")) {
+      return;
+    }
+    fetch(API_BASE + "/public/v1/catalogo", { method: "GET", cache: "no-store" })
+      .then(function (resp) {
+        return resp.ok ? resp.json() : null;
+      })
+      .then(function (dados) {
+        if (aplicarCatalogoAoVivo(dados)) {
+          aoTerminar();
+        }
+      })
+      .catch(function () {
+        /* Offline ou rota indisponível: segue com a tabela estática. */
+      });
+  }
   var ROTULO_EDICAO = {
     banho_tosa: "Fluxo Banho & Tosa",
     petshop: "Fluxo Pet Shop & Casa de Ração",
@@ -256,15 +304,18 @@
     $("res-cupom").textContent = cupomVisivel ? cupomVisivel.slice(0, 24) : "";
     $("res-cupom-aviso").hidden = !cupomDigitado;
 
+    var t = PRECOS_MENSAL_CENTAVOS;
+    var mes = "/mês";
     if (estado.edicao === "banho_tosa") {
-      $("desc-plano-basico").textContent = "Gestão completa da estética: agenda, pets e tutores, pacotes, caixa, recibo e financeiro (R$ 49,99/mês). NFS-e do serviço no portal da prefeitura.";
-      $("desc-plano-pro").textContent = "Tudo do Banho & Tosa + Copiloto, Leitor Foto/PDF e Espelho Remoto (R$ 99,99/mês).";
+      $("desc-plano-basico").textContent = "Gestão completa da estética: agenda, pets e tutores, pacotes, caixa, recibo e financeiro (" + formatarCentavos(t.banho_tosa.basico) + mes + "). NFS-e do serviço no portal da prefeitura.";
+      $("desc-plano-pro").textContent = "Tudo do Banho & Tosa + Copiloto, Leitor Foto/PDF e Espelho Remoto (" + formatarCentavos(t.banho_tosa.pro) + mes + ").";
     } else if (estado.edicao === "petshop_completo") {
-      $("desc-plano-basico").textContent = "Pet Shop + Banho & Tosa completos, 3 relatórios prontos e NFC-e própria dos produtos, RJ (R$ 89,99/mês · economize R$ 29,99).";
-      $("desc-plano-pro").textContent = "Tudo do Combo + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (R$ 139,99/mês).";
+      var economia = Math.max(0, t.banho_tosa.basico + t.petshop.basico - t.petshop_completo.basico);
+      $("desc-plano-basico").textContent = "Pet Shop + Banho & Tosa completos, 3 relatórios prontos e NFC-e própria dos produtos, RJ (" + formatarCentavos(t.petshop_completo.basico) + mes + (economia > 0 ? " · economize " + formatarCentavos(economia) : "") + ").";
+      $("desc-plano-pro").textContent = "Tudo do Combo + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (" + formatarCentavos(t.petshop_completo.pro) + mes + ").";
     } else {
-      $("desc-plano-basico").textContent = "Operação completa da loja: PDV, granel, lotes, fiados, XML de compra, financeiro e NFC-e própria, RJ (R$ 69,99/mês).";
-      $("desc-plano-pro").textContent = "Tudo do Pet Shop + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (R$ 119,99/mês).";
+      $("desc-plano-basico").textContent = "Operação completa da loja: PDV, granel, lotes, fiados, XML de compra, financeiro e NFC-e própria, RJ (" + formatarCentavos(t.petshop.basico) + mes + ").";
+      $("desc-plano-pro").textContent = "Tudo do Pet Shop + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (" + formatarCentavos(t.petshop.pro) + mes + ").";
     }
   }
 
@@ -623,5 +674,6 @@
       mostrarEtapa("formulario");
       atualizarResumo();
     }
+    carregarCatalogoAoVivo(atualizarResumo);
   });
 })();
