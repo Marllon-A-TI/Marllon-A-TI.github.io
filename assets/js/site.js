@@ -262,3 +262,45 @@
     ligarAno();
   });
 })();
+
+/* v0.13.22 — "Tudo o que vem no Fluxo": abas acessíveis (setas, Home/End). Sem JS, todos os grupos ficam visíveis. */
+(function () {
+  "use strict";
+
+  function iniciarAbas(lista) {
+    var abas = Array.prototype.slice.call(lista.querySelectorAll('[role="tab"]'));
+    if (!abas.length) { return; }
+
+    function ativar(alvo, focar) {
+      abas.forEach(function (aba) {
+        var ligada = aba === alvo;
+        aba.setAttribute("aria-selected", ligada ? "true" : "false");
+        aba.tabIndex = ligada ? 0 : -1;
+        var painel = document.getElementById(aba.getAttribute("aria-controls"));
+        if (painel) { painel.hidden = !ligada; }
+      });
+      if (focar) { alvo.focus(); }
+    }
+
+    abas.forEach(function (aba, i) {
+      aba.addEventListener("click", function () { ativar(aba, false); });
+      aba.addEventListener("keydown", function (ev) {
+        var destino = null;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") { destino = abas[(i + 1) % abas.length]; }
+        else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") { destino = abas[(i - 1 + abas.length) % abas.length]; }
+        else if (ev.key === "Home") { destino = abas[0]; }
+        else if (ev.key === "End") { destino = abas[abas.length - 1]; }
+        if (destino) { ev.preventDefault(); ativar(destino, true); }
+      });
+    });
+    var inicial = abas.filter(function (a) { return a.getAttribute("aria-selected") === "true"; })[0] || abas[0];
+    ativar(inicial, false);
+  }
+
+  function iniciar() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tf-abas]"), iniciarAbas);
+  }
+
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", iniciar); }
+  else { iniciar(); }
+})();
