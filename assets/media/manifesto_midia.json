@@ -1,45 +1,7 @@
 {
   "versao": 3,
   "vitrine_scroll": null,
-  "videos_reais": [
-    {
-      "id": "pdv-granel",
-      "titulo": "Abrir saco: do saco de 15 kg à venda a granel",
-      "descricao": "Abre o saco em 1 clique, o produto por quilo já nasce vinculado e a ração sai no peso, no caixa, com Pix.",
-      "video": "pdv-granel.webm",
-      "poster": "pdv-granel.webp",
-      "duracao": 33.9,
-      "paginas": [
-        "inicio",
-        "petshop"
-      ]
-    },
-    {
-      "id": "dashboard-xml",
-      "titulo": "Lucro real, entrada por XML e boletos",
-      "descricao": "Dashboard com as taxas da maquininha já descontadas e a nota fiscal do fornecedor lida pelo XML: produtos, custos, margem e boletos.",
-      "video": "dashboard-xml.webm",
-      "poster": "dashboard-xml.webp",
-      "duracao": 31.3,
-      "paginas": [
-        "inicio",
-        "petshop"
-      ]
-    },
-    {
-      "id": "banho-tosa",
-      "titulo": "Banho & Tosa: da ficha do pet ao caixa",
-      "descricao": "Alerta de alergia na ficha, agenda até Pronto e cobrança no caixa com recibo. A NFS-e do serviço sai na prefeitura.",
-      "video": "banho-tosa.webm",
-      "poster": "banho-tosa.webp",
-      "duracao": 37.6,
-      "paginas": [
-        "inicio",
-        "petshop",
-        "banho-tosa"
-      ]
-    }
-  ],
+  "videos_reais": [],
   "comerciais": [
     {
       "id": "comercial-01-manifesto",

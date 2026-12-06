@@ -239,7 +239,7 @@
     video.src = srcVideo;
   }
 
-  /* v0.13.7: a página vem do atributo data-videos-reais; sem ele, da rota (aceita "/", "/index.html", "/petshop/",
+  /* A página vem do atributo data-comerciais; sem ele, da rota (aceita "/", "/index.html", "/petshop/",
      "/petshop/index.html", "/banho-tosa/" e "/banho-tosa/index.html"). */
   function paginaDaRota() {
     var p = String(window.location.pathname || "/").replace(/index\.html$/i, "");
@@ -261,81 +261,6 @@
       .catch(function () {
         return false;
       });
-  }
-
-  function mostrarBlocoVideos(bloco, visivel) {
-    bloco.classList.toggle("vr-vazio", !visivel);
-    bloco.hidden = !visivel;
-    document.querySelectorAll("[data-link-videos]").forEach(function (li) {
-      li.hidden = !visivel;
-    });
-  }
-
-  function montarVideosReais(dados, base) {
-    var bloco = document.querySelector("[data-videos-reais]");
-    var grade = bloco ? bloco.querySelector("[data-videos-reais-grade]") : null;
-    if (!bloco || !grade) {
-      return;
-    }
-    var pagina = bloco.getAttribute("data-videos-reais") || paginaDaRota();
-    /* v0.13.4: cada vídeo diz em que páginas aparece ("paginas"); sem a lista, aparece em todas. Assim o vídeo
-       de NFC-e (Pet Shop, RJ) nunca aparece na página do Banho & Tosa (serviço: recibo + NFS-e na prefeitura). */
-    var lista = (Array.isArray(dados.videos_reais) ? dados.videos_reais : []).filter(function (item) {
-      return item && typeof item === "object" && (!Array.isArray(item.paginas) || item.paginas.indexOf(pagina) >= 0);
-    }).slice(0, 3).map(function (item) {
-      return { item: item, video: urlMidia(base, item.video, ["webm", "mp4"]), poster: urlMidia(base, item.poster, ["webp"]) };
-    }).filter(function (c) {
-      return c.video && c.poster;
-    });
-    mostrarBlocoVideos(bloco, false);
-    if (!lista.length) {
-      return; /* lista vazia: o bloco segue oculto (zero espaço morto) */
-    }
-    /* Só monta o cartão cujo vídeo E poster existem no servidor: nunca um título com buraco branco embaixo. */
-    Promise.all(lista.map(function (c) {
-      return Promise.all([arquivoExiste(c.video), arquivoExiste(c.poster)]).then(function (r) {
-        return r[0] && r[1] ? c : null;
-      });
-    })).then(function (prontos) {
-      prontos.forEach(function (c) {
-        if (!c) {
-          return;
-        }
-        var item = c.item;
-        var titulo = typeof item.titulo === "string" ? item.titulo.slice(0, 80) : "Sistema em uso";
-        var cartao = document.createElement("article");
-        cartao.className = "vr-cartao";
-        var video = document.createElement("video");
-        video.controls = true;
-        video.preload = "metadata"; /* v0.13.19: só o cabeçalho (duração + índice); o vídeo baixa no play */
-        video.playsInline = true;
-        video.setAttribute("playsinline", "");
-        video.poster = c.poster;
-        video.src = c.video;
-        video.setAttribute("aria-label", titulo);
-        video.addEventListener("error", function () {
-          /* Vídeo que falhou sai da tela; sem nenhum cartão, o bloco e o atalho "Vídeos" somem de novo. */
-          if (cartao.parentNode) {
-            cartao.parentNode.removeChild(cartao);
-          }
-          if (!grade.querySelector("video")) {
-            mostrarBlocoVideos(bloco, false);
-          }
-        });
-        var h3 = document.createElement("h3");
-        h3.textContent = titulo;
-        cartao.appendChild(video);
-        cartao.appendChild(h3);
-        if (typeof item.descricao === "string" && item.descricao) {
-          var p = document.createElement("p");
-          p.textContent = item.descricao.slice(0, 160);
-          cartao.appendChild(p);
-        }
-        grade.appendChild(cartao);
-      });
-      /* Atalho "Vídeos" do menu e o bloco só aparecem com ao menos 1 <video> montado (nunca levam a um vazio). */
-      mostrarBlocoVideos(bloco, !!grade.querySelector("video"));
-    });
   }
 
   /* v0.13.25: comerciais oficiais com áudio ("comerciais" no manifesto). Um em destaque (grande) e os outros em
@@ -447,13 +372,12 @@
   }
 
   function ligarMidia() {
-    if (!document.querySelector("[data-vitrine] [data-media]") && !document.querySelector("[data-videos-reais]") &&
+    if (!document.querySelector("[data-vitrine] [data-media]") &&
         !document.querySelector("[data-comerciais]")) {
       return;
     }
     lerManifestoMidia(function (dados, base) {
       montarVitrineVideo(dados, base);
-      montarVideosReais(dados, base);
       montarComerciais(dados, base);
     });
   }

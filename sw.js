@@ -7,11 +7,12 @@
  * v0.13.9: Central de Ajuda (/ajuda/) no modo offline.
  * v0.13.11: aviso do Edge ("Manter mesmo assim") na janela de download e no guia.
  * v0.13.26: comerciais oficiais com áudio (#comerciais); vídeos seguem fora do cache (só baixam no play).
+ * v0.13.27: seção e arquivos dos 3 vídeos antigos mudos removidos; ficam só os 5 comerciais oficiais.
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-06-dlbb5ce3";
+var VERSAO = "fluxo-site-v2026-12-06-dl65e67f";
 var ARQUIVOS = [
   "./assets/vendor/bootstrap/bootstrap.min.css",
   "./assets/vendor/fluxo-erp/app.css",
