@@ -46,7 +46,7 @@
         </ul>
         <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2 navbar-direita">
           <a class="btn btn-sm btn-success fw-semibold" href="../../assinar/index.html?produto=banho_tosa">Assinar agora</a>
-          <button type="button" class="btn btn-sm btn-warning fw-semibold" id="btn-ver-tour">Ver tour</button>
+          <button type="button" class="btn btn-sm btn-warning fw-semibold" id="btn-ver-tour">Tour guiado</button>
           <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar" title="Reiniciar demonstração">Reiniciar demo</button>
           <a class="btn btn-sm btn-nav-app" href="../../banho-tosa/index.html" title="Sair da demonstração">Sair da demo</a>
         </div>
@@ -278,10 +278,12 @@
   <!-- Tour guiado curto (5 passos) -->
   <section class="tour-balao card shadow-lg" id="tour-balao" role="dialog" aria-modal="false" aria-labelledby="tour-titulo" hidden>
     <div class="card-body">
-      <div class="d-flex justify-content-between align-items-center mb-1">
-        <span class="small text-muted fw-semibold" id="tour-contador">Passo 1 de 5</span>
+      <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+        <span class="small fw-semibold text-primary tour-capitulo" id="tour-capitulo">Capítulo 1 de 3 · Agenda</span>
+        <span class="small text-muted fw-semibold ms-auto" id="tour-contador">Passo 1 de 5</span>
         <button type="button" class="btn-close" id="tour-fechar" aria-label="Sair do tour"></button>
       </div>
+      <div class="tour-progresso mb-2" id="tour-progresso" role="progressbar" aria-label="Progresso do tour" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><span id="tour-progresso-barra"></span></div>
       <h2 class="h6 fw-bold mb-1" id="tour-titulo">Tour</h2>
       <p class="small mb-2" id="tour-texto"></p>
       <div class="alert alert-success small py-2 mb-2" id="tour-final" hidden>
@@ -291,9 +293,10 @@
           <a class="btn btn-success btn-sm fw-semibold" href="../../banho-tosa/index.html#download">Baixar e testar 24h grátis</a>
         </div>
       </div>
-      <div class="d-flex flex-wrap align-items-center gap-2">
-        <span class="tour-pontos ms-auto" id="tour-pontos"></span>
-        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-voltar">Voltar</button>
+      <div class="d-flex align-items-center gap-2 tour-rodape">
+        <button type="button" class="btn btn-link btn-sm text-secondary px-1" id="tour-sair">Pular tour</button>
+        <span class="tour-pontos mx-auto" id="tour-pontos"></span>
+        <button type="button" class="btn btn-outline-secondary btn-sm ms-auto ms-sm-0" id="tour-voltar">Anterior</button>
         <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-proximo">Próximo</button>
       </div>
     </div>

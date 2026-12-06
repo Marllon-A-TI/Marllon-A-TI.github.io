@@ -307,7 +307,7 @@
         cartao.className = "vr-cartao";
         var video = document.createElement("video");
         video.controls = true;
-        video.preload = "none";
+        video.preload = "metadata"; /* v0.13.19: só o cabeçalho (duração + índice); o vídeo baixa no play */
         video.playsInline = true;
         video.setAttribute("playsinline", "");
         video.poster = c.poster;

@@ -849,12 +849,13 @@
   }
 
   /* ------------------------------------------------------------------ tour guiado (5 passos) */
+  var CAPITULOS = ["Agenda", "Caixa", "Clientes de volta"];
   var PASSOS = [
-    { tela: "agenda", alvo: "card-novo-agendamento", titulo: "1. Agende um banho", texto: "Escolha o pet: se ele tem alergia, o aviso aparece em vermelho na hora. O valor sugerido vem do serviço e você pode mudar." },
-    { tela: "agenda", alvo: "agenda-dias", titulo: "2. Ande o atendimento", texto: "Cada cartão mostra o status com cor. Clique no botão azul para passar de Agendado para Em atendimento, Pronto e Entregue." },
-    { tela: "agenda", alvo: "agenda-dias", titulo: "3. Envie ao caixa, uma vez só", texto: "\"Enviar para o Caixa (PDV)\" leva o valor da agenda ao caixa. Clicar de novo não cria outra cobrança." },
-    { tela: "pdv", alvo: "pdv-pre-vendas", titulo: "4. Cobre no Pix ou no cartão", texto: "O serviço espera aqui. Adicione ao pedido, junte um laço ou perfume se quiser e clique em Finalizar e Receber." },
-    { tela: "automacoes", alvo: "card-lembretes", titulo: "5. Chame o cliente de volta", texto: "O lembrete de retorno mostra quem está na época do banho, pelo costume de cada pet. O Rádio da Loja tem anúncios prontos.", final: true }
+    { cap: 0, tela: "agenda", alvo: "card-novo-agendamento", titulo: "1. Agende um banho", texto: "Escolha o pet: se ele tem alergia, o aviso aparece em vermelho na hora. O valor sugerido vem do serviço e você pode mudar." },
+    { cap: 0, tela: "agenda", alvo: "agenda-dias", titulo: "2. Ande o atendimento", texto: "Cada cartão mostra o status com cor. Clique no botão azul para passar de Agendado para Em atendimento, Pronto e Entregue." },
+    { cap: 1, tela: "agenda", alvo: "agenda-dias", titulo: "3. Envie ao caixa, uma vez só", texto: "\"Enviar para o Caixa (PDV)\" leva o valor da agenda ao caixa. Clicar de novo não cria outra cobrança." },
+    { cap: 1, tela: "pdv", alvo: "pdv-pre-vendas", titulo: "4. Cobre no Pix ou no cartão", texto: "O serviço espera aqui. Adicione ao pedido, junte um laço ou perfume se quiser e clique em Finalizar e Receber." },
+    { cap: 2, tela: "automacoes", alvo: "card-lembretes", titulo: "5. Chame o cliente de volta", texto: "O lembrete de retorno mostra quem está na época do banho, pelo costume de cada pet. O Rádio da Loja tem anúncios prontos.", final: true }
   ];
 
   function destacar(rolar) {
@@ -878,6 +879,9 @@
     tour.passo = Math.max(0, Math.min(PASSOS.length - 1, n));
     var p = PASSOS[tour.passo];
     $("tour-contador").textContent = "Passo " + (tour.passo + 1) + " de " + PASSOS.length;
+    $("tour-capitulo").textContent = "Capítulo " + (p.cap + 1) + " de " + CAPITULOS.length + " · " + CAPITULOS[p.cap];
+    $("tour-progresso").setAttribute("aria-valuenow", String(tour.passo + 1));
+    $("tour-progresso-barra").style.width = Math.round(((tour.passo + 1) * 100) / PASSOS.length) + "%";
     $("tour-titulo").textContent = p.titulo;
     $("tour-texto").textContent = p.texto;
     $("tour-final").hidden = !p.final;
@@ -1024,6 +1028,10 @@
     $("tour-iniciar").addEventListener("click", iniciarTour);
     $("tour-pular").addEventListener("click", marcarTourVisto);
     $("tour-fechar").addEventListener("click", encerrarTour);
+    $("tour-sair").addEventListener("click", function () {
+      encerrarTour();
+      avisar("Tour pausado. Reabra quando quiser pelo botão Tour guiado.");
+    });
     $("tour-voltar").addEventListener("click", function () {
       mostrarPasso(tour.passo - 1);
     });

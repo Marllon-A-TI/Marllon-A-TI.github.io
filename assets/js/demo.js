@@ -324,6 +324,8 @@
     }
     $("navbar-linha").classList.remove("show");
     $("navbar-toggler").setAttribute("aria-expanded", "false");
+    fecharMenuMais();
+    $("btn-menu-mais").classList.toggle("active", !!document.querySelector('#menu-mais [data-tela="' + nome + '"]'));
     if (window.history && window.history.replaceState) {
       window.history.replaceState(null, "", "#" + nome);
     }
@@ -1333,11 +1335,17 @@
         u.voice = l[i];
       }
     }
+    var comecou = false;
     u.onstart = function () {
+      comecou = true;
       status.textContent = "No ar: " + texto;
+      noAr(true, Math.max(4000, texto.length * 90));
     };
     u.onend = function () {
       status.textContent = "Pronto para falar.";
+      if (comecou) {
+        noAr(false); /* sem voz de verdade, o visual segue no ar pelo tempo do texto */
+      }
     };
     u.onerror = function () {
       status.textContent = "Não foi possível tocar o aviso neste navegador.";
@@ -1763,26 +1771,27 @@
     });
   }
 
-  /* ------------------------------------------------------------------ tour guiado (8 passos, opcional) */
+  /* ------------------------------------------------------------------ tour guiado (6 capítulos, 12 passos, opcional) */
   var CHAVE_TOUR = "fluxo_demo_tour_visto";
   var tour = { ativo: false, passo: 0 };
+  var CAPITULOS = ["Balcão", "Estoque & Notas", "Dinheiro de verdade", "Equipe", "Celular & Multi-Lojas", "Loja ao vivo"];
   var PASSOS = [
     {
-      tela: "pdv", alvo: ".balcao-pedido-card", titulo: "Balcão Rápido (PDV)",
+      cap: 0, tela: "pdv", alvo: ".balcao-pedido-card", titulo: "Balcão Rápido (PDV)",
       texto: "Clique em + nos produtos e finalize em segundos. Dá para dividir o pagamento entre Pix, dinheiro e cartão, parcelar no crédito e imprimir o comprovante em 58 ou 80 mm.",
       acao: "Pôr um bifinho no pedido", fazer: function () {
         ajustar(10, 1);
       }
     },
     {
-      tela: "pet", alvo: "#lista-sacos", titulo: "Abrir saco → granel em 1 clique",
+      cap: 0, tela: "pet", alvo: "#lista-sacos", titulo: "Abrir saco → granel em 1 clique",
       texto: "Abriu um saco de 15 kg? Um clique baixa 1 saco do estoque e soma 15 kg no granel, já com o custo por quilo. Sem planilha e sem conta de cabeça.",
       acao: "Abrir 1 saco agora", fazer: function () {
         abrirSaco(6, 1, 15000);
       }
     },
     {
-      tela: "cadastro", alvo: "#bloco-foto-produto", titulo: "Cadastro inteligente + Sugerir fotos pelo nome",
+      cap: 0, tela: "cadastro", alvo: "#bloco-foto-produto", titulo: "Cadastro inteligente + Sugerir fotos pelo nome",
       texto: "Digite o nome do produto e clique em Sugerir fotos pelo nome. Escolha uma imagem, salve e o produto já aparece no Balcão.",
       acao: "Testar com “ração cão”", fazer: function () {
         $("prod-nome-input").value = "Ração cão adulto 15 kg";
@@ -1790,7 +1799,14 @@
       }
     },
     {
-      tela: "config", alvo: "#cartao-taxas", titulo: "Taxas da Maquininha",
+      cap: 1, tela: "entrada", alvo: "#cartao-xml", titulo: "Entrada de Notas pelo XML (Básico e Pro)",
+      texto: "Chegou mercadoria? O XML da NF-e preenche produtos, quantidades, custos e boletos. Você ajusta o preço de venda vendo a margem na hora e confirma. Foto ou PDF da nota: só no Pro.",
+      acao: "Ler a nota de exemplo", fazer: function () {
+        simularXml();
+      }
+    },
+    {
+      cap: 2, tela: "config", alvo: "#cartao-taxas", titulo: "Taxas da Maquininha",
       texto: "Informe as taxas de débito, crédito à vista, crédito parcelado e Pix. O sistema mostra na hora quanto de cada venda cai de verdade na sua conta.",
       acao: "Simular R$ 100,00 no crédito parcelado", fazer: function () {
         $("sim-valor").value = "100,00";
@@ -1799,18 +1815,33 @@
       }
     },
     {
-      tela: "fiados", alvo: "#cartao-fiados", titulo: "Fiados organizados",
-      texto: "Cada venda fiada fica aqui com nome e vencimento. Receba tudo ou só uma parte, em qualquer forma de pagamento, e o caderninho deixa de existir."
-    },
-    {
-      tela: "dashboard", alvo: "#linha-kpis-vendas", titulo: "Dívidas & Boletos + Dashboard Financeiro",
-      texto: "Veja as vendas do dia, o ticket médio e as formas de pagamento. Em Dívidas & Boletos, você bipa o código do boleto e o sistema lembra do vencimento; no instalado, o Relatório de Lucro mostra o que sobrou de verdade no mês.",
-      acao: "Abrir Dívidas & Boletos", fazer: function () {
-        irPara("financeiro", "#tabela-dividas");
+      cap: 2, tela: "dashboard", alvo: "#cartao-lucro-real", titulo: "Lucro Real do dia",
+      texto: "Vendido menos o custo dos produtos e menos as taxas da maquininha: é isso que sobra de verdade. Compare com a taxa de outra maquininha antes de trocar.",
+      acao: "Comparar com a Maquininha B", fazer: function () {
+        $("lucro-maquininha").value = "b";
+        renderizarLucroReal();
       }
     },
     {
-      tela: "config", alvo: "#cartao-alertas", titulo: "Avisos no Telegram e no WhatsApp (incluso no Básico)",
+      cap: 2, tela: "fiados", alvo: "#cartao-fiados", titulo: "Fiados organizados",
+      texto: "Cada venda fiada fica aqui com nome e vencimento. Receba tudo ou só uma parte, em qualquer forma de pagamento, e o caderninho deixa de existir."
+    },
+    {
+      cap: 2, tela: "financeiro", alvo: "#form-boleto", titulo: "Dívidas & Boletos",
+      texto: "Bipe ou digite o código do boleto: o sistema lê valor e vencimento e avisa antes de vencer. Os boletos da nota fiscal entram aqui sozinhos.",
+      acao: "Ler um boleto de exemplo", fazer: function () {
+        $("btn-boleto-exemplo").click();
+      }
+    },
+    {
+      cap: 3, tela: "pdv", alvo: "#seletor-perfil", titulo: "3 perfis: Dono, Gerente e Vendedor",
+      texto: "Cada pessoa vê só o que precisa. O Vendedor fica no Balcão e no Abrir Saco; o Gerente cuida de estoque e notas; lucro, boletos, taxas e assinatura são só do Dono. Ao seguir, voltamos para o Dono.",
+      acao: "Ver como Vendedor", fazer: function () {
+        definirPerfil("vendedor");
+      }
+    },
+    {
+      cap: 4, tela: "config", alvo: "#cartao-alertas", titulo: "Avisos no Telegram e no WhatsApp (incluso no Básico)",
       texto: "O dono recebe no celular, sem abrir o sistema, o resumo do dia, o estoque baixo e as contas que vão vencer. Veja ao lado as mensagens que sairiam hoje com os dados desta demonstração.",
       acao: "Ligar só o resumo do dia", fazer: function () {
         E.alertas = { resumo: true, estoque: false, contas: false };
@@ -1819,10 +1850,21 @@
       }
     },
     {
-      tela: "som", alvo: "#cartao-radio", titulo: "Rádio da Loja + NFC-e própria + caixa sem internet",
-      texto: "Anuncie promoções com a voz da loja. No sistema instalado a NFC-e própria vem inclusa (lojas do RJ; demais estados em breve), e se a internet cair o caixa continua vendendo: a nota sai em contingência e é enviada depois, sozinha.",
-      acao: "Ouvir a voz da loja", fazer: function () {
-        falar($("radio-texto").value.trim() || AVISOS[0]);
+      cap: 4, tela: "celular", alvo: "#celular-aparelho", titulo: "Celular do Dono & Multi-Lojas (Pro)",
+      texto: "Fora da loja, o Painel do Dono mostra cada loja da rede, as taxas, os caixas abertos e fechados e o total da rede. Mude um preço no celular e cada loja aplica sozinha.",
+      acao: "Mudar o preço do Ossinho nas 3 lojas", fazer: function () {
+        trocarAbaCelular("precos");
+        $("cel-produto").value = "25";
+        $("cel-preco").value = "7,50";
+        $("cel-escopo").value = "todas";
+        enviarOrdem(25, 750, "todas");
+      }
+    },
+    {
+      cap: 5, tela: "som", alvo: "#cartao-radio", titulo: "Rádio da Loja + NFC-e própria + caixa sem internet",
+      texto: "Anuncie promoções com a voz da loja, entre as músicas. No sistema instalado a NFC-e própria vem inclusa (lojas do RJ; demais estados em breve), e se a internet cair o caixa continua vendendo: a nota sai em contingência e é enviada depois, sozinha.",
+      acao: "Tocar anúncio de demonstração", fazer: function () {
+        tocarAnuncioDemo();
       },
       final: "Instalação R$ 0,00 com guia passo a passo, 24 horas grátis no seu computador e Pet Shop a partir de R$ 69,99/mês com NFC-e própria inclusa (RJ)."
     }
@@ -1879,7 +1921,13 @@
     tour.alvoExtra = "";
     var p = PASSOS[tour.passo];
     var balao = $("tour-balao");
+    if (perfilAtual !== "dono") {
+      definirPerfil("dono");
+    }
     $("tour-contador").textContent = "Passo " + (tour.passo + 1) + " de " + PASSOS.length;
+    $("tour-capitulo").textContent = "Capítulo " + (p.cap + 1) + " de " + CAPITULOS.length + " · " + CAPITULOS[p.cap];
+    $("tour-progresso").setAttribute("aria-valuenow", String(tour.passo + 1));
+    $("tour-progresso-barra").style.width = Math.round(((tour.passo + 1) * 100) / PASSOS.length) + "%";
     $("tour-titulo").textContent = p.titulo;
     $("tour-texto").textContent = p.texto;
     $("tour-final").hidden = !p.final;
@@ -1924,6 +1972,11 @@
       $("tour-convite").hidden = true;
     });
     $("tour-fechar").addEventListener("click", encerrarTour);
+    $("tour-sair").addEventListener("click", function () {
+      encerrarTour();
+      avisar("Tour pausado. Reabra quando quiser pelo botão Tour guiado.");
+    });
+    $("tour-progresso").setAttribute("aria-valuemax", String(PASSOS.length));
     $("tour-voltar").addEventListener("click", function () {
       mostrarPasso(tour.passo - 1);
     });
@@ -1948,6 +2001,430 @@
       }
     });
     $("tour-convite").hidden = tourJaVisto();
+  }
+
+  /* ------------------------------------------------------------------ v0.13.19: perfis, Entrada XML, Lucro Real,
+   * Celular do Dono & Multi-Lojas e Rádio ao vivo. Tudo local (sessionStorage), dinheiro só em centavos inteiros. */
+  var PERFIS = {
+    dono: "Dono: vê tudo, inclusive lucro, taxas e assinatura.",
+    gerente: "Gerente: produtos, estoque, entrada de notas, granel e Banho & Tosa. Lucro, boletos, taxas, NFC-e e assinatura ficam só com o dono.",
+    vendedor: "Vendedor: vê só o Balcão (PDV) e o Abrir Saco do granel. Custo, lucro e taxas ficam escondidos."
+  };
+  var perfilAtual = "dono";
+
+  function telaPermitida(tela, perfil) {
+    var b = document.querySelector('[data-tela="' + tela + '"]');
+    var li = b ? b.closest("[data-perfis]") : null;
+    return !li || (" " + li.getAttribute("data-perfis") + " ").indexOf(" " + perfil + " ") >= 0;
+  }
+
+  function definirPerfil(perfil) {
+    if (!PERFIS[perfil]) {
+      return;
+    }
+    perfilAtual = perfil;
+    var itens = document.querySelectorAll("[data-perfis]");
+    for (var i = 0; i < itens.length; i += 1) {
+      itens[i].hidden = (" " + itens[i].getAttribute("data-perfis") + " ").indexOf(" " + perfil + " ") < 0;
+    }
+    var bts = document.querySelectorAll("[data-perfil]");
+    for (var j = 0; j < bts.length; j += 1) {
+      var ativo = bts[j].getAttribute("data-perfil") === perfil;
+      bts[j].classList.toggle("active", ativo);
+      bts[j].classList.toggle("btn-dark", ativo);
+      bts[j].classList.toggle("btn-outline-dark", !ativo);
+      bts[j].setAttribute("aria-pressed", ativo ? "true" : "false");
+    }
+    document.body.classList.toggle("perfil-vendedor", perfil === "vendedor");
+    $("perfil-nota").textContent = PERFIS[perfil];
+    if (!telaPermitida(ui.telaAtual, perfil)) {
+      mostrarTela("pdv");
+    }
+  }
+
+  /* ---- custo de compra (centavos) por produto: granel = custo do saco / peso; demais = tabela da demo ou 60% */
+  function custoUnitario(p) {
+    if (p.pesavel) {
+      for (var i = 0; i < E.produtos.length; i += 1) {
+        var s = E.produtos[i].saco;
+        if (s && s.granel === p.id && s.peso > 0) {
+          return Math.floor((s.custo * 1000 + Math.floor(s.peso / 2)) / s.peso); /* por kg */
+        }
+      }
+      return Math.floor((p.preco * 6) / 10);
+    }
+    if (E.custos && E.custos[p.id]) {
+      return E.custos[p.id];
+    }
+    return CUSTO_DEMO[p.id] || Math.floor((p.preco * 6) / 10);
+  }
+
+  function custoDoItem(it) {
+    var p = produto(it.id);
+    if (!p) {
+      return 0;
+    }
+    var c = custoUnitario(p);
+    return it.pesavel ? Math.floor((c * it.qtd + 500) / 1000) : c * it.qtd;
+  }
+
+  var MAQUININHAS = {
+    a: { debito: 137, credito: 315, parcelado: 439, pix: 0 },
+    b: { debito: 99, credito: 249, parcelado: 379, pix: 0 }
+  };
+
+  function lucroDoDia(taxas) {
+    var bruto = 0;
+    var custo = 0;
+    var tx = 0;
+    for (var i = 0; i < E.vendas.length; i += 1) {
+      var v = E.vendas[i];
+      bruto += v.total;
+      for (var k = 0; k < v.itens.length; k += 1) {
+        custo += custoDoItem(v.itens[k]);
+      }
+      for (var m = 0; m < v.pagamentos.length; m += 1) {
+        var pg = v.pagamentos[m];
+        var ch = chaveTaxa(pg.forma, pg.parcelas || 1);
+        if (ch) {
+          tx += taxaCentavos(pg.valor, taxas[ch] || 0);
+        }
+      }
+    }
+    return { bruto: bruto, custo: custo, taxas: tx, lucro: bruto - custo - tx };
+  }
+
+  function pct(parte, todo) {
+    if (!todo) {
+      return "—";
+    }
+    var bp = Math.floor((parte * 1000 + Math.floor(todo / 2)) / todo); /* décimos de % */
+    var neg = bp < 0;
+    bp = Math.abs(bp);
+    return (neg ? "-" : "") + Math.floor(bp / 10) + "," + (bp % 10) + "%";
+  }
+
+  function renderizarLucroReal() {
+    var sel = $("lucro-maquininha");
+    var minhas = lucroDoDia(E.taxas);
+    var r = sel.value === "minhas" ? minhas : lucroDoDia(MAQUININHAS[sel.value]);
+    $("lucro-valor").textContent = moeda(r.lucro);
+    $("lucro-margem").textContent = "Margem real: " + pct(r.lucro, r.bruto) + " do vendido";
+    var dif = r.lucro - minhas.lucro;
+    $("lucro-diferenca").textContent = sel.value === "minhas"
+      ? "Troque a maquininha e veja quanto sobraria hoje."
+      : (dif === 0 ? "Mesmo resultado das suas taxas." : (dif > 0 ? "Sobraria " + moeda(dif) + " a mais hoje." : "Sobraria " + moeda(-dif) + " a menos hoje."));
+    barras($("grafico-lucro"), E.vendas.length ? [["Vendido", r.bruto], ["Custo dos produtos", r.custo], ["Taxas da maquininha", r.taxas], ["Lucro real", Math.max(0, r.lucro)]] : [], "");
+  }
+
+  /* ---- Entrada de notas: XML fictício (Distribuidora PetMais), conferência editável e boletos */
+  var NOTA_DEMO = {
+    chave: "3326 1212 3456 7800 0190 5500 1000 0048 2110 0004 8215",
+    numero: "4821", fornecedor: "Distribuidora PetMais (fictícia)",
+    itens: [
+      { desc: "RACAO PREMIUM CAES AD 15KG", id: 6, qtd: 4, custo: 15000 },
+      { desc: "BIFINHO CARNE 65G", id: 10, qtd: 24, custo: 520 },
+      { desc: "AREIA HIGIENICA 4KG", id: 13, qtd: 10, custo: 1150 }
+    ],
+    dup: [{ n: "1/2", dias: 30, valor: 41990 }, { n: "2/2", dias: 60, valor: 41990 }]
+  };
+  var xml = { lida: false, vendas: {} };
+
+  function margemTexto(venda, custo) {
+    return venda > 0 ? pct(venda - custo, venda) : "—";
+  }
+
+  function atualizarTotaisXml() {
+    var total = 0;
+    var vendaTot = 0;
+    var custoTot = 0;
+    var ok = true;
+    for (var i = 0; i < NOTA_DEMO.itens.length; i += 1) {
+      var it = NOTA_DEMO.itens[i];
+      var v = xml.vendas[it.id];
+      total += it.custo * it.qtd;
+      if (v === null || v <= 0) {
+        ok = false;
+      } else {
+        vendaTot += v * it.qtd;
+        custoTot += it.custo * it.qtd;
+      }
+    }
+    $("xml-total").textContent = moeda(total);
+    $("xml-margem").textContent = ok ? margemTexto(vendaTot, custoTot) : "confira os preços";
+    $("btn-xml-confirmar").disabled = !xml.lida || !ok;
+  }
+
+  function simularXml() {
+    E.notas = E.notas || [];
+    if (E.notas.indexOf(NOTA_DEMO.numero) >= 0) {
+      $("xml-resultado").textContent = "A NF-e " + NOTA_DEMO.numero + " já entrou no estoque nesta demonstração. Clique em Reiniciar para ver de novo.";
+      avisar("Esta nota já foi lançada.");
+      return;
+    }
+    xml.lida = true;
+    xml.vendas = {};
+    $("xml-cabecalho").textContent = "NF-e " + NOTA_DEMO.numero + " · " + NOTA_DEMO.fornecedor;
+    $("xml-chave").textContent = "Chave " + NOTA_DEMO.chave;
+    var tab = $("tabela-xml");
+    limpar(tab);
+    for (var i = 0; i < NOTA_DEMO.itens.length; i += 1) {
+      (function (it) {
+        var p = produto(it.id);
+        xml.vendas[it.id] = p.preco;
+        var margem = h("td", { class: "text-end text-money xml-margem-linha", text: margemTexto(p.preco, it.custo) });
+        var entrada = h("input", { type: "text", inputmode: "decimal", class: "form-control form-control-sm text-end xml-venda", value: valorBr(p.preco), "aria-label": "Preço de venda de " + p.nome });
+        entrada.addEventListener("input", function () {
+          var v = lerDecimal(entrada.value, 2);
+          xml.vendas[it.id] = v;
+          margem.textContent = v ? margemTexto(v, it.custo) : "—";
+          margem.classList.toggle("text-danger", !!v && v <= it.custo);
+          atualizarTotaisXml();
+        });
+        tab.appendChild(h("tr", null, [
+          h("td", { class: "small font-monospace", text: it.desc }),
+          h("td", { class: "small fw-semibold", text: p.nome }),
+          h("td", { class: "text-end", text: String(it.qtd) }),
+          h("td", { class: "text-end text-money", text: moeda(it.custo) }),
+          h("td", { class: "text-end" }, [entrada]),
+          margem
+        ]));
+      })(NOTA_DEMO.itens[i]);
+    }
+    var bol = $("lista-xml-boletos");
+    limpar(bol);
+    for (var d = 0; d < NOTA_DEMO.dup.length; d += 1) {
+      var du = NOTA_DEMO.dup[d];
+      bol.appendChild(h("li", { class: "list-group-item d-flex justify-content-between align-items-center" }, [
+        h("span", { class: "small", text: "Parcela " + du.n + " · vence " + dataBr(hojeIso(du.dias)) }),
+        h("strong", { class: "text-money", text: moeda(du.valor) })
+      ]));
+    }
+    $("xml-resultado").textContent = "Confira os preços de venda (a margem muda na hora) e confirme.";
+    atualizarTotaisXml();
+  }
+
+  function confirmarXml() {
+    if (!xml.lida) {
+      return;
+    }
+    for (var i = 0; i < NOTA_DEMO.itens.length; i += 1) {
+      var it = NOTA_DEMO.itens[i];
+      var p = produto(it.id);
+      var v = xml.vendas[it.id];
+      if (!v || v <= 0) {
+        avisar("Confira os preços de venda.");
+        return;
+      }
+      p.estoque += it.qtd;
+      p.preco = v;
+      E.custos = E.custos || {};
+      E.custos[p.id] = it.custo;
+    }
+    for (var d = 0; d < NOTA_DEMO.dup.length; d += 1) {
+      var du = NOTA_DEMO.dup[d];
+      E.seq.divida += 1;
+      E.dividas.push({ id: E.seq.divida, venc: hojeIso(du.dias), fornecedor: "PetMais NF " + NOTA_DEMO.numero + " (" + du.n + ")", valor: du.valor, situacao: "aberta" });
+    }
+    E.notas = E.notas || [];
+    E.notas.push(NOTA_DEMO.numero);
+    xml.lida = false;
+    salvar();
+    $("btn-xml-confirmar").disabled = true;
+    $("xml-resultado").textContent = "Entrada confirmada: estoque e preços atualizados e 2 boletos lançados em Dívidas & Boletos.";
+    avisar("NF-e " + NOTA_DEMO.numero + " lançada no estoque.");
+    renderizarTudo();
+  }
+
+  /* ---- Celular do Dono & Multi-Lojas */
+  var LOJAS_REDE = [
+    { id: "norte", nome: "Pet Feliz Norte", vendas: 23, bruto: 184320, taxas: 4127, custo: 112480,
+      caixas: [["Caixa 1 · Lúcia", "aberto desde 08:02", true], ["Caixa 2 · Rafael", "fechado às 14:10", false]] },
+    { id: "praia", nome: "Pet Feliz Praia", vendas: 15, bruto: 97650, taxas: 2380, custo: 61200,
+      caixas: [["Caixa 1 · Bia", "aberto desde 09:00", true]] }
+  ];
+  var cel = { aba: "resumo", ordens: [], seq: 0 };
+
+  function lojaCentro() {
+    var r = lucroDoDia(E.taxas);
+    return { id: "centro", nome: "Pet Feliz Centro (esta demo)", vendas: E.vendas.length, bruto: r.bruto, taxas: r.taxas, custo: r.custo,
+      caixas: [["Caixa 1 · Ana", "aberto desde 08:00", true]] };
+  }
+
+  function renderizarCelular() {
+    var lojas = [lojaCentro()].concat(LOJAS_REDE);
+    var tot = { bruto: 0, taxas: 0, lucro: 0 };
+    var box = $("cel-lojas");
+    var tab = $("tabela-rede");
+    limpar(box);
+    limpar(tab);
+    for (var i = 0; i < lojas.length; i += 1) {
+      var l = lojas[i];
+      var lucro = l.bruto - l.custo - l.taxas;
+      tot.bruto += l.bruto;
+      tot.taxas += l.taxas;
+      tot.lucro += lucro;
+      var abertos = 0;
+      var chips = [];
+      for (var c = 0; c < l.caixas.length; c += 1) {
+        if (l.caixas[c][2]) {
+          abertos += 1;
+        }
+        chips.push(h("span", { class: "cel-caixa " + (l.caixas[c][2] ? "aberto" : "fechado"), text: l.caixas[c][0] + " · " + l.caixas[c][1] }));
+      }
+      box.appendChild(h("div", { class: "cel-loja" }, [
+        h("div", { class: "d-flex justify-content-between gap-2" }, [h("strong", { text: l.nome }), h("span", { class: "text-money fw-semibold", text: moeda(l.bruto) })]),
+        h("div", { class: "cel-loja-linha", text: l.vendas + " vendas · taxas " + moeda(l.taxas) + " · lucro est. " + moeda(lucro) }),
+        h("div", { class: "cel-caixas" }, chips)
+      ]));
+      tab.appendChild(h("tr", null, [
+        h("td", { class: "fw-semibold", text: l.nome }),
+        h("td", { class: "text-end text-money", text: moeda(l.bruto) }),
+        h("td", { class: "text-end text-money", text: moeda(l.taxas) }),
+        h("td", { class: "text-end text-money", text: moeda(lucro) }),
+        h("td", { class: "small", text: abertos + " aberto(s) de " + l.caixas.length })
+      ]));
+    }
+    tab.appendChild(h("tr", { class: "table-light fw-bold" }, [
+      h("td", { text: "TOTAL DA REDE" }), h("td", { class: "text-end text-money", text: moeda(tot.bruto) }),
+      h("td", { class: "text-end text-money", text: moeda(tot.taxas) }), h("td", { class: "text-end text-money", text: moeda(tot.lucro) }), h("td", { text: "" })
+    ]));
+    $("cel-total-rede").textContent = moeda(tot.bruto);
+    $("cel-total-liquido").textContent = "Lucro estimado " + moeda(tot.lucro) + " · taxas " + moeda(tot.taxas);
+    var sel = $("cel-produto");
+    if (!sel.options.length) {
+      for (var p = 0; p < E.produtos.length; p += 1) {
+        if (!E.produtos[p].pesavel) {
+          sel.appendChild(h("option", { value: String(E.produtos[p].id), text: E.produtos[p].nome }));
+        }
+      }
+      sel.value = "25";
+      $("cel-preco").value = valorBr(produto(25).preco);
+    }
+    renderizarOrdens();
+  }
+
+  function renderizarOrdens() {
+    var ul = $("cel-ordens");
+    limpar(ul);
+    for (var i = cel.ordens.length - 1; i >= 0; i -= 1) {
+      var o = cel.ordens[i];
+      ul.appendChild(h("li", { class: "cel-ordem " + (o.aplicada ? "aplicada" : "pendente") }, [
+        h("strong", { text: o.nome + " → " + moeda(o.preco) }),
+        h("span", { text: o.onde + " · " + (o.aplicada ? "Aplicado pela loja (auditado)" : "Aguardando a loja sincronizar…") })
+      ]));
+    }
+  }
+
+  function trocarAbaCelular(aba) {
+    cel.aba = aba;
+    var bts = document.querySelectorAll("[data-cel-aba]");
+    for (var i = 0; i < bts.length; i += 1) {
+      var ativo = bts[i].getAttribute("data-cel-aba") === aba;
+      bts[i].classList.toggle("active", ativo);
+      bts[i].setAttribute("aria-selected", ativo ? "true" : "false");
+    }
+    var telas = document.querySelectorAll("[data-cel-tela]");
+    for (var j = 0; j < telas.length; j += 1) {
+      telas[j].hidden = telas[j].getAttribute("data-cel-tela") !== aba;
+    }
+  }
+
+  function enviarOrdem(idProduto, preco, escopo) {
+    var p = produto(idProduto);
+    if (!p || !preco || preco <= 0 || preco > 10000000) {
+      avisar("Informe um preço válido (até R$ 100.000,00).");
+      return false;
+    }
+    var nomes = { todas: "Todas as 3 lojas", centro: "Pet Feliz Centro", norte: "Pet Feliz Norte", praia: "Pet Feliz Praia" };
+    cel.seq += 1;
+    var o = { id: cel.seq, nome: p.nome, preco: preco, onde: nomes[escopo] || nomes.todas, aplicada: false };
+    cel.ordens.push(o);
+    renderizarOrdens();
+    window.setTimeout(function () {
+      o.aplicada = true;
+      if (escopo === "todas" || escopo === "centro") {
+        p.preco = preco; /* a loja desta demo aplica a ordem: o PDV já mostra o preço novo */
+        salvar();
+      }
+      renderizarOrdens();
+      avisar("Ordem aplicada: " + p.nome + " agora custa " + moeda(preco) + " em " + o.onde + ".");
+    }, 900);
+    return true;
+  }
+
+  /* ---- Rádio ao vivo: voz pt-BR do navegador + equalizador animado (funciona mesmo sem voz) */
+  var ANUNCIO_DEMO = "Atenção, clientes da Pet Feliz: hoje a ração premium a granel está com 10% de desconto no quilo. Aproveite!";
+  var timerNoAr = 0;
+
+  function noAr(ligado, ms) {
+    $("radio-visor").classList.toggle("no-ar", ligado);
+    window.clearTimeout(timerNoAr);
+    if (ligado) {
+      timerNoAr = window.setTimeout(function () {
+        $("radio-visor").classList.remove("no-ar");
+      }, ms || 6000);
+    }
+  }
+
+  function tocarAnuncioDemo() {
+    $("radio-texto").value = ANUNCIO_DEMO;
+    noAr(true, Math.max(4000, ANUNCIO_DEMO.length * 75));
+    if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") {
+      $("radio-status").textContent = "No ar (simulação visual): " + ANUNCIO_DEMO + " No sistema instalado, a voz sai nas caixas de som da loja.";
+      return;
+    }
+    falar(ANUNCIO_DEMO);
+  }
+
+  function fecharMenuMais() {
+    $("menu-mais-item").classList.remove("aberto");
+    $("btn-menu-mais").setAttribute("aria-expanded", "false");
+  }
+
+  function ligarExtras() {
+    $("btn-menu-mais").addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var abrir = !$("menu-mais-item").classList.contains("aberto");
+      $("menu-mais-item").classList.toggle("aberto", abrir);
+      $("btn-menu-mais").setAttribute("aria-expanded", abrir ? "true" : "false");
+    });
+    document.addEventListener("click", function (ev) {
+      if (!$("menu-mais-item").contains(ev.target)) {
+        fecharMenuMais();
+      }
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        fecharMenuMais();
+      }
+    });
+    var bp = document.querySelectorAll("[data-perfil]");
+    for (var i = 0; i < bp.length; i += 1) {
+      bp[i].addEventListener("click", function (ev) {
+        definirPerfil(ev.currentTarget.getAttribute("data-perfil"));
+        avisar(PERFIS[perfilAtual]);
+      });
+    }
+    $("lucro-maquininha").addEventListener("change", renderizarLucroReal);
+    $("btn-xml-simular").addEventListener("click", simularXml);
+    $("btn-xml-confirmar").addEventListener("click", confirmarXml);
+    $("btn-xml-foto").addEventListener("click", function () {
+      $("xml-resultado").textContent = "Foto ou PDF da nota é do Plano Pro: a leitura é feita na nuvem e sempre volta como rascunho para você conferir antes de entrar no estoque. Aqui na demonstração, use o XML.";
+    });
+    var abas = document.querySelectorAll("[data-cel-aba]");
+    for (var j = 0; j < abas.length; j += 1) {
+      abas[j].addEventListener("click", function (ev) {
+        trocarAbaCelular(ev.currentTarget.getAttribute("data-cel-aba"));
+      });
+    }
+    $("cel-produto").addEventListener("change", function () {
+      $("cel-preco").value = valorBr(produto(parseInt($("cel-produto").value, 10)).preco);
+    });
+    $("btn-cel-enviar").addEventListener("click", function () {
+      enviarOrdem(parseInt($("cel-produto").value, 10), lerDecimal($("cel-preco").value, 2), $("cel-escopo").value);
+    });
+    $("btn-anuncio-demo").addEventListener("click", tocarAnuncioDemo);
   }
 
   /* ------------------------------------------------------------------ geral */
@@ -3020,6 +3497,9 @@
       renderizarFiados();
     } else if (ui.telaAtual === "dashboard") {
       renderizarDashboard();
+      renderizarLucroReal();
+    } else if (ui.telaAtual === "celular") {
+      renderizarCelular();
     } else if (ui.telaAtual === "pet") {
       renderizarPet();
     } else if (ui.telaAtual === "financeiro") {
@@ -3208,8 +3688,9 @@
     ligarEventos();
     ligarConfig();
     ligarP4();
+    ligarExtras();
     var inicial = (window.location.hash || "").replace("#", "");
-    var validas = ["pdv", "fiados", "dashboard", "pet", "financeiro", "nfce", "som", "cadastro", "config", "agenda", "tutores", "automacoes"];
+    var validas = ["pdv", "fiados", "dashboard", "pet", "entrada", "financeiro", "nfce", "som", "celular", "cadastro", "config", "agenda", "tutores", "automacoes"];
     mostrarTela(validas.indexOf(inicial) >= 0 ? inicial : "pdv");
     ligarCadastro();
     ligarTour();

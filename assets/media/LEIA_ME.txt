@@ -6,7 +6,7 @@ Mídia do site (plug-and-play). Caminhos no manifesto são relativos a esta past
      "vitrine_scroll": {"video": "vitrine.webm", "poster": "vitrine.webp", "legenda": "Um dia na loja"}
 
 2) Vídeos reais do sistema (bloco "Veja o sistema rodando na prática", 1 a 3 vídeos)
-   - Solte aqui: pdv-granel.webm, banho-tosa.webm, nfce-relatorios.webm (<= 4 MB cada)
+   - Solte aqui: pdv-granel.webm, dashboard-xml.webm, banho-tosa.webm (<= 2,5 MB cada no padrão 4G; teto 4 MB)
      + um poster .webp de cada (<= 250 KB), ex.: pdv-granel.webp.
    - No manifesto_midia.json:
      "videos_reais": [
@@ -17,6 +17,8 @@ Mídia do site (plug-and-play). Caminhos no manifesto são relativos a esta past
    - Opcional (v0.13.4): "paginas": ["inicio", "petshop", "banho-tosa"] diz onde o vídeo aparece; "duracao" em segundos.
      Vídeo que fala de NFC-e cita o RJ e NUNCA lista "banho-tosa" (serviço: recibo + NFS-e na prefeitura).
    - Regravar com dados fictícios: python -X faulthandler tools/gravar_videos_erp.py --so site
+     (v0.13.19: câmera fixa 1:1, crossfade nas trocas de tela, índice de busca e cópia em Midias_fluxo/videos_site/)
+   - Inspecionar quadros: python -X faulthandler tools/inspecionar_quadros_video.py assets/media/*.webm --saida <pasta>
 
 Enquanto "vitrine_scroll" for null e "videos_reais" for [], o site fica como está (nada vazio, nenhum pedido 404).
 Vídeos nunca entram no modo offline do celular (sw.js): só baixam quando a pessoa aperta o play.

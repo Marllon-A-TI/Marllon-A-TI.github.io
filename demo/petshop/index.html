@@ -40,22 +40,29 @@
       </button>
       <div class="collapse navbar-collapse" id="navbar-linha">
         <ul class="navbar-nav me-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
-          <li class="nav-item"><button type="button" class="nav-link fw-semibold active" data-tela="pdv">Vender</button></li>
-          <li class="nav-item"><button type="button" class="nav-link" data-tela="fiados">A receber <span class="badge rounded-pill text-bg-warning ms-1" id="badge-fiados" hidden>0</span></button></li>
-          <li class="nav-item"><button type="button" class="nav-link" data-tela="dashboard">Dashboard</button></li>
-          <li class="nav-item"><button type="button" class="nav-link" data-tela="pet">Granel &amp; Lotes</button></li>
-          <li class="nav-item"><button type="button" class="nav-link" data-tela="agenda">Banho e Tosa</button></li>
-          <li class="nav-item"><button type="button" class="nav-link" data-tela="tutores">Tutores &amp; Pets</button></li>
-          <li class="nav-item"><button type="button" class="nav-link" data-tela="automacoes">Automações</button></li>
-          <li class="nav-item"><button type="button" class="nav-link" data-tela="financeiro">Dívidas &amp; Boletos</button></li>
-          <li class="nav-item"><button type="button" class="nav-link" data-tela="nfce">NFC-e</button></li>
-          <li class="nav-item"><button type="button" class="nav-link" data-tela="som">Som da Loja</button></li>
-          <li class="nav-item"><button type="button" class="nav-link" data-tela="cadastro">Novo produto</button></li>
-          <li class="nav-item"><button type="button" class="nav-link" data-tela="config">Configurações</button></li>
+          <li class="nav-item" data-perfis="dono gerente vendedor"><button type="button" class="nav-link fw-semibold active" data-tela="pdv">Vender</button></li>
+          <li class="nav-item" data-perfis="dono gerente"><button type="button" class="nav-link" data-tela="fiados">A receber <span class="badge rounded-pill text-bg-warning ms-1" id="badge-fiados" hidden>0</span></button></li>
+          <li class="nav-item" data-perfis="dono"><button type="button" class="nav-link" data-tela="dashboard">Dashboard</button></li>
+          <li class="nav-item" data-perfis="dono gerente vendedor"><button type="button" class="nav-link" data-tela="pet">Granel &amp; Lotes</button></li>
+          <li class="nav-item" data-perfis="dono gerente"><button type="button" class="nav-link" data-tela="agenda">Banho e Tosa</button></li>
+          <li class="nav-item" data-perfis="dono gerente"><button type="button" class="nav-link" data-tela="tutores">Tutores &amp; Pets</button></li>
+          <li class="nav-item" data-perfis="dono gerente"><button type="button" class="nav-link" data-tela="automacoes">Automações</button></li>
+          <li class="nav-item" data-perfis="dono"><button type="button" class="nav-link" data-tela="financeiro">Dívidas &amp; Boletos</button></li>
+          <li class="nav-item" data-perfis="dono"><button type="button" class="nav-link" data-tela="nfce">NFC-e</button></li>
+          <li class="nav-item" data-perfis="dono gerente"><button type="button" class="nav-link" data-tela="som">Som da Loja</button></li>
+          <li class="nav-item" data-perfis="dono"><button type="button" class="nav-link" data-tela="config">Configurações</button></li>
+          <li class="nav-item menu-mais-item" id="menu-mais-item" data-perfis="dono gerente">
+            <button type="button" class="nav-link" id="btn-menu-mais" aria-expanded="false" aria-controls="menu-mais">Mais ▾</button>
+            <ul class="menu-mais" id="menu-mais">
+              <li data-perfis="dono gerente"><button type="button" class="nav-link" data-tela="entrada">Entrada de Notas (XML)</button></li>
+              <li data-perfis="dono"><button type="button" class="nav-link" data-tela="celular">Celular &amp; Multi-Lojas</button></li>
+              <li data-perfis="dono gerente"><button type="button" class="nav-link" data-tela="cadastro">Novo produto</button></li>
+            </ul>
+          </li>
         </ul>
         <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2 navbar-direita">
           <a class="btn btn-sm btn-success fw-semibold" href="../../assinar/index.html?produto=petshop">Assinar agora</a>
-          <button type="button" class="btn btn-sm btn-warning fw-semibold" id="btn-ver-tour">Ver tour</button>
+          <button type="button" class="btn btn-sm btn-warning fw-semibold" id="btn-ver-tour">Tour guiado</button>
           <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar" title="Reiniciar demonstração">Reiniciar</button>
           <a class="btn btn-sm btn-nav-app" href="../../petshop/index.html" title="Sair da demonstração">Sair</a>
         </div>
@@ -66,6 +73,15 @@
   <div class="alert alert-warning rounded-0 border-0 border-bottom mb-0 py-2 faixa-demo" role="note">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-lg-3">
       <span class="small"><strong>Demonstração do sistema completo</strong> com produtos de exemplo. Os dados ficam guardados neste navegador e somem ao fechar a aba. <a href="../../index.html#plano-pro">Veja o Plano Pro na prática</a>.</span>
+      <div class="d-flex flex-wrap align-items-center gap-2 seletor-perfil" id="seletor-perfil">
+        <span class="small fw-semibold">Ver como:</span>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Ver o sistema como">
+          <button type="button" class="btn btn-dark active" data-perfil="dono" aria-pressed="true">Dono</button>
+          <button type="button" class="btn btn-outline-dark" data-perfil="gerente" aria-pressed="false">Gerente</button>
+          <button type="button" class="btn btn-outline-dark" data-perfil="vendedor" aria-pressed="false">Vendedor</button>
+        </div>
+        <span class="small perfil-nota" id="perfil-nota">Dono: vê tudo, inclusive lucro, taxas e assinatura.</span>
+      </div>
       <div class="d-flex flex-wrap gap-2">
         <a class="btn btn-sm btn-primary fw-semibold" href="../../assinar/index.html?produto=petshop&amp;plano=basico">Assinar Básico</a>
         <a class="btn btn-sm btn-success fw-semibold" href="../../assinar/index.html?produto=petshop&amp;plano=pro">Assinar Pro</a>
@@ -79,10 +95,10 @@
     <aside class="tour-convite alert alert-primary d-flex flex-wrap align-items-center gap-2 gap-md-3 py-2 mb-3" id="tour-convite" aria-labelledby="tour-convite-titulo" hidden>
       <div class="flex-grow-1 tour-convite-texto">
         <h2 class="h6 fw-bold mb-0" id="tour-convite-titulo">Conheça o Fluxo em 2 minutos</h2>
-        <p class="small mb-0">Um passeio pelas 8 coisas que mais ajudam no dia a dia do pet shop. Você clica em tudo de verdade.</p>
+        <p class="small mb-0">6 capítulos, 12 paradas: Balcão, Estoque &amp; Notas, Dinheiro de verdade, Equipe, Celular &amp; Multi-Lojas e Loja ao vivo. Você clica em tudo de verdade.</p>
       </div>
       <div class="d-flex flex-wrap gap-2">
-        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-iniciar">Iniciar tour (8 passos)</button>
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-iniciar">Iniciar tour (12 passos)</button>
         <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-pular">Pular e explorar livre</button>
       </div>
     </aside>
@@ -277,6 +293,28 @@
         <div class="col-sm-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Ração a granel em estoque</div><div class="kpi-valor text-money" id="k-granel">0 kg</div></div></div></div>
         <div class="col-sm-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Produtos com estoque baixo</div><div class="kpi-valor" id="k-baixo">0</div></div></div></div>
       </div>
+      <h2 class="h6 text-uppercase text-muted fw-semibold mb-2">Lucro Real do dia</h2>
+      <div class="card shadow-sm mb-4" id="cartao-lucro-real">
+        <div class="card-body">
+          <div class="row g-3 align-items-start">
+            <div class="col-lg-4">
+              <div class="small text-muted">Lucro real estimado (vendido − custo − taxas)</div>
+              <div class="kpi-valor text-money text-success" id="lucro-valor">R$ 0,00</div>
+              <div class="small mb-3" id="lucro-margem">Margem real: —</div>
+              <label class="form-label small mb-1" for="lucro-maquininha">Comparar com a taxa de outra maquininha</label>
+              <select class="form-select form-select-sm" id="lucro-maquininha">
+                <option value="minhas">Minhas taxas (Configurações)</option>
+                <option value="a">Maquininha A — débito 1,37% · crédito 3,15% · parcelado 4,39%</option>
+                <option value="b">Maquininha B — débito 0,99% · crédito 2,49% · parcelado 3,79%</option>
+              </select>
+              <div class="small text-muted mt-2" id="lucro-diferenca">Troque a maquininha e veja quanto sobraria hoje.</div>
+            </div>
+            <div class="col-lg-8"><div class="grafico-barras" id="grafico-lucro"></div>
+              <p class="small text-muted mb-0 mt-2">Na demonstração, o custo vem dos produtos de exemplo. No sistema instalado, o Relatório de Lucro usa o custo real de cada entrada de nota e as taxas da sua maquininha.</p>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="row g-3 mb-3">
         <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-header bg-white fw-semibold">Top Produtos Vendidos (hoje)</div><div class="card-body"><div class="grafico-barras" id="grafico-top"></div></div></div></div>
         <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-header bg-white fw-semibold">Distribuição por Forma de Pagamento (hoje)</div><div class="card-body"><div class="grafico-barras" id="grafico-formas"></div></div></div></div>
@@ -305,7 +343,7 @@
             </div>
           </div>
         </div>
-        <div class="col-lg-6">
+        <div class="col-lg-6" data-oculto-vendedor>
           <div class="card shadow-sm mb-3">
             <div class="card-header bg-white fw-semibold">Histórico de aberturas de saco</div>
             <div class="table-responsive">
@@ -322,6 +360,51 @@
                 <thead class="table-light"><tr><th>Lote</th><th>Produto</th><th>Validade</th><th>Situação</th></tr></thead>
                 <tbody id="tabela-lotes"></tbody>
               </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ENTRADA DE NOTAS (= /estoque/entradas/ do ERP) ===================== -->
+    <section data-painel="entrada" aria-labelledby="titulo-entrada" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-entrada">Entrada de Mercadorias &amp; Boletos</h1>
+          <div class="small text-muted">O XML da NF-e preenche tudo: você confere, ajusta o preço de venda e confirma.</div>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-primary fw-semibold" id="btn-xml-simular">Simular leitura de NF-e (.xml)</button>
+          <button type="button" class="btn btn-outline-secondary" id="btn-xml-foto">Foto ou PDF da nota <span class="badge text-bg-success ms-1">Pro</span></button>
+        </div>
+      </div>
+      <div class="alert alert-light border small mb-3" id="xml-explica"><strong>XML da NF-e:</strong> incluso no Básico e no Pro. <strong>Foto ou PDF da nota</strong> (quando o fornecedor não manda o XML): só no Pro, lido na nuvem. Nesta demonstração a nota é fictícia e nada sai do seu navegador.</div>
+      <div class="card shadow-sm mb-3" id="cartao-xml">
+        <div class="card-header bg-white d-flex flex-wrap justify-content-between gap-2">
+          <span class="fw-semibold" id="xml-cabecalho">Nenhuma nota lida ainda</span>
+          <span class="small text-muted" id="xml-chave"></span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0 tabela-xml">
+            <thead class="table-light"><tr><th>Produto da nota</th><th>Entra em</th><th class="text-end">Qtd.</th><th class="text-end">Custo un.</th><th class="text-end">Preço de venda</th><th class="text-end">Margem</th></tr></thead>
+            <tbody id="tabela-xml"><tr><td colspan="6" class="tabela-vazia">Clique em “Simular leitura de NF-e (.xml)”.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">Boletos e parcelas da nota</div>
+            <ul class="list-group list-group-flush" id="lista-xml-boletos"><li class="list-group-item small text-muted">As duplicatas do XML aparecem aqui, com valor e vencimento.</li></ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between"><span class="small text-muted">Total da nota</span><strong class="text-money" id="xml-total">R$ 0,00</strong></div>
+              <div class="d-flex justify-content-between"><span class="small text-muted">Margem média (pelo preço de venda)</span><strong class="text-money" id="xml-margem">—</strong></div>
+              <button type="button" class="btn btn-success fw-semibold w-100 mt-3" id="btn-xml-confirmar" disabled>Confirmar entrada no estoque</button>
+              <div class="small text-muted mt-2" id="xml-resultado">Ao confirmar: o estoque sobe, o preço de venda é atualizado e os boletos entram em Dívidas &amp; Boletos com o vencimento certo.</div>
             </div>
           </div>
         </div>
@@ -534,7 +617,11 @@
           <div class="card shadow-sm" id="cartao-radio">
             <div class="card-header bg-white fw-semibold">Falar um aviso agora</div>
             <div class="card-body">
-              <div class="som-visor radio-visor mb-3" id="radio-visor"><strong>Rádio da Loja</strong><span id="radio-status">Pronto para falar.</span></div>
+              <div class="som-visor radio-visor mb-3" id="radio-visor">
+                <div class="radio-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <div><strong>Rádio da Loja <span class="radio-ao-vivo" id="radio-ao-vivo">AO VIVO</span></strong><span id="radio-status">Pronto para falar.</span></div>
+              </div>
+              <button type="button" class="btn btn-warning fw-semibold w-100 mb-3" id="btn-anuncio-demo">Tocar anúncio de demonstração</button>
               <div class="mb-2">
                 <label class="form-label small mb-1" for="radio-texto">Texto do aviso</label>
                 <textarea class="form-control" id="radio-texto" rows="3" maxlength="300">Atenção, clientes: hoje tem ração a granel fresquinha, direto do saco!</textarea>
@@ -553,6 +640,7 @@
                   </select>
                 </div>
               </div>
+              <p class="small text-muted mb-2">No sistema instalado, a música ambiente toca no computador do caixa e os anúncios entram entre as músicas (de hora em hora, em horário fixo ou na hora), nas caixas de som ou no Bluetooth da loja.</p>
               <div class="d-flex flex-wrap gap-2">
                 <button type="button" class="btn btn-primary" id="btn-falar">Falar aviso</button>
                 <button type="button" class="btn btn-outline-secondary" id="btn-parar">Parar</button>
@@ -565,6 +653,82 @@
             <div class="card-header bg-white fw-semibold">Avisos prontos</div>
             <div class="card-body">
               <div class="lista-avisos" id="lista-avisos"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CELULAR DO DONO & MULTI-LOJAS (simulação do Painel Mobile do Dono, Plano Pro) ===================== -->
+    <section data-painel="celular" aria-labelledby="titulo-celular" hidden>
+      <div class="mb-3">
+        <h1 class="h4 mb-0" id="titulo-celular">Celular do Dono &amp; Multi-Lojas</h1>
+        <div class="small text-muted">Simulação com 3 lojas fictícias da mesma rede. A loja desta demonstração é a “Pet Feliz Centro”.</div>
+      </div>
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5 d-flex justify-content-center">
+          <div class="celular-aparelho" id="celular-aparelho" aria-label="Tela do celular do dono">
+            <div class="celular-entalhe" aria-hidden="true"></div>
+            <div class="celular-topo"><span class="fw-semibold">Painel do Dono</span><span class="badge text-bg-success">Pro</span></div>
+            <div class="celular-abas" role="tablist" aria-label="Painel do Dono">
+              <button type="button" class="active" role="tab" aria-selected="true" data-cel-aba="resumo">Resumo</button>
+              <button type="button" role="tab" aria-selected="false" data-cel-aba="precos">Preços &amp; Produtos</button>
+            </div>
+            <div class="celular-tela" data-cel-tela="resumo">
+              <div class="cel-total">
+                <span>Total da rede hoje</span>
+                <strong class="text-money" id="cel-total-rede">R$ 0,00</strong>
+                <small id="cel-total-liquido">—</small>
+              </div>
+              <div class="cel-lojas" id="cel-lojas"></div>
+            </div>
+            <div class="celular-tela" data-cel-tela="precos" hidden>
+              <label class="form-label small mb-1" for="cel-produto">Produto</label>
+              <select class="form-select form-select-sm mb-2" id="cel-produto"></select>
+              <label class="form-label small mb-1" for="cel-preco">Novo preço de venda (R$)</label>
+              <input type="text" inputmode="decimal" class="form-control form-control-sm mb-2" id="cel-preco" autocomplete="off">
+              <label class="form-label small mb-1" for="cel-escopo">Aplicar em</label>
+              <select class="form-select form-select-sm mb-2" id="cel-escopo">
+                <option value="todas">Todas as 3 lojas</option>
+                <option value="centro">Só Pet Feliz Centro (esta demo)</option>
+                <option value="norte">Só Pet Feliz Norte</option>
+                <option value="praia">Só Pet Feliz Praia</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm w-100 fw-semibold" id="btn-cel-enviar">Enviar ordem (confirma com o PIN)</button>
+              <ul class="cel-ordens" id="cel-ordens"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="card shadow-sm mb-3" id="cartao-rede">
+            <div class="card-header bg-white fw-semibold">Consolidado da rede (loja a loja)</div>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th>Loja</th><th class="text-end">Vendido</th><th class="text-end">Taxas</th><th class="text-end">Lucro est.</th><th>Caixas</th></tr></thead>
+                <tbody id="tabela-rede"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="card shadow-sm h-100"><div class="card-body small">
+                <h2 class="h6 fw-bold">Dentro da loja (Wi-Fi)</h2>
+                <p class="mb-2"><span class="badge text-bg-primary">Básico e Pro</span></p>
+                <p class="mb-0">Outros computadores e celulares da loja viram caixa ou consulta, sem custo extra, pareados por QR Code no computador principal.</p>
+              </div></div>
+            </div>
+            <div class="col-md-6">
+              <div class="card shadow-sm h-100"><div class="card-body small">
+                <h2 class="h6 fw-bold">Fora da loja (4G, outra rede)</h2>
+                <p class="mb-2"><span class="badge text-bg-primary">Básico e Pro</span> Avisos no Telegram e no WhatsApp.</p>
+                <p class="mb-0"><span class="badge text-bg-success">Pro</span> Este Painel do Dono: código de 10 minutos gerado no computador principal + PIN só seu. Uma filial nunca vê os dados de outra.</p>
+              </div></div>
+            </div>
+            <div class="col-12">
+              <div class="card shadow-sm"><div class="card-body small">
+                <h2 class="h6 fw-bold">Desconto Multi-Lojas na mensalidade</h2>
+                <p class="mb-0">1.ª loja: valor normal · 2.ª loja: 20% OFF · 3.ª loja em diante: 30% OFF (até 20 lojas). Exemplo no Pet Shop Básico: R$ 69,99 · R$ 55,99 · R$ 48,99. Cada filial continua com a própria assinatura.</p>
+              </div></div>
             </div>
           </div>
         </div>
@@ -751,10 +915,12 @@
 
   <section class="tour-balao card shadow-lg" id="tour-balao" role="dialog" aria-modal="false" aria-labelledby="tour-titulo" hidden>
     <div class="card-body">
-      <div class="d-flex justify-content-between align-items-center mb-1">
-        <span class="small text-muted fw-semibold" id="tour-contador">Passo 1 de 8</span>
+      <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+        <span class="small fw-semibold text-primary tour-capitulo" id="tour-capitulo">Capítulo 1 de 6 · Balcão</span>
+        <span class="small text-muted fw-semibold ms-auto" id="tour-contador">Passo 1 de 12</span>
         <button type="button" class="btn-close" id="tour-fechar" aria-label="Sair do tour"></button>
       </div>
+      <div class="tour-progresso mb-2" id="tour-progresso" role="progressbar" aria-label="Progresso do tour" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1"><span id="tour-progresso-barra"></span></div>
       <h2 class="h6 fw-bold mb-1" id="tour-titulo">Tour</h2>
       <p class="small mb-2" id="tour-texto"></p>
       <div class="alert alert-success small py-2 mb-2" id="tour-final" hidden>
@@ -764,10 +930,11 @@
           <a class="btn btn-success btn-sm fw-semibold" href="../../petshop/index.html#download">Baixar e testar 24h grátis</a>
         </div>
       </div>
-      <div class="d-flex flex-wrap align-items-center gap-2">
-        <button type="button" class="btn btn-outline-primary btn-sm" id="tour-acao" hidden>Experimentar</button>
-        <span class="tour-pontos ms-auto" id="tour-pontos"></span>
-        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-voltar">Voltar</button>
+      <button type="button" class="btn btn-outline-primary btn-sm w-100 mb-2" id="tour-acao" hidden>Experimentar</button>
+      <div class="d-flex align-items-center gap-2 tour-rodape">
+        <button type="button" class="btn btn-link btn-sm text-secondary px-1" id="tour-sair">Pular tour</button>
+        <span class="tour-pontos mx-auto" id="tour-pontos"></span>
+        <button type="button" class="btn btn-outline-secondary btn-sm ms-auto ms-sm-0" id="tour-voltar">Anterior</button>
         <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-proximo">Próximo</button>
       </div>
     </div>

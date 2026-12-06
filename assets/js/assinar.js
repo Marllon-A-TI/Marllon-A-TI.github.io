@@ -12,7 +12,7 @@
 
   /* Tabela espelho apenas para prévia visual; o valor cobrado é sempre calculado no servidor. */
   var PRECOS_MENSAL_CENTAVOS = {
-    banho_tosa: { basico: 5999, pro: 9999 },
+    banho_tosa: { basico: 5999, pro: 10999 },
     petshop: { basico: 6999, pro: 11999 },
     petshop_completo: { basico: 8999, pro: 13999 }
   };
