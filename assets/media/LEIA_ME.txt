@@ -20,6 +20,20 @@ Mídia do site (plug-and-play). Caminhos no manifesto são relativos a esta past
      (v0.13.19: câmera fixa 1:1, crossfade nas trocas de tela, índice de busca e cópia em Midias_fluxo/videos_site/)
    - Inspecionar quadros: python -X faulthandler tools/inspecionar_quadros_video.py assets/media/*.webm --saida <pasta>
 
+3) Comerciais oficiais com áudio (v0.13.25, bloco #comerciais logo abaixo do topo, até 5 vídeos)
+   - Gerados por: python -X faulthandler tools/montar_comerciais_fluxo.py (telas reais: tools/gravar_insertos_comerciais.py)
+     -> comercial-0N-<nome>.webm (VP9 + Opus, índice de busca, <= 3,9 MB; teto 4 MB) + comercial-0N-<nome>.webp (poster).
+     As versões em alta (.mp4 H.264 + AAC) ficam em Videos\Fluxo\finais\ (fora do site e do Git).
+   - No manifesto_midia.json:
+     "comerciais": [
+       {"id": "comercial-01-manifesto", "titulo": "...", "descricao": "...", "video": "comercial-01-manifesto.webm",
+        "poster": "comercial-01-manifesto.webp", "duracao": 62.3, "paginas": ["inicio", "petshop"],
+        "destaque": ["inicio", "petshop"]}
+     ]
+   - "paginas" é obrigatório; "destaque" (opcional) escolhe o vídeo grande de cada página.
+     Comercial que fala de NFC-e cita o RJ e NUNCA lista "banho-tosa" (Regra C7).
+   - Sem autoplay: o som só toca quando a pessoa aperta o play; tocar um comercial pausa os outros.
+
 Enquanto "vitrine_scroll" for null e "videos_reais" for [], o site fica como está (nada vazio, nenhum pedido 404).
 Vídeos nunca entram no modo offline do celular (sw.js): só baixam quando a pessoa aperta o play.
 Depois de soltar os arquivos: python -X faulthandler tools/checar_site_estatico.py (confere nomes, caminhos e pesos).

@@ -338,13 +338,123 @@
     });
   }
 
+  /* v0.13.25: comerciais oficiais com áudio ("comerciais" no manifesto). Um em destaque (grande) e os outros em
+     grade; cada um diz em que páginas aparece ("paginas") e onde é o destaque ("destaque"). O som só toca quando a
+     pessoa aperta o play (nada de autoplay); tocar um pausa os outros. */
+  var MAX_COMERCIAIS = 5;
+
+  function criarCartaoComercial(c, grande, aoFalhar) {
+    var item = c.item;
+    var titulo = typeof item.titulo === "string" ? item.titulo.slice(0, 80) : "Comercial do Fluxo";
+    var cartao = document.createElement("article");
+    cartao.className = grande ? "cm-cartao cm-destaque" : "cm-cartao";
+    var moldura = document.createElement("div");
+    moldura.className = "cm-moldura";
+    var video = document.createElement("video");
+    video.controls = true;
+    video.preload = "metadata";
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.poster = c.poster;
+    video.src = c.video;
+    video.setAttribute("aria-label", titulo + " (vídeo com áudio)");
+    video.addEventListener("error", function () {
+      if (cartao.parentNode) {
+        cartao.parentNode.removeChild(cartao);
+      }
+      aoFalhar();
+    });
+    video.addEventListener("play", function () {
+      document.querySelectorAll("[data-comerciais] video").forEach(function (outro) {
+        if (outro !== video && !outro.paused) {
+          outro.pause();
+        }
+      });
+    });
+    var selo = document.createElement("span");
+    selo.className = "cm-selo-audio";
+    selo.textContent = "Com áudio";
+    moldura.appendChild(video);
+    moldura.appendChild(selo);
+    var corpo = document.createElement("div");
+    corpo.className = "cm-corpo";
+    var h3 = document.createElement("h3");
+    h3.textContent = titulo;
+    corpo.appendChild(h3);
+    if (typeof item.descricao === "string" && item.descricao) {
+      var p = document.createElement("p");
+      p.textContent = item.descricao.slice(0, 200);
+      corpo.appendChild(p);
+    }
+    var duracao = Number(item.duracao);
+    if (duracao > 0 && duracao < 600) {
+      var d = document.createElement("span");
+      d.className = "cm-duracao";
+      var s = Math.floor(duracao);
+      d.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      corpo.appendChild(d);
+    }
+    cartao.appendChild(moldura);
+    cartao.appendChild(corpo);
+    return cartao;
+  }
+
+  function montarComerciais(dados, base) {
+    var bloco = document.querySelector("[data-comerciais]");
+    var destaque = bloco ? bloco.querySelector("[data-comerciais-destaque]") : null;
+    var grade = bloco ? bloco.querySelector("[data-comerciais-grade]") : null;
+    if (!bloco || !destaque || !grade) {
+      return;
+    }
+    var pagina = bloco.getAttribute("data-comerciais") || paginaDaRota();
+    var lista = (Array.isArray(dados.comerciais) ? dados.comerciais : []).filter(function (item) {
+      return item && typeof item === "object" && Array.isArray(item.paginas) && item.paginas.indexOf(pagina) >= 0;
+    }).slice(0, MAX_COMERCIAIS).map(function (item) {
+      return { item: item, video: urlMidia(base, item.video, ["webm", "mp4"]), poster: urlMidia(base, item.poster, ["webp"]) };
+    }).filter(function (c) {
+      return c.video && c.poster;
+    });
+    function atualizar() {
+      var algum = !!bloco.querySelector("video");
+      bloco.hidden = !algum;
+      bloco.classList.toggle("cm-vazio", !algum);
+      grade.hidden = !grade.querySelector("video");
+    }
+    atualizar();
+    if (!lista.length) {
+      return;
+    }
+    Promise.all(lista.map(function (c) {
+      return Promise.all([arquivoExiste(c.video), arquivoExiste(c.poster)]).then(function (r) {
+        return r[0] && r[1] ? c : null;
+      });
+    })).then(function (prontos) {
+      prontos = prontos.filter(Boolean);
+      if (!prontos.length) {
+        return;
+      }
+      var principal = prontos.filter(function (c) {
+        return Array.isArray(c.item.destaque) && c.item.destaque.indexOf(pagina) >= 0;
+      })[0] || prontos[0];
+      destaque.appendChild(criarCartaoComercial(principal, true, atualizar));
+      prontos.forEach(function (c) {
+        if (c !== principal) {
+          grade.appendChild(criarCartaoComercial(c, false, atualizar));
+        }
+      });
+      atualizar();
+    });
+  }
+
   function ligarMidia() {
-    if (!document.querySelector("[data-vitrine] [data-media]") && !document.querySelector("[data-videos-reais]")) {
+    if (!document.querySelector("[data-vitrine] [data-media]") && !document.querySelector("[data-videos-reais]") &&
+        !document.querySelector("[data-comerciais]")) {
       return;
     }
     lerManifestoMidia(function (dados, base) {
       montarVitrineVideo(dados, base);
       montarVideosReais(dados, base);
+      montarComerciais(dados, base);
     });
   }
 

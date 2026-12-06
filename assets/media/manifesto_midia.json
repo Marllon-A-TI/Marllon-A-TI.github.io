@@ -1,5 +1,5 @@
 {
-  "versao": 2,
+  "versao": 3,
   "vitrine_scroll": null,
   "videos_reais": [
     {
@@ -9,7 +9,10 @@
       "video": "pdv-granel.webm",
       "poster": "pdv-granel.webp",
       "duracao": 33.9,
-      "paginas": ["inicio", "petshop"]
+      "paginas": [
+        "inicio",
+        "petshop"
+      ]
     },
     {
       "id": "dashboard-xml",
@@ -18,7 +21,10 @@
       "video": "dashboard-xml.webm",
       "poster": "dashboard-xml.webp",
       "duracao": 31.3,
-      "paginas": ["inicio", "petshop"]
+      "paginas": [
+        "inicio",
+        "petshop"
+      ]
     },
     {
       "id": "banho-tosa",
@@ -27,7 +33,82 @@
       "video": "banho-tosa.webm",
       "poster": "banho-tosa.webp",
       "duracao": 37.6,
-      "paginas": ["inicio", "petshop", "banho-tosa"]
+      "paginas": [
+        "inicio",
+        "petshop",
+        "banho-tosa"
+      ]
+    }
+  ],
+  "comerciais": [
+    {
+      "id": "comercial-01-manifesto",
+      "titulo": "O ritmo da sua loja",
+      "descricao": "O filme do Fluxo: do caos no balcão ao controle no celular, com telas reais do sistema.",
+      "video": "comercial-01-manifesto.webm",
+      "poster": "comercial-01-manifesto.webp",
+      "duracao": 65.8,
+      "paginas": [
+        "inicio",
+        "petshop"
+      ],
+      "destaque": [
+        "inicio",
+        "petshop"
+      ]
+    },
+    {
+      "id": "comercial-02-balcao-granel-entregas",
+      "titulo": "Balcão, granel e entregas",
+      "descricao": "Caixa que não para, granel em 1 clique com lote e validade e a comanda de entrega na hora.",
+      "video": "comercial-02-balcao-granel-entregas.webm",
+      "poster": "comercial-02-balcao-granel-entregas.webp",
+      "duracao": 41.9,
+      "paginas": [
+        "inicio",
+        "petshop"
+      ]
+    },
+    {
+      "id": "comercial-03-sefaz-boletos-lucro-real",
+      "titulo": "Notas, boletos e lucro real",
+      "descricao": "Notas do seu CNPJ direto da SEFAZ, boletos, NFC-e própria no RJ e o lucro real já sem as taxas.",
+      "video": "comercial-03-sefaz-boletos-lucro-real.webm",
+      "poster": "comercial-03-sefaz-boletos-lucro-real.webp",
+      "duracao": 43.9,
+      "paginas": [
+        "inicio",
+        "petshop"
+      ]
+    },
+    {
+      "id": "comercial-04-banho-radio-equipe",
+      "titulo": "Banho & Tosa, Rádio da Loja e equipe",
+      "descricao": "Banho & Tosa ligado ao caixa, Rádio da Loja com anúncios falados e equipe com permissões. O saco a granel faz parte da oferta Pet Shop & Casa de Ração ou do Combo.",
+      "video": "comercial-04-banho-radio-equipe.webm",
+      "poster": "comercial-04-banho-radio-equipe.webp",
+      "duracao": 43.5,
+      "paginas": [
+        "inicio",
+        "petshop",
+        "banho-tosa"
+      ],
+      "destaque": [
+        "banho-tosa"
+      ]
+    },
+    {
+      "id": "comercial-05-celular-multilojas",
+      "titulo": "Celular, liberdade e Multi-Lojas",
+      "descricao": "Celulares da loja sem custo extra, Painel do Dono no Plano Pro e desconto Multi-Lojas por filial.",
+      "video": "comercial-05-celular-multilojas.webm",
+      "poster": "comercial-05-celular-multilojas.webp",
+      "duracao": 47.4,
+      "paginas": [
+        "inicio",
+        "petshop",
+        "banho-tosa"
+      ]
     }
   ]
 }

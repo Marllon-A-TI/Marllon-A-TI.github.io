@@ -6,11 +6,12 @@
  * sem o fornecedor). A nova versão assume na hora (skipWaiting + clients.claim) e apaga os caches antigos.
  * v0.13.9: Central de Ajuda (/ajuda/) no modo offline.
  * v0.13.11: aviso do Edge ("Manter mesmo assim") na janela de download e no guia.
+ * v0.13.26: comerciais oficiais com áudio (#comerciais); vídeos seguem fora do cache (só baixam no play).
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-06-dl6e4beb";
+var VERSAO = "fluxo-site-v2026-12-06-dlbb5ce3";
 var ARQUIVOS = [
   "./assets/vendor/bootstrap/bootstrap.min.css",
   "./assets/vendor/fluxo-erp/app.css",
