@@ -306,3 +306,127 @@
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", iniciar); }
   else { iniciar(); }
 })();
+
+/* v0.13.34 — Tracking First-Party do funil (POST /public/v1/eventos-funil, zero PII, zero script externo). */
+(function () {
+  "use strict";
+
+  var cfg = window.FLUXO_SITE_CONFIG || {};
+  var API_BASE = String(cfg.urlApiCheckout || "https://fluxo-api-cliente-45065395815.southamerica-east1.run.app").replace(/\/+$/, "");
+  var EVENTOS_OK = { visita: true, demo_iniciado: true, quiz_concluido: true, download_24h: true, checkout_iniciado: true };
+  var VERTENTES_OK = { petshop: true, banho_tosa: true, petshop_completo: true, geral: true };
+  var UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+  var RE_UTM = /^[a-z0-9][a-z0-9_.\-]{0,39}$/;
+  var RE_PII = /@|\d{8,}|\d{3}\.\d{3}\.\d{3}|\(\d{2}\)/;
+
+  function limparUtm(valor) {
+    var v = String(valor || "").trim().toLowerCase();
+    if (!v || RE_PII.test(v) || !RE_UTM.test(v)) {
+      return "";
+    }
+    return v;
+  }
+
+  function capturarUtms() {
+    var salvo = {};
+    try {
+      var bruto = window.sessionStorage.getItem("fluxo_utms_v1");
+      if (bruto) {
+        salvo = JSON.parse(bruto) || {};
+      }
+    } catch (_e) {
+      salvo = {};
+    }
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var mudou = false;
+      for (var i = 0; i < UTMS.length; i += 1) {
+        var chave = UTMS[i];
+        var limpo = limparUtm(params.get(chave));
+        if (limpo) {
+          salvo[chave] = limpo;
+          mudou = true;
+        }
+      }
+      if (mudou) {
+        window.sessionStorage.setItem("fluxo_utms_v1", JSON.stringify(salvo));
+      }
+    } catch (_e2) {
+      /* sessionStorage indisponível */
+    }
+    return salvo;
+  }
+
+  function vertenteDaPagina(explicita) {
+    var v = String(explicita || document.documentElement.getAttribute("data-vertente") || "").trim().toLowerCase();
+    if (VERTENTES_OK[v]) {
+      return v;
+    }
+    var p = String(window.location.pathname || "").toLowerCase();
+    if (p.indexOf("banho-tosa") >= 0) {
+      return "banho_tosa";
+    }
+    if (p.indexOf("petshop") >= 0) {
+      return "petshop";
+    }
+    return "geral";
+  }
+
+  function podeEnviarFunil() {
+    if (typeof window.fetch !== "function") {
+      return false;
+    }
+    var host = String(window.location.hostname || "").toLowerCase();
+    return (window.location.protocol === "https:" && (host === "erpfluxo.com.br" || host === "www.erpfluxo.com.br"))
+      || Boolean(cfg.permitirApiLocal);
+  }
+
+  function enviarEventoFunil(evento, vertenteExplicita) {
+    if (!EVENTOS_OK[evento] || !podeEnviarFunil()) {
+      return;
+    }
+    var utms = capturarUtms();
+    var payload = {
+      evento: evento,
+      vertente_id: vertenteDaPagina(vertenteExplicita)
+    };
+    for (var i = 0; i < UTMS.length; i += 1) {
+      var k = UTMS[i];
+      if (utms[k]) {
+        payload[k] = utms[k];
+      }
+    }
+    try {
+      fetch(API_BASE + "/public/v1/eventos-funil", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(function () {
+        /* falha silenciosa: nunca bloqueia a navegação */
+      });
+    } catch (_err) {
+      /* sem rede */
+    }
+  }
+
+  window.fluxoEnviarEventoFunil = enviarEventoFunil;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    capturarUtms();
+    enviarEventoFunil("visita");
+    var downloads = document.querySelectorAll("[data-download-petshop]");
+    for (var i = 0; i < downloads.length; i += 1) {
+      downloads[i].addEventListener("click", function () {
+        enviarEventoFunil("download_24h", "petshop");
+      });
+    }
+    var demos = document.querySelectorAll('a[href*="demo/"]');
+    for (var j = 0; j < demos.length; j += 1) {
+      demos[j].addEventListener("click", function (ev) {
+        var href = String(ev.currentTarget.getAttribute("href") || "");
+        enviarEventoFunil("demo_iniciado", href.indexOf("banho-tosa") >= 0 ? "banho_tosa" : "petshop");
+      });
+    }
+  });
+})();

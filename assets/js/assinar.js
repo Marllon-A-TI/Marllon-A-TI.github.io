@@ -80,30 +80,52 @@
     qtdLojas: "1",
     ciclo: "MENSAL",
     forma: "pix",
+    trocouParaBasico: false,
     pedido: null,
     timerPoll: null,
     tentativasPoll: 0,
     consultando: false
   };
 
-  function calcularLojasCentavos(mensalCentavos, meses, qtdInt) {
+  function calcularCicloCentavos(totalMensalBase, ciclo) {
+    if (ciclo === "SEMESTRAL") {
+      var bruto6 = totalMensalBase * 6;
+      var liq6 = Math.floor((bruto6 * 90 + 50) / 100);
+      return { total: liq6, equivMes: Math.round(liq6 / 6), economia: Math.max(0, bruto6 - liq6) };
+    }
+    if (ciclo === "ANUAL") {
+      var bruto12 = totalMensalBase * 12;
+      var liq12 = totalMensalBase * 10;
+      return { total: liq12, equivMes: Math.round(liq12 / 12), economia: Math.max(0, bruto12 - liq12) };
+    }
+    return { total: totalMensalBase, equivMes: totalMensalBase, economia: 0 };
+  }
+
+  function calcularLojasCentavos(mensalCentavos, meses, qtdInt, ciclo) {
     var itens = [];
-    var total = 0;
+    var totalMensalRede = 0;
     for (var pos = 1; pos <= qtdInt; pos += 1) {
       var pct = pos === 1 ? 0 : (pos === 2 ? 20 : 30);
       var descMensal = pct > 0 ? Math.floor((mensalCentavos * pct + 50) / 100) : 0;
       var mensalFinal = Math.max(0, mensalCentavos - descMensal);
-      var finalCiclo = mensalFinal * meses;
-      total += finalCiclo;
+      totalMensalRede += mensalFinal;
+      var cicloItem = calcularCicloCentavos(mensalFinal, ciclo);
       itens.push({
         loja: pos,
         papel: pos === 1 ? "Matriz" : "Filial",
         pct: pct,
         mensalFinal: mensalFinal,
-        finalCiclo: finalCiclo
+        finalCiclo: cicloItem.total
       });
     }
-    return { itens: itens, total: total };
+    var cicloRede = calcularCicloCentavos(totalMensalRede, ciclo);
+    return {
+      itens: itens,
+      totalMensalRede: totalMensalRede,
+      total: cicloRede.total,
+      equivMes: cicloRede.equivMes,
+      economia: cicloRede.economia
+    };
   }
 
   function $(id) {
@@ -315,8 +337,45 @@
     var tabela = PRECOS_MENSAL_CENTAVOS[estado.edicao] || PRECOS_MENSAL_CENTAVOS.petshop;
     var mensal = tabela[estado.plano] || tabela.basico;
     var meses = MESES_CICLO[estado.ciclo] || 1;
-    var calc = calcularLojasCentavos(mensal, meses, qtdInt);
+    var calc = calcularLojasCentavos(mensal, meses, qtdInt, estado.ciclo);
     var totalCentavos = calc.total;
+
+    if ($("ciclo-desc-mensal")) {
+      $("ciclo-desc-mensal").textContent = formatarCentavos(calc.totalMensalRede) + "/mês";
+    }
+    if ($("ciclo-desc-semestral")) {
+      var cSem = calcularCicloCentavos(calc.totalMensalRede, "SEMESTRAL");
+      $("ciclo-desc-semestral").textContent = "Equiv. " + formatarCentavos(cSem.equivMes) + "/mês · economize " + formatarCentavos(cSem.economia);
+    }
+    if ($("ciclo-desc-anual")) {
+      var cAnu = calcularCicloCentavos(calc.totalMensalRede, "ANUAL");
+      $("ciclo-desc-anual").textContent = "Equiv. " + formatarCentavos(cAnu.equivMes) + "/mês · economize " + formatarCentavos(cAnu.economia);
+    }
+
+    var equivEl = $("res-equiv-economia");
+    if (equivEl) {
+      if (!ehQuatroMais && calc.economia > 0) {
+        equivEl.textContent = "Equivalente a " + formatarCentavos(calc.equivMes) + "/mês · economia total de " + formatarCentavos(calc.economia) + " no ciclo.";
+        equivEl.hidden = false;
+      } else {
+        equivEl.hidden = true;
+      }
+    }
+
+    var bumpBox = $("caixa-order-bump");
+    if (bumpBox) {
+      bumpBox.hidden = !(estado.edicao === "petshop" && estado.plano === "basico" && estado.qtdLojas === "1");
+    }
+    if ($("bump-combo")) {
+      $("bump-combo").checked = estado.edicao === "petshop_completo";
+    }
+    if ($("bump-pro")) {
+      $("bump-pro").checked = estado.plano === "pro";
+    }
+    var downsellBox = $("aviso-downsell");
+    if (downsellBox) {
+      downsellBox.hidden = !(estado.trocouParaBasico && estado.plano === "basico");
+    }
 
     var aviso4 = $("aviso-4-mais-lojas");
     if (aviso4) {
@@ -687,7 +746,14 @@
       cpf_cnpj: doc
     };
     if (cupom) {
-      payload.cupom = cupom;
+      if (cupom.indexOf("IND-") === 0) {
+        payload.codigo_indicacao = cupom;
+      } else {
+        payload.cupom = cupom;
+      }
+    }
+    if (typeof window.fluxoEnviarEventoFunil === "function") {
+      window.fluxoEnviarEventoFunil("checkout_iniciado", estado.edicao);
     }
 
     fetch(API_BASE + "/v1/web/checkout/iniciar", {
@@ -760,10 +826,33 @@
       var botoes = document.querySelectorAll("[" + attr + "]");
       for (var i = 0; i < botoes.length; i += 1) {
         botoes[i].addEventListener("click", function (ev) {
-          estado[chave] = ev.currentTarget.getAttribute(attr);
+          var novoValor = ev.currentTarget.getAttribute(attr);
+          if (chave === "plano") {
+            if (estado.plano === "pro" && novoValor === "basico") {
+              estado.trocouParaBasico = true;
+            } else if (novoValor === "pro") {
+              estado.trocouParaBasico = false;
+            }
+          }
+          estado[chave] = novoValor;
           atualizarResumo();
         });
       }
+    }
+    if ($("bump-combo")) {
+      $("bump-combo").addEventListener("change", function (ev) {
+        estado.edicao = ev.target.checked ? "petshop_completo" : "petshop";
+        atualizarResumo();
+      });
+    }
+    if ($("bump-pro")) {
+      $("bump-pro").addEventListener("change", function (ev) {
+        estado.plano = ev.target.checked ? "pro" : "basico";
+        if (estado.plano === "pro") {
+          estado.trocouParaBasico = false;
+        }
+        atualizarResumo();
+      });
     }
     ligarGrupo("data-edicao", "edicao");
     ligarGrupo("data-plano", "plano");

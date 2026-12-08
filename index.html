@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Fluxo — Sistema completo de gestão para a sua loja</title>
   <meta name="description" content="Fluxo: sistemas de gestão para lojas de bairro. Fluxo Banho &amp; Tosa (R$ 59,99/mês), Fluxo Pet Shop &amp; Casa de Ração (R$ 69,99/mês) e Combo Pet Shop + Banho &amp; Tosa (R$ 89,99/mês), NFC-e própria no Pet Shop e no Combo (RJ), instalação grátis e 24 horas de teste.">
@@ -19,9 +19,13 @@
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/editorial.css">
   <link rel="stylesheet" href="assets/css/completo.css">
+  <link rel="stylesheet" href="assets/css/seo.css">
   <script src="assets/js/config_site.js" defer></script>
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/editorial.js" defer></script>
+  <script src="assets/js/promocoes_estado.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Fluxo Ecossistema","url":"https://erpfluxo.com.br","areaServed":{"@type":"State","name":"Rio de Janeiro"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fluxo Pet Shop & Banho e Tosa","operatingSystem":"Windows 10, Windows 11, Web PWA","applicationCategory":"BusinessApplication","offers":{"@type":"AggregateOffer","priceCurrency":"BRL","lowPrice":"59.99","highPrice":"139.99"}}</script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -116,10 +120,11 @@
         </div>
 
         <div class="ofertas">
-          <article class="cartao oferta">
+          <article class="cartao oferta" data-vertente-bloco="banho_tosa">
             <span class="etiqueta">Estética pet · gestão completa e dedicada</span>
             <h3>Fluxo Banho &amp; Tosa</h3>
             <p class="oferta-preco">Básico <strong>R$ 59,99</strong>/mês · Pro R$ 109,99/mês</p>
+            <p class="nota-pequena" data-promo-slot="banho_tosa:basico" hidden></p>
             <p class="oferta-entrega">Funciona direto no celular sem internet (instalável pelo site) ou no PC Windows, sincronizando em tempo real com o computador quando estão na mesma rede Wi-Fi.</p>
             <ul class="lista-check">
               <li>Agenda do dia e da semana, do agendado ao entregue</li>
@@ -140,10 +145,11 @@
             </div>
           </article>
 
-          <article class="cartao oferta">
+          <article class="cartao oferta" data-vertente-bloco="petshop">
             <span class="etiqueta">Varejo pet · operação completa de loja</span>
             <h3>Fluxo Pet Shop &amp; Casa de Ração</h3>
             <p class="oferta-preco">Básico <strong>R$ 69,99</strong>/mês · Pro R$ 119,99/mês</p>
+            <p class="nota-pequena" data-promo-slot="petshop:basico" hidden></p>
             <p class="oferta-entrega">Operação completa de loja de ração, produtos e acessórios, do balcão ao financeiro.</p>
             <ul class="lista-check">
               <li>PDV ágil com leitor de código de barras e balança</li>
@@ -163,10 +169,11 @@
             </div>
           </article>
 
-          <article class="cartao oferta oferta-combo">
+          <article class="cartao oferta oferta-combo" data-vertente-bloco="petshop_completo">
             <span class="selo-economia">Combo completo · Economize R$ 39,99</span>
             <h3>Fluxo Pet Shop + Banho &amp; Tosa</h3>
             <p class="oferta-preco">Básico <strong>R$ 89,99</strong>/mês · Pro R$ 139,99/mês</p>
+            <p class="nota-pequena" data-promo-slot="petshop_completo:basico" hidden></p>
             <p class="oferta-entrega">Varejo e estética pet integrados no mesmo sistema, com economia de R$ 39,99 todo mês frente às duas ofertas separadas.</p>
             <ul class="lista-check">
               <li>Tudo do Pet Shop: PDV, granel, estoque, lotes, fiados e boletos</li>
@@ -184,6 +191,9 @@
               <a class="botao botao-secundario" href="petshop/index.html#planos">Ver planos do combo</a>
             </div>
           </article>
+        </div>
+        <div class="seo-aviso-fiscal">
+          <strong>Não sabe qual escolher?</strong> Responda 4 perguntas rápidas no navegador e veja o plano ideal para sua loja: <a href="diagnostico/index.html">Fazer diagnóstico rápido</a> · <a href="promocoes/index.html">Ver promoções vigentes</a>.
         </div>
       </div>
     </section>
@@ -306,6 +316,9 @@
             </ol>
           </details>
         </div>
+        <div class="seo-aviso-fiscal">
+          <strong>Não sabe qual escolher?</strong> Responda 4 perguntas rápidas no navegador e veja o plano ideal para sua loja: <a href="diagnostico/index.html">Fazer diagnóstico rápido</a> · <a href="promocoes/index.html">Ver promoções vigentes</a>.
+        </div>
       </div>
     </section>
 
@@ -418,6 +431,9 @@
             <li class="tf-item"><h4>Meus Dados</h4><p>Planilhas, XMLs e backups sempre seus, inclusive depois de cancelar a assinatura.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
           </ul>
         </div>
+        <div class="seo-aviso-fiscal">
+          <strong>Não sabe qual escolher?</strong> Responda 4 perguntas rápidas no navegador e veja o plano ideal para sua loja: <a href="diagnostico/index.html">Fazer diagnóstico rápido</a> · <a href="promocoes/index.html">Ver promoções vigentes</a>.
+        </div>
       </div>
     </section>
 <!-- tudo-fluxo:fim -->
@@ -445,6 +461,9 @@
             <li class="vitrine-passo" data-passo="nota"><h3>A NFC-e sai depois da venda</h3><p>A venda é gravada primeiro; a nota é emitida sem segurar o cliente. Sem internet, vai em contingência e é enviada depois.</p></li>
             <li class="vitrine-passo" data-passo="fechar"><h3>Feche o dia tranquilo</h3><p>Relatório de vendas por forma de pagamento, lucro e estoque em 1 clique, e a cópia de segurança sobe trancada.</p></li>
           </ol>
+        </div>
+        <div class="seo-aviso-fiscal">
+          <strong>Não sabe qual escolher?</strong> Responda 4 perguntas rápidas no navegador e veja o plano ideal para sua loja: <a href="diagnostico/index.html">Fazer diagnóstico rápido</a> · <a href="promocoes/index.html">Ver promoções vigentes</a>.
         </div>
       </div>
     </section>
@@ -515,6 +534,9 @@
             <figcaption class="rede-legenda">Lojas fictícias. As filiais não se enxergam; só o dono vê o todo.</figcaption>
           </figure>
         </div>
+        <div class="seo-aviso-fiscal">
+          <strong>Não sabe qual escolher?</strong> Responda 4 perguntas rápidas no navegador e veja o plano ideal para sua loja: <a href="diagnostico/index.html">Fazer diagnóstico rápido</a> · <a href="promocoes/index.html">Ver promoções vigentes</a>.
+        </div>
       </div>
     </section>
 
@@ -550,6 +572,9 @@
               <li><strong>Desconectar o celular na hora</strong><span class="tag tag-basico">Básico e Pro</span><span class="cel-detalhe">Perdeu o aparelho? Um clique no computador da loja corta o acesso.</span></li>
             </ul>
           </article>
+        </div>
+        <div class="seo-aviso-fiscal">
+          <strong>Não sabe qual escolher?</strong> Responda 4 perguntas rápidas no navegador e veja o plano ideal para sua loja: <a href="diagnostico/index.html">Fazer diagnóstico rápido</a> · <a href="promocoes/index.html">Ver promoções vigentes</a>.
         </div>
       </div>
     </section>
@@ -588,6 +613,9 @@
             <p class="pro-cota-aviso"><strong>Sobre o limite mensal:</strong> a cota mensal vale <strong>apenas para as chamadas de IA na nuvem</strong> (perguntas livres ao Copiloto e leituras de nota por Foto/PDF); se a cota de IA acabar no mês, apenas esses dois recursos pausam até o mês seguinte — o PDV, a agenda, os relatórios e a NFC-e continuam funcionando normalmente sem limite.</p>
             <p>Banho &amp; Tosa Pro: R$ 109,99/mês · Pet Shop Pro: R$ 119,99/mês · Pet Shop + Banho &amp; Tosa Pro: R$ 139,99/mês.</p>
           </article>
+        </div>
+        <div class="seo-aviso-fiscal">
+          <strong>Não sabe qual escolher?</strong> Responda 4 perguntas rápidas no navegador e veja o plano ideal para sua loja: <a href="diagnostico/index.html">Fazer diagnóstico rápido</a> · <a href="promocoes/index.html">Ver promoções vigentes</a>.
         </div>
       </div>
     </section>
@@ -652,6 +680,9 @@
         <div class="bloco-ilimitado">
           <strong>100% ILIMITADOS em todos os planos (Básico e Pro):</strong> vendas, caixa, produtos, estoque, agenda e clientes (e NFC-e no Pet Shop e no Combo). A cota mensal do Pro vale apenas para as chamadas de IA na nuvem (perguntas livres ao Copiloto e leituras de nota por Foto/PDF).
         </div>
+        <div class="seo-aviso-fiscal">
+          <strong>Não sabe qual escolher?</strong> Responda 4 perguntas rápidas no navegador e veja o plano ideal para sua loja: <a href="diagnostico/index.html">Fazer diagnóstico rápido</a> · <a href="promocoes/index.html">Ver promoções vigentes</a>.
+        </div>
       </div>
     </section>
 
@@ -705,6 +736,9 @@
           <a href="privacidade/index.html">Política de Privacidade</a>
           <span>Ao desinstalar, o sistema avisa para exportar em Excel e apaga tudo do computador.</span>
         </div>
+        <div class="seo-aviso-fiscal">
+          <strong>Não sabe qual escolher?</strong> Responda 4 perguntas rápidas no navegador e veja o plano ideal para sua loja: <a href="diagnostico/index.html">Fazer diagnóstico rápido</a> · <a href="promocoes/index.html">Ver promoções vigentes</a>.
+        </div>
       </div>
     </section>
 
@@ -741,6 +775,9 @@
             <a class="botao botao-claro" href="demo/petshop/index.html">Demo Pet Shop</a>
             <a class="botao botao-contorno-claro" href="demo/banho-tosa/index.html">Demo Banho &amp; Tosa</a>
           </div>
+        </div>
+        <div class="seo-aviso-fiscal">
+          <strong>Não sabe qual escolher?</strong> Responda 4 perguntas rápidas no navegador e veja o plano ideal para sua loja: <a href="diagnostico/index.html">Fazer diagnóstico rápido</a> · <a href="promocoes/index.html">Ver promoções vigentes</a>.
         </div>
       </div>
     </section>
@@ -779,6 +816,14 @@
         </div>
       </div>
       <div class="rodape-legal">
+        <a href="rj/index.html">92 municípios RJ</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="promocoes/index.html">Promoções</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="guias/controle-racao-granel/index.html">Guias</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="diagnostico/index.html">Diagnóstico</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="privacidade/index.html">Política de Privacidade</a>
         <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="termos/index.html">Termos de Uso</a>

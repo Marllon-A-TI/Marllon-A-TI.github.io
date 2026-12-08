@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Hub Estadual RJ (92 municipios): https://erpfluxo.com.br/rj/
