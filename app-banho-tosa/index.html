@@ -19,7 +19,7 @@
         <img src="./icone-bt.svg" alt="Fluxo Banho e Tosa">
         <div>
           <h1 class="marca-titulo">Fluxo Banho &amp; Tosa</h1>
-          <span class="marca-sub" id="topo-resumo-caixa">Caixa hoje: R$ 0,00</span>
+          <button type="button" class="marca-sub-btn" id="topo-resumo-caixa" title="Abrir Caixa">Caixa hoje: R$ 0,00</button>
         </div>
       </div>
       <div class="topo-acoes">
@@ -219,6 +219,121 @@
       </div>
     </section>
 
+    <!-- ABA 3: CAIXA -->
+    <section id="aba-caixa" class="painel-aba oculto">
+      <div class="cartao">
+        <div class="caixa-topo-cab">
+          <h2 class="cartao-titulo">Caixa do Banho &amp; Tosa</h2>
+          <div class="barra-visoes caixa-filtros" role="tablist" aria-label="Período do Caixa">
+            <button type="button" class="btn-visao ativo" data-caixa-periodo="hoje">Hoje</button>
+            <button type="button" class="btn-visao" data-caixa-periodo="mes">Este mês</button>
+            <button type="button" class="btn-visao" data-caixa-periodo="data">Escolher data</button>
+          </div>
+        </div>
+        <div class="campo oculto" id="caixa-data-wrap">
+          <label for="caixa-filtro-data">Data do extrato</label>
+          <input type="date" id="caixa-filtro-data">
+        </div>
+
+        <div class="caixa-resumo-grid">
+          <div class="caixa-card caixa-card-entrada">
+            <span class="caixa-card-rotulo">Total Entradas</span>
+            <strong class="caixa-card-valor" id="caixa-total-entradas">R$ 0,00</strong>
+          </div>
+          <div class="caixa-card caixa-card-saida">
+            <span class="caixa-card-rotulo">Total Saídas</span>
+            <strong class="caixa-card-valor" id="caixa-total-saidas">R$ 0,00</strong>
+          </div>
+          <div class="caixa-card caixa-card-saldo">
+            <span class="caixa-card-rotulo">Saldo Líquido</span>
+            <strong class="caixa-card-valor" id="caixa-saldo-liquido">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <div class="caixa-formas-grid" id="caixa-formas-resumo">
+          <span class="caixa-forma-pill">Pix: <strong id="caixa-forma-pix">R$ 0,00</strong></span>
+          <span class="caixa-forma-pill">Dinheiro: <strong id="caixa-forma-dinheiro">R$ 0,00</strong></span>
+          <span class="caixa-forma-pill">Cartão: <strong id="caixa-forma-cartao">R$ 0,00</strong></span>
+        </div>
+
+        <div class="linha-flex caixa-acoes-rapidas">
+          <button type="button" class="btn btn-sucesso" id="btn-caixa-nova-entrada">+ Nova Entrada / Venda avulsa</button>
+          <button type="button" class="btn btn-perigo" id="btn-caixa-nova-saida">- Nova Saída / Despesa</button>
+        </div>
+
+        <form id="form-mov-caixa" class="caixa-form-mov oculto">
+          <input type="hidden" id="mov-tipo" value="entrada">
+          <h3 class="cartao-subtitulo" id="mov-titulo">Nova Entrada / Venda avulsa</h3>
+          <div class="grade-2">
+            <div class="campo">
+              <label for="mov-valor">Valor em R$ *</label>
+              <input type="text" id="mov-valor" inputmode="decimal" value="0,00" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="mov-forma">Forma de pagamento</label>
+              <select id="mov-forma">
+                <option value="pix">Pix</option>
+                <option value="dinheiro">Dinheiro</option>
+                <option value="cartao">Cartão</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="mov-desc" id="mov-desc-label">Descrição (opcional)</label>
+              <input type="text" id="mov-desc" placeholder="Ex.: Banho avulso, Lacinho, Perfume..." autocomplete="off">
+            </div>
+            <div class="campo" id="mov-pet-wrap">
+              <label for="mov-pet-id">Vincular Pet / Tutor (opcional)</label>
+              <select id="mov-pet-id">
+                <option value="">Nenhum (venda avulsa)</option>
+              </select>
+            </div>
+          </div>
+          <div class="linha-flex">
+            <button type="submit" class="btn btn-primario" id="btn-mov-salvar">Salvar Lançamento</button>
+            <button type="button" class="btn btn-claro" id="btn-mov-cancelar">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <details class="cartao turno-bloco" id="caixa-turno-bloco">
+        <summary class="turno-resumo-cab">
+          <span>Controle de Turno (opcional)</span>
+          <span class="texto-suave" id="turno-status-badge">Sem turno aberto</span>
+        </summary>
+        <div class="turno-corpo" id="turno-corpo">
+          <p class="texto-suave">Opcional: você nunca precisa abrir turno para registrar entradas, saídas ou receber atendimentos.</p>
+          <div id="turno-abrir-box">
+            <div class="grade-2">
+              <div class="campo">
+                <label for="turno-troco-inicial">Fundo de troco inicial em R$ (opcional)</label>
+                <input type="text" id="turno-troco-inicial" inputmode="decimal" value="0,00" autocomplete="off">
+              </div>
+            </div>
+            <button type="button" class="btn btn-primario" id="btn-turno-abrir">Abrir Turno</button>
+          </div>
+          <div id="turno-fechar-box" class="oculto">
+            <p class="turno-info-aberto" id="turno-info-aberto"></p>
+            <div class="grade-2">
+              <div class="campo">
+                <label for="turno-contado">Valor contado na gaveta em R$</label>
+                <input type="text" id="turno-contado" inputmode="decimal" value="0,00" autocomplete="off">
+              </div>
+            </div>
+            <button type="button" class="btn btn-sucesso" id="btn-turno-fechar">Fechar Turno e Conferir</button>
+          </div>
+          <div id="turno-ultimo-box" class="turno-ultimo oculto"></div>
+        </div>
+      </details>
+
+      <div class="cartao">
+        <div class="caixa-extrato-cab">
+          <h2 class="cartao-titulo">Extrato do Período</h2>
+          <button type="button" class="btn btn-whats btn-peq" id="btn-caixa-whats">Enviar resumo do caixa no WhatsApp (grátis)</button>
+        </div>
+        <div id="lista-caixa-extrato"></div>
+      </div>
+    </section>
+
     <!-- ABA 3: TUTORES & PETS -->
     <section id="aba-tutores" class="painel-aba oculto">
       <div class="cartao">
@@ -350,6 +465,14 @@
           <button type="button" class="btn btn-primario" id="btn-add-horario">Adicionar horário</button>
         </div>
         <div class="lista-horarios" id="lista-horarios"></div>
+        <div class="campo">
+          <label for="avisos-whatsapp-proprio">Meu WhatsApp para envio em 1 toque (opcional, grátis)</label>
+          <div class="linha-flex">
+            <input type="tel" id="avisos-whatsapp-proprio" placeholder="Ex.: 11999998888 (DDD + número)" autocomplete="off">
+            <button type="button" class="btn btn-claro btn-peq" id="btn-salvar-whats-avisos">Salvar WhatsApp</button>
+          </div>
+        </div>
+        <p class="texto-suave">Os avisos no celular e o envio no WhatsApp são 100% gratuitos (R$ 0,00). Se informar seu número acima, o envio abre direto na sua conversa.</p>
         <div class="linha-flex">
           <button type="button" class="btn btn-claro" id="btn-pedir-notif">Ativar Notificações do Celular</button>
           <button type="button" class="btn btn-claro" id="btn-exportar-ics">Exportar para Alarme / Calendário (.ics)</button>
@@ -372,6 +495,10 @@
     <button type="button" class="nav-aba" data-aba="agenda">
       <span class="nav-icone" aria-hidden="true">📅</span>
       <span>Agenda</span>
+    </button>
+    <button type="button" class="nav-aba" data-aba="caixa">
+      <span class="nav-icone" aria-hidden="true">💰</span>
+      <span>Caixa</span>
     </button>
     <button type="button" class="nav-aba" data-aba="tutores">
       <span class="nav-icone" aria-hidden="true">🐾</span>

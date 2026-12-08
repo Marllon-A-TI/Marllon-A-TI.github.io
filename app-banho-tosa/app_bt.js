@@ -32,6 +32,9 @@
   var visaoAgenda = "dia";
   var dataAgenda = hojeIso();
   var abaAtual = "fila";
+  var caixaPeriodo = "hoje";
+  var caixaDataFiltro = hojeIso();
+  var movConfirmandoEstornoId = null;
 
   /* ------------------------------------------------------------------ Utilitários puros */
   function el(tag, classe, texto) {
@@ -102,6 +105,14 @@
     return "R$ " + reais.toLocaleString("pt-BR") + "," + pad2(resto);
   }
 
+  function formatarBRLAssinado(centavos) {
+    var c = parseInt(centavos || 0, 10) || 0;
+    if (c < 0) {
+      return "-" + formatarBRL(-c);
+    }
+    return formatarBRL(c);
+  }
+
   function formatarInputValor(centavos) {
     var c = Math.max(0, parseInt(centavos || 0, 10) || 0);
     return Math.floor(c / 100) + "," + pad2(c % 100);
@@ -156,7 +167,10 @@
       agendamentos: [],
       horarios_aviso: ["08:00"],
       avisos_disparados: {},
-      caixa_recebimentos: []
+      whatsapp_avisos: "",
+      caixa_recebimentos: [],
+      caixa_movimentos: [],
+      caixa_turnos: []
     };
   }
 
@@ -464,13 +478,59 @@
     return base + "?text=" + encodeURIComponent(mensagem);
   }
 
+  function migrarCaixaLegado() {
+    if (!Array.isArray(estado.caixa_movimentos)) {
+      estado.caixa_movimentos = [];
+    }
+    if (!Array.isArray(estado.caixa_turnos)) {
+      estado.caixa_turnos = [];
+    }
+    if (!Array.isArray(estado.caixa_recebimentos)) {
+      estado.caixa_recebimentos = [];
+    }
+    for (var i = 0; i < estado.caixa_recebimentos.length; i += 1) {
+      var rec = estado.caixa_recebimentos[i];
+      if (!rec) {
+        continue;
+      }
+      var jaExiste = estado.caixa_movimentos.some(function (m) {
+        return (rec.id && m.legado_rec_id === rec.id) ||
+          (rec.agendamento_id && m.origem === "atendimento" && m.agendamento_id === rec.agendamento_id && m.data === rec.data);
+      });
+      if (!jaExiste) {
+        estado.caixa_movimentos.push({
+          id: novoId(),
+          legado_rec_id: rec.id || 0,
+          agendamento_id: rec.agendamento_id || 0,
+          data: rec.data || hojeIso(),
+          hora: rec.hora || "00:00",
+          criado_ms: Date.now(),
+          tipo: "entrada",
+          origem: "atendimento",
+          descricao: rec.descricao || "Atendimento Banho & Tosa",
+          pet_id: rec.pet_id || 0,
+          pet_nome: rec.pet_nome || "",
+          tutor_nome: rec.tutor_nome || "",
+          forma: rec.forma || "pix",
+          valor_centavos: parseInt(rec.valor_centavos, 10) || 0,
+          estornado: false,
+          estornado_em: ""
+        });
+      }
+    }
+  }
+
   function caixaHojeCentavos() {
     var hoje = hojeIso();
     var soma = 0;
-    for (var i = 0; i < estado.caixa_recebimentos.length; i += 1) {
-      if (estado.caixa_recebimentos[i].data === hoje) {
-        soma += parseInt(estado.caixa_recebimentos[i].valor_centavos, 10) || 0;
+    var movs = Array.isArray(estado.caixa_movimentos) ? estado.caixa_movimentos : [];
+    for (var i = 0; i < movs.length; i += 1) {
+      var m = movs[i];
+      if (!m || m.estornado || m.data !== hoje) {
+        continue;
       }
+      var v = parseInt(m.valor_centavos, 10) || 0;
+      soma += (m.tipo === "saida" ? -v : v);
     }
     return soma;
   }
@@ -478,7 +538,7 @@
   function atualizarTopoCaixa() {
     var no = document.getElementById("topo-resumo-caixa");
     if (no) {
-      no.textContent = "Caixa hoje: " + formatarBRL(caixaHojeCentavos());
+      no.textContent = "Caixa hoje: " + formatarBRLAssinado(caixaHojeCentavos());
     }
   }
 
@@ -1175,6 +1235,397 @@
     return linhas.join("\n");
   }
 
+  /* ------------------------------------------------------------------ Aba 3: Caixa */
+  function rotuloFormaCaixa(forma) {
+    var f = String(forma || "pix").toLowerCase();
+    if (f === "dinheiro") {
+      return "Dinheiro";
+    }
+    if (f === "debito") {
+      return "Cartão de Débito";
+    }
+    if (f === "credito") {
+      return "Cartão de Crédito";
+    }
+    if (f === "cartao") {
+      return "Cartão";
+    }
+    return "Pix";
+  }
+
+  function categoriaFormaCaixa(forma) {
+    var f = String(forma || "pix").toLowerCase();
+    if (f === "dinheiro") {
+      return "dinheiro";
+    }
+    if (f === "cartao" || f === "debito" || f === "credito") {
+      return "cartao";
+    }
+    return "pix";
+  }
+
+  function movimentosDoPeriodoCaixa() {
+    var hoje = hojeIso();
+    var mesAtual = hoje.slice(0, 7);
+    var alvoData = caixaDataFiltro || hoje;
+    var movs = Array.isArray(estado.caixa_movimentos) ? estado.caixa_movimentos : [];
+    return movs.filter(function (m) {
+      if (!m) {
+        return false;
+      }
+      var d = String(m.data || "");
+      if (caixaPeriodo === "mes") {
+        return d.slice(0, 7) === mesAtual;
+      }
+      if (caixaPeriodo === "data") {
+        return d === alvoData;
+      }
+      return d === hoje;
+    });
+  }
+
+  function calcularTotaisCaixa(movs) {
+    var t = { entradas: 0, saidas: 0, saldo: 0, pix: 0, dinheiro: 0, cartao: 0 };
+    for (var i = 0; i < movs.length; i += 1) {
+      var m = movs[i];
+      if (!m || m.estornado) {
+        continue;
+      }
+      var v = parseInt(m.valor_centavos, 10) || 0;
+      if (m.tipo === "saida") {
+        t.saidas += v;
+      } else {
+        t.entradas += v;
+        var cat = categoriaFormaCaixa(m.forma);
+        t[cat] += v;
+      }
+    }
+    t.saldo = t.entradas - t.saidas;
+    return t;
+  }
+
+  function turnoAbertoAtual() {
+    var turnos = Array.isArray(estado.caixa_turnos) ? estado.caixa_turnos : [];
+    for (var i = turnos.length - 1; i >= 0; i -= 1) {
+      if (turnos[i] && !turnos[i].fechado_em) {
+        return turnos[i];
+      }
+    }
+    return null;
+  }
+
+  function calcularEsperadoDinheiroTurno(turno) {
+    var esperado = parseInt(turno.troco_inicial_centavos || 0, 10) || 0;
+    var abertoMs = parseInt(turno.aberto_ms || 0, 10) || 0;
+    var movs = Array.isArray(estado.caixa_movimentos) ? estado.caixa_movimentos : [];
+    for (var i = 0; i < movs.length; i += 1) {
+      var m = movs[i];
+      if (!m || m.estornado || categoriaFormaCaixa(m.forma) !== "dinheiro") {
+        continue;
+      }
+      var mMs = parseInt(m.criado_ms || 0, 10) || 0;
+      if (abertoMs && mMs && mMs < abertoMs) {
+        continue;
+      }
+      if (!mMs && String(m.data || "") < String(turno.data_abertura || "")) {
+        continue;
+      }
+      var v = parseInt(m.valor_centavos, 10) || 0;
+      esperado += (m.tipo === "saida" ? -v : v);
+    }
+    return esperado;
+  }
+
+  function popularSelectPetsCaixa() {
+    var sel = document.getElementById("mov-pet-id");
+    if (!sel) {
+      return;
+    }
+    var valorAtual = sel.value;
+    limparNo(sel);
+    var opt0 = document.createElement("option");
+    opt0.value = "";
+    opt0.textContent = "Nenhum (venda avulsa)";
+    sel.appendChild(opt0);
+    for (var i = 0; i < estado.pets.length; i += 1) {
+      var p = estado.pets[i];
+      var tut = buscarTutor(p.tutor_id);
+      var opt = document.createElement("option");
+      opt.value = String(p.id);
+      opt.textContent = p.nome + (tut && tut.nome ? " (" + tut.nome + ")" : "");
+      sel.appendChild(opt);
+    }
+    sel.value = valorAtual;
+  }
+
+  function abrirFormMovCaixa(tipo) {
+    if (!exigirLicencaParaNovo()) {
+      return;
+    }
+    var form = document.getElementById("form-mov-caixa");
+    var inpTipo = document.getElementById("mov-tipo");
+    var titulo = document.getElementById("mov-titulo");
+    var inpDesc = document.getElementById("mov-desc");
+    var inpForma = document.getElementById("mov-forma");
+    var petWrap = document.getElementById("mov-pet-wrap");
+    var inpValor = document.getElementById("mov-valor");
+    if (!form || !inpTipo) {
+      return;
+    }
+    inpTipo.value = tipo === "saida" ? "saida" : "entrada";
+    if (tipo === "saida") {
+      if (titulo) {
+        titulo.textContent = "Nova Saída / Despesa";
+      }
+      if (inpDesc) {
+        inpDesc.placeholder = "Ex.: Shampoo, Combustível Táxi Dog, Sangria...";
+      }
+      if (inpForma) {
+        inpForma.value = "dinheiro";
+      }
+      if (petWrap) {
+        petWrap.classList.add("oculto");
+      }
+    } else {
+      if (titulo) {
+        titulo.textContent = "Nova Entrada / Venda avulsa";
+      }
+      if (inpDesc) {
+        inpDesc.placeholder = "Ex.: Banho avulso, Lacinho, Perfume...";
+      }
+      if (inpForma) {
+        inpForma.value = "pix";
+      }
+      if (petWrap) {
+        petWrap.classList.remove("oculto");
+      }
+      popularSelectPetsCaixa();
+    }
+    if (inpDesc) {
+      inpDesc.value = "";
+    }
+    if (inpValor) {
+      inpValor.value = "0,00";
+    }
+    form.classList.remove("oculto");
+    if (inpValor) {
+      inpValor.focus();
+    }
+  }
+
+  function estornarMovimentoCaixa(movId) {
+    if (!exigirLicencaParaNovo()) {
+      return;
+    }
+    var movs = Array.isArray(estado.caixa_movimentos) ? estado.caixa_movimentos : [];
+    var alvo = null;
+    for (var i = 0; i < movs.length; i += 1) {
+      if (movs[i].id === movId) {
+        alvo = movs[i];
+        break;
+      }
+    }
+    if (!alvo || alvo.estornado) {
+      return;
+    }
+    alvo.estornado = true;
+    alvo.estornado_em = new Date().toISOString();
+    if (alvo.agendamento_id) {
+      for (var j = 0; j < estado.agendamentos.length; j += 1) {
+        if (estado.agendamentos[j].id === alvo.agendamento_id) {
+          estado.agendamentos[j].pago_caixa = false;
+          break;
+        }
+      }
+    }
+    movConfirmandoEstornoId = null;
+    salvarEstado();
+    atualizarTopoCaixa();
+    renderizarCaixa();
+    mostrarToast("Lançamento estornado!");
+  }
+
+  function montarResumoCaixaTexto() {
+    var movs = movimentosDoPeriodoCaixa();
+    var tot = calcularTotaisCaixa(movs);
+    var rotuloPeriodo = "Hoje (" + formatarDataBr(hojeIso()) + ")";
+    if (caixaPeriodo === "mes") {
+      rotuloPeriodo = "Este mês (" + hojeIso().slice(5, 7) + "/" + hojeIso().slice(0, 4) + ")";
+    } else if (caixaPeriodo === "data") {
+      rotuloPeriodo = "Data " + formatarDataBr(caixaDataFiltro || hojeIso());
+    }
+    var linhas = [
+      (estado.nome_loja || "Meu Banho & Tosa") + " — Resumo do Caixa",
+      "Período: " + rotuloPeriodo,
+      "Total Entradas: " + formatarBRL(tot.entradas),
+      "  Pix: " + formatarBRL(tot.pix) + " | Dinheiro: " + formatarBRL(tot.dinheiro) + " | Cartão: " + formatarBRL(tot.cartao),
+      "Total Saídas: " + formatarBRL(tot.saidas),
+      "Saldo Líquido: " + formatarBRLAssinado(tot.saldo)
+    ];
+    var ativos = movs.filter(function (m) { return m && !m.estornado; });
+    if (ativos.length) {
+      linhas.push("");
+      linhas.push("Movimentos:");
+      for (var i = 0; i < ativos.length; i += 1) {
+        var m = ativos[i];
+        var sinal = m.tipo === "saida" ? "-" : "+";
+        linhas.push("- " + (m.hora || "00:00") + " " + sinal + formatarBRL(m.valor_centavos) + " (" + rotuloFormaCaixa(m.forma) + ") " + (m.descricao || ""));
+      }
+    }
+    return linhas.join("\n");
+  }
+
+  function renderizarBlocoTurno() {
+    var badge = document.getElementById("turno-status-badge");
+    var abrirBox = document.getElementById("turno-abrir-box");
+    var fecharBox = document.getElementById("turno-fechar-box");
+    var infoAberto = document.getElementById("turno-info-aberto");
+    var ultimoBox = document.getElementById("turno-ultimo-box");
+    if (!badge || !abrirBox || !fecharBox) {
+      return;
+    }
+    var aberto = turnoAbertoAtual();
+    if (aberto) {
+      var esperado = calcularEsperadoDinheiroTurno(aberto);
+      badge.textContent = "Turno aberto (" + aberto.hora_abertura + ")";
+      abrirBox.classList.add("oculto");
+      fecharBox.classList.remove("oculto");
+      if (infoAberto) {
+        infoAberto.textContent = "Aberto às " + aberto.hora_abertura + " · Troco inicial: " + formatarBRL(aberto.troco_inicial_centavos) + " · Esperado em dinheiro: " + formatarBRLAssinado(esperado);
+      }
+    } else {
+      badge.textContent = "Sem turno aberto";
+      abrirBox.classList.remove("oculto");
+      fecharBox.classList.add("oculto");
+    }
+    if (ultimoBox) {
+      var turnos = Array.isArray(estado.caixa_turnos) ? estado.caixa_turnos : [];
+      var ultimoFechado = null;
+      for (var i = turnos.length - 1; i >= 0; i -= 1) {
+        if (turnos[i] && turnos[i].fechado_em) {
+          ultimoFechado = turnos[i];
+          break;
+        }
+      }
+      if (ultimoFechado) {
+        ultimoBox.classList.remove("oculto");
+        ultimoBox.textContent = "Último turno fechado (" + formatarDataBr(ultimoFechado.data_abertura) + " " + ultimoFechado.hora_abertura + "–" + ultimoFechado.hora_fechamento + "): Esperado " + formatarBRLAssinado(ultimoFechado.esperado_centavos) + " · Contado " + formatarBRL(ultimoFechado.contado_centavos) + " · Diferença " + formatarBRLAssinado(ultimoFechado.diferenca_centavos);
+      } else {
+        ultimoBox.classList.add("oculto");
+      }
+    }
+  }
+
+  function renderizarCaixa() {
+    atualizarTopoCaixa();
+    var btnsPeriodo = document.querySelectorAll("[data-caixa-periodo]");
+    for (var p = 0; p < btnsPeriodo.length; p += 1) {
+      btnsPeriodo[p].classList.toggle("ativo", btnsPeriodo[p].getAttribute("data-caixa-periodo") === caixaPeriodo);
+    }
+    var dataWrap = document.getElementById("caixa-data-wrap");
+    var inpData = document.getElementById("caixa-filtro-data");
+    if (dataWrap) {
+      dataWrap.classList.toggle("oculto", caixaPeriodo !== "data");
+    }
+    if (inpData && !inpData.value) {
+      inpData.value = caixaDataFiltro || hojeIso();
+    }
+
+    var movs = movimentosDoPeriodoCaixa();
+    var tot = calcularTotaisCaixa(movs);
+    var setTxt = function (id, txt) {
+      var no = document.getElementById(id);
+      if (no) {
+        no.textContent = txt;
+      }
+    };
+    setTxt("caixa-total-entradas", formatarBRL(tot.entradas));
+    setTxt("caixa-total-saidas", formatarBRL(tot.saidas));
+    setTxt("caixa-saldo-liquido", formatarBRLAssinado(tot.saldo));
+    setTxt("caixa-forma-pix", formatarBRL(tot.pix));
+    setTxt("caixa-forma-dinheiro", formatarBRL(tot.dinheiro));
+    setTxt("caixa-forma-cartao", formatarBRL(tot.cartao));
+
+    renderizarBlocoTurno();
+    popularSelectPetsCaixa();
+
+    var lista = document.getElementById("lista-caixa-extrato");
+    if (!lista) {
+      return;
+    }
+    limparNo(lista);
+    if (!movs.length) {
+      lista.appendChild(el("p", "vazio-estado", "Nenhum movimento registrado neste período."));
+      return;
+    }
+    var ordenados = movs.slice().sort(function (a, b) {
+      var da = String(a.data || "") + " " + String(a.hora || "");
+      var db = String(b.data || "") + " " + String(b.hora || "");
+      if (db !== da) {
+        return db > da ? 1 : -1;
+      }
+      return (b.id || 0) - (a.id || 0);
+    });
+    for (var i = 0; i < ordenados.length; i += 1) {
+      var m = ordenados[i];
+      var item = el("div", "mov-item" + (m.estornado ? " mov-estornado" : ""));
+      var cab = el("div", "mov-cab");
+      var esq = el("div", "");
+      var desc = el("strong", "mov-desc-txt", m.descricao || (m.tipo === "saida" ? "Saída / Despesa" : "Entrada avulsa"));
+      esq.appendChild(desc);
+      if (m.pet_nome) {
+        esq.appendChild(el("div", "mov-meta", "Pet: " + m.pet_nome + (m.tutor_nome ? " (" + m.tutor_nome + ")" : "")));
+      }
+      var metaParts = [
+        (caixaPeriodo !== "hoje" ? formatarDataBr(m.data) + " " : "") + (m.hora || "00:00"),
+        rotuloFormaCaixa(m.forma),
+        m.origem === "atendimento" ? "Sala de Espera" : (m.tipo === "saida" ? "Saída" : "Avulso")
+      ];
+      if (m.estornado) {
+        metaParts.push("Estornado");
+      }
+      esq.appendChild(el("div", "mov-meta", metaParts.join(" · ")));
+      cab.appendChild(esq);
+      var sinal = m.tipo === "saida" ? "- " : "+ ";
+      var valEl = el("span", m.tipo === "saida" ? "mov-valor-saida" : "mov-valor-entrada", sinal + formatarBRL(m.valor_centavos));
+      cab.appendChild(valEl);
+      item.appendChild(cab);
+
+      if (!m.estornado) {
+        var acoes = el("div", "mov-acoes");
+        if (movConfirmandoEstornoId === m.id) {
+          var btnConf = el("button", "btn btn-perigo btn-peq", "Confirmar estorno");
+          btnConf.type = "button";
+          (function (idAlvo) {
+            btnConf.addEventListener("click", function () {
+              estornarMovimentoCaixa(idAlvo);
+            });
+          })(m.id);
+          var btnManter = el("button", "btn btn-claro btn-peq", "Manter");
+          btnManter.type = "button";
+          btnManter.addEventListener("click", function () {
+            movConfirmandoEstornoId = null;
+            renderizarCaixa();
+          });
+          acoes.appendChild(btnConf);
+          acoes.appendChild(btnManter);
+        } else {
+          var btnEst = el("button", "btn btn-claro btn-peq", "Estornar / Cancelar");
+          btnEst.type = "button";
+          (function (idAlvo) {
+            btnEst.addEventListener("click", function () {
+              movConfirmandoEstornoId = idAlvo;
+              renderizarCaixa();
+            });
+          })(m.id);
+          acoes.appendChild(btnEst);
+        }
+        item.appendChild(acoes);
+      }
+      lista.appendChild(item);
+    }
+  }
+
   function renderizarAvisos() {
     var box = document.getElementById("lista-horarios");
     var prev = document.getElementById("resumo-dia-preview");
@@ -1204,6 +1655,10 @@
     }
     if (prev) {
       prev.textContent = montarResumoDiaTexto(hojeIso());
+    }
+    var inpWhats = document.getElementById("avisos-whatsapp-proprio");
+    if (inpWhats && document.activeElement !== inpWhats) {
+      inpWhats.value = estado.whatsapp_avisos || "";
     }
   }
 
@@ -1344,7 +1799,10 @@
       tutores: tutoresOut,
       pets: petsOut,
       agendamentos: agsOut,
-      horarios_aviso: estado.horarios_aviso.slice()
+      horarios_aviso: estado.horarios_aviso.slice(),
+      whatsapp_avisos: String(estado.whatsapp_avisos || ""),
+      caixa_movimentos: Array.isArray(estado.caixa_movimentos) ? estado.caixa_movimentos.slice() : [],
+      caixa_turnos: Array.isArray(estado.caixa_turnos) ? estado.caixa_turnos.slice() : []
     };
   }
 
@@ -1515,6 +1973,41 @@
       });
       estado.horarios_aviso.sort();
     }
+    if (typeof dados.whatsapp_avisos === "string" && dados.whatsapp_avisos.trim()) {
+      estado.whatsapp_avisos = dados.whatsapp_avisos.replace(/\D/g, "");
+    }
+    if (Array.isArray(dados.caixa_movimentos)) {
+      if (!Array.isArray(estado.caixa_movimentos)) {
+        estado.caixa_movimentos = [];
+      }
+      dados.caixa_movimentos.forEach(function (m) {
+        if (!m || typeof m !== "object") {
+          return;
+        }
+        var dupMov = estado.caixa_movimentos.some(function (x) {
+          return x.id === m.id && x.data === m.data && x.hora === m.hora && x.valor_centavos === m.valor_centavos;
+        });
+        if (!dupMov) {
+          estado.caixa_movimentos.push(m);
+        }
+      });
+    }
+    if (Array.isArray(dados.caixa_turnos)) {
+      if (!Array.isArray(estado.caixa_turnos)) {
+        estado.caixa_turnos = [];
+      }
+      dados.caixa_turnos.forEach(function (t) {
+        if (!t || typeof t !== "object") {
+          return;
+        }
+        var dupTurno = estado.caixa_turnos.some(function (x) {
+          return x.id === t.id && x.aberto_em === t.aberto_em;
+        });
+        if (!dupTurno) {
+          estado.caixa_turnos.push(t);
+        }
+      });
+    }
     salvarEstado();
     renderizarTudo();
     return resumo;
@@ -1643,7 +2136,7 @@
 
   function trocarAba(nome) {
     abaAtual = nome;
-    var abas = ["fila", "agenda", "tutores", "servicos", "avisos"];
+    var abas = ["fila", "agenda", "caixa", "tutores", "servicos", "avisos"];
     for (var i = 0; i < abas.length; i += 1) {
       var sec = document.getElementById("aba-" + abas[i]);
       if (sec) {
@@ -1656,6 +2149,8 @@
     }
     if (nome === "agenda") {
       renderizarAgenda();
+    } else if (nome === "caixa") {
+      renderizarCaixa();
     } else if (nome === "tutores") {
       renderizarTutoresPets();
     } else if (nome === "servicos") {
@@ -1672,6 +2167,7 @@
     renderizarFila();
     renderizarServicos();
     renderizarAgenda();
+    renderizarCaixa();
     renderizarTutoresPets();
     renderizarAvisos();
     var inpLoja = document.getElementById("cfg-nome-loja");
@@ -1681,7 +2177,7 @@
   }
 
   function ligarSelecaoAutomaticaZero() {
-    var ids = ["enc-valor", "ag-valor", "ag-taxa", "srv-valor", "rec-valor"];
+    var ids = ["enc-valor", "ag-valor", "ag-taxa", "srv-valor", "rec-valor", "mov-valor", "turno-troco-inicial", "turno-contado"];
     for (var i = 0; i < ids.length; i += 1) {
       var inp = document.getElementById(ids[i]);
       if (!inp) {
@@ -1705,6 +2201,12 @@
     for (var i = 0; i < navBtns.length; i += 1) {
       navBtns[i].addEventListener("click", function () {
         trocarAba(this.dataset.aba);
+      });
+    }
+    var btnTopoCaixa = document.getElementById("topo-resumo-caixa");
+    if (btnTopoCaixa) {
+      btnTopoCaixa.addEventListener("click", function () {
+        trocarAba("caixa");
       });
     }
 
@@ -2035,14 +2537,144 @@
       });
     });
     document.getElementById("btn-exportar-ics").addEventListener("click", exportarAvisosIcs);
+    var salvarWhatsProprio = function (mostrarFeedback) {
+      var inp = document.getElementById("avisos-whatsapp-proprio");
+      if (!inp) {
+        return;
+      }
+      var limpo = String(inp.value || "").replace(/\D/g, "");
+      estado.whatsapp_avisos = limpo;
+      inp.value = limpo;
+      salvarEstado();
+      if (mostrarFeedback) {
+        mostrarToast(limpo ? "WhatsApp para avisos salvo!" : "WhatsApp removido — envio abrirá escolha de contato.");
+      }
+    };
+    document.getElementById("btn-salvar-whats-avisos").addEventListener("click", function () {
+      salvarWhatsProprio(true);
+    });
+    document.getElementById("avisos-whatsapp-proprio").addEventListener("change", function () {
+      salvarWhatsProprio(false);
+    });
     document.getElementById("btn-whats-lista-dia").addEventListener("click", function () {
-      window.open(montarUrlWhatsapp("", montarResumoDiaTexto(hojeIso())), "_blank", "noopener,noreferrer");
+      window.open(montarUrlWhatsapp(estado.whatsapp_avisos || "", montarResumoDiaTexto(hojeIso())), "_blank", "noopener,noreferrer");
     });
     document.getElementById("btn-banner-whats").addEventListener("click", function () {
-      window.open(montarUrlWhatsapp("", montarResumoDiaTexto(hojeIso())), "_blank", "noopener,noreferrer");
+      window.open(montarUrlWhatsapp(estado.whatsapp_avisos || "", montarResumoDiaTexto(hojeIso())), "_blank", "noopener,noreferrer");
     });
     document.getElementById("btn-banner-fechar").addEventListener("click", function () {
       document.getElementById("banner-alerta-dia").classList.add("oculto");
+    });
+
+    /* Aba Caixa */
+    var btnsPeriodoCaixa = document.querySelectorAll("[data-caixa-periodo]");
+    for (var pc = 0; pc < btnsPeriodoCaixa.length; pc += 1) {
+      btnsPeriodoCaixa[pc].addEventListener("click", function () {
+        caixaPeriodo = this.getAttribute("data-caixa-periodo") || "hoje";
+        renderizarCaixa();
+      });
+    }
+    document.getElementById("caixa-filtro-data").addEventListener("change", function () {
+      caixaDataFiltro = this.value || hojeIso();
+      renderizarCaixa();
+    });
+    document.getElementById("btn-caixa-nova-entrada").addEventListener("click", function () {
+      abrirFormMovCaixa("entrada");
+    });
+    document.getElementById("btn-caixa-nova-saida").addEventListener("click", function () {
+      abrirFormMovCaixa("saida");
+    });
+    document.getElementById("btn-mov-cancelar").addEventListener("click", function () {
+      document.getElementById("form-mov-caixa").classList.add("oculto");
+    });
+    document.getElementById("form-mov-caixa").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!exigirLicencaParaNovo()) {
+        return;
+      }
+      var tipo = document.getElementById("mov-tipo").value === "saida" ? "saida" : "entrada";
+      var valorC = parseCentavos(document.getElementById("mov-valor").value);
+      if (valorC <= 0) {
+        mostrarToast("Informe um valor maior que R$ 0,00.");
+        return;
+      }
+      var desc = String(document.getElementById("mov-desc").value || "").trim();
+      if (!desc) {
+        desc = tipo === "saida" ? "Saída / Despesa" : "Entrada avulsa";
+      }
+      var forma = document.getElementById("mov-forma").value || "pix";
+      var petId = tipo === "entrada" ? (parseInt(document.getElementById("mov-pet-id").value || "0", 10) || 0) : 0;
+      var petObj = petId ? buscarPet(petId) : null;
+      var tutObj = petObj ? buscarTutor(petObj.tutor_id) : null;
+      estado.caixa_movimentos.push({
+        id: novoId(),
+        agendamento_id: 0,
+        data: hojeIso(),
+        hora: horaAtualHHMM(),
+        criado_ms: Date.now(),
+        tipo: tipo,
+        origem: "avulso",
+        descricao: desc,
+        pet_id: petId,
+        pet_nome: petObj ? petObj.nome : "",
+        tutor_nome: tutObj ? tutObj.nome : "",
+        forma: forma,
+        valor_centavos: valorC,
+        estornado: false,
+        estornado_em: ""
+      });
+      salvarEstado();
+      document.getElementById("form-mov-caixa").classList.add("oculto");
+      renderizarCaixa();
+      mostrarToast((tipo === "saida" ? "Saída " : "Entrada ") + formatarBRL(valorC) + " lançada!");
+    });
+    document.getElementById("btn-turno-abrir").addEventListener("click", function () {
+      if (!exigirLicencaParaNovo()) {
+        return;
+      }
+      if (turnoAbertoAtual()) {
+        mostrarToast("Já existe um turno aberto.");
+        return;
+      }
+      var trocoC = parseCentavos(document.getElementById("turno-troco-inicial").value);
+      estado.caixa_turnos.push({
+        id: novoId(),
+        data_abertura: hojeIso(),
+        hora_abertura: horaAtualHHMM(),
+        aberto_ms: Date.now(),
+        aberto_em: new Date().toISOString(),
+        troco_inicial_centavos: trocoC,
+        fechado_em: "",
+        hora_fechamento: "",
+        esperado_centavos: 0,
+        contado_centavos: 0,
+        diferenca_centavos: 0
+      });
+      salvarEstado();
+      renderizarCaixa();
+      mostrarToast("Turno aberto!");
+    });
+    document.getElementById("btn-turno-fechar").addEventListener("click", function () {
+      if (!exigirLicencaParaNovo()) {
+        return;
+      }
+      var aberto = turnoAbertoAtual();
+      if (!aberto) {
+        return;
+      }
+      var esperadoC = calcularEsperadoDinheiroTurno(aberto);
+      var contadoC = parseCentavos(document.getElementById("turno-contado").value);
+      aberto.fechado_em = new Date().toISOString();
+      aberto.hora_fechamento = horaAtualHHMM();
+      aberto.esperado_centavos = esperadoC;
+      aberto.contado_centavos = contadoC;
+      aberto.diferenca_centavos = contadoC - esperadoC;
+      salvarEstado();
+      renderizarCaixa();
+      mostrarToast("Turno fechado! Diferença: " + formatarBRLAssinado(aberto.diferenca_centavos));
+    });
+    document.getElementById("btn-caixa-whats").addEventListener("click", function () {
+      window.open(montarUrlWhatsapp(estado.whatsapp_avisos || "", montarResumoCaixaTexto()), "_blank", "noopener,noreferrer");
     });
 
     /* Caixa e Ficha */
@@ -2061,19 +2693,45 @@
         return;
       }
       var valorC = parseCentavos(document.getElementById("rec-valor").value);
+      var formaRec = document.getElementById("rec-forma").value || "pix";
+      var petRec = buscarPet(ag.pet_id);
+      var tutRec = petRec ? buscarTutor(petRec.tutor_id) : null;
+      var movId = novoId();
+      var agoraIso = hojeIso();
+      var agoraHora = horaAtualHHMM();
       ag.pago_caixa = true;
       ag.status = "entregue";
       ag.na_sala_espera = false;
       estado.caixa_recebimentos.push({
-        id: novoId(),
+        id: movId,
         agendamento_id: ag.id,
-        data: hojeIso(),
+        data: agoraIso,
+        hora: agoraHora,
         valor_centavos: valorC,
-        forma: document.getElementById("rec-forma").value || "pix"
+        forma: formaRec
+      });
+      estado.caixa_movimentos.push({
+        id: movId,
+        legado_rec_id: movId,
+        agendamento_id: ag.id,
+        data: agoraIso,
+        hora: agoraHora,
+        criado_ms: Date.now(),
+        tipo: "entrada",
+        origem: "atendimento",
+        descricao: "Atendimento: " + ((petRec && petRec.nome) || ag.pet_nome || "Pet") + " — " + textoServicosAg(ag),
+        pet_id: ag.pet_id || 0,
+        pet_nome: (petRec && petRec.nome) || ag.pet_nome || "",
+        tutor_nome: (tutRec && tutRec.nome) || "",
+        forma: formaRec,
+        valor_centavos: valorC,
+        estornado: false,
+        estornado_em: ""
       });
       salvarEstado();
       fecharModal("modal-receber");
       renderizarFila();
+      renderizarCaixa();
       mostrarToast("Recebido " + formatarBRL(valorC) + " no caixa!");
     });
     document.getElementById("btn-ficha-imprimir").addEventListener("click", function () { window.print(); });
@@ -2238,6 +2896,7 @@
       if (!estado.trial_inicio_ms) {
         estado.trial_inicio_ms = Date.now();
       }
+      migrarCaixaLegado();
       salvarEstado();
       var inpAgData = document.getElementById("ag-data");
       if (inpAgData) {

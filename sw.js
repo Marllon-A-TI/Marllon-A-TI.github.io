@@ -10,6 +10,7 @@
  * v0.13.27: seção e arquivos dos 3 vídeos antigos mudos removidos; ficam só os 5 comerciais oficiais.
  * v0.13.28: checkout multi-lojas (1/2/3 lojas + 4+ equipe), guia Windows 10/11 64 bits com links oficiais Microsoft.
  * v0.13.32: app instalável do Banho & Tosa no celular (/app-banho-tosa/) funcionando sem internet com ponte .json.
+ * v0.13.33: aba Caixa completa + atalho Caixa hoje no topo + WhatsApp opcional nos Avisos no /app-banho-tosa/.
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
