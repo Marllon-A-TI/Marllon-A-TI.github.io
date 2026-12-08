@@ -97,6 +97,33 @@
               </div>
 
               <div class="campo-grupo">
+                <span class="campo-rotulo">Quantas lojas você quer assinar?</span>
+                <div class="opcoes-grade-4" role="group" aria-label="Quantidade de lojas">
+                  <button type="button" class="opcao-card ativo" data-qtd-lojas="1" aria-pressed="true">
+                    <strong>1 loja</strong>
+                    <small>Valor normal da tabela.</small>
+                  </button>
+                  <button type="button" class="opcao-card" data-qtd-lojas="2" aria-pressed="false">
+                    <span class="opcao-selo">20% OFF na 2.&ordf;</span>
+                    <strong>2 lojas</strong>
+                    <small>1.&ordf; loja normal + 2.&ordf; loja com 20% OFF.</small>
+                  </button>
+                  <button type="button" class="opcao-card" data-qtd-lojas="3" aria-pressed="false">
+                    <span class="opcao-selo">20% + 30% OFF</span>
+                    <strong>3 lojas</strong>
+                    <small>2.&ordf; com 20% OFF e 3.&ordf; com 30% OFF.</small>
+                  </button>
+                  <button type="button" class="opcao-card" data-qtd-lojas="4+" aria-pressed="false">
+                    <strong>4+ lojas</strong>
+                    <small>Falar com a equipe para liberação.</small>
+                  </button>
+                </div>
+                <div class="alerta-info" id="aviso-4-mais-lojas" role="status" hidden>
+                  <strong>Redes com 4 ou mais lojas:</strong> fazemos a liberação junto com você para manter o desconto de 30% OFF a partir da 3.&ordf; filial no mesmo CPF ou mesma raiz de CNPJ. Fale com a equipe pelos contatos dos <a href="../termos/index.html">Termos de Uso</a> ou assine até 3 lojas agora e peça a ampliação depois.
+                </div>
+              </div>
+
+              <div class="campo-grupo">
                 <span class="campo-rotulo">Ciclo de pagamento</span>
                 <div class="opcoes-grade-3" role="group" aria-label="Ciclo">
                   <button type="button" class="opcao-card ativo" data-ciclo="MENSAL" aria-pressed="true">
@@ -199,13 +226,18 @@
             <h2>Pagamento confirmado!</h2>
             <div class="alerta-ok" role="status">Sua assinatura está ativa. Copie o Código de Ativação abaixo para liberar o sistema no computador da loja.</div>
 
-            <div class="codigo-ativacao-caixa">
+            <div class="codigo-ativacao-caixa" id="bloco-codigo-unico">
               <span class="codigo-ativacao-rotulo">Seu Código de Ativação</span>
               <code class="codigo-ativacao-valor" id="codigo-ativacao-texto">FLX-0000-0000-0000</code>
               <div class="assinar-acoes">
                 <button type="button" class="botao botao-primario" id="btn-copiar-codigo">Copiar código</button>
                 <span class="nota-pequena" id="msg-copiar-codigo" role="status"></span>
               </div>
+            </div>
+
+            <div id="bloco-codigos-multiplos" hidden>
+              <p class="codigo-ativacao-instrucao">1 código por computador: cole cada código abaixo no computador principal da respectiva loja (o 1.&ordm; ativa a Matriz e os demais ativam cada filial já na mesma rede).</p>
+              <div class="lista-codigos-ativacao" id="lista-codigos-ativacao"></div>
             </div>
 
             <h3>Como ativar no Fluxo em 3 passos</h3>
@@ -229,11 +261,13 @@
           <ul class="resumo-lista">
             <li><span>Sistema</span><strong id="res-edicao">Fluxo Pet Shop</strong></li>
             <li><span>Plano</span><strong id="res-plano">Básico</strong></li>
+            <li><span>Lojas</span><strong id="res-lojas">1 loja</strong></li>
             <li><span>Ciclo</span><strong id="res-ciclo">Mensal (1 mês)</strong></li>
             <li><span>Forma</span><strong id="res-forma">Pix</strong></li>
             <li><span>Instalação</span><strong>R$ 0,00</strong></li>
             <li id="res-cupom-linha" hidden><span>Cupom</span><strong id="res-cupom"></strong></li>
           </ul>
+          <ul class="resumo-detalhe-lojas" id="res-detalhe-lojas" hidden></ul>
           <div class="resumo-total">
             <span>Total</span>
             <strong id="res-total">R$ 69,99</strong>
@@ -248,7 +282,18 @@
             <li>Uma assinatura por loja (outros PCs e celulares sem taxa extra)</li>
             <li>Código de Ativação liberado na hora após confirmação</li>
           </ul>
-          <p class="nota-pequena resumo-multilojas"><strong>Tem 2 ou mais lojas?</strong> Assine a primeira aqui. Cada filial do <strong>mesmo titular</strong> (mesmo CPF ou mesma raiz de CNPJ) recebe um convite individual de uso único (vale 48 horas), digita o convite e o CPF ou CNPJ do dono na tela de assinatura do próprio sistema (<em>“Esta loja é filial de outra loja sua?”</em>) e ganha 20% OFF (2.&ordf; loja) ou 30% OFF (3.&ordf; em diante) na mensalidade. <a href="../index.html#multilojas">Como funciona o Multi-Lojas</a>.</p>
+          <p class="nota-pequena resumo-multilojas"><strong>Tem 2 ou 3 lojas?</strong> Escolha acima e receba 1 código por computador na hora (20% OFF na 2.&ordf; loja e 30% OFF na 3.&ordf;, mesmo CPF ou mesma raiz de CNPJ). Para 4+ lojas ou filiais adicionadas depois, a Matriz gera um convite individual de 48h. <a href="../index.html#multilojas">Como funciona o Multi-Lojas</a>.</p>
+          <div class="win-req-caixa" data-requisito-windows>
+            <p><strong>Requisito do PC:</strong> Funciona em qualquer PC com Windows 10 ou Windows 11 (64 bits) a partir de 4 GB de RAM. Não funciona em Windows 7 nem em versões 'Lite' modificadas.</p>
+            <details class="win-guia-det">
+              <summary>Mini-guia em 3 passos: 64 bits, Windows oficial e aviso</summary>
+              <ol>
+                <li>Aperte <code>Win + Pause</code> ou abra <em>Configurações → Sistema → Sobre</em> e confira <strong>64 bits</strong>.</li>
+                <li>Atualize só pelo site oficial: <a href="https://www.microsoft.com/pt-br/software-download/windows10" target="_blank" rel="noopener noreferrer">Windows 10</a> ou <a href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank" rel="noopener noreferrer">Windows 11</a>. Evite Windows “Lite” (quebra Certificado A1, SEFAZ e impressora térmica).</li>
+                <li>No Edge clique em <strong>...</strong> → <strong>Manter</strong> → <strong>Manter mesmo assim</strong>; na tela azul clique em <strong>Mais informações → Executar assim mesmo</strong>.</li>
+              </ol>
+            </details>
+          </div>
           <p class="nota-pequena">Quer testar antes de assinar? <a href="../petshop/index.html#download">Baixe grátis e use 24 horas completas</a> ou abra a <a href="../demo/petshop/index.html">demonstração no navegador</a>.</p>
         </aside>
       </div>
@@ -314,6 +359,17 @@
       </div>
       <div data-modo-download="local" hidden>
         <p>O instalador ainda não tem um endereço público de download neste site. Enquanto isso, use a demonstração ou o guia de instalação.</p>
+      </div>
+      <div class="win-req-caixa">
+        <p><strong>Requisito:</strong> Funciona em qualquer PC com Windows 10 ou Windows 11 (64 bits) a partir de 4 GB de RAM. Não funciona em Windows 7 nem em versões 'Lite' modificadas.</p>
+        <details class="win-guia-det">
+          <summary>Como conferir 64 bits ou atualizar pela Microsoft (3 passos)</summary>
+          <ol>
+            <li>Aperte <code>Win + Pause</code> ou abra <em>Configurações → Sistema → Sobre</em> e confira <strong>64 bits</strong>.</li>
+            <li>Atualize só pelos links oficiais: <a href="https://www.microsoft.com/pt-br/software-download/windows10" target="_blank" rel="noopener noreferrer">Windows 10</a> ou <a href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank" rel="noopener noreferrer">Windows 11</a>. Evite Windows “Lite” (quebra Certificado A1, SEFAZ e impressora térmica).</li>
+            <li>No Edge use <strong>...</strong> → <strong>Manter</strong> → <strong>Manter mesmo assim</strong>; na tela azul clique em <strong>Mais informações → Executar assim mesmo</strong>.</li>
+          </ol>
+        </details>
       </div>
     </div>
     <div class="dialogo-acoes">

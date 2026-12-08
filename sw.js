@@ -8,11 +8,13 @@
  * v0.13.11: aviso do Edge ("Manter mesmo assim") na janela de download e no guia.
  * v0.13.26: comerciais oficiais com áudio (#comerciais); vídeos seguem fora do cache (só baixam no play).
  * v0.13.27: seção e arquivos dos 3 vídeos antigos mudos removidos; ficam só os 5 comerciais oficiais.
+ * v0.13.28: checkout multi-lojas (1/2/3 lojas + 4+ equipe), guia Windows 10/11 64 bits com links oficiais Microsoft.
+ * v0.13.32: app instalável do Banho & Tosa no celular (/app-banho-tosa/) funcionando sem internet com ponte .json.
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-06-dl65e67f";
+var VERSAO = "fluxo-site-v2026-12-08-dl46918e";
 var ARQUIVOS = [
   "./assets/vendor/bootstrap/bootstrap.min.css",
   "./assets/vendor/fluxo-erp/app.css",
@@ -24,6 +26,11 @@ var ARQUIVOS = [
   "./demo/petshop/index.html",
   "./banho-tosa/index.html",
   "./demo/banho-tosa/index.html",
+  "./app-banho-tosa/index.html",
+  "./app-banho-tosa/manifest.webmanifest",
+  "./app-banho-tosa/app_bt.css",
+  "./app-banho-tosa/app_bt.js",
+  "./app-banho-tosa/icone-bt.svg",
   "./avaliar/index.html",
   "./privacidade/index.html",
   "./termos/index.html",

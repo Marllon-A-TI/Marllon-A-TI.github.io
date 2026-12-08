@@ -629,3 +629,109 @@
 
 .tf-atalho a { font-weight: 650; color: var(--royal); text-decoration: none; }
 .tf-atalho a:hover, .tf-atalho a:focus-visible { text-decoration: underline; }
+
+/* ---------- Multi-Lojas: Como funciona em 3 passos + Requisito Windows 10/11 (v0.13.28) ---------- */
+.multi-passos {
+  margin: 0 0 28px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra-1);
+}
+
+.multi-passos-titulo {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--marinho);
+}
+
+.multi-passos-grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.multi-passo {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+}
+
+.multi-passo-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--royal);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.multi-passo strong {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 0.96rem;
+  color: var(--texto);
+}
+
+.multi-passo span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--texto-2);
+  line-height: 1.45;
+}
+
+.win-req-caixa {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--raio-p);
+  background: #f8fafc;
+  border: 1px solid var(--borda);
+  font-size: 0.88rem;
+  color: var(--texto);
+  line-height: 1.48;
+}
+
+.win-req-caixa > p {
+  margin: 0 0 8px;
+}
+
+.win-guia-det {
+  margin-top: 6px;
+}
+
+.win-guia-det summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--royal-escuro);
+  font-size: 0.88rem;
+}
+
+.win-guia-det ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.win-guia-det li {
+  margin-bottom: 6px;
+}
+
+.win-guia-det a {
+  color: var(--royal);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .multi-passos-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

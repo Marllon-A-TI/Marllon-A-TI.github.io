@@ -9,10 +9,10 @@
      *   - https://.../Instalador_Fluxo_PetShop_0.12.7.exe  (página de downloads publicada), ou
      *   - caminho relativo ao site terminando em .exe       (ex.: "downloads/Instalador_Fluxo_PetShop_0.12.7.exe").
      * Vazio = o botão abre uma janela explicando onde está o .exe gerado + guia + demonstração (nunca clique morto). */
-    urlInstaladorPetShop: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.13.27-release-petshop/Instalador_Fluxo_PetShop_0.13.27.exe",
+    urlInstaladorPetShop: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.13.31-release-petshop/Instalador_Fluxo_PetShop_0.13.31.exe",
     /* Uso interno do Hub (botão de Release). NUNCA aparece para o visitante do site. */
-    caminhoLocalInstaladorPetShop: "entregas_instalacao\\Fluxo_PetShop\\Instalador_Fluxo_PetShop_0.13.27.exe",
-    versaoInstaladorPetShop: "0.13.27",
+    caminhoLocalInstaladorPetShop: "entregas_instalacao\\Fluxo_PetShop\\Instalador_Fluxo_PetShop_0.13.31.exe",
+    versaoInstaladorPetShop: "0.13.31",
     tamanhoInstaladorPetShop: "cerca de 18 MB",
     /* Rota pública já existente na fluxo-api-cliente (POST /public/v1/avaliacoes, CORS travado na origem do site).
      * Vazio = o formulário avisa com honestidade que o envio está desligado (nunca finge sucesso). */

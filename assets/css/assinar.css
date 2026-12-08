@@ -90,6 +90,66 @@
   gap: 10px;
 }
 
+.opcoes-grade-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.resumo-detalhe-lojas {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: var(--raio-p);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  font-size: 0.86rem;
+}
+
+.resumo-detalhe-lojas li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.resumo-detalhe-lojas li:last-child {
+  border-bottom: 0;
+}
+
+.resumo-detalhe-lojas strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lista-codigos-ativacao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.codigo-ativacao-item {
+  padding: 16px;
+  border-radius: var(--raio);
+  background: var(--esmeralda-fundo);
+  border: 2px solid var(--esmeralda);
+  text-align: center;
+}
+
+.codigo-ativacao-item .codigo-ativacao-valor {
+  font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+  margin-bottom: 10px;
+}
+
+.codigo-ativacao-instrucao {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: #065f46;
+  font-weight: 600;
+}
+
 .opcao-card {
   position: relative;
   display: flex;
@@ -338,7 +398,8 @@
 @media (max-width: 600px) {
   .campo-linha-2,
   .opcoes-grade,
-  .opcoes-grade-3 {
+  .opcoes-grade-3,
+  .opcoes-grade-4 {
     grid-template-columns: 1fr;
   }
 

@@ -2135,3 +2135,45 @@ kbd {
   border-radius: var(--raio-p);
   background: var(--cartao);
 }
+
+/* v0.13.28 — Requisito Windows 10/11 (64 bits) e mini-guia recolhível (CSP estrita). */
+.win-req-caixa {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--raio-p);
+  background: #f8fafc;
+  border: 1px solid var(--borda);
+  font-size: 0.9rem;
+  color: var(--texto);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.win-req-caixa > p {
+  margin: 0 0 8px;
+}
+
+.win-guia-det {
+  margin-top: 6px;
+}
+
+.win-guia-det summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--royal-escuro);
+  font-size: 0.9rem;
+}
+
+.win-guia-det ol {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+.win-guia-det li {
+  margin-bottom: 8px;
+}
+
+.win-guia-det a {
+  color: var(--royal);
+  font-weight: 600;
+}

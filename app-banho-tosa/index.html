@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-raiz="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b6e8f">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>Fluxo Banho &amp; Tosa — Aplicativo do Celular</title>
+  <meta name="description" content="Aplicativo de Banho &amp; Tosa no celular: Sala de Espera, Agenda, Tutores &amp; Pets, Serviços e Avisos do Dia funcionando mesmo sem internet, com ponte .json para o computador.">
+  <link rel="canonical" href="https://erpfluxo.com.br/app-banho-tosa/">
+  <link rel="icon" type="image/svg+xml" href="./icone-bt.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./app_bt.css">
+</head>
+<body>
+  <header class="topo-app">
+    <div class="topo-linha">
+      <div class="marca-app">
+        <img src="./icone-bt.svg" alt="Fluxo Banho e Tosa">
+        <div>
+          <h1 class="marca-titulo">Fluxo Banho &amp; Tosa</h1>
+          <span class="marca-sub" id="topo-resumo-caixa">Caixa hoje: R$ 0,00</span>
+        </div>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="btn btn-topo" id="btn-instalar-pwa">Instalar no Celular</button>
+        <button type="button" class="btn btn-topo" id="btn-abrir-backup">Backup &amp; PC</button>
+      </div>
+    </div>
+    <div class="faixa-licenca" id="faixa-licenca">
+      <span id="licenca-texto">Teste grátis: calculando...</span>
+      <button type="button" class="btn btn-destaque btn-peq" id="btn-assinar-agora">Assinar agora</button>
+    </div>
+  </header>
+
+  <main class="conteudo-app">
+    <section class="banner-alerta-dia oculto" id="banner-alerta-dia" aria-live="polite">
+      <h3>Aviso da Agenda de Hoje</h3>
+      <pre id="banner-alerta-texto"></pre>
+      <div class="linha-flex">
+        <button type="button" class="btn btn-whats btn-peq" id="btn-banner-whats">Enviar no WhatsApp</button>
+        <button type="button" class="btn btn-claro btn-peq" id="btn-banner-fechar">Entendi</button>
+      </div>
+    </section>
+
+    <!-- ABA 1: SALA DE ESPERA -->
+    <section id="aba-fila" class="painel-aba">
+      <div class="cartao">
+        <h2 class="cartao-titulo">Encaixe Rápido na Sala de Espera</h2>
+        <p class="texto-suave">Só o nome do pet já basta. Todos os outros campos são opcionais.</p>
+        <form id="form-encaixe">
+          <div class="grade-2">
+            <div class="campo">
+              <label for="enc-pet">Nome do Pet *</label>
+              <input type="text" id="enc-pet" placeholder="Ex.: Thor, Mel, Bob..." autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="enc-tutor">Nome do Tutor (opcional)</label>
+              <input type="text" id="enc-tutor" placeholder="Ex.: Ana Paula" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="enc-tel">WhatsApp do Tutor (opcional)</label>
+              <input type="tel" id="enc-tel" placeholder="Ex.: DDD + número" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="enc-servico">Serviço (opcional)</label>
+              <input type="text" id="enc-servico" placeholder="Ex.: Banho, Tosa Higiênica..." autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="enc-valor">Valor em R$ (opcional)</label>
+              <input type="text" id="enc-valor" inputmode="decimal" value="0,00" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="enc-entrega">Entrega / Táxi Dog (opcional)</label>
+              <select id="enc-entrega">
+                <option value="balcao">Balcão (tutor traz e busca)</option>
+                <option value="buscar">Táxi Dog — Buscar</option>
+                <option value="levar">Táxi Dog — Levar</option>
+                <option value="buscar_e_levar">Táxi Dog — Buscar e Levar</option>
+              </select>
+            </div>
+          </div>
+          <div class="linha-flex">
+            <label class="check-linha">
+              <input type="checkbox" id="enc-agressivo"> Agressivo
+            </label>
+            <label class="check-linha">
+              <input type="checkbox" id="enc-alergia"> Tem Alergia
+            </label>
+            <button type="submit" class="btn btn-primario" id="btn-encaixe-salvar">Colocar na Sala de Espera</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="faixa-fila">
+        <div class="faixa-cab">
+          <h3>Sala de Espera</h3>
+          <span class="contador-pill" id="cont-espera">0</span>
+        </div>
+        <div id="lista-espera"></div>
+      </div>
+
+      <div class="faixa-fila">
+        <div class="faixa-cab">
+          <h3>Em Atendimento</h3>
+          <span class="contador-pill" id="cont-atendimento">0</span>
+        </div>
+        <div id="lista-atendimento"></div>
+      </div>
+
+      <div class="faixa-fila">
+        <div class="faixa-cab">
+          <h3>Pronto para Entrega</h3>
+          <span class="contador-pill" id="cont-pronto">0</span>
+        </div>
+        <div id="lista-pronto"></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: AGENDA -->
+    <section id="aba-agenda" class="painel-aba oculto">
+      <div class="cartao">
+        <div class="barra-visoes" role="tablist" aria-label="Visões da Agenda">
+          <button type="button" class="btn-visao ativo" data-visao="dia">Dia</button>
+          <button type="button" class="btn-visao" data-visao="semana">Semana</button>
+          <button type="button" class="btn-visao" data-visao="mes">Mês</button>
+          <button type="button" class="btn-visao" data-visao="ano">Ano</button>
+        </div>
+        <div class="linha-flex">
+          <button type="button" class="btn btn-claro btn-peq" id="btn-ag-ant">◀ Anterior</button>
+          <button type="button" class="btn btn-claro btn-peq" id="btn-ag-hoje">Hoje</button>
+          <button type="button" class="btn btn-claro btn-peq" id="btn-ag-prox">Próximo ▶</button>
+          <strong id="ag-periodo-label"></strong>
+        </div>
+      </div>
+
+      <div class="cartao">
+        <h2 class="cartao-titulo">Novo Agendamento</h2>
+        <p class="texto-suave">Só o nome do pet é obrigatório. Cadastre Tutor + Pet juntos na hora.</p>
+        <form id="form-agendamento">
+          <div class="grade-2">
+            <div class="campo">
+              <label for="ag-pet">Nome do Pet *</label>
+              <input type="text" id="ag-pet" placeholder="Ex.: Luna" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="ag-tutor">Nome do Tutor (opcional)</label>
+              <input type="text" id="ag-tutor" placeholder="Ex.: Carla" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="ag-tel">WhatsApp do Tutor (opcional)</label>
+              <input type="tel" id="ag-tel" placeholder="Ex.: DDD + número" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="ag-data">Data</label>
+              <input type="date" id="ag-data">
+            </div>
+            <div class="campo">
+              <label for="ag-hora">Hora</label>
+              <input type="time" id="ag-hora" value="09:00">
+            </div>
+            <div class="campo">
+              <label for="ag-valor">Valor Total em R$ (opcional)</label>
+              <input type="text" id="ag-valor" inputmode="decimal" value="0,00" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label>Serviços cadastrados (marque quantos quiser — opcional)</label>
+            <div class="lista-servicos-check" id="ag-servicos-check"></div>
+          </div>
+
+          <div class="grade-2">
+            <div class="campo">
+              <label for="ag-avulso">Serviço avulso / extra (opcional)</label>
+              <input type="text" id="ag-avulso" placeholder="Ex.: Desembolo, Corte de unhas" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="ag-entrega">Entrega / Táxi Dog (opcional)</label>
+              <select id="ag-entrega">
+                <option value="balcao">Balcão (tutor traz e busca)</option>
+                <option value="buscar">Táxi Dog — Buscar</option>
+                <option value="levar">Táxi Dog — Levar</option>
+                <option value="buscar_e_levar">Táxi Dog — Buscar e Levar</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="ag-taxa">Taxa Táxi Dog em R$ (opcional)</label>
+              <input type="text" id="ag-taxa" inputmode="decimal" value="0,00" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="ag-end">Endereço Táxi Dog (opcional)</label>
+              <input type="text" id="ag-end" placeholder="Rua, número, bairro" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="ag-rep">Repetição (opcional)</label>
+              <select id="ag-rep">
+                <option value="nenhuma">Não repetir</option>
+                <option value="semanal">Toda semana</option>
+                <option value="quinzenal">A cada 15 dias</option>
+                <option value="mensal">Todo mês</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="ag-rep-qtd">Quantas vezes (se repetir)</label>
+              <input type="number" id="ag-rep-qtd" min="2" max="12" value="4">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="ag-obs">Observações (opcional)</label>
+            <input type="text" id="ag-obs" placeholder="Ex.: Usar shampoo hipoalergênico" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-primario" id="btn-ag-salvar">Salvar Agendamento</button>
+        </form>
+      </div>
+
+      <div class="cartao">
+        <div id="ag-visao-conteudo"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: TUTORES & PETS -->
+    <section id="aba-tutores" class="painel-aba oculto">
+      <div class="cartao">
+        <h2 class="cartao-titulo">Cadastrar Pet &amp; Tutor</h2>
+        <p class="texto-suave">Apenas o nome do pet é obrigatório. Alertas aparecem na Sala de Espera e nos Avisos.</p>
+        <form id="form-pet">
+          <input type="hidden" id="pet-edit-id" value="">
+          <div class="grade-2">
+            <div class="campo">
+              <label for="pet-nome">Nome do Pet *</label>
+              <input type="text" id="pet-nome" placeholder="Ex.: Rex" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="pet-especie">Espécie (opcional)</label>
+              <select id="pet-especie">
+                <option value="cao">Cão</option>
+                <option value="gato">Gato</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="pet-raca">Raça (opcional)</label>
+              <input type="text" id="pet-raca" placeholder="Ex.: Shih-tzu, SRD" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="pet-porte">Porte (opcional)</label>
+              <select id="pet-porte">
+                <option value="pequeno">Pequeno</option>
+                <option value="medio" selected>Médio</option>
+                <option value="grande">Grande</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="pet-tutor-nome">Nome do Tutor (opcional)</label>
+              <input type="text" id="pet-tutor-nome" placeholder="Ex.: Maria Souza" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="pet-tutor-tel">WhatsApp / Telefone (opcional)</label>
+              <input type="tel" id="pet-tutor-tel" placeholder="Ex.: DDD + número" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="pet-tutor-end">Endereço (opcional)</label>
+              <input type="text" id="pet-tutor-end" placeholder="Rua, número, bairro" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="pet-alergias">Alergias / Cuidados (opcional)</label>
+              <input type="text" id="pet-alergias" placeholder="Ex.: Alergia a perfume forte" autocomplete="off">
+            </div>
+          </div>
+          <div class="linha-flex">
+            <label class="check-linha">
+              <input type="checkbox" id="pet-agressivo"> Agressivo
+            </label>
+            <label class="check-linha">
+              <input type="checkbox" id="pet-tem-alergia"> Tem Alergia
+            </label>
+            <label class="check-linha">
+              <input type="checkbox" id="pet-pref-taxi"> Prefere Táxi Dog
+            </label>
+          </div>
+          <div class="campo">
+            <label for="pet-obs">Observações do Pet (opcional)</label>
+            <input type="text" id="pet-obs" placeholder="Ex.: Gosta de secador morno" autocomplete="off">
+          </div>
+          <div class="linha-flex">
+            <button type="submit" class="btn btn-primario" id="btn-pet-salvar">Salvar Ficha</button>
+            <button type="button" class="btn btn-claro oculto" id="btn-pet-cancelar">Cancelar edição</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="cartao">
+        <div class="campo">
+          <label for="busca-tutores">Buscar Pet ou Tutor</label>
+          <input type="text" id="busca-tutores" placeholder="Digite nome do pet, tutor ou telefone..." autocomplete="off">
+        </div>
+        <div id="lista-tutores-pets"></div>
+      </div>
+    </section>
+
+    <!-- ABA 4: MEUS SERVIÇOS & PREÇOS -->
+    <section id="aba-servicos" class="painel-aba oculto">
+      <div class="cartao">
+        <h2 class="cartao-titulo">Meus Serviços &amp; Preços</h2>
+        <p class="texto-suave">Cadastre seus próprios serviços e preços livres. Ao tocar no valor 0,00 ele já seleciona para digitar direto.</p>
+        <form id="form-servico">
+          <input type="hidden" id="srv-edit-id" value="">
+          <div class="grade-2">
+            <div class="campo">
+              <label for="srv-nome">Nome do Serviço *</label>
+              <input type="text" id="srv-nome" placeholder="Ex.: Banho Pequeno, Tosa Bebê..." autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="srv-valor">Preço em R$</label>
+              <input type="text" id="srv-valor" inputmode="decimal" value="0,00" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="srv-duracao">Duração em minutos (opcional)</label>
+              <input type="number" id="srv-duracao" min="10" max="480" value="60">
+            </div>
+            <div class="campo">
+              <label for="srv-obs">Observação (opcional)</label>
+              <input type="text" id="srv-obs" placeholder="Ex.: Inclui corte de unhas" autocomplete="off">
+            </div>
+          </div>
+          <div class="linha-flex">
+            <button type="submit" class="btn btn-primario" id="btn-srv-salvar">Salvar Serviço</button>
+            <button type="button" class="btn btn-claro" id="btn-srv-exemplos">Carregar exemplos</button>
+            <button type="button" class="btn btn-claro oculto" id="btn-srv-cancelar">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="cartao">
+        <div id="lista-servicos"></div>
+      </div>
+    </section>
+
+    <!-- ABA 5: AVISOS DO DIA -->
+    <section id="aba-avisos" class="painel-aba oculto">
+      <div class="cartao">
+        <h2 class="cartao-titulo">Horários de Aviso do Dia</h2>
+        <p class="texto-suave">Escolha 0, 1 ou vários horários para o aplicativo avisar você com a lista completa de pets, alertas e Táxi Dog do dia.</p>
+        <div class="linha-flex">
+          <div class="campo">
+            <label for="novo-horario-aviso">Adicionar horário</label>
+            <input type="time" id="novo-horario-aviso" value="08:00">
+          </div>
+          <button type="button" class="btn btn-primario" id="btn-add-horario">Adicionar horário</button>
+        </div>
+        <div class="lista-horarios" id="lista-horarios"></div>
+        <div class="linha-flex">
+          <button type="button" class="btn btn-claro" id="btn-pedir-notif">Ativar Notificações do Celular</button>
+          <button type="button" class="btn btn-claro" id="btn-exportar-ics">Exportar para Alarme / Calendário (.ics)</button>
+          <button type="button" class="btn btn-whats" id="btn-whats-lista-dia">Enviar Lista de Hoje no WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="cartao">
+        <h2 class="cartao-titulo">Resumo dos Atendimentos de Hoje</h2>
+        <pre id="resumo-dia-preview" class="ficha-impressao"></pre>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav-inferior" aria-label="Navegação principal">
+    <button type="button" class="nav-aba ativa" data-aba="fila">
+      <span class="nav-icone" aria-hidden="true">🛁</span>
+      <span>Espera</span>
+    </button>
+    <button type="button" class="nav-aba" data-aba="agenda">
+      <span class="nav-icone" aria-hidden="true">📅</span>
+      <span>Agenda</span>
+    </button>
+    <button type="button" class="nav-aba" data-aba="tutores">
+      <span class="nav-icone" aria-hidden="true">🐾</span>
+      <span>Pets</span>
+    </button>
+    <button type="button" class="nav-aba" data-aba="servicos">
+      <span class="nav-icone" aria-hidden="true">✂️</span>
+      <span>Serviços</span>
+    </button>
+    <button type="button" class="nav-aba" data-aba="avisos">
+      <span class="nav-icone" aria-hidden="true">🔔</span>
+      <span>Avisos</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: ASSINAR AGORA (AUTO-CHECKOUT PIX/CARTÃO + CÓDIGO OPCIONAL) -->
+  <div class="modal-fundo oculto" id="modal-assinar" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-assinar">
+    <div class="modal-caixa">
+      <div class="modal-cab">
+        <h2 id="titulo-modal-assinar">Assinar Fluxo Banho &amp; Tosa</h2>
+        <button type="button" class="btn btn-claro btn-peq" data-fechar-modal="modal-assinar">Fechar</button>
+      </div>
+      <p class="texto-suave">Assim que o pagamento compensar, sua licença libera automaticamente aqui no aplicativo (sem precisar copiar ou colar código). Recibo não fiscal no app; nota fiscal de serviço (NFS-e) pela prefeitura.</p>
+
+      <form id="form-checkout-pwa">
+        <div class="grade-2">
+          <div class="campo">
+            <label for="chk-plano">Plano</label>
+            <select id="chk-plano">
+              <option value="basico">Básico</option>
+              <option value="pro">Pro</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="chk-ciclo">Ciclo</label>
+            <select id="chk-ciclo">
+              <option value="MENSAL">Mensal</option>
+              <option value="SEMESTRAL">Semestral</option>
+              <option value="ANUAL">Anual</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="chk-forma">Forma de Pagamento</label>
+            <select id="chk-forma">
+              <option value="pix">Pix (liberação imediata)</option>
+              <option value="cartao">Cartão de Crédito</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="chk-cupom">Cupom (opcional)</label>
+            <input type="text" id="chk-cupom" placeholder="Se tiver um cupom" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="chk-nome">Nome Completo *</label>
+            <input type="text" id="chk-nome" placeholder="Nome de quem vai pagar" autocomplete="name">
+          </div>
+          <div class="campo">
+            <label for="chk-doc">CPF ou CNPJ *</label>
+            <input type="text" id="chk-doc" inputmode="numeric" placeholder="Somente números" autocomplete="off">
+          </div>
+        </div>
+        <div class="linha-flex">
+          <button type="submit" class="btn btn-primario" id="btn-gerar-pagamento">Gerar Pagamento</button>
+          <button type="button" class="btn btn-claro" id="btn-toggle-codigo">Já tenho código FLX-...</button>
+        </div>
+      </form>
+
+      <div id="checkout-status-msg" class="aviso-status oculto"></div>
+
+      <div id="checkout-pix-area" class="qr-box oculto">
+        <strong id="checkout-valor-resumo"></strong>
+        <div id="checkout-qr-slot"></div>
+        <div class="campo">
+          <label for="checkout-pix-texto">Pix Copia e Cola</label>
+          <input type="text" id="checkout-pix-texto" readonly>
+        </div>
+        <div class="linha-flex">
+          <button type="button" class="btn btn-primario" id="btn-copiar-pix">Copiar código Pix</button>
+          <a id="link-cartao-asaas" class="btn btn-sucesso oculto" href="#" target="_blank" rel="noopener noreferrer">Abrir link de pagamento</a>
+          <button type="button" class="btn btn-claro" id="btn-verificar-agora">Verificar pagamento</button>
+        </div>
+        <p class="texto-suave" id="checkout-polling-info">Verificando automaticamente a cada 5 segundos...</p>
+      </div>
+
+      <form id="form-ativar-codigo" class="oculto">
+        <hr>
+        <div class="campo">
+          <label for="cod-ativacao-input">Código de Ativação (FLX-XXXX-XXXX-XXXX)</label>
+          <input type="text" id="cod-ativacao-input" placeholder="FLX-AAAA-BBBB-CCCC" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-sucesso" id="btn-enviar-codigo">Ativar com Código</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BACKUP & COMPUTADOR DA LOJA -->
+  <div class="modal-fundo oculto" id="modal-backup" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-backup">
+    <div class="modal-caixa">
+      <div class="modal-cab">
+        <h2 id="titulo-modal-backup">Backup &amp; Computador da Loja</h2>
+        <button type="button" class="btn btn-claro btn-peq" data-fechar-modal="modal-backup">Fechar</button>
+      </div>
+      <div class="campo">
+        <label for="cfg-nome-loja">Nome do seu Banho &amp; Tosa (opcional)</label>
+        <input type="text" id="cfg-nome-loja" placeholder="Ex.: Banho &amp; Tosa Carinho Pet" autocomplete="off">
+      </div>
+      <div class="linha-flex">
+        <button type="button" class="btn btn-claro" id="btn-salvar-nome-loja">Salvar Nome</button>
+      </div>
+
+      <hr>
+      <h3>Ponte de Dados (.json) com o Computador</h3>
+      <p class="texto-suave">Exporte ou importe seus serviços, tutores, pets, agendamentos e horários de aviso em um arquivo .json compatível com o Fluxo no Windows (sempre liberado, mesmo se a assinatura vencer).</p>
+      <div class="linha-flex">
+        <button type="button" class="btn btn-primario" id="btn-exportar-json">Exportar Backup (.json)</button>
+        <label class="btn btn-claro" for="input-importar-json">Importar Backup (.json)</label>
+        <input type="file" id="input-importar-json" class="oculto" accept=".json,application/json">
+      </div>
+      <div id="backup-msg" class="aviso-status oculto"></div>
+
+      <div class="caixa-aviso-rede">
+        <h3>Conectar ao Computador da Loja (Tempo Real)</h3>
+        <p>Quando você usar também no computador da loja (Windows), basta ligar o <strong>Modo Rede na Loja</strong> no computador e ler o QR Code pelo celular para os dois alterarem os mesmos dados em tempo real.</p>
+        <p><strong>Atenção:</strong> Para o celular sincronizar em tempo real com o computador, os dois precisam estar na mesma rede Wi-Fi/internet. Se saírem da mesma rede, o celular para de sincronizar com o PC — mas o sistema continua funcionando sem internet.</p>
+      </div>
+
+      <div class="linha-flex">
+        <a class="btn btn-claro" href="../banho-tosa/index.html">Voltar para a página Banho &amp; Tosa</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INSTALAR NO CELULAR (GUIA IPHONE / ANDROID) -->
+  <div class="modal-fundo oculto" id="modal-instalar" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-instalar">
+    <div class="modal-caixa">
+      <div class="modal-cab">
+        <h2 id="titulo-modal-instalar">Instalar no Celular</h2>
+        <button type="button" class="btn btn-claro btn-peq" data-fechar-modal="modal-instalar">Fechar</button>
+      </div>
+      <div id="instalar-guia-texto">
+        <p><strong>No iPhone (Safari):</strong></p>
+        <ol>
+          <li>Toque no botão <strong>Compartilhar</strong> (quadrado com seta para cima na barra inferior).</li>
+          <li>Toque em <strong>Adicionar à Tela de Início</strong> e depois em <strong>Adicionar</strong>.</li>
+        </ol>
+        <p><strong>No Android (Chrome/Edge):</strong></p>
+        <ol>
+          <li>Toque no menu <strong>⋮</strong> no canto superior direito.</li>
+          <li>Toque em <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RECEBER CAIXA -->
+  <div class="modal-fundo oculto" id="modal-receber" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-receber">
+    <div class="modal-caixa">
+      <div class="modal-cab">
+        <h2 id="titulo-modal-receber">Finalizar &amp; Receber no Caixa</h2>
+        <button type="button" class="btn btn-claro btn-peq" data-fechar-modal="modal-receber">Fechar</button>
+      </div>
+      <p class="texto-suave" id="rec-resumo"></p>
+      <form id="form-receber">
+        <input type="hidden" id="rec-ag-id" value="">
+        <div class="grade-2">
+          <div class="campo">
+            <label for="rec-valor">Valor recebido em R$</label>
+            <input type="text" id="rec-valor" inputmode="decimal" value="0,00" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="rec-forma">Forma de recebimento</label>
+            <select id="rec-forma">
+              <option value="pix">Pix</option>
+              <option value="dinheiro">Dinheiro</option>
+              <option value="debito">Cartão de Débito</option>
+              <option value="credito">Cartão de Crédito</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-sucesso">Confirmar Recebimento (Recibo Não Fiscal)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: FICHA PARA IMPRIMIR / COMPARTILHAR -->
+  <div class="modal-fundo oculto" id="modal-ficha" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-ficha">
+    <div class="modal-caixa">
+      <div class="modal-cab">
+        <h2 id="titulo-modal-ficha">Ficha do Atendimento</h2>
+        <button type="button" class="btn btn-claro btn-peq" data-fechar-modal="modal-ficha">Fechar</button>
+      </div>
+      <pre id="ficha-conteudo" class="ficha-impressao"></pre>
+      <div class="linha-flex nao-imprimir">
+        <button type="button" class="btn btn-primario" id="btn-ficha-imprimir">Imprimir Ficha</button>
+        <button type="button" class="btn btn-claro" id="btn-ficha-compartilhar">Compartilhar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-app oculto" id="toast-app" role="status" aria-live="polite"></div>
+
+  <script src="../assets/js/config_site.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/qrcode_svg.js" defer></script>
+  <script src="./app_bt.js" defer></script>
+</body>
+</html>

@@ -77,6 +77,7 @@
   var estado = {
     edicao: "petshop",
     plano: "basico",
+    qtdLojas: "1",
     ciclo: "MENSAL",
     forma: "pix",
     pedido: null,
@@ -84,6 +85,26 @@
     tentativasPoll: 0,
     consultando: false
   };
+
+  function calcularLojasCentavos(mensalCentavos, meses, qtdInt) {
+    var itens = [];
+    var total = 0;
+    for (var pos = 1; pos <= qtdInt; pos += 1) {
+      var pct = pos === 1 ? 0 : (pos === 2 ? 20 : 30);
+      var descMensal = pct > 0 ? Math.floor((mensalCentavos * pct + 50) / 100) : 0;
+      var mensalFinal = Math.max(0, mensalCentavos - descMensal);
+      var finalCiclo = mensalFinal * meses;
+      total += finalCiclo;
+      itens.push({
+        loja: pos,
+        papel: pos === 1 ? "Matriz" : "Filial",
+        pct: pct,
+        mensalFinal: mensalFinal,
+        finalCiclo: finalCiclo
+      });
+    }
+    return { itens: itens, total: total };
+  }
 
   function $(id) {
     return document.getElementById(id);
@@ -281,21 +302,70 @@
   function atualizarResumo() {
     atualizarBotoesGrupo("data-edicao", estado.edicao);
     atualizarBotoesGrupo("data-plano", estado.plano);
+    atualizarBotoesGrupo("data-qtd-lojas", estado.qtdLojas);
     atualizarBotoesGrupo("data-ciclo", estado.ciclo);
     atualizarBotoesGrupo("data-forma", estado.forma);
+
+    var ehQuatroMais = estado.qtdLojas === "4+";
+    var qtdInt = ehQuatroMais ? 3 : (parseInt(estado.qtdLojas, 10) || 1);
+    if (qtdInt < 1 || qtdInt > 3) {
+      qtdInt = 1;
+    }
 
     var tabela = PRECOS_MENSAL_CENTAVOS[estado.edicao] || PRECOS_MENSAL_CENTAVOS.petshop;
     var mensal = tabela[estado.plano] || tabela.basico;
     var meses = MESES_CICLO[estado.ciclo] || 1;
-    var totalCentavos = mensal * meses;
+    var calc = calcularLojasCentavos(mensal, meses, qtdInt);
+    var totalCentavos = calc.total;
+
+    var aviso4 = $("aviso-4-mais-lojas");
+    if (aviso4) {
+      aviso4.hidden = !ehQuatroMais;
+    }
 
     $("res-edicao").textContent = ROTULO_EDICAO[estado.edicao] || estado.edicao;
     $("res-plano").textContent = ROTULO_PLANO[estado.plano] || estado.plano;
+    if ($("res-lojas")) {
+      $("res-lojas").textContent = ehQuatroMais
+        ? "4+ lojas (equipe)"
+        : (qtdInt === 1 ? "1 loja" : (String(qtdInt) + " lojas"));
+    }
     $("res-ciclo").textContent = ROTULO_CICLO[estado.ciclo] || estado.ciclo;
     $("res-forma").textContent = ROTULO_FORMA[estado.forma] || estado.forma;
-    $("res-total").textContent = estado.pedido && typeof estado.pedido.valor_centavos === "number"
-      ? formatarCentavos(estado.pedido.valor_centavos)
-      : formatarCentavos(totalCentavos);
+    $("res-total").textContent = ehQuatroMais
+      ? "Sob consulta"
+      : (estado.pedido && typeof estado.pedido.valor_centavos === "number"
+        ? formatarCentavos(estado.pedido.valor_centavos)
+        : formatarCentavos(totalCentavos));
+
+    var listaDet = $("res-detalhe-lojas");
+    if (listaDet) {
+      while (listaDet.firstChild) {
+        listaDet.removeChild(listaDet.firstChild);
+      }
+      if (!ehQuatroMais && qtdInt > 1) {
+        for (var j = 0; j < calc.itens.length; j += 1) {
+          var it = calc.itens[j];
+          var li = document.createElement("li");
+          var span = document.createElement("span");
+          span.textContent = it.loja + ".ª loja (" + (it.pct > 0 ? it.pct + "% OFF" : "Matriz") + ")";
+          var strong = document.createElement("strong");
+          strong.textContent = formatarCentavos(it.finalCiclo);
+          li.appendChild(span);
+          li.appendChild(strong);
+          listaDet.appendChild(li);
+        }
+        listaDet.hidden = false;
+      } else {
+        listaDet.hidden = true;
+      }
+    }
+
+    var btnGerar = $("btn-gerar-pagamento");
+    var aceiteEl = $("ck-aceite");
+    if (btnGerar && aceiteEl) {
+      btnGerar.disabled = ehQuatroMais || !aceiteEl.checked;
+    }
 
     var cupomDigitado = estado.pedido ? "" : limparCupom($("ck-cupom") ? $("ck-cupom").value : "");
     var cupomPedido = estado.pedido && typeof estado.pedido.cupom === "string" ? estado.pedido.cupom : "";
@@ -360,10 +430,62 @@
     return null;
   }
 
-  function renderizarPago(codigo) {
+  function renderizarPago(codigo, codigosLista) {
     pararPolling();
-    $("codigo-ativacao-texto").textContent = String(codigo || "");
-    $("msg-copiar-codigo").textContent = "";
+    var lista = Array.isArray(codigosLista) && codigosLista.length > 0
+      ? codigosLista
+      : (codigo ? [String(codigo)] : []);
+    var blocoUnico = $("bloco-codigo-unico");
+    var blocoMulti = $("bloco-codigos-multiplos");
+    var contLista = $("lista-codigos-ativacao");
+    if (lista.length > 1 && blocoMulti && contLista) {
+      if (blocoUnico) {
+        blocoUnico.hidden = true;
+      }
+      while (contLista.firstChild) {
+        contLista.removeChild(contLista.firstChild);
+      }
+      for (var i = 0; i < lista.length; i += 1) {
+        (function (idx, codValor) {
+          var card = document.createElement("div");
+          card.className = "codigo-ativacao-item";
+          var rotulo = document.createElement("span");
+          rotulo.className = "codigo-ativacao-rotulo";
+          rotulo.textContent = (idx + 1) + ".ª loja (" + (idx === 0 ? "Matriz" : "Filial") + ") — 1 código por computador";
+          var codeEl = document.createElement("code");
+          codeEl.className = "codigo-ativacao-valor";
+          codeEl.textContent = String(codValor || "");
+          var acoes = document.createElement("div");
+          acoes.className = "assinar-acoes";
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "botao botao-primario";
+          btn.textContent = "Copiar";
+          var msg = document.createElement("span");
+          msg.className = "nota-pequena";
+          msg.setAttribute("role", "status");
+          btn.addEventListener("click", function () {
+            copiarTexto(String(codValor || ""), msg);
+          });
+          acoes.appendChild(btn);
+          acoes.appendChild(msg);
+          card.appendChild(rotulo);
+          card.appendChild(codeEl);
+          card.appendChild(acoes);
+          contLista.appendChild(card);
+        })(i, lista[i]);
+      }
+      blocoMulti.hidden = false;
+    } else {
+      if (blocoMulti) {
+        blocoMulti.hidden = true;
+      }
+      if (blocoUnico) {
+        blocoUnico.hidden = false;
+      }
+      $("codigo-ativacao-texto").textContent = String(lista[0] || codigo || "");
+      $("msg-copiar-codigo").textContent = "";
+    }
     mostrarEtapa("pago");
     atualizarResumo();
   }
@@ -372,12 +494,18 @@
     estado.pedido = pedido;
     estado.edicao = pedido.edicao || estado.edicao;
     estado.plano = pedido.plano || estado.plano;
+    if (pedido.quantidade_lojas) {
+      estado.qtdLojas = String(pedido.quantidade_lojas);
+    }
     estado.ciclo = pedido.ciclo || estado.ciclo;
     estado.forma = pedido.forma || estado.forma;
     atualizarResumo();
 
-    if (pedido.estado === "PAGO" && pedido.codigo_ativacao) {
-      renderizarPago(pedido.codigo_ativacao);
+    var listaCod = Array.isArray(pedido.codigos_licenca) && pedido.codigos_licenca.length > 0
+      ? pedido.codigos_licenca
+      : null;
+    if (pedido.estado === "PAGO" && (pedido.codigo_ativacao || pedido.codigo_licenca || listaCod)) {
+      renderizarPago(pedido.codigo_ativacao || pedido.codigo_licenca, listaCod);
       return;
     }
 
@@ -449,11 +577,15 @@
           return;
         }
         var d = res.dados || {};
-        if (d.estado === "PAGO" && d.codigo_ativacao) {
+        var codigosPago = Array.isArray(d.codigos_licenca) && d.codigos_licenca.length > 0 ? d.codigos_licenca : null;
+        if (d.estado === "PAGO" && (d.codigo_ativacao || d.codigo_licenca || codigosPago)) {
           estado.pedido.estado = "PAGO";
-          estado.pedido.codigo_ativacao = d.codigo_ativacao;
+          estado.pedido.codigo_ativacao = d.codigo_ativacao || d.codigo_licenca || (codigosPago ? codigosPago[0] : "");
+          if (codigosPago) {
+            estado.pedido.codigos_licenca = codigosPago;
+          }
           salvarPedidoSessao(estado.pedido);
-          renderizarPago(d.codigo_ativacao);
+          renderizarPago(estado.pedido.codigo_ativacao, codigosPago);
           return;
         }
         if (d.estado === "REVOGADO" || d.estado === "EM_DISPUTA") {
@@ -533,15 +665,23 @@
       return;
     }
 
+    if (estado.qtdLojas === "4+") {
+      erroBox.textContent = "Redes com 4 ou mais lojas exigem liberação pela equipe. Fale pelos contatos dos Termos de Uso ou escolha 1, 2 ou 3 lojas.";
+      erroBox.hidden = false;
+      return;
+    }
+
     var btn = $("btn-gerar-pagamento");
     btn.disabled = true;
     btn.textContent = "Gerando cobrança...";
 
+    var qtdEnvio = parseInt(estado.qtdLojas, 10) || 1;
     var payload = {
       edicao: estado.edicao,
       plano: estado.plano,
       ciclo: estado.ciclo,
       forma: estado.forma,
+      quantidade_lojas: qtdEnvio,
       adicionais: estado.edicao === "petshop_completo" ? ["banho_tosa"] : [],
       nome: nome,
       cpf_cnpj: doc
@@ -609,6 +749,10 @@
     if (fo === "pix" || fo === "cartao") {
       estado.forma = fo;
     }
+    var ql = String(params.get("lojas") || params.get("quantidade_lojas") || "").trim();
+    if (ql === "1" || ql === "2" || ql === "3" || ql === "4+") {
+      estado.qtdLojas = ql;
+    }
   }
 
   function ligarEventos() {
@@ -623,6 +767,7 @@
     }
     ligarGrupo("data-edicao", "edicao");
     ligarGrupo("data-plano", "plano");
+    ligarGrupo("data-qtd-lojas", "qtdLojas");
     ligarGrupo("data-ciclo", "ciclo");
     ligarGrupo("data-forma", "forma");
 
@@ -636,7 +781,7 @@
 
     /* CDC + LGPD: o botão só libera depois do aceite dos Termos e da Política de Privacidade. */
     function sincronizarAceite() {
-      $("btn-gerar-pagamento").disabled = !$("ck-aceite").checked;
+      $("btn-gerar-pagamento").disabled = estado.qtdLojas === "4+" || !$("ck-aceite").checked;
     }
     $("ck-aceite").addEventListener("change", sincronizarAceite);
     sincronizarAceite();
