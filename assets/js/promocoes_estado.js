@@ -209,6 +209,31 @@
     }
   }
 
+  function aplicarIndicadorMenu(promos, statusVertentes) {
+    var agora = Date.now();
+    var temAtiva = false;
+    for (var i = 0; i < promos.length; i += 1) {
+      var p = promos[i] || {};
+      var fimMs = p.fim_utc ? Date.parse(p.fim_utc) : null;
+      if (fimMs && !isNaN(fimMs) && fimMs <= agora) {
+        continue;
+      }
+      if (statusVertentes && statusVertentes[p.vertente_id] === "ISOLADA_P0") {
+        continue;
+      }
+      temAtiva = true;
+      break;
+    }
+    var links = document.querySelectorAll("[data-nav-promocoes]");
+    for (var j = 0; j < links.length; j += 1) {
+      links[j].classList.toggle("tem-oferta", temAtiva);
+      var dot = links[j].querySelector("[data-nav-promo-dot]");
+      if (dot) {
+        dot.hidden = !temAtiva;
+      }
+    }
+  }
+
   function aplicarIsolamentoP0(statusVertentes) {
     if (!statusVertentes || typeof statusVertentes !== "object") {
       return;
@@ -260,6 +285,7 @@
       var promos = dadosPromo && Array.isArray(dadosPromo.promocoes) ? dadosPromo.promocoes : [];
       var vertentes = dadosStatus && dadosStatus.vertentes && typeof dadosStatus.vertentes === "object" ? dadosStatus.vertentes : {};
       aplicarIsolamentoP0(vertentes);
+      aplicarIndicadorMenu(promos, vertentes);
       aplicarSeloInline(promos, vertentes);
       renderizarPaginaPromocoes(promos, vertentes);
     });

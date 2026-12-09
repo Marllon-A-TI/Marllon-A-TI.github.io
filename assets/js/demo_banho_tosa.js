@@ -422,6 +422,7 @@
       if (p) {
         p.ultimo = ag.data;
       }
+      mostrarCtaPosAtendimento();
     }
     salvar();
     avisar(pet(ag.pet).nome + ": " + ROTULO_STATUS[ag.status] + ".");
@@ -699,6 +700,74 @@
     renderizar();
   }
 
+  function mostrarCtaPosAtendimento() {
+    if (ui.ctaFechada || document.getElementById("demo-cta-pos-acao")) {
+      return;
+    }
+    var main = document.querySelector("main");
+    if (!main) {
+      return;
+    }
+    var query = "?produto=banho_tosa";
+    try {
+      var bruto = window.sessionStorage.getItem("fluxo_utms_v1");
+      if (bruto) {
+        var utms = JSON.parse(bruto) || {};
+        var chaves = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+        for (var i = 0; i < chaves.length; i += 1) {
+          if (utms[chaves[i]]) {
+            query += "&" + chaves[i] + "=" + encodeURIComponent(String(utms[chaves[i]]));
+          }
+        }
+      }
+    } catch (_e) {
+      /* sessionStorage indisponível */
+    }
+    var barra = document.createElement("div");
+    barra.id = "demo-cta-pos-acao";
+    barra.className = "demo-cta-barra";
+    barra.setAttribute("role", "region");
+    barra.setAttribute("aria-label", "Próximo passo");
+
+    var texto = document.createElement("span");
+    var negrito = document.createElement("strong");
+    negrito.textContent = "Pronto para usar na sua loja? ";
+    texto.appendChild(negrito);
+    texto.appendChild(document.createTextNode("Teste 24h grátis sem cartão no celular ou computador."));
+    barra.appendChild(texto);
+
+    var acoes = document.createElement("div");
+    acoes.className = "demo-cta-acoes";
+
+    var linkApp = document.createElement("a");
+    linkApp.className = "btn btn-sm btn-success";
+    linkApp.href = "../../app-banho-tosa/index.html";
+    linkApp.textContent = "Abrir App Celular (24h grátis)";
+    acoes.appendChild(linkApp);
+
+    var linkAssinar = document.createElement("a");
+    linkAssinar.className = "btn btn-sm btn-outline-success";
+    linkAssinar.href = "../../assinar/index.html" + query;
+    linkAssinar.textContent = "Assinar Banho & Tosa";
+    acoes.appendChild(linkAssinar);
+
+    var fechar = document.createElement("button");
+    fechar.type = "button";
+    fechar.className = "demo-cta-fechar";
+    fechar.setAttribute("aria-label", "Fechar sugestão");
+    fechar.textContent = "×";
+    fechar.addEventListener("click", function () {
+      ui.ctaFechada = true;
+      if (barra.parentNode) {
+        barra.parentNode.removeChild(barra);
+      }
+    });
+    acoes.appendChild(fechar);
+    barra.appendChild(acoes);
+
+    main.insertBefore(barra, main.firstChild);
+  }
+
   function finalizar() {
     var alerta = $("alerta-balcao");
     alerta.hidden = true;
@@ -731,6 +800,7 @@
     var aviso = $("aviso-venda");
     aviso.textContent = "Venda #" + numero + " concluída: " + moeda(total) + " no " + FORMAS[forma] + ".";
     aviso.hidden = false;
+    mostrarCtaPosAtendimento();
     renderizar();
     ui.finalizando = false;
   }

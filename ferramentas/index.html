@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../" data-vertente="geral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Ferramentas Gratuitas para Pet Shop e Banho &amp; Tosa — Fluxo</title>
+  <meta name="description" content="3 calculadoras gratuitas em centavos exatos para lojistas: Ração a Granel, Lucro Real vs. Taxa de Maquininha e Preço de Banho &amp; Tosa. 100% local no navegador.">
+  <link rel="canonical" href="https://erpfluxo.com.br/ferramentas/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/ferramentas/">
+  <meta property="og:title" content="Ferramentas Gratuitas para Pet Shop e Banho &amp; Tosa — Fluxo">
+  <meta property="og:description" content="Calcule preço por kg da ração a granel, lucro real descontando a maquininha e preço mínimo do banho e tosa grátis no navegador.">
+  <meta name="theme-color" content="#0b1930">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/config_site.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/promocoes_estado.js" defer></script>
+  <script src="../ativos/ferramentas.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="recipiente topo-linha">
+      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+      <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
+      <ul class="menu" id="menu-principal">
+        <li><a href="../petshop/index.html">Pet Shop</a></li>
+        <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
+        <li><a href="../promocoes/index.html" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="index.html" aria-current="page">Ferramentas</a></li>
+        <li><a href="../diagnostico/index.html">Diagnóstico</a></li>
+        <li><a class="menu-cta" href="../assinar/index.html">Assinar</a></li>
+        <li><a href="../ajuda/index.html">Ajuda</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="secao" id="conteudo">
+    <div class="recipiente">
+      <div class="secao-cabeca">
+        <span class="sobretitulo">Ferramentas gratuitas · R$ 0,00 · Sem cadastro</span>
+        <h1>3 calculadoras práticas para o balcão do seu Pet Shop e Banho &amp; Tosa</h1>
+        <p>Tudo calculado direto no seu navegador em centavos inteiros — seus números não saem do seu computador ou celular.</p>
+      </div>
+
+      <div class="ferr-abas" role="tablist" aria-label="Escolha a calculadora">
+        <button type="button" class="ferr-aba" role="tab" id="aba-granel" aria-controls="painel-granel" aria-selected="true" data-ferr-aba>1. Ração a Granel</button>
+        <button type="button" class="ferr-aba" role="tab" id="aba-maquininha" aria-controls="painel-maquininha" aria-selected="false" data-ferr-aba>2. Lucro Real vs. Maquininha</button>
+        <button type="button" class="ferr-aba" role="tab" id="aba-banho" aria-controls="painel-banho" aria-selected="false" data-ferr-aba>3. Preço de Banho &amp; Tosa</button>
+      </div>
+
+      <section class="ferr-painel" role="tabpanel" id="painel-granel" aria-labelledby="aba-granel">
+        <h2>Calculadora de Ração a Granel</h2>
+        <p>Descubra por quanto vender o quilo considerando a quebra (farelo/sobra) e veja quantos quilos precisa vender para pagar o saco fechado.</p>
+        <div class="ferr-grade">
+          <div class="ferr-campos">
+            <div class="ferr-campo">
+              <label for="gr-preco-saco">Preço de custo do saco (R$)</label>
+              <input type="text" id="gr-preco-saco" inputmode="decimal" value="140,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="gr-peso-kg">Peso do saco (kg)</label>
+              <input type="text" id="gr-peso-kg" inputmode="decimal" value="15">
+            </div>
+            <div class="ferr-campo">
+              <label for="gr-quebra">Quebra / farelo estimado (%)</label>
+              <input type="text" id="gr-quebra" inputmode="decimal" value="3,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="gr-margem">Margem desejada sobre custo (%)</label>
+              <input type="text" id="gr-margem" inputmode="decimal" value="45,00">
+            </div>
+          </div>
+          <div class="ferr-resumo" aria-live="polite">
+            <h3>Resultado estimado</h3>
+            <div class="ferr-metricas">
+              <div class="ferr-metrica destaque">
+                <span>Preço sugerido por kg</span>
+                <strong id="gr-res-preco-kg">R$ 0,00 / kg</strong>
+              </div>
+              <div class="ferr-metrica">
+                <span>Lucro estimado por saco</span>
+                <strong id="gr-res-lucro-saco">R$ 0,00</strong>
+              </div>
+              <div class="ferr-metrica">
+                <span>Ponto de equilíbrio</span>
+                <strong id="gr-res-equilibrio">0,00 kg</strong>
+              </div>
+              <div class="ferr-metrica">
+                <span>Custo real por kg útil</span>
+                <strong id="gr-res-custo-kg">R$ 0,00 / kg</strong>
+              </div>
+            </div>
+            <div class="ferr-cta">
+              <a class="botao botao-primario" href="../demo/petshop/index.html">Testar Abrir Saco → Granel na Demo</a>
+              <a class="botao botao-secundario" href="../assinar/index.html?produto=petshop">Conhecer o Fluxo Pet Shop</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ferr-painel" role="tabpanel" id="painel-maquininha" aria-labelledby="aba-maquininha" hidden>
+        <h2>Calculadora de Lucro Real vs. Taxa de Maquininha</h2>
+        <p>Veja quanto cai líquido na conta depois da operadora e compare o lucro real do cartão com uma venda no Pix.</p>
+        <div class="ferr-grade">
+          <div class="ferr-campos">
+            <div class="ferr-campo">
+              <label for="mq-venda">Valor da venda (R$)</label>
+              <input type="text" id="mq-venda" inputmode="decimal" value="180,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="mq-custo">Custo dos produtos (R$)</label>
+              <input type="text" id="mq-custo" inputmode="decimal" value="115,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="mq-forma">Forma de pagamento</label>
+              <select id="mq-forma">
+                <option value="pix">Pix (0,00%)</option>
+                <option value="debito">Débito (1,69%)</option>
+                <option value="credito_vista" selected>Crédito à vista (3,49%)</option>
+                <option value="credito_3x">Crédito 3x (5,99%)</option>
+                <option value="credito_6x">Crédito 6x (8,99%)</option>
+                <option value="credito_12x">Crédito 12x (14,99%)</option>
+              </select>
+            </div>
+            <div class="ferr-campo">
+              <label for="mq-taxa">Taxa da maquininha (%)</label>
+              <input type="text" id="mq-taxa" inputmode="decimal" value="3,49">
+            </div>
+          </div>
+          <div class="ferr-resumo" aria-live="polite">
+            <h3>Resultado estimado</h3>
+            <div class="ferr-metricas">
+              <div class="ferr-metrica destaque">
+                <span>Valor líquido na conta</span>
+                <strong id="mq-res-liquido">R$ 0,00</strong>
+              </div>
+              <div class="ferr-metrica">
+                <span>Lucro real na venda</span>
+                <strong id="mq-res-lucro">R$ 0,00</strong>
+              </div>
+              <div class="ferr-metrica">
+                <span>Desconto da maquininha</span>
+                <strong id="mq-res-taxa">R$ 0,00</strong>
+              </div>
+              <div class="ferr-metrica">
+                <span>Comparado ao Pix</span>
+                <strong id="mq-res-pix">R$ 0,00</strong>
+              </div>
+            </div>
+            <div class="ferr-cta">
+              <a class="botao botao-primario" href="../demo/petshop/index.html">Ver Lucro Real na Demo</a>
+              <a class="botao botao-secundario" href="../assinar/index.html">Assinar o Fluxo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ferr-painel" role="tabpanel" id="painel-banho" aria-labelledby="aba-banho" hidden>
+        <h2>Calculadora de Preço de Banho &amp; Tosa</h2>
+        <p>Calcule o preço mínimo por atendimento levando em conta insumos, comissão do tosador e o lucro líquido que você quer deixar no caixa.</p>
+        <div class="ferr-grade">
+          <div class="ferr-campos">
+            <div class="ferr-campo">
+              <label for="bt-insumos">Shampoo, energia e insumos (R$)</label>
+              <input type="text" id="bt-insumos" inputmode="decimal" value="12,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="bt-tempo">Tempo médio do atendimento (min)</label>
+              <input type="number" id="bt-tempo" min="10" max="480" value="60">
+            </div>
+            <div class="ferr-campo">
+              <label for="bt-comissao">Comissão do tosador (%)</label>
+              <input type="text" id="bt-comissao" inputmode="decimal" value="30,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="bt-lucro">Lucro líquido desejado (R$)</label>
+              <input type="text" id="bt-lucro" inputmode="decimal" value="30,00">
+            </div>
+          </div>
+          <div class="ferr-resumo" aria-live="polite">
+            <h3>Resultado estimado</h3>
+            <div class="ferr-metricas">
+              <div class="ferr-metrica destaque">
+                <span>Preço mínimo sugerido</span>
+                <strong id="bt-res-preco">R$ 0,00</strong>
+              </div>
+              <div class="ferr-metrica">
+                <span>Comissão estimada</span>
+                <strong id="bt-res-comissao">R$ 0,00</strong>
+              </div>
+              <div class="ferr-metrica">
+                <span>Margem líquida por banho</span>
+                <strong id="bt-res-margem">R$ 0,00</strong>
+              </div>
+              <div class="ferr-metrica">
+                <span>Lucro líquido por hora</span>
+                <strong id="bt-res-hora">R$ 0,00 / h</strong>
+              </div>
+            </div>
+            <div class="ferr-cta">
+              <a class="botao botao-primario" href="../app-banho-tosa/index.html">Abrir App Celular (24h Grátis)</a>
+              <a class="botao botao-secundario" href="../demo/banho-tosa/index.html">Testar Demo Banho &amp; Tosa</a>
+              <a class="botao botao-secundario" href="../assinar/index.html?produto=banho_tosa">Assinar Banho &amp; Tosa</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="ferr-aviso-c7"><strong>Aviso honesto:</strong> todas as calculadoras acima trazem <strong>estimativas ilustrativas</strong> baseadas apenas nos números que você digitou. Custos fixos (aluguel, água, impostos do seu regime e perdas extras) variam conforme a realidade de cada loja.</p>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="recipiente">
+      <div class="rodape-grade rodape-grade-4">
+        <div>
+          <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+          <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
+        </div>
+        <div>
+          <h4>Sistemas</h4>
+          <ul>
+            <li><a href="../petshop/index.html">Pet Shop</a></li>
+            <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
+            <li><a href="../app-banho-tosa/index.html">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../promocoes/index.html">Promoções</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Recursos</h4>
+          <ul>
+            <li><a href="index.html">Ferramentas</a></li>
+            <li><a href="../diagnostico/index.html">Diagnóstico</a></li>
+            <li><a href="../guias/index.html">Guias Práticos</a></li>
+            <li><a href="../rj/index.html">Cidades do RJ</a></li>
+            <li><a href="../changelog/index.html">Novidades</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="../ajuda/index.html">Ajuda</a></li>
+            <li><a href="../assinar/index.html">Assinar</a></li>
+            <li><a href="../privacidade/index.html">Política de Privacidade</a></li>
+            <li><a href="../termos/index.html">Termos de Uso</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape-legal">
+        <a href="../privacidade/index.html">Política de Privacidade</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../termos/index.html">Termos de Uso</a>
+      </div>
+      <p class="rodape-fornecedor" data-fornecedor>Responsável: Marllon · São Gonçalo – RJ · atendimento descrito nos Termos de Uso</p>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
+    </div>
+  </footer>
+</body>
+</html>

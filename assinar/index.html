@@ -32,14 +32,15 @@
 
   <header class="topo">
     <div class="recipiente topo-linha">
-      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo <small>Assinar</small></a>
+      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../petshop/index.html">Pet Shop</a></li>
         <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
-        <li><a href="../demo/petshop/index.html">Demo Pet Shop</a></li>
-        <li><a href="../demo/banho-tosa/index.html">Demo Banho &amp; Tosa</a></li>
-        <li><a href="../petshop/guia-instalacao-petshop.html">Guia de instalação</a></li>
+        <li><a data-nav-promocoes href="../promocoes/index.html">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../ferramentas/index.html">Ferramentas</a></li>
+        <li><a href="../diagnostico/index.html">Diagnóstico</a></li>
+        <li><a class="menu-cta" href="index.html" aria-current="page">Assinar</a></li>
         <li><a href="../ajuda/index.html">Ajuda</a></li>
       </ul>
     </div>
@@ -324,6 +325,21 @@
           <p class="nota-pequena">Quer testar antes de assinar? <a href="../petshop/index.html#download">Baixe grátis e use 24 horas completas</a> ou abra a <a href="../demo/petshop/index.html">demonstração no navegador</a>.</p>
         </aside>
       </div>
+      <div class="recipiente">
+        <div class="payback-box" data-payback-box data-payback-preco="6999" data-payback-unidade="vendas" data-payback-unidade-sing="venda">
+          <div class="payback-topo">
+            <h3>Simulador ilustrativo de retorno da assinatura</h3>
+            <span class="tag tag-basico">A partir de R$ 59,99/mês (Banho &amp; Tosa) ou R$ 69,99/mês (Pet Shop)</span>
+          </div>
+          <p>No Básico (R$ 59,99/mês no Banho &amp; Tosa ou R$ 69,99/mês no Pet Shop), a mensalidade costuma equivaler a menos de 2 banhos/mês ou 1 saco de ração. Ajuste seu ticket médio:</p>
+          <div class="payback-controle">
+            <label for="payback-ticket-assinar">Ticket médio da loja ou banho (R$)</label>
+            <input type="number" id="payback-ticket-assinar" min="5" max="2000" step="5" value="75" data-payback-ticket>
+          </div>
+          <p class="payback-resultado" data-payback-resultado aria-live="polite">Com ticket médio de R$ 75,00, a assinatura de R$ 69,99/mês equivale a menos de 1 venda/mês (estimativa ilustrativa).</p>
+          <p class="payback-nota"><strong>Exemplo ilustrativo:</strong> cálculo em centavos sobre o valor digitado, apenas para referência visual do custo mensal — sem promessa de resultado financeiro.</p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -332,29 +348,34 @@
       <div class="rodape-grade rodape-grade-4">
         <div>
           <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
-          <p>Sistemas de gestão simples e honestos para o comércio de bairro.</p>
+          <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
         </div>
         <div>
-          <h4>Fluxo Pet Shop</h4>
+          <h4>Sistemas</h4>
           <ul>
-            <li><a href="../petshop/index.html">Conhecer</a></li>
-            <li><a href="../demo/petshop/index.html">Demonstração</a></li>
-            <li><a href="../petshop/index.html#planos">Planos</a></li>
+            <li><a href="../petshop/index.html">Pet Shop</a></li>
+            <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
+            <li><a href="../app-banho-tosa/index.html">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../promocoes/index.html">Promoções</a></li>
           </ul>
         </div>
         <div>
-          <h4>Fluxo Banho &amp; Tosa</h4>
+          <h4>Recursos</h4>
           <ul>
-            <li><a href="../banho-tosa/index.html">Conhecer</a></li>
-            <li><a href="../demo/banho-tosa/index.html">Demonstração</a></li>
-            <li><a href="../banho-tosa/index.html#planos">Planos</a></li>
+            <li><a href="../ferramentas/index.html">Ferramentas</a></li>
+            <li><a href="../diagnostico/index.html">Diagnóstico</a></li>
+            <li><a href="../guias/index.html">Guias Práticos</a></li>
+            <li><a href="../rj/index.html">Cidades do RJ</a></li>
+            <li><a href="../changelog/index.html">Novidades</a></li>
           </ul>
         </div>
         <div>
-          <h4>Ajuda</h4>
+          <h4>Suporte</h4>
           <ul>
-            <li><a href="../petshop/guia-instalacao-petshop.html">Guia de instalação</a></li>
-            <li><a href="../petshop/index.html#perguntas">Perguntas frequentes</a></li>
+            <li><a href="../ajuda/index.html">Ajuda</a></li>
+            <li><a href="index.html">Assinar</a></li>
+            <li><a href="../privacidade/index.html">Política de Privacidade</a></li>
+            <li><a href="../termos/index.html">Termos de Uso</a></li>
           </ul>
         </div>
       </div>
@@ -364,7 +385,7 @@
         <a href="../termos/index.html">Termos de Uso</a>
       </div>
       <p class="rodape-fornecedor" data-fornecedor>Responsável: Marllon · São Gonçalo – RJ · atendimento descrito nos Termos de Uso</p>
-      <div class="rodape-base">© <span data-ano>2026</span> Fluxo. Todos os direitos reservados.</div>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
     </div>
   </footer>
 

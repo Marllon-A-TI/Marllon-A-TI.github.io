@@ -1,8 +1,8 @@
 /* Onda B (v0.12.9) — microinterações leves do site do Fluxo. JS externo puro, CSP estrita.
  * - Revelação suave ao rolar (IntersectionObserver). Sem JS ou sem suporte: tudo já aparece.
  * - Inclinação sutil do cartão do herói ao ponteiro (só desktop com mouse).
- * - Vitrine: legendas sincronizadas com a rolagem. Onda C (v0.13.1): motor de mídia lê assets/media/manifesto_midia.json
- *   (clipe da vitrine com scrub pela rolagem + bloco 'Veja o sistema rodando na prática'), sem 404 e sem peso inicial.
+ * - Vitrine: legendas sincronizadas com a rolagem. Motor de mídia lê assets/media/manifesto_midia.json
+ *   (clipe da vitrine com scrub pela rolagem + bloco de comerciais oficiais), sem 404 e sem peso inicial.
  * - Prévia do Plano Pro: abas, perguntas do Copiloto (contas em centavos inteiros sobre DADOS DE EXEMPLO)
  *   e o Espelho Remoto no celular (validade 1h / 12h / 24h).
  * Tudo desligado em `prefers-reduced-motion: reduce`. Só createElement/textContent.

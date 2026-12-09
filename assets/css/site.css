@@ -196,37 +196,64 @@ kbd {
 .menu {
   display: flex;
   align-items: center;
-  gap: 4px;
+  flex-wrap: nowrap;
+  gap: 2px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .menu a {
-  display: block;
-  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
   border-radius: var(--raio-p);
   color: #e2e8f0;
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 500;
+  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.menu a:hover {
-  background: rgba(255, 255, 255, 0.08);
+.menu a:hover,
+.menu a[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.1);
   color: #fff;
 }
 
-.menu li:last-child a {
+.menu a.menu-cta {
   background: var(--royal);
   color: #fff;
   font-weight: 600;
-  margin-left: 6px;
+  margin-left: 4px;
 }
 
-.menu li:last-child a:hover {
+.menu a.menu-cta:hover {
   background: #2563eb;
+}
+
+.nav-promo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #34d399;
+  display: inline-block;
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.25);
+  animation: navPromoPulse 2s ease-in-out infinite;
+}
+
+@keyframes navPromoPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.88); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-promo-dot {
+    animation: none;
+  }
 }
 
 .menu-botao {
@@ -1657,9 +1684,9 @@ kbd {
     display: flex;
   }
 
-  .menu li:last-child a {
+  .menu a.menu-cta {
     margin: 6px 0 0;
-    text-align: center;
+    justify-content: center;
   }
 
   .topo .recipiente {
@@ -2176,4 +2203,330 @@ kbd {
 .win-guia-det a {
   color: var(--royal);
   font-weight: 600;
+}
+
+/* v0.13.39 — Simulador Honesto de Payback (Regra C7), Calculadoras, Guias e Novidades. */
+.payback-box {
+  margin-top: 28px;
+  padding: 24px;
+  border-radius: var(--raio);
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra-1);
+}
+
+.payback-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.payback-topo h3 {
+  margin: 0;
+}
+
+.payback-controle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 14px 0;
+}
+
+.payback-controle label {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.payback-controle input[type="number"] {
+  width: 130px;
+  padding: 8px 12px;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-p);
+  font: inherit;
+  font-weight: 600;
+  color: var(--texto);
+  background: #fff;
+}
+
+.payback-resultado {
+  padding: 14px 16px;
+  border-radius: var(--raio-p);
+  background: var(--esmeralda-fundo);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-weight: 600;
+  font-size: 0.98rem;
+  margin: 10px 0 8px;
+}
+
+.payback-nota {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--texto-2);
+}
+
+/* Calculadoras gratuitas (/ferramentas/) */
+.ferr-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.ferr-aba {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--raio-p);
+  border: 1px solid var(--borda-forte);
+  background: var(--cartao);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.ferr-aba[aria-selected="true"] {
+  background: var(--marinho);
+  border-color: var(--marinho);
+  color: #fff;
+}
+
+.ferr-painel {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-g);
+  padding: 28px;
+  box-shadow: var(--sombra-2);
+}
+
+.ferr-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.ferr-campos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.ferr-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ferr-campo.ferr-campo-largo {
+  grid-column: 1 / -1;
+}
+
+.ferr-campo label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--texto);
+}
+
+.ferr-campo input,
+.ferr-campo select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-p);
+  font: inherit;
+  color: var(--texto);
+  background: #fff;
+}
+
+.ferr-resumo {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 20px;
+}
+
+.ferr-resumo h3 {
+  margin-bottom: 14px;
+}
+
+.ferr-metricas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ferr-metrica {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  padding: 12px 14px;
+}
+
+.ferr-metrica span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--texto-2);
+}
+
+.ferr-metrica strong {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--marinho);
+  margin-top: 2px;
+}
+
+.ferr-metrica.destaque strong {
+  color: var(--esmeralda);
+}
+
+.ferr-cta {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--borda);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.ferr-aviso-c7 {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--raio-p);
+  background: var(--ambar-fundo);
+  border: 1px solid #fde68a;
+  color: #78350f;
+  font-size: 0.88rem;
+}
+
+/* Changelog e Tabela Comparativa Honesta (/changelog/) */
+.timeline-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.timeline-item {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--royal);
+  border-radius: var(--raio);
+  padding: 20px 22px;
+  box-shadow: var(--sombra-1);
+}
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: var(--texto-2);
+}
+
+.timeline-versao {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--royal-claro);
+  color: var(--royal-escuro);
+  font-weight: 700;
+}
+
+.comp-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+
+.comp-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  font-size: 0.94rem;
+}
+
+.comp-tabela th,
+.comp-tabela td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+  vertical-align: top;
+}
+
+.comp-tabela thead th {
+  background: var(--marinho);
+  color: #fff;
+  font-weight: 600;
+}
+
+.comp-tabela tbody tr:nth-child(even) {
+  background: var(--superficie);
+}
+
+.comp-tabela td.col-fluxo {
+  font-weight: 600;
+  color: var(--esmeralda);
+}
+
+/* Índice de Guias (/guias/) */
+.guias-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.guia-cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 24px;
+  box-shadow: var(--sombra-1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guia-cartao h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.guia-cartao p {
+  margin: 0;
+  color: var(--texto-2);
+  flex: 1;
+}
+
+@media (max-width: 860px) {
+  .ferr-grade,
+  .guias-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .ferr-campos,
+  .ferr-metricas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ferr-painel {
+    padding: 18px;
+  }
 }

@@ -34,6 +34,19 @@
   </header>
 
   <main class="conteudo-app">
+    <section class="banner-calmo banner-renovacao oculto" id="banner-renovacao" aria-live="polite">
+      <span id="banner-renovacao-texto"></span>
+      <button type="button" class="btn btn-destaque btn-peq" id="btn-renovacao-abrir">Renovar agora</button>
+    </section>
+
+    <section class="banner-calmo oculto" id="banner-backup-semanal" aria-live="polite">
+      <span><strong>Salve sua cópia da semana</strong> — proteja seus clientes, pacotes e caixa fora do celular.</span>
+      <div class="linha-flex">
+        <button type="button" class="btn btn-primario btn-peq" id="btn-backup-share">Guardar cópia (WhatsApp / Drive)</button>
+        <button type="button" class="btn btn-claro btn-peq" id="btn-backup-depois">Depois</button>
+      </div>
+    </section>
+
     <section class="banner-alerta-dia oculto" id="banner-alerta-dia" aria-live="polite">
       <h3>Aviso da Agenda de Hoje</h3>
       <pre id="banner-alerta-texto"></pre>
@@ -79,7 +92,25 @@
                 <option value="buscar_e_levar">Táxi Dog — Buscar e Levar</option>
               </select>
             </div>
+            <div class="campo">
+              <label for="enc-profissional">Profissional (opcional)</label>
+              <input type="text" id="enc-profissional" placeholder="Ex.: Bia, João..." autocomplete="off">
+            </div>
           </div>
+          <div id="enc-repetir-wrap" class="repetir-wrap oculto"></div>
+          <details class="checklist-bloco" id="enc-checklist-bloco">
+            <summary>Checklist de entrada do pet (opcional — proteção da loja)</summary>
+            <div class="checklist-itens">
+              <label class="check-linha"><input type="checkbox" id="enc-chk-nos"> Nós / pelo embolado</label>
+              <label class="check-linha"><input type="checkbox" id="enc-chk-pulgas"> Pulgas / carrapatos</label>
+              <label class="check-linha"><input type="checkbox" id="enc-chk-ferida"> Ferida / irritação pré-existente</label>
+              <label class="check-linha"><input type="checkbox" id="enc-chk-pertences"> Pertences (coleira / peitoral / guia)</label>
+            </div>
+            <div class="campo">
+              <label for="enc-chk-obs">Observação do checklist (opcional)</label>
+              <input type="text" id="enc-chk-obs" placeholder="Ex.: Veio com guia azul e nó atrás da orelha" autocomplete="off">
+            </div>
+          </details>
           <div class="linha-flex">
             <label class="check-linha">
               <input type="checkbox" id="enc-agressivo"> Agressivo
@@ -163,7 +194,12 @@
               <label for="ag-valor">Valor Total em R$ (opcional)</label>
               <input type="text" id="ag-valor" inputmode="decimal" value="0,00" autocomplete="off">
             </div>
+            <div class="campo">
+              <label for="ag-profissional">Profissional (opcional)</label>
+              <input type="text" id="ag-profissional" placeholder="Ex.: Bia, João..." autocomplete="off">
+            </div>
           </div>
+          <div id="ag-repetir-wrap" class="repetir-wrap oculto"></div>
 
           <div class="campo">
             <label>Serviços cadastrados (marque quantos quiser — opcional)</label>
@@ -210,6 +246,19 @@
             <label for="ag-obs">Observações (opcional)</label>
             <input type="text" id="ag-obs" placeholder="Ex.: Usar shampoo hipoalergênico" autocomplete="off">
           </div>
+          <details class="checklist-bloco" id="ag-checklist-bloco">
+            <summary>Checklist de entrada do pet (opcional — proteção da loja)</summary>
+            <div class="checklist-itens">
+              <label class="check-linha"><input type="checkbox" id="ag-chk-nos"> Nós / pelo embolado</label>
+              <label class="check-linha"><input type="checkbox" id="ag-chk-pulgas"> Pulgas / carrapatos</label>
+              <label class="check-linha"><input type="checkbox" id="ag-chk-ferida"> Ferida / irritação pré-existente</label>
+              <label class="check-linha"><input type="checkbox" id="ag-chk-pertences"> Pertences (coleira / peitoral / guia)</label>
+            </div>
+            <div class="campo">
+              <label for="ag-chk-obs">Observação do checklist (opcional)</label>
+              <input type="text" id="ag-chk-obs" placeholder="Ex.: Peitoral vermelho e pequenos nós" autocomplete="off">
+            </div>
+          </details>
           <button type="submit" class="btn btn-primario" id="btn-ag-salvar">Salvar Agendamento</button>
         </form>
       </div>
@@ -254,6 +303,20 @@
           <span class="caixa-forma-pill">Pix: <strong id="caixa-forma-pix">R$ 0,00</strong></span>
           <span class="caixa-forma-pill">Dinheiro: <strong id="caixa-forma-dinheiro">R$ 0,00</strong></span>
           <span class="caixa-forma-pill">Cartão: <strong id="caixa-forma-cartao">R$ 0,00</strong></span>
+        </div>
+
+        <div class="meta-caixa-bloco">
+          <div class="linha-flex">
+            <div class="campo">
+              <label for="caixa-meta-diaria">Meta do dia em R$ (opcional)</label>
+              <input type="text" id="caixa-meta-diaria" inputmode="decimal" value="0,00" autocomplete="off">
+            </div>
+            <button type="button" class="btn btn-claro btn-peq" id="btn-salvar-meta-caixa">Salvar meta</button>
+          </div>
+          <div id="caixa-meta-progresso-wrap" class="meta-caixa-progresso-wrap oculto">
+            <p class="meta-caixa-texto" id="caixa-meta-texto"></p>
+            <progress id="caixa-meta-barra" class="meta-progresso" max="100" value="0"></progress>
+          </div>
         </div>
 
         <div class="linha-flex caixa-acoes-rapidas">
@@ -406,6 +469,14 @@
       </div>
 
       <div class="cartao">
+        <div class="caixa-topo-cab">
+          <h2 class="cartao-titulo">Lista de Pets &amp; Pacotes</h2>
+          <button type="button" class="btn btn-primario btn-peq" id="btn-abrir-pacote-rapido">+ Pacote de Banho</button>
+        </div>
+        <div class="pets-filtros" role="tablist" aria-label="Filtro de Pets">
+          <button type="button" class="btn-visao ativo" data-pets-filtro="todos" id="btn-pets-filtro-todos">Todos</button>
+          <button type="button" class="btn-visao" data-pets-filtro="sumidos" id="btn-pets-filtro-sumidos">Sumidos (&gt; 20 dias)</button>
+        </div>
         <div class="campo">
           <label for="busca-tutores">Buscar Pet ou Tutor</label>
           <input type="text" id="busca-tutores" placeholder="Digite nome do pet, tutor ou telefone..." autocomplete="off">
@@ -577,7 +648,7 @@
         </div>
         <div class="linha-flex">
           <button type="button" class="btn btn-primario" id="btn-copiar-pix">Copiar código Pix</button>
-          <a id="link-cartao-asaas" class="btn btn-sucesso oculto" href="#" target="_blank" rel="noopener noreferrer">Abrir link de pagamento</a>
+          <a id="link-cartao-asaas" class="btn btn-sucesso oculto" target="_blank" rel="noopener noreferrer">Abrir link de pagamento</a>
           <button type="button" class="btn btn-claro" id="btn-verificar-agora">Verificar pagamento</button>
         </div>
         <p class="texto-suave" id="checkout-polling-info">Verificando automaticamente a cada 5 segundos...</p>
@@ -613,7 +684,8 @@
       <h3>Ponte de Dados (.json) com o Computador</h3>
       <p class="texto-suave">Exporte ou importe seus serviços, tutores, pets, agendamentos e horários de aviso em um arquivo .json compatível com o Fluxo no Windows (sempre liberado, mesmo se a assinatura vencer).</p>
       <div class="linha-flex">
-        <button type="button" class="btn btn-primario" id="btn-exportar-json">Exportar Backup (.json)</button>
+        <button type="button" class="btn btn-primario" id="btn-compartilhar-json">Guardar cópia (WhatsApp / Drive)</button>
+        <button type="button" class="btn btn-claro" id="btn-exportar-json">Exportar Backup (.json)</button>
         <label class="btn btn-claro" for="input-importar-json">Importar Backup (.json)</label>
         <input type="file" id="input-importar-json" class="oculto" accept=".json,application/json">
       </div>
@@ -679,6 +751,92 @@
           </div>
         </div>
         <button type="submit" class="btn btn-sucesso">Confirmar Recebimento (Recibo Não Fiscal)</button>
+      </form>
+      <div id="rec-confirmado-area" class="aviso-status aviso-ok oculto">
+        <p id="rec-confirmado-texto"></p>
+        <div class="linha-flex">
+          <a id="btn-rec-whats-pos" class="btn btn-whats btn-peq" target="_blank" rel="noopener noreferrer">Enviar recibo no WhatsApp (grátis)</a>
+          <button type="button" class="btn btn-claro btn-peq" data-fechar-modal="modal-receber">Concluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHECKLIST DE ENTRADA/SAÍDA DO PET -->
+  <div class="modal-fundo oculto" id="modal-checklist" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-checklist">
+    <div class="modal-caixa">
+      <div class="modal-cab">
+        <h2 id="titulo-modal-checklist">Checklist do Pet (Opcional)</h2>
+        <button type="button" class="btn btn-claro btn-peq" data-fechar-modal="modal-checklist">Fechar</button>
+      </div>
+      <p class="texto-suave" id="chk-modal-resumo"></p>
+      <form id="form-checklist-modal">
+        <input type="hidden" id="chk-modal-ag-id" value="">
+        <div class="checklist-itens">
+          <label class="check-linha"><input type="checkbox" id="chk-modal-nos"> Nós / pelo embolado</label>
+          <label class="check-linha"><input type="checkbox" id="chk-modal-pulgas"> Pulgas / carrapatos</label>
+          <label class="check-linha"><input type="checkbox" id="chk-modal-ferida"> Ferida / irritação pré-existente</label>
+          <label class="check-linha"><input type="checkbox" id="chk-modal-pertences"> Pertences (coleira / peitoral / guia)</label>
+        </div>
+        <div class="campo">
+          <label for="chk-modal-obs">Observação curta (opcional)</label>
+          <input type="text" id="chk-modal-obs" placeholder="Ex.: Coleira vermelha entregue na chegada" autocomplete="off">
+        </div>
+        <div class="linha-flex">
+          <button type="submit" class="btn btn-primario">Salvar Checklist</button>
+          <a id="btn-chk-whats" class="btn btn-whats btn-peq" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp (grátis)</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PACOTE MENSAL DE BANHOS -->
+  <div class="modal-fundo oculto" id="modal-pacote" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-pacote">
+    <div class="modal-caixa">
+      <div class="modal-cab">
+        <h2 id="titulo-modal-pacote">Pacote de Banhos (Opcional)</h2>
+        <button type="button" class="btn btn-claro btn-peq" data-fechar-modal="modal-pacote">Fechar</button>
+      </div>
+      <p class="texto-suave">Cadastre uma cartela de banhos (ex.: 4 ou 8 banhos) para dar baixa em 1 toque na Sala de Espera.</p>
+      <form id="form-pacote">
+        <div class="grade-2">
+          <div class="campo">
+            <label for="pac-pet-id">Pet *</label>
+            <select id="pac-pet-id"></select>
+          </div>
+          <div class="campo">
+            <label for="pac-nome">Nome do Pacote *</label>
+            <input type="text" id="pac-nome" value="Pacote 4 Banhos" placeholder="Ex.: Pacote 4 Banhos" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="pac-qtd">Quantidade de banhos *</label>
+            <input type="number" id="pac-qtd" min="2" max="24" value="4">
+          </div>
+          <div class="campo">
+            <label for="pac-valor">Valor pago em R$ (opcional)</label>
+            <input type="text" id="pac-valor" inputmode="decimal" value="0,00" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="pac-forma">Forma de pagamento</label>
+            <select id="pac-forma">
+              <option value="pix">Pix</option>
+              <option value="dinheiro">Dinheiro</option>
+              <option value="cartao">Cartão</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="pac-validade">Validade (opcional)</label>
+            <input type="date" id="pac-validade">
+          </div>
+        </div>
+        <div class="linha-flex">
+          <label class="check-linha">
+            <input type="checkbox" id="pac-lancar-caixa" checked> Lançar entrada no Caixa agora
+          </label>
+        </div>
+        <div class="linha-flex">
+          <button type="submit" class="btn btn-sucesso" id="btn-pac-salvar">Salvar Pacote</button>
+        </div>
       </form>
     </div>
   </div>

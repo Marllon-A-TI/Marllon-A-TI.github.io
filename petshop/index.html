@@ -31,17 +31,16 @@
 
   <header class="topo">
     <div class="recipiente topo-linha">
-      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="34" height="34"> Fluxo <small>Pet Shop</small></a>
+      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
-        <li><a href="#recursos">Recursos</a></li>
-        <li><a href="#planos">Planos</a></li>
-        <li><a href="#multilojas">Multi-Lojas</a></li>
-        <li><a href="../assinar/index.html?produto=petshop">Assinar</a></li>
-        <li><a href="#download">Baixar</a></li>
-        <li><a href="#perguntas">Dúvidas</a></li>
+        <li><a href="index.html" aria-current="page">Pet Shop</a></li>
+        <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
+        <li><a data-nav-promocoes href="../promocoes/index.html">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../ferramentas/index.html">Ferramentas</a></li>
+        <li><a href="../diagnostico/index.html">Diagnóstico</a></li>
+        <li><a class="menu-cta" href="../assinar/index.html">Assinar</a></li>
         <li><a href="../ajuda/index.html">Ajuda</a></li>
-        <li><a href="../demo/petshop/index.html">Testar agora</a></li>
       </ul>
     </div>
   </header>
@@ -368,7 +367,7 @@
             <li class="tf-item"><h4>3 perfis de acesso</h4><p>Dono; Gerente com permissões e fila de aprovação escolhidas pelo dono; Vendedor que abre saco a granel sem ver custo.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
             <li class="tf-item"><h4>Wi-Fi da loja</h4><p>Celulares e outros computadores entram pelo QR Code, sem taxa por aparelho, e imprimem no balcão.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
             <li class="tf-item"><h4>Painel do Dono no celular</h4><p>Acompanhe a loja de fora, com PIN, e altere preços e produtos de casa.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-pro">Exclusivo Pro</li></ul></li>
-            <li class="tf-item"><h4>Multi-Lojas do mesmo titular</h4><p>20% OFF na 2.ª loja e 30% OFF da 3.ª em diante, só para lojas do mesmo titular (mesmo CPF ou mesma raiz de CNPJ). Cada filial entra com um convite individual de uso único, fica 100% isolada das outras e o dono pode receber o relatório consolidado da rede às 22h.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Multi-Lojas do mesmo titular</h4><p>20% OFF na 2.ª loja e 30% OFF na 3.ª (redes com 4+ lojas: liberação pela equipe ou licença avulsa), só para lojas do mesmo titular (mesmo CPF ou mesma raiz de CNPJ). Cada filial entra com um convite individual de uso único, fica 100% isolada das outras e o dono pode receber o relatório consolidado da rede às 22h.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
           </ul>
         </div>
         <div class="tf-painel" role="tabpanel" id="tf-painel-fiscal" aria-labelledby="tf-aba-fiscal" tabindex="0">
@@ -563,6 +562,19 @@
         <div class="bloco-ilimitado">
           <strong>100% ILIMITADOS em todos os planos (Básico e Pro):</strong> vendas, caixa, produtos, estoque, agenda, clientes e NFC-e. A cota mensal do Pro vale apenas para as chamadas de IA na nuvem (perguntas livres ao Copiloto e leituras de nota por Foto/PDF).
         </div>
+        <div class="payback-box" data-payback-box data-payback-preco="6999" data-payback-unidade="sacos de ração" data-payback-unidade-sing="saco de ração">
+          <div class="payback-topo">
+            <h3>Quanto isso representa no seu balcão?</h3>
+            <span class="tag tag-basico">Básico R$ 69,99/mês</span>
+          </div>
+          <p>No Básico (R$ 69,99/mês no Pet Shop), a assinatura equivale a menos de 1 saco de ração por mês. Ajuste o ticket médio da sua loja:</p>
+          <div class="payback-controle">
+            <label for="payback-ticket-pet">Ticket médio de venda ou saco (R$)</label>
+            <input type="number" id="payback-ticket-pet" min="5" max="2000" step="5" value="95" data-payback-ticket>
+          </div>
+          <p class="payback-resultado" data-payback-resultado aria-live="polite">Com ticket médio de R$ 95,00, a assinatura de R$ 69,99/mês equivale a menos de 1 saco de ração/mês (estimativa ilustrativa).</p>
+          <p class="payback-nota"><strong>Exemplo ilustrativo:</strong> cálculo simples em centavos sobre o valor informado, apenas para comparar o custo da mensalidade — sem promessa de resultado financeiro.</p>
+        </div>
       </div>
     </section>
 
@@ -585,9 +597,9 @@
             <small>Aplicado sozinho na mensalidade da filial.</small>
           </div>
           <div class="multi-faixa multi-faixa-off multi-faixa-destaque">
-            <span class="multi-faixa-ordem">3.ª loja em diante</span>
+            <span class="multi-faixa-ordem">3.ª loja</span>
             <span class="multi-pct">30% OFF</span>
-            <small>Cada filial a partir da 3.ª, sempre do mesmo titular.</small>
+            <small>20% OFF na 2.ª loja e 30% OFF na 3.ª (redes com 4+ lojas: liberação pela equipe ou licença avulsa).</small>
           </div>
         </div>
         <div class="multi-passos">
@@ -684,7 +696,7 @@
             <h3>Instalador do Fluxo Pet Shop</h3>
             <p>Para computadores com Windows 10 ou Windows 11.</p>
             <ul class="download-dados">
-              <li><span>Versão</span><span data-versao-instalador>0.13.31</span></li>
+              <li><span>Versão</span><span data-versao-instalador>0.13.41</span></li>
               <li><span>Tamanho</span><span data-tamanho-instalador>cerca de 18 MB</span></li>
               <li><span>Custo da instalação</span><span>R$ 0,00</span></li>
               <li><span>Teste grátis</span><span>24 horas</span></li>
@@ -750,7 +762,7 @@
       </div>
     </section>
 
-    <section class="secao" id="avaliacoes">
+    <section class="secao" id="avaliacoes" hidden>
       <div class="recipiente">
         <div class="secao-cabeca">
           <span class="sobretitulo">Avaliações verificadas</span>
@@ -872,43 +884,47 @@
 
   <footer class="rodape">
     <div class="recipiente">
-      <div class="rodape-grade">
+      <div class="rodape-grade rodape-grade-4">
         <div>
-          <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="34" height="34"> Fluxo</a>
-          <p>Sistemas de gestão simples e honestos para o comércio de bairro.</p>
+          <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+          <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
         </div>
         <div>
-          <h4>Fluxo Pet Shop</h4>
+          <h4>Sistemas</h4>
           <ul>
-            <li><a href="#recursos">Recursos</a></li>
-            <li><a href="#planos">Planos</a></li>
-            <li><a href="../demo/petshop/index.html">Demonstração</a></li>
-            <li><a href="../banho-tosa/index.html">Edição Banho &amp; Tosa</a></li>
+            <li><a href="index.html">Pet Shop</a></li>
+            <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
+            <li><a href="../app-banho-tosa/index.html">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../promocoes/index.html">Promoções</a></li>
           </ul>
         </div>
         <div>
-          <h4>Ajuda</h4>
+          <h4>Recursos</h4>
           <ul>
-            <li><a href="../ajuda/index.html">Central de Ajuda</a></li>
-            <li><a href="guia-instalacao-petshop.html">Guia de instalação</a></li>
-            <li><a href="#perguntas">Perguntas frequentes</a></li>
-            <li><a href="../index.html">Página inicial</a></li>
+            <li><a href="../ferramentas/index.html">Ferramentas</a></li>
+            <li><a href="../diagnostico/index.html">Diagnóstico</a></li>
+            <li><a href="../guias/index.html">Guias Práticos</a></li>
+            <li><a href="../rj/index.html">Cidades do RJ</a></li>
+            <li><a href="../changelog/index.html">Novidades</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="../ajuda/index.html">Ajuda</a></li>
+            <li><a href="../assinar/index.html">Assinar</a></li>
+            <li><a href="../privacidade/index.html">Política de Privacidade</a></li>
+            <li><a href="../termos/index.html">Termos de Uso</a></li>
           </ul>
         </div>
       </div>
       <div class="rodape-legal">
-        <a href="../rj/index.html">92 municípios RJ</a>
-        <span class="rodape-sep" aria-hidden="true">·</span>
-        <a href="../promocoes/index.html">Promoções</a>
-        <span class="rodape-sep" aria-hidden="true">·</span>
-        <a href="../guias/controle-racao-granel/index.html">Guias</a>
-        <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="../privacidade/index.html">Política de Privacidade</a>
         <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="../termos/index.html">Termos de Uso</a>
       </div>
       <p class="rodape-fornecedor" data-fornecedor>Responsável: Marllon · São Gonçalo – RJ · atendimento descrito nos Termos de Uso</p>
-      <div class="rodape-base">© <span data-ano>2026</span> Fluxo. Todos os direitos reservados.</div>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
     </div>
   </footer>
 

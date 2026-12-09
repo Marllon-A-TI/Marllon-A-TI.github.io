@@ -729,6 +729,74 @@
     concluirPedido("Pedido fiado #" + f.id + " confirmado para " + cliente + " (vence em " + dataBr(f.venc) + "). Deseja imprimir o comprovante?");
   }
 
+  function mostrarCtaPosVenda() {
+    if (ui.ctaFechada || document.getElementById("demo-cta-pos-acao")) {
+      return;
+    }
+    var alvo = $("aviso-venda");
+    if (!alvo || !alvo.parentNode) {
+      return;
+    }
+    var query = "?produto=petshop";
+    try {
+      var bruto = window.sessionStorage.getItem("fluxo_utms_v1");
+      if (bruto) {
+        var utms = JSON.parse(bruto) || {};
+        var chaves = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+        for (var i = 0; i < chaves.length; i += 1) {
+          if (utms[chaves[i]]) {
+            query += "&" + chaves[i] + "=" + encodeURIComponent(String(utms[chaves[i]]));
+          }
+        }
+      }
+    } catch (_e) {
+      /* sessionStorage indisponível */
+    }
+    var barra = document.createElement("div");
+    barra.id = "demo-cta-pos-acao";
+    barra.className = "demo-cta-barra";
+    barra.setAttribute("role", "region");
+    barra.setAttribute("aria-label", "Próximo passo");
+
+    var texto = document.createElement("span");
+    var negrito = document.createElement("strong");
+    negrito.textContent = "Pronto para usar na sua loja? ";
+    texto.appendChild(negrito);
+    texto.appendChild(document.createTextNode("Teste 24h grátis sem cartão no seu computador."));
+    barra.appendChild(texto);
+
+    var acoes = document.createElement("div");
+    acoes.className = "demo-cta-acoes";
+
+    var linkBaixar = document.createElement("a");
+    linkBaixar.className = "btn btn-sm btn-success";
+    linkBaixar.href = "../../petshop/index.html#download";
+    linkBaixar.textContent = "Baixar 24h grátis";
+    acoes.appendChild(linkBaixar);
+
+    var linkAssinar = document.createElement("a");
+    linkAssinar.className = "btn btn-sm btn-outline-success";
+    linkAssinar.href = "../../assinar/index.html" + query;
+    linkAssinar.textContent = "Assinar Pet Shop";
+    acoes.appendChild(linkAssinar);
+
+    var fechar = document.createElement("button");
+    fechar.type = "button";
+    fechar.className = "demo-cta-fechar";
+    fechar.setAttribute("aria-label", "Fechar sugestão");
+    fechar.textContent = "×";
+    fechar.addEventListener("click", function () {
+      ui.ctaFechada = true;
+      if (barra.parentNode) {
+        barra.parentNode.removeChild(barra);
+      }
+    });
+    acoes.appendChild(fechar);
+    barra.appendChild(acoes);
+
+    alvo.parentNode.insertBefore(barra, alvo.nextSibling);
+  }
+
   function concluirPedido(msg) {
     E.carrinho = {};
     ui.parcelas = [];
@@ -741,6 +809,7 @@
     salvar();
     $("aviso-venda-texto").textContent = msg;
     $("aviso-venda").hidden = false;
+    mostrarCtaPosVenda();
     renderizarTudo();
   }
 

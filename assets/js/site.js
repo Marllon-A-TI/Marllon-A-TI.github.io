@@ -192,6 +192,17 @@
   }
 
   function mostrarAvaliacoes(lista, alvo, vazio) {
+    var secao = document.getElementById("avaliacoes");
+    var links = document.querySelectorAll("[data-avaliacoes-link]");
+    if (!Array.isArray(lista) || !lista.length) {
+      if (secao) {
+        secao.hidden = true;
+      }
+      for (var k = 0; k < links.length; k += 1) {
+        links[k].hidden = true;
+      }
+      return;
+    }
     var validas = [];
     for (var i = 0; i < lista.length; i += 1) {
       var a = lista[i] || {};
@@ -201,7 +212,16 @@
       }
     }
     if (!validas.length) {
+      if (secao) {
+        secao.hidden = true;
+      }
       return;
+    }
+    if (secao) {
+      secao.hidden = false;
+    }
+    for (var m = 0; m < links.length; m += 1) {
+      links[m].hidden = false;
     }
     vazio.hidden = true;
     alvo.hidden = false;
@@ -219,10 +239,14 @@
   }
 
   function ligarAvaliacoes() {
+    var secao = document.getElementById("avaliacoes");
     var alvo = document.getElementById("avaliacoes-lista");
     var vazio = document.getElementById("avaliacoes-vazio");
+    if (secao) {
+      secao.hidden = true;
+    }
     if (!alvo || !vazio || !protocoloWeb || !window.fetch) {
-      return; /* No disco (file:///) o navegador não deixa ler o arquivo: fica a mensagem honesta. */
+      return; /* Sem http/fetch ou sem avaliações aprovadas: seção permanece oculta. */
     }
     fetch(raiz + "dados/avaliacoes.json", { cache: "no-store" })
       .then(function (r) {
@@ -233,7 +257,9 @@
         mostrarAvaliacoes(lista, alvo, vazio);
       })
       .catch(function () {
-        /* Sem conexão: mantém a mensagem padrão. */
+        if (secao) {
+          secao.hidden = true;
+        }
       });
   }
 
@@ -253,6 +279,48 @@
     }
   }
 
+  /* v0.13.39 — Simulador Honesto de Payback em centavos inteiros (Regra C7: exemplo ilustrativo). */
+  function ligarPayback() {
+    var caixas = document.querySelectorAll("[data-payback-box]");
+    if (!caixas.length) {
+      return;
+    }
+    function moeda(c) {
+      var abs = Math.max(0, Math.round(c));
+      var r = Math.floor(abs / 100);
+      var k = abs % 100;
+      return "R$ " + String(r).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + (k < 10 ? "0" + k : String(k));
+    }
+    function atualizar(caixa) {
+      var precoCent = parseInt(caixa.getAttribute("data-payback-preco"), 10) || 6999;
+      var unidade = caixa.getAttribute("data-payback-unidade") || "vendas";
+      var unidadeSing = caixa.getAttribute("data-payback-unidade-sing") || "venda";
+      var input = caixa.querySelector("[data-payback-ticket]");
+      var saida = caixa.querySelector("[data-payback-resultado]");
+      if (!input || !saida) {
+        return;
+      }
+      var ticketReais = parseInt(String(input.value || "0").replace(/[^\d]/g, ""), 10) || 0;
+      var ticketCent = Math.max(100, ticketReais * 100);
+      var qtdInteira = Math.ceil(precoCent / ticketCent);
+      var qtdTexto = qtdInteira <= 1
+        ? "menos de 1 " + unidadeSing + "/mês"
+        : (precoCent < ticketCent * qtdInteira ? "menos de " + qtdInteira + " " + unidade + "/mês" : qtdInteira + " " + unidade + "/mês");
+      saida.textContent = "Com ticket médio de " + moeda(ticketCent) + ", a assinatura de " + moeda(precoCent) + "/mês equivale a " + qtdTexto + " (estimativa ilustrativa).";
+    }
+    for (var i = 0; i < caixas.length; i += 1) {
+      (function (caixa) {
+        var input = caixa.querySelector("[data-payback-ticket]");
+        if (input) {
+          input.addEventListener("input", function () {
+            atualizar(caixa);
+          });
+        }
+        atualizar(caixa);
+      })(caixas[i]);
+    }
+  }
+
   ligarPwa();
   document.addEventListener("DOMContentLoaded", function () {
     ligarMenu();
@@ -262,6 +330,7 @@
     ligarAvaliacoes();
     ligarImprimir();
     ligarAno();
+    ligarPayback();
   });
 })();
 

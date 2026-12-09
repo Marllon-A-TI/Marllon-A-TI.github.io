@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/promocoes_estado.js" defer></script>
   <script src="../assets/js/diagnostico.js" defer></script>
 </head>
 <body>
@@ -22,13 +23,15 @@
 
   <header class="topo">
     <div class="recipiente topo-linha">
-      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo <small>Diagnóstico</small></a>
+      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../petshop/index.html">Pet Shop</a></li>
         <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
-        <li><a href="../promocoes/index.html">Promoções</a></li>
-        <li><a href="../assinar/index.html">Assinar</a></li>
+        <li><a data-nav-promocoes href="../promocoes/index.html">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../ferramentas/index.html">Ferramentas</a></li>
+        <li><a href="index.html" aria-current="page">Diagnóstico</a></li>
+        <li><a class="menu-cta" href="../assinar/index.html">Assinar</a></li>
         <li><a href="../ajuda/index.html">Ajuda</a></li>
       </ul>
     </div>
@@ -77,7 +80,7 @@
               </button>
               <button type="button" class="quiz-btn" data-quiz-grupo="lojas" data-quiz-valor="4+" aria-pressed="false">
                 <strong>4+ lojas</strong>
-                <small>Rede com 30% OFF da 3.&ordf; em diante.</small>
+                <small>20% OFF na 2.&ordf; loja e 30% OFF na 3.&ordf; (redes com 4+ lojas: liberação pela equipe ou licença avulsa).</small>
               </button>
             </div>
           </div>
@@ -138,19 +141,47 @@
 
   <footer class="rodape">
     <div class="recipiente">
+      <div class="rodape-grade rodape-grade-4">
+        <div>
+          <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+          <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
+        </div>
+        <div>
+          <h4>Sistemas</h4>
+          <ul>
+            <li><a href="../petshop/index.html">Pet Shop</a></li>
+            <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
+            <li><a href="../app-banho-tosa/index.html">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../promocoes/index.html">Promoções</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Recursos</h4>
+          <ul>
+            <li><a href="../ferramentas/index.html">Ferramentas</a></li>
+            <li><a href="index.html">Diagnóstico</a></li>
+            <li><a href="../guias/index.html">Guias Práticos</a></li>
+            <li><a href="../rj/index.html">Cidades do RJ</a></li>
+            <li><a href="../changelog/index.html">Novidades</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="../ajuda/index.html">Ajuda</a></li>
+            <li><a href="../assinar/index.html">Assinar</a></li>
+            <li><a href="../privacidade/index.html">Política de Privacidade</a></li>
+            <li><a href="../termos/index.html">Termos de Uso</a></li>
+          </ul>
+        </div>
+      </div>
       <div class="rodape-legal">
-        <a href="../index.html">Início</a>
-        <span class="rodape-sep" aria-hidden="true">·</span>
-        <a href="../rj/index.html">92 municípios RJ</a>
-        <span class="rodape-sep" aria-hidden="true">·</span>
-        <a href="../promocoes/index.html">Promoções</a>
-        <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="../privacidade/index.html">Política de Privacidade</a>
         <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="../termos/index.html">Termos de Uso</a>
       </div>
       <p class="rodape-fornecedor" data-fornecedor>Responsável: Marllon · São Gonçalo – RJ · atendimento descrito nos Termos de Uso</p>
-      <div class="rodape-base">© <span data-ano>2026</span> Fluxo. Todos os direitos reservados.</div>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
     </div>
   </footer>
 </body>

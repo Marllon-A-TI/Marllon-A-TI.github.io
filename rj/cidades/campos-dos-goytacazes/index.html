@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../../../assets/css/seo.css">
   <script src="../../../assets/js/config_site.js" defer></script>
   <script src="../../../assets/js/site.js" defer></script>
+  <script src="../../../assets/js/promocoes_estado.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Fluxo Ecossistema","url":"https://erpfluxo.com.br","areaServed":{"@type":"State","name":"Rio de Janeiro"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fluxo Pet Shop & Banho e Tosa","operatingSystem":"Windows 10, Windows 11, Web PWA","applicationCategory":"BusinessApplication","offers":{"@type":"AggregateOffer","priceCurrency":"BRL","lowPrice":"59.99","highPrice":"139.99"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Fluxo Pet Shop e Banho & Tosa em Campos dos Goytacazes","areaServed":{"@type":"City","name":"Campos dos Goytacazes"}}</script>
@@ -24,14 +25,15 @@
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <div class="recipiente topo-linha">
-      <a class="marca" href="../../../index.html"><img src="../../../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo <small>RJ</small></a>
+      <a class="marca" href="../../../index.html"><img src="../../../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../../../petshop/index.html">Pet Shop</a></li>
         <li><a href="../../../banho-tosa/index.html">Banho &amp; Tosa</a></li>
-        <li><a href="../../../promocoes/index.html">Promoções</a></li>
+        <li><a href="../../../promocoes/index.html" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../../../ferramentas/index.html">Ferramentas</a></li>
         <li><a href="../../../diagnostico/index.html">Diagnóstico</a></li>
-        <li><a href="../../../assinar/index.html">Assinar</a></li>
+        <li><a class="menu-cta" href="../../../assinar/index.html">Assinar</a></li>
         <li><a href="../../../ajuda/index.html">Ajuda</a></li>
       </ul>
     </div>
@@ -56,7 +58,7 @@
           </article>
           <article class="seo-card">
             <h3>Lucro Real &amp; Multi-Lojas</h3>
-            <p>Desconto automático da taxa de maquininha no lucro e até 30% OFF para filiais do mesmo titular.</p>
+            <p>Desconto automático da taxa de maquininha no lucro e 20% OFF na 2.ª loja e 30% OFF na 3.ª (redes com 4+ lojas: liberação pela equipe ou licença avulsa).</p>
             <a class="botao botao-contorno-escuro" href="../../../assinar/index.html">Ver planos e assinar</a>
           </article>
         </div>
@@ -90,28 +92,31 @@
           <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
         </div>
         <div>
-          <h4>Fluxo Pet Shop</h4>
+          <h4>Sistemas</h4>
           <ul>
-            <li><a href="../../../petshop/index.html">Conhecer</a></li>
-            <li><a href="../../../demo/petshop/index.html">Demonstração</a></li>
+            <li><a href="../../../petshop/index.html">Pet Shop</a></li>
+            <li><a href="../../../banho-tosa/index.html">Banho &amp; Tosa</a></li>
+            <li><a href="../../../app-banho-tosa/index.html">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../../../promocoes/index.html">Promoções</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Recursos</h4>
+          <ul>
+            <li><a href="../../../ferramentas/index.html">Ferramentas</a></li>
+            <li><a href="../../../diagnostico/index.html">Diagnóstico</a></li>
+            <li><a href="../../../guias/index.html">Guias Práticos</a></li>
+            <li><a href="../../../rj/index.html">Cidades do RJ</a></li>
+            <li><a href="../../../changelog/index.html">Novidades</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="../../../ajuda/index.html">Ajuda</a></li>
             <li><a href="../../../assinar/index.html">Assinar</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Banho &amp; Tosa</h4>
-          <ul>
-            <li><a href="../../../banho-tosa/index.html">Conhecer</a></li>
-            <li><a href="../../../demo/banho-tosa/index.html">Demonstração</a></li>
-            <li><a href="../../../app-banho-tosa/index.html">App Celular</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Conteúdo &amp; RJ</h4>
-          <ul>
-            <li><a href="../../../rj/index.html">92 municípios do RJ</a></li>
-            <li><a href="../../../promocoes/index.html">Promoções vigentes</a></li>
-            <li><a href="../../../guias/controle-racao-granel/index.html">Guias práticos</a></li>
-            <li><a href="../../../ajuda/index.html">Central de Ajuda</a></li>
+            <li><a href="../../../privacidade/index.html">Política de Privacidade</a></li>
+            <li><a href="../../../termos/index.html">Termos de Uso</a></li>
           </ul>
         </div>
       </div>
@@ -121,7 +126,7 @@
         <a href="../../../termos/index.html">Termos de Uso</a>
       </div>
       <p class="rodape-fornecedor" data-fornecedor>Responsável: Marllon · São Gonçalo – RJ · atendimento descrito nos Termos de Uso</p>
-      <div class="rodape-base">© <span data-ano>2026</span> Fluxo. Todos os direitos reservados.</div>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
     </div>
   </footer>
 </body>

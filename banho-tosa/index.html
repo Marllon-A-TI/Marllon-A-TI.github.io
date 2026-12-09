@@ -31,17 +31,16 @@
 
   <header class="topo">
     <div class="recipiente topo-linha">
-      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="34" height="34"> Fluxo <small>Banho &amp; Tosa</small></a>
+      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
-        <li><a href="#dia-a-dia">Dia a dia</a></li>
-        <li><a href="#planos">Planos</a></li>
-        <li><a href="#multilojas">Multi-Lojas</a></li>
-        <li><a href="../assinar/index.html?produto=banho_tosa">Assinar</a></li>
-        <li><a href="#download">Baixar</a></li>
-        <li><a href="#perguntas">Dúvidas</a></li>
+        <li><a href="../petshop/index.html">Pet Shop</a></li>
+        <li><a href="index.html" aria-current="page">Banho &amp; Tosa</a></li>
+        <li><a data-nav-promocoes href="../promocoes/index.html">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../ferramentas/index.html">Ferramentas</a></li>
+        <li><a href="../diagnostico/index.html">Diagnóstico</a></li>
+        <li><a class="menu-cta" href="../assinar/index.html">Assinar</a></li>
         <li><a href="../ajuda/index.html">Ajuda</a></li>
-        <li><a href="../demo/banho-tosa/index.html">Testar agora</a></li>
       </ul>
     </div>
   </header>
@@ -230,107 +229,94 @@
     <section class="secao tf-secao" id="tudo-o-que-vem" aria-labelledby="t-tudo-o-que-vem" data-revelar>
       <div class="recipiente">
         <div class="secao-cabeca">
-          <span class="ed-kicker">Lista completa · 44 funções em 8 grupos</span>
+          <span class="ed-kicker">Lista completa · 32 funções em 8 grupos</span>
           <h2 class="ed-titulo" id="t-tudo-o-que-vem">Tudo o que vem no Fluxo Banho &amp; Tosa</h2>
-          <p>Para você ver 100% do que está comprando, sem nada escondido. Cada item diz se vem no Básico, se é do Pro ou se precisa do Certificado A1 da loja. A nota fiscal de produtos fica no Pet Shop e no Combo.</p>
+          <p>Para você ver 100% do que está comprando, sem nada escondido. Cada item diz se vem no Básico ou se é exclusivo do Pro. Emissão fiscal de mercadorias na SEFAZ-RJ e controle de estoque de varejo existem apenas no <strong>Pet Shop</strong> e no <strong>Combo</strong>.</p>
         </div>
         <ul class="tf-legenda" aria-label="Legenda dos selos">
           <li><span class="tag tag-basico">Incluso no Básico</span> vem nos dois planos</li>
           <li><span class="tag tag-pro">Exclusivo Pro</span> só no plano Pro</li>
-          <li><span class="tag tag-a1">Com Certificado A1</span> usa o certificado digital da loja</li>
         </ul>
         <div class="tf-abas" role="tablist" aria-label="Grupos de funções" data-tf-abas>
-          <button type="button" class="tf-aba" role="tab" id="tf-aba-balcao" aria-controls="tf-painel-balcao" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="M12 16v4"/></svg><span>Balcão, PDV &amp; Entregas</span><small>8</small></button>
-          <button type="button" class="tf-aba" role="tab" id="tf-aba-granel" aria-controls="tf-painel-granel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l1 5H5z"/><path d="M5 8v12h14V8"/><path d="M9 12h6"/></svg><span>Pet Shop, Granel &amp; Estoque</span><small>6</small></button>
-          <button type="button" class="tf-aba" role="tab" id="tf-aba-compras" aria-controls="tf-painel-compras" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13l2 2 4-4"/></svg><span>Compras, CNPJ Automático &amp; Boletos</span><small>7</small></button>
-          <button type="button" class="tf-aba" role="tab" id="tf-aba-banho" aria-controls="tf-painel-banho" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M3 11h18"/></svg><span>Banho &amp; Tosa</span><small>5</small></button>
+          <button type="button" class="tf-aba" role="tab" id="tf-aba-espera" aria-controls="tf-painel-espera" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M3 11h18"/></svg><span>Sala de Espera &amp; Agenda</span><small>4</small></button>
+          <button type="button" class="tf-aba" role="tab" id="tf-aba-fichas" aria-controls="tf-painel-fichas" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13l2 2 4-4"/></svg><span>Fichas, Pacotes &amp; Retorno</span><small>4</small></button>
+          <button type="button" class="tf-aba" role="tab" id="tf-aba-balcao" aria-controls="tf-painel-balcao" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="M12 16v4"/></svg><span>Caixa, Turnos &amp; Recibos</span><small>5</small></button>
+          <button type="button" class="tf-aba" role="tab" id="tf-aba-celular" aria-controls="tf-painel-celular" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span>App Celular PWA &amp; Ponte</span><small>4</small></button>
           <button type="button" class="tf-aba" role="tab" id="tf-aba-financeiro" aria-controls="tf-painel-financeiro" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>Financeiro, Lucro Real &amp; IA</span><small>5</small></button>
-          <button type="button" class="tf-aba" role="tab" id="tf-aba-radio" aria-controls="tf-painel-radio" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Rádio da Loja &amp; Avisos no Celular</span><small>4</small></button>
-          <button type="button" class="tf-aba" role="tab" id="tf-aba-equipe" aria-controls="tf-painel-equipe" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></svg><span>Equipe, Celular &amp; Multi-Lojas</span><small>4</small></button>
-          <button type="button" class="tf-aba" role="tab" id="tf-aba-fiscal" aria-controls="tf-painel-fiscal" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Recibos, Tour, Backup &amp; Segurança</span><small>5</small></button>
+          <button type="button" class="tf-aba" role="tab" id="tf-aba-radio" aria-controls="tf-painel-radio" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Rádio da Loja &amp; Avisos</span><small>4</small></button>
+          <button type="button" class="tf-aba" role="tab" id="tf-aba-equipe" aria-controls="tf-painel-equipe" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></svg><span>Equipe, Wi-Fi &amp; Multi-Lojas</span><small>3</small></button>
+          <button type="button" class="tf-aba" role="tab" id="tf-aba-seguranca" aria-controls="tf-painel-seguranca" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>NFS-e, Tour &amp; Backup</span><small>3</small></button>
+        </div>
+        <div class="tf-painel" role="tabpanel" id="tf-painel-espera" aria-labelledby="tf-aba-espera" tabindex="0">
+          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M3 11h18"/></svg>Sala de Espera &amp; Agenda</h3>
+          <ul class="tf-itens">
+            <li class="tf-item"><h4>Sala de Espera com fila e prioridade</h4><p>Veja quem está aguardando, em atendimento ou pronto, reordene com 1 toque e faça encaixe rápido só pelo nome do pet.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Agenda em 4 visões (Dia, Semana, Mês e Ano)</h4><p>Horários por profissional, sem encaixe duplicado, com atalho “Repetir último” e agendamento recorrente.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Catálogo livre de serviços e preços</h4><p>Cadastre banho, tosa, hidratação e extras com os valores do seu salão e edição rápida em centavos exatos.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Do atendimento ao caixa em 1 clique</h4><p>Marcou como Pronto? Envie o serviço direto para o caixa sem redigitar valores e sem risco de cobrar duas vezes.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+          </ul>
+        </div>
+        <div class="tf-painel" role="tabpanel" id="tf-painel-fichas" aria-labelledby="tf-aba-fichas" tabindex="0">
+          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13l2 2 4-4"/></svg>Fichas, Pacotes &amp; Retorno</h3>
+          <ul class="tf-itens">
+            <li class="tf-item"><h4>Ficha do pet com alertas, alergias e Táxi Dog</h4><p>Porte, raça, temperamento, alerta de alergia ou pet bravo, endereço com Táxi Dog e histórico de banhos.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Checklist opcional de entrada e saída</h4><p>Anote nós no pelo, pulgas ou acessórios entregues na recepção e compartilhe o resumo no WhatsApp.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Pacotes de Banho com baixa em 1 toque</h4><p>Controle cartelas de banhos opcionais com saldo automático e aviso quando chegar no último banho do pacote.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Lembretes de retorno e Radar de Sumidos</h4><p>Encontre pets sem banho há mais de 20 dias e avise o tutor em 1 clique no WhatsApp, sem pagar taxa por mensagem.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+          </ul>
         </div>
         <div class="tf-painel" role="tabpanel" id="tf-painel-balcao" aria-labelledby="tf-aba-balcao" tabindex="0">
-          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="M12 16v4"/></svg>Balcão, PDV &amp; Entregas</h3>
+          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="M12 16v4"/></svg>Caixa, Turnos &amp; Recibos</h3>
           <ul class="tf-itens">
-            <li class="tf-item"><h4>Leitor de código de barras</h4><p>Bipou, entrou no pedido. Busca por nome ou código para o que não tem etiqueta.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Pagamento dividido</h4><p>Pix, dinheiro, cartão e fiado na mesma venda, com troco calculado em centavos exatos.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Crédito em até 12x</h4><p>Parcelas de 1x a 12x com a taxa da maquininha de cada forma já registrada.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Fiado com limite e extrato</h4><p>Limite por cliente, extrato do que deve e recebimento parcial no caixa.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Trocas e devoluções</h4><p>Devolve o item, o estoque volta sozinho e o comprovante sai na hora.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Cupom 58 mm ou 80 mm</h4><p>Comprovante na impressora térmica do balcão, nos dois tamanhos mais comuns.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Vários caixas ao mesmo tempo</h4><p>Cada operador com o próprio caixa, abertura, sangria e fechamento conferido.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Fila de entregas</h4><p>Separando → Saiu → Entregue, com atalho para abrir o endereço no mapa e falar com o cliente.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Recibo não fiscal no WhatsApp ou impressora</h4><p>Envie o recibo do banho direto no WhatsApp do tutor ou imprima em 58 mm / 80 mm no balcão.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Pagamento dividido e troco exato</h4><p>Pix, dinheiro, cartão e fiado no mesmo atendimento, com troco calculado em centavos exatos.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Crédito em até 12x com taxa da maquininha</h4><p>Registre as taxas de débito e crédito de 1x a 12x para ver quanto sobra líquido no caixa.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Fiado com limite e extrato</h4><p>Limite por tutor, extrato claro do que está em aberto e recebimento parcial direto no caixa.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Vários caixas e controle de turnos</h4><p>Abertura com fundo de troco, lançamentos de entrada/saída, sangria e fechamento conferido por turno.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
           </ul>
         </div>
-        <div class="tf-painel" role="tabpanel" id="tf-painel-granel" aria-labelledby="tf-aba-granel" tabindex="0">
-          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l1 5H5z"/><path d="M5 8v12h14V8"/><path d="M9 12h6"/></svg>Pet Shop, Granel &amp; Estoque</h3>
+        <div class="tf-painel" role="tabpanel" id="tf-painel-celular" aria-labelledby="tf-aba-celular" tabindex="0">
+          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App Celular PWA &amp; Ponte</h3>
           <ul class="tf-itens">
-            <li class="tf-item"><h4>Abrir saco → granel em 1 clique</h4><p>O saco fechado vira quilos no estoque, com o produto por quilo já vinculado.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li><li class="tag tag-wifi">Pet Shop e Combo</li></ul></li>
-            <li class="tf-item"><h4>Lotes e validade</h4><p>O que vence primeiro sai primeiro, com aviso do que está perto de vencer.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Etiqueta de balança</h4><p>Preço por kg calculado sozinho e etiqueta pronta para a balança do balcão.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li><li class="tag tag-wifi">Pet Shop e Combo</li></ul></li>
-            <li class="tf-item"><h4>Alertas de reposição</h4><p>Lista do que está acabando, com estoque mínimo por produto.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Excel inteligente em 2 passos</h4><p>Planilha modelo, prévia editável antes de gravar e exportação do catálogo e do estoque.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Fotos dos produtos</h4><p>Busque fotos, cole com Ctrl+V ou use as 8 ilustrações que funcionam sem internet.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-          </ul>
-        </div>
-        <div class="tf-painel" role="tabpanel" id="tf-painel-compras" aria-labelledby="tf-aba-compras" tabindex="0">
-          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13l2 2 4-4"/></svg>Compras, CNPJ Automático &amp; Boletos</h3>
-          <ul class="tf-itens">
-            <li class="tf-item"><h4>Nota do fornecedor (.xml)</h4><p>Produtos, custos, margem e boletos lidos do arquivo, sem precisar de internet.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Notas no seu CNPJ, direto da SEFAZ</h4><p>O Fluxo busca as notas emitidas para a sua loja e deixa numa aba separada, antes do estoque. Nada entra sem a sua conferência.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li><li class="tag tag-a1">Com Certificado A1</li></ul></li>
-            <li class="tf-item"><h4>Proteção contra nota fria</h4><p>Viu uma compra que a loja não fez? "Não reconheço esta compra" avisa a SEFAZ oficialmente.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li><li class="tag tag-a1">Com Certificado A1</li></ul></li>
-            <li class="tf-item"><h4>Nota por foto ou PDF</h4><p>A IA lê a foto ou o PDF da nota e monta o rascunho; você confere cada linha antes de confirmar.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-pro">Exclusivo Pro</li></ul></li>
-            <li class="tf-item"><h4>Dívidas &amp; Boletos</h4><p>Leitor do código de barras do boleto, vencimentos e aviso dos que estão para vencer.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Cadastro pelo CNPJ e pelo CEP</h4><p>Razão social, endereço e situação na Receita preenchidos sozinhos (com internet).</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Aviso de vencimento do Certificado A1</h4><p>Aviso na tela e no celular do dono 30, 15 e 7 dias antes de vencer.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li><li class="tag tag-a1">Com Certificado A1</li></ul></li>
-          </ul>
-        </div>
-        <div class="tf-painel" role="tabpanel" id="tf-painel-banho" aria-labelledby="tf-aba-banho" tabindex="0">
-          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M3 11h18"/></svg>Banho &amp; Tosa</h3>
-          <ul class="tf-itens">
-            <li class="tf-item"><h4>Fichas de tutores e pets</h4><p>Porte, raça, alergias e observações sempre à vista no atendimento.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Agenda do dia e da semana</h4><p>Horários por profissional, sem encaixe duplicado.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Do atendimento ao caixa</h4><p>Pronto → enviado ao caixa em 1 clique, sem digitar o serviço de novo.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Lembretes de retorno</h4><p>O tutor é lembrado de voltar no tempo certo para o próximo banho.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Recibo do serviço</h4><p>Recibo não fiscal na hora; a NFS-e você emite no emissor gratuito da prefeitura ou no Emissor Nacional (gov.br).</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>App Celular PWA instalável (24h grátis)</h4><p>Instale direto do navegador no Android ou iPhone sem loja de aplicativos, com Sala de Espera, Agenda, Pets, Serviços e Avisos.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Caixa, Turnos e Meta do Dia no celular</h4><p>Controle entradas, saídas, Pix/dinheiro/cartão, turno de caixa e meta diária opcional direto no aparelho.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Ponte .json entre celular e computador</h4><p>Exporte e importe seus tutores, pets, agendamentos, pacotes e caixa em arquivo .json sempre que quiser migrar ou fazer cópia.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Avisos do dia no celular a R$ 0,00</h4><p>Configure horários para receber o resumo da agenda e enviar lembretes por WhatsApp ou exportar para o calendário (.ics).</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
           </ul>
         </div>
         <div class="tf-painel" role="tabpanel" id="tf-painel-financeiro" aria-labelledby="tf-aba-financeiro" tabindex="0">
           <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>Financeiro, Lucro Real &amp; IA</h3>
           <ul class="tf-itens">
-            <li class="tf-item"><h4>Dashboard com 4 gráficos</h4><p>Vendas, formas de pagamento e evolução do período, desenhados no próprio computador.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Dashboard com 4 gráficos</h4><p>Atendimentos, formas de pagamento e evolução do período, desenhados no próprio computador.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
             <li class="tf-item"><h4>Lucro Real</h4><p>O lucro já vem com as taxas da maquininha descontadas: débito, crédito e parcelado.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
             <li class="tf-item"><h4>Relatório do Administrador</h4><p>Fechamento do dia e do período em 1 clique, só para o dono.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Caixas ao Vivo</h4><p>Quanto cada caixa recebeu agora, em tempo real, de qualquer tela da loja.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Copiloto Financeiro com IA</h4><p>Perguntas livres sobre o seu caixa e as suas vendas, dentro de uma cota mensal.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-pro">Exclusivo Pro</li></ul></li>
+            <li class="tf-item"><h4>Caixas ao Vivo</h4><p>Quanto cada caixa recebeu agora, em tempo real, de qualquer tela do salão.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Copiloto Financeiro com IA</h4><p>Perguntas livres sobre o seu caixa e os seus atendimentos, dentro de uma cota mensal.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-pro">Exclusivo Pro</li></ul></li>
           </ul>
         </div>
         <div class="tf-painel" role="tabpanel" id="tf-painel-radio" aria-labelledby="tf-aba-radio" tabindex="0">
-          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Rádio da Loja &amp; Avisos no Celular</h3>
+          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Rádio da Loja &amp; Avisos</h3>
           <ul class="tf-itens">
-            <li class="tf-item"><h4>Música ambiente</h4><p>Toca as músicas do próprio computador na caixa de som da loja.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Música ambiente</h4><p>Toca as músicas do próprio computador na caixa de som do salão.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
             <li class="tf-item"><h4>Anúncios agendados</h4><p>Gravados ou falados em voz pt-BR, por horário ou intervalo; a música abaixa sozinha.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
             <li class="tf-item"><h4>Mini-player e Bluetooth</h4><p>Controle no canto da tela e saída por caixa com fio ou Bluetooth.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Avisos no Telegram ou WhatsApp</h4><p>Resumo do dia, estoque crítico e boletos vencendo, no celular do dono.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Avisos no Telegram ou WhatsApp</h4><p>Resumo do dia e agenda organizada no celular do dono.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
           </ul>
         </div>
         <div class="tf-painel" role="tabpanel" id="tf-painel-equipe" aria-labelledby="tf-aba-equipe" tabindex="0">
-          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></svg>Equipe, Celular &amp; Multi-Lojas</h3>
+          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></svg>Equipe, Wi-Fi &amp; Multi-Lojas</h3>
           <ul class="tf-itens">
-            <li class="tf-item"><h4>3 perfis de acesso</h4><p>Dono; Gerente com permissões e fila de aprovação escolhidas pelo dono; Vendedor que abre saco a granel sem ver custo.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Wi-Fi da loja</h4><p>Celulares e outros computadores entram pelo QR Code, sem taxa por aparelho, e imprimem no balcão.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Painel do Dono no celular</h4><p>Acompanhe a loja de fora, com PIN, e altere preços e produtos de casa.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-pro">Exclusivo Pro</li></ul></li>
-            <li class="tf-item"><h4>Multi-Lojas do mesmo titular</h4><p>20% OFF na 2.ª loja e 30% OFF da 3.ª em diante, só para lojas do mesmo titular (mesmo CPF ou mesma raiz de CNPJ). Cada filial entra com um convite individual de uso único, fica 100% isolada das outras e o dono pode receber o relatório consolidado da rede às 22h.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>3 perfis de acesso e Wi-Fi da loja</h4><p>Dono, Gerente e Equipe; outros PCs e celulares da mesma rede entram pelo QR Code sem taxa por aparelho.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Painel do Dono no celular</h4><p>Acompanhe o movimento do salão de fora, com PIN, e ajuste serviços de casa.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-pro">Exclusivo Pro</li></ul></li>
+            <li class="tf-item"><h4>Multi-Lojas do mesmo titular</h4><p>20% OFF na 2.ª loja e 30% OFF na 3.ª (redes com 4+ lojas: liberação pela equipe ou licença avulsa), sempre do mesmo CPF ou mesma raiz de CNPJ. Cada unidade fica 100% isolada e o dono pode acompanhar o consolidado.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
           </ul>
         </div>
-        <div class="tf-painel" role="tabpanel" id="tf-painel-fiscal" aria-labelledby="tf-aba-fiscal" tabindex="0">
-          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Recibos, Tour, Backup &amp; Segurança</h3>
+        <div class="tf-painel" role="tabpanel" id="tf-painel-seguranca" aria-labelledby="tf-aba-seguranca" tabindex="0">
+          <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>NFS-e, Tour &amp; Backup</h3>
           <ul class="tf-itens">
-            <li class="tf-item"><h4>Recibo e NFS-e do serviço</h4><p>Recibo não fiscal no balcão; a NFS-e sai no emissor gratuito da prefeitura ou no Emissor Nacional (gov.br).</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Tour Guiado em 6 capítulos</h4><p>Aprenda o sistema na prática, com a Central de Ajuda dentro do programa.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Backup trancado e testado</h4><p>Cópia automática cifrada (.fbk1), teste diário de que ela abre e Código de Recuperação do dono.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Internet caiu? A loja segue</h4><p>Vendas, caixa e estoque continuam no computador da loja; o que depende de internet volta sozinho depois.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
-            <li class="tf-item"><h4>Meus Dados</h4><p>Planilhas, XMLs e backups sempre seus, inclusive depois de cancelar a assinatura.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Recibo e NFS-e do serviço</h4><p>Recibo não fiscal na hora; quando precisar de nota de serviço (NFS-e), ela é emitida no emissor gratuito da prefeitura ou no Emissor Nacional (gov.br).</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Backup trancado e Meus Dados</h4><p>Cópia automática cifrada (.fbk1) no PC, exportação livre em .json no celular e dados sempre seus, mesmo após cancelar.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
+            <li class="tf-item"><h4>Internet caiu? O salão segue</h4><p>Agenda, sala de espera e caixa continuam funcionando normalmente no computador ou no celular; o que depende de internet volta sozinho depois.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
           </ul>
         </div>
       </div>
@@ -485,7 +471,20 @@
           </div>
         </div>
         <div class="bloco-ilimitado">
-          <strong>100% ILIMITADOS em todos os planos (Básico e Pro):</strong> vendas, caixa, produtos, estoque, agenda e clientes. A cota mensal do Pro vale apenas para as chamadas de IA na nuvem (perguntas livres ao Copiloto e leituras de nota por Foto/PDF).
+          <strong>100% ILIMITADOS em todos os planos (Básico e Pro):</strong> atendimentos, sala de espera, agenda, caixa, tutores, pets e serviços. A cota mensal do Pro vale apenas para as chamadas de IA na nuvem (perguntas livres ao Copiloto Financeiro).
+        </div>
+        <div class="payback-box" data-payback-box data-payback-preco="5999" data-payback-unidade="banhos" data-payback-unidade-sing="banho">
+          <div class="payback-topo">
+            <h3>Quanto isso representa no seu salão?</h3>
+            <span class="tag tag-basico">Básico R$ 59,99/mês</span>
+          </div>
+          <p>No Básico (R$ 59,99/mês no Banho &amp; Tosa), a assinatura equivale a menos de 2 banhos por mês. Ajuste o valor médio do banho no seu salão:</p>
+          <div class="payback-controle">
+            <label for="payback-ticket-bt">Valor médio de 1 banho (R$)</label>
+            <input type="number" id="payback-ticket-bt" min="5" max="2000" step="5" value="45" data-payback-ticket>
+          </div>
+          <p class="payback-resultado" data-payback-resultado aria-live="polite">Com ticket médio de R$ 45,00, a assinatura de R$ 59,99/mês equivale a menos de 2 banhos/mês (estimativa ilustrativa).</p>
+          <p class="payback-nota"><strong>Exemplo ilustrativo:</strong> cálculo simples em centavos sobre o valor informado, apenas para comparar o custo da mensalidade — sem promessa de resultado financeiro.</p>
         </div>
       </div>
     </section>
@@ -509,9 +508,9 @@
             <small>Aplicado sozinho na mensalidade da filial.</small>
           </div>
           <div class="multi-faixa multi-faixa-off multi-faixa-destaque">
-            <span class="multi-faixa-ordem">3.ª loja em diante</span>
+            <span class="multi-faixa-ordem">3.ª loja</span>
             <span class="multi-pct">30% OFF</span>
-            <small>Cada filial a partir da 3.ª, sempre do mesmo titular.</small>
+            <small>20% OFF na 2.ª loja e 30% OFF na 3.ª (redes com 4+ lojas: liberação pela equipe ou licença avulsa).</small>
           </div>
         </div>
         <div class="multi-passos">
@@ -608,7 +607,7 @@
             <h3>Instalador do Fluxo</h3>
             <p>Para computadores com Windows 10 ou Windows 11.</p>
             <ul class="download-dados">
-              <li><span>Versão</span><span data-versao-instalador>0.13.31</span></li>
+              <li><span>Versão</span><span data-versao-instalador>0.13.41</span></li>
               <li><span>Tamanho</span><span data-tamanho-instalador>cerca de 18 MB</span></li>
               <li><span>Custo da instalação</span><span>R$ 0,00</span></li>
               <li><span>Teste grátis</span><span>24 horas</span></li>
@@ -761,47 +760,45 @@
     <div class="recipiente">
       <div class="rodape-grade rodape-grade-4">
         <div>
-          <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="34" height="34"> Fluxo</a>
-          <p>Sistemas de gestão simples e honestos para o comércio de bairro.</p>
+          <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+          <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
         </div>
         <div>
-          <h4>Fluxo Banho &amp; Tosa</h4>
+          <h4>Sistemas</h4>
           <ul>
-            <li><a href="#dia-a-dia">Dia a dia</a></li>
-            <li><a href="#planos">Planos</a></li>
-            <li><a href="../demo/banho-tosa/index.html">Demonstração</a></li>
+            <li><a href="../petshop/index.html">Pet Shop</a></li>
+            <li><a href="index.html">Banho &amp; Tosa</a></li>
+            <li><a href="../app-banho-tosa/index.html">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../promocoes/index.html">Promoções</a></li>
           </ul>
         </div>
         <div>
-          <h4>Fluxo Pet Shop</h4>
+          <h4>Recursos</h4>
           <ul>
-            <li><a href="../petshop/index.html">Conhecer</a></li>
-            <li><a href="../demo/petshop/index.html">Demonstração</a></li>
+            <li><a href="../ferramentas/index.html">Ferramentas</a></li>
+            <li><a href="../diagnostico/index.html">Diagnóstico</a></li>
+            <li><a href="../guias/index.html">Guias Práticos</a></li>
+            <li><a href="../rj/index.html">Cidades do RJ</a></li>
+            <li><a href="../changelog/index.html">Novidades</a></li>
           </ul>
         </div>
         <div>
-          <h4>Ajuda</h4>
+          <h4>Suporte</h4>
           <ul>
-            <li><a href="../ajuda/index.html">Central de Ajuda</a></li>
-            <li><a href="../petshop/guia-instalacao-petshop.html">Guia de instalação</a></li>
-            <li><a href="#perguntas">Perguntas frequentes</a></li>
-            <li><a href="../index.html">Página inicial</a></li>
+            <li><a href="../ajuda/index.html">Ajuda</a></li>
+            <li><a href="../assinar/index.html">Assinar</a></li>
+            <li><a href="../privacidade/index.html">Política de Privacidade</a></li>
+            <li><a href="../termos/index.html">Termos de Uso</a></li>
           </ul>
         </div>
       </div>
       <div class="rodape-legal">
-        <a href="../rj/index.html">92 municípios RJ</a>
-        <span class="rodape-sep" aria-hidden="true">·</span>
-        <a href="../promocoes/index.html">Promoções</a>
-        <span class="rodape-sep" aria-hidden="true">·</span>
-        <a href="../guias/gestao-banho-tosa-sem-bagunca/index.html">Guias</a>
-        <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="../privacidade/index.html">Política de Privacidade</a>
         <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="../termos/index.html">Termos de Uso</a>
       </div>
       <p class="rodape-fornecedor" data-fornecedor>Responsável: Marllon · São Gonçalo – RJ · atendimento descrito nos Termos de Uso</p>
-      <div class="rodape-base">© <span data-ano>2026</span> Fluxo. Todos os direitos reservados.</div>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
     </div>
   </footer>
 
@@ -832,7 +829,7 @@
           <summary>Como conferir 64 bits ou atualizar pela Microsoft (3 passos)</summary>
           <ol>
             <li>Aperte <code>Win + Pause</code> ou abra <em>Configurações → Sistema → Sobre</em> e confira <strong>64 bits</strong>.</li>
-            <li>Atualize só pelos links oficiais: <a href="https://www.microsoft.com/pt-br/software-download/windows10" target="_blank" rel="noopener noreferrer">Windows 10</a> ou <a href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank" rel="noopener noreferrer">Windows 11</a>. Evite Windows “Lite” (quebra Certificado A1, SEFAZ e impressora térmica).</li>
+            <li>Atualize só pelos links oficiais: <a href="https://www.microsoft.com/pt-br/software-download/windows10" target="_blank" rel="noopener noreferrer">Windows 10</a> ou <a href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank" rel="noopener noreferrer">Windows 11</a>. Evite Windows “Lite” (quebra impressora térmica, drivers USB e recursos de segurança do sistema).</li>
             <li>No Edge use <strong>...</strong> → <strong>Manter</strong> → <strong>Manter mesmo assim</strong>; na tela azul clique em <strong>Mais informações → Executar assim mesmo</strong>.</li>
           </ol>
         </details>

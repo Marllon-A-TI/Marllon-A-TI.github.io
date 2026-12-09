@@ -11,11 +11,12 @@
  * v0.13.28: checkout multi-lojas (1/2/3 lojas + 4+ equipe), guia Windows 10/11 64 bits com links oficiais Microsoft.
  * v0.13.32: app instalável do Banho & Tosa no celular (/app-banho-tosa/) funcionando sem internet com ponte .json.
  * v0.13.33: aba Caixa completa + atalho Caixa hoje no topo + WhatsApp opcional nos Avisos no /app-banho-tosa/.
+ * v0.13.38: Onda 3 do PWA Banho & Tosa — segurança/licença em IndexedDB + relógio monotônico, zero sobreposição barra inferior, pacotes de banho, recibo WhatsApp C7, radar sumidos, meta diária e ponte .json v2.
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-08-dl46918e";
+var VERSAO = "fluxo-site-v2026-12-09-dla84497";
 var ARQUIVOS = [
   "./ajuda/index.html",
   "./app-banho-tosa/app_bt.css",
@@ -83,13 +84,17 @@ var ARQUIVOS = [
   "./assets/vendor/fluxo-erp/app.css",
   "./assets/vendor/fluxo-erp/logo.svg",
   "./assinar/index.html",
+  "./ativos/ferramentas.js",
   "./avaliar/index.html",
   "./banho-tosa/index.html",
+  "./changelog/index.html",
   "./demo/banho-tosa/index.html",
   "./demo/petshop/index.html",
   "./diagnostico/index.html",
+  "./ferramentas/index.html",
   "./guias/controle-racao-granel/index.html",
   "./guias/gestao-banho-tosa-sem-bagunca/index.html",
+  "./guias/index.html",
   "./guias/lucro-real-taxa-maquininha/index.html",
   "./guias/sistema-offline-pet-shop-nfce-rj/index.html",
   "./index.html",
