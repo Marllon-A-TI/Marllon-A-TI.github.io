@@ -3,10 +3,10 @@
   "use strict";
 
   var selecao = {
-    ramo: "petshop",
-    lojas: "1",
-    rotina: "granel",
-    equipamento: "pc"
+    ramo: null,
+    lojas: null,
+    rotina: null,
+    equipamento: null
   };
 
   function $(id) {
@@ -23,6 +23,14 @@
   }
 
   function calcularDiagnostico() {
+    var faltando = !selecao.ramo || !selecao.lojas || !selecao.rotina || !selecao.equipamento;
+    var aviso = $("quiz-aviso");
+    if (aviso) {
+      aviso.hidden = !faltando;
+    }
+    if (faltando) {
+      return;
+    }
     var produto = selecao.ramo;
     var plano = selecao.rotina === "entregas" ? "pro" : "basico";
     var nomeProduto = produto === "banho_tosa"
@@ -40,7 +48,7 @@
     if (selecao.rotina === "maquininha") {
       dicas.push("Ative o desconto automático das taxas de débito e crédito no painel de Lucro Real para enxergar a margem líquida de cada venda.");
     } else if (selecao.rotina === "granel") {
-      dicas.push("Use a função Abrir saco -> granel em 1 clique para evitar perda de quilos na conversão do saco fechado.");
+      dicas.push("Use a função Abrir saco → granel em 1 clique para evitar perda de quilos na conversão do saco fechado.");
     } else if (selecao.rotina === "agenda") {
       dicas.push("Organize a agenda por profissional com ficha de alergias e envio direto do atendimento para o caixa.");
     } else {
@@ -59,22 +67,27 @@
       dicas.push("No Pet Shop e no Combo (RJ), você emite NFC-e própria com Certificado A1 sem taxa por nota.");
     }
 
-    var ganhoEstimado = selecao.lojas === "1" ? "3 a 6 horas por semana" : "6 a 12 horas por semana na rede";
+    /* Sessão 9 (Regra 1): sem números de ganho inventados; só o que o sistema faz de fato. */
+    var ganhoEstimado = selecao.lojas === "1"
+      ? "caixa, estoque e agenda no mesmo lugar, com o fechamento do dia conferido pelo sistema"
+      : "cada loja com os próprios dados e o fechamento de cada caixa conferido pelo sistema";
     if (selecao.rotina === "granel" || selecao.rotina === "maquininha") {
-      ganhoEstimado += " e redução estimada de 2% a 5% em furos de estoque/taxas";
+      ganhoEstimado += selecao.rotina === "granel"
+        ? "; o granel baixa do saco aberto e mostra onde o estoque não fecha"
+        : "; o Lucro Real mostra quanto cada maquininha descontou de taxa";
     }
 
     $("quiz-titulo-rec").textContent = "Recomendado para você: " + nomeProduto + " — " + nomePlano + " (" + precoMensal + ")";
     $("quiz-resumo-rec").textContent = dicas.join(" ");
-    $("quiz-estimativa").textContent = "Ganho ilustrativo de organização e controle: " + ganhoEstimado + ".";
+    $("quiz-estimativa").textContent = "O que muda na prática: " + ganhoEstimado + ". O resultado depende da rotina de cada loja.";
 
     var btnAssinar = $("quiz-btn-assinar");
-    btnAssinar.href = "../assinar/index.html?produto=" + encodeURIComponent(produto) +
+    btnAssinar.href = "../assinar/?produto=" + encodeURIComponent(produto) +
       "&plano=" + encodeURIComponent(plano) +
       "&lojas=" + encodeURIComponent(selecao.lojas) + "&ciclo=ANUAL";
 
     var btnDemo = $("quiz-btn-demo");
-    btnDemo.href = produto === "banho_tosa" ? "../demo/banho-tosa/index.html" : "../demo/petshop/index.html";
+    btnDemo.href = produto === "banho_tosa" ? "../demo/banho-tosa/" : "../demo/petshop/";
 
     var btnAppBt = $("quiz-btn-app-bt");
     btnAppBt.hidden = !(selecao.equipamento === "celular" || produto === "banho_tosa" || produto === "petshop_completo");

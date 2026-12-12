@@ -1,4 +1,4 @@
-/* Fluxo Banho & Tosa — Aplicativo PWA (v0.13.38)
+/* Fluxo Banho & Tosa — Aplicativo PWA (v0.13.44)
  * CSP estrita: criação segura de nós DOM via textContent/createElement, zero CDN.
  * Dinheiro estritamente em centavos inteiros. Credenciais exclusivamente em IndexedDB.
  * Ponte .json v2 estritamente aditiva (versao_formato: 1, versao_ponte: 2).
@@ -39,6 +39,19 @@
   var movConfirmandoEstornoId = null;
   var petsFiltro = "todos";
   var lembreteBackupDispensado = false;
+
+  var VERSAO_APP = "0.13.44";
+  var TERMOS_VERSAO = "2026-12";
+  var CACHE_ESPELHO = "fluxo-bt-espelho-v1";
+  var URL_ESPELHO = "./__espelho_teste";
+  var CHAVE_TEMA = "fluxo_bt_tema";
+  var ITENS_POR_PAGINA = 20;
+  var limiteExtrato = ITENS_POR_PAGINA;
+  var limitePets = ITENS_POR_PAGINA;
+  var limiteServicos = ITENS_POR_PAGINA;
+  var ancorandoTeste = false;
+  var avisoAtivacao = "";
+  var precosMensais = { basico: 5999, pro: 10999 };
 
   /* ------------------------------------------------------------------ Utilitários puros */
   function el(tag, classe, texto) {
@@ -162,7 +175,10 @@
     return {
       nome_loja: "Meu Banho & Tosa",
       dispositivo_id: gerarIdDispositivo(),
-      trial_inicio_ms: agora,
+      trial_inicio_ms: 0,
+      instalado_ms: 0,
+      teste: null,
+      aviso_entendido_dia: "",
       ultimo_agora_ms: agora,
       relogio_recuado: false,
       ultimo_backup_ms: 0,
@@ -173,7 +189,7 @@
       tutores: [],
       pets: [],
       agendamentos: [],
-      horarios_aviso: ["08:00"],
+      horarios_aviso: [],
       avisos_disparados: {},
       whatsapp_avisos: "",
       caixa_recebimentos: [],
@@ -304,6 +320,7 @@
     } catch (_e) {
       /* ignora quota */
     }
+    gravarEspelho();
     abrirIdb(function (db) {
       if (!db) {
         return;
@@ -317,6 +334,128 @@
     });
   }
 
+  /* Espelho só do bloco do teste (nunca credenciais), caso o IndexedDB seja limpo. */
+  function gravarEspelho() {
+    if (!window.caches || !estado || !estado.teste) {
+      return;
+    }
+    var corpo = JSON.stringify({
+      dispositivo_id: estado.dispositivo_id,
+      teste: estado.teste,
+      ultimo_agora_ms: estado.ultimo_agora_ms
+    });
+    window.caches.open(CACHE_ESPELHO).then(function (c) {
+      return c.put(URL_ESPELHO, new window.Response(corpo, { headers: { "Content-Type": "application/json" } }));
+    }).catch(function () {});
+  }
+
+  function lerEspelho(cb) {
+    if (!window.caches) {
+      cb(null);
+      return;
+    }
+    window.caches.open(CACHE_ESPELHO).then(function (c) {
+      return c.match(URL_ESPELHO);
+    }).then(function (r) {
+      return r ? r.json() : null;
+    }).then(cb, function () {
+      cb(null);
+    });
+  }
+
+  function mesclarEspelho(esp) {
+    if (!esp || !esp.teste || !esp.teste.comprovante) {
+      return;
+    }
+    if (!estado.teste) {
+      estado.teste = esp.teste;
+      if (!estado.pets.length && esp.dispositivo_id) {
+        estado.dispositivo_id = String(esp.dispositivo_id);
+      }
+    } else if (esp.teste.inicio_ms < estado.teste.inicio_ms) {
+      estado.teste = esp.teste;
+    }
+    estado.ultimo_agora_ms = Math.max(parseInt(estado.ultimo_agora_ms || 0, 10) || 0, parseInt(esp.ultimo_agora_ms || 0, 10) || 0);
+  }
+
+  /* ------------------------------------------------------------------ Âncora do teste de 24h na nuvem */
+  function ancorarTeste(whats, cb) {
+    var fim = cb || function () {};
+    if (ancorandoTeste) {
+      return;
+    }
+    if (!navigator.onLine || (window.location.protocol !== "http:" && window.location.protocol !== "https:")) {
+      fim("Sem internet. Conecte-se uma vez para ativar o teste grátis.");
+      return;
+    }
+    ancorandoTeste = true;
+    var corpo = { dispositivo_id: estado.dispositivo_id };
+    if (whats) {
+      corpo.whatsapp = whats;
+    }
+    window.fetch(API_BASE + "/public/v1/pwa/teste/iniciar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(corpo)
+    }).then(function (r) {
+      return r.json().then(function (j) { return { status: r.status, ok: r.ok, body: j }; });
+    }).then(function (res) {
+      ancorandoTeste = false;
+      if (res.ok && aplicarAncora(res.body, Boolean(whats))) {
+        fim("");
+        return;
+      }
+      if (res.status === 503) {
+        fim("O registro do teste está indisponível agora. A 1.ª ativação precisa de conexão com o nosso servidor — tente em instantes.");
+        return;
+      }
+      fim((res.body && res.body.erro && res.body.erro.mensagem) || "Não foi possível ativar o teste agora. Tente novamente.");
+    }).catch(function () {
+      ancorandoTeste = false;
+      fim("Sem conexão com o servidor. Conecte-se à internet para a 1.ª ativação.");
+    });
+  }
+
+  /* Vale sempre o início mais antigo já conhecido; o prazo é contado pelo relógio do servidor. */
+  function aplicarAncora(d, comWhats) {
+    var inicio = Date.parse((d && d.inicio_utc) || "");
+    var servidor = Date.parse((d && d.servidor_agora_utc) || "");
+    if (isNaN(inicio) || isNaN(servidor) || !d.comprovante) {
+      return false;
+    }
+    var anterior = estado.teste || {};
+    if (anterior.inicio_ms > 0) {
+      inicio = Math.min(inicio, anterior.inicio_ms);
+    }
+    if (estado.trial_inicio_ms > 0) {
+      inicio = Math.min(inicio, estado.trial_inicio_ms);
+    }
+    var agora = Date.now();
+    estado.teste = {
+      inicio_ms: inicio,
+      inicio_utc: new Date(inicio).toISOString(),
+      expira_utc: new Date(inicio + DURACAO_TRIAL_MS).toISOString(),
+      fim_ms: agora + (inicio + DURACAO_TRIAL_MS - servidor),
+      comprovante: String(d.comprovante),
+      com_whatsapp: comWhats || Boolean(anterior.com_whatsapp)
+    };
+    estado.ultimo_agora_ms = agora;
+    estado.relogio_recuado = false;
+    salvarEstado();
+    renderizarFaixaLicenca();
+    return true;
+  }
+
+  function reancorarComWhatsapp() {
+    if (!estado || estado.licenca || !estado.teste) {
+      return;
+    }
+    var numero = normalizarFone(estado.whatsapp_avisos);
+    if (numero && !estado.teste.com_whatsapp) {
+      ancorarTeste(numero);
+    }
+  }
+
   /* ------------------------------------------------------------------ Licença (24h grátis + assinatura + carência 10d) */
   function situacaoLicenca() {
     atualizarRelogioMonotonico();
@@ -325,7 +464,7 @@
       return {
         liberado: false,
         modo: "relogio_recuado",
-        texto: "Relógio do celular recuou. Conecte-se à internet para validar a licença (Backup .json sempre liberado)."
+        texto: "O relógio do celular voltou no tempo. Conecte-se à internet para validar (Exportar Backup continua liberado)."
       };
     }
     var lic = estado.licenca;
@@ -338,34 +477,75 @@
       if (!isNaN(carMs) && agora <= carMs) {
         return { liberado: true, modo: "carencia", texto: "Assinatura em carência (10 dias) até " + formatarDataBr(lic.carencia_ate_utc) };
       }
-      return { liberado: false, modo: "expirada", texto: "Assinatura vencida. Renove para novos agendamentos (Backup .json sempre liberado)." };
+      return { liberado: false, modo: "expirada", texto: "Assinatura vencida. Renove para voltar a usar o app (Exportar Backup continua liberado)." };
     }
     if (lic && lic.revogada) {
-      return { liberado: false, modo: "expirada", texto: "Licença revogada. Assine novamente para continuar (Backup .json sempre liberado)." };
+      return { liberado: false, modo: "expirada", texto: "Licença revogada. Assine novamente para continuar (Exportar Backup continua liberado)." };
     }
-    var fimTrial = (estado.trial_inicio_ms || agora) + DURACAO_TRIAL_MS;
-    var restante = fimTrial - agora;
+    var teste = estado.teste;
+    if (!teste || !teste.comprovante) {
+      return { liberado: false, modo: "ativacao", texto: "Teste grátis de 24h ainda não ativado." };
+    }
+    var restante = teste.fim_ms - agora;
     if (restante > 0) {
       var h = Math.floor(restante / 3600000);
       var m = Math.floor((restante % 3600000) / 60000);
       return { liberado: true, modo: "trial", texto: "Teste grátis: " + h + "h " + pad2(m) + "m restantes" };
     }
-    return { liberado: false, modo: "expirada", texto: "Teste de 24h encerrado. Assine para continuar (Backup .json sempre liberado)." };
+    return { liberado: false, modo: "expirada", texto: "Teste de 24h encerrado. Assine para continuar (Exportar Backup continua liberado)." };
   }
 
-  function exigirLicencaParaNovo() {
+  function exigirAcessoOperacional() {
     var sit = situacaoLicenca();
+    if (sit.liberado) {
+      return true;
+    }
+    renderizarFaixaLicenca();
     if (sit.modo === "relogio_recuado") {
-      mostrarToast("Relógio do celular recuou. Conecte-se à internet para validar a licença antes de gravar.");
+      mostrarToast("Relógio do celular recuou. Conecte-se à internet para validar.");
+      validarRelogio();
+    } else if (sit.modo === "ativacao") {
+      mostrarToast("Ative o teste grátis para usar o app.");
+    } else {
+      mostrarToast("Período encerrado. Assine para voltar a usar o app.");
+    }
+    return false;
+  }
+
+  function validarRelogio() {
+    if (estado.licenca && estado.licenca.token_pwa) {
       verificarLicencaSilenciosa(true);
-      return false;
+      return;
     }
-    if (!sit.liberado) {
-      mostrarToast("Período encerrado. Assine para criar novos registros ou exporte seu Backup .json.");
-      abrirModal("modal-assinar");
-      return false;
+    ancorarTeste(normalizarFone(estado.whatsapp_avisos), function (erro) {
+      mostrarToast(erro || "Validado!");
+    });
+  }
+
+  /* Tela travada já na entrada: só Assinar/Ativar código e Exportar Backup (ou ativar o teste). */
+  function aplicarBloqueio(sit) {
+    var painel = document.getElementById("painel-bloqueio");
+    if (!painel) {
+      return;
     }
-    return true;
+    document.body.classList.toggle("bloqueado", !sit.liberado);
+    painel.classList.toggle("oculto", sit.liberado);
+    if (sit.liberado) {
+      return;
+    }
+    var ativar = sit.modo === "ativacao";
+    var titulo = ativar ? "Comece seu teste grátis de 24h" : (sit.modo === "relogio_recuado" ? "Confira o relógio do celular" : "Seu acesso está em pausa");
+    var texto = ativar
+      ? "Na primeira ativação é preciso internet. Depois o app funciona mesmo sem sinal."
+      : sit.texto + " Seus dados continuam guardados neste celular.";
+    document.getElementById("bloqueio-titulo").textContent = titulo;
+    document.getElementById("bloqueio-texto").textContent = texto;
+    document.getElementById("bloqueio-ativacao").classList.toggle("oculto", !ativar);
+    document.getElementById("btn-bloqueio-validar").classList.toggle("oculto", sit.modo !== "relogio_recuado");
+    var aviso = document.getElementById("bloqueio-aviso");
+    aviso.textContent = avisoAtivacao;
+    aviso.classList.toggle("oculto", !avisoAtivacao || !ativar);
+    ["modal-receber", "modal-checklist", "modal-pacote", "modal-ficha"].forEach(fecharModal);
   }
 
   function renderizarBannerRenovacao() {
@@ -414,7 +594,7 @@
     }
     var temDados = (Array.isArray(estado.pets) && estado.pets.length > 0) ||
       (Array.isArray(estado.caixa_movimentos) && estado.caixa_movimentos.length > 0);
-    var refMs = parseInt(estado.ultimo_backup_ms || 0, 10) || parseInt(estado.trial_inicio_ms || 0, 10) || Date.now();
+    var refMs = parseInt(estado.ultimo_backup_ms || 0, 10) || parseInt(estado.instalado_ms || 0, 10) || Date.now();
     var venceu7d = (Date.now() - refMs) >= LEMBRETE_BACKUP_MS;
     if (!lembreteBackupDispensado && temDados && venceu7d) {
       banner.classList.remove("oculto");
@@ -452,11 +632,13 @@
       btn.textContent = "Assinar agora";
     }
     renderizarBannerRenovacao();
+    aplicarBloqueio(sit);
+    renderizarRodape();
   }
 
   function verificarLicencaSilenciosa(forcar) {
     var temToken = Boolean(estado && estado.licenca && estado.licenca.token_pwa);
-    if (!temToken && !(estado && estado.relogio_recuado)) {
+    if (!temToken) {
       return;
     }
     if (!navigator.onLine) {
@@ -473,7 +655,7 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         dispositivo_id: estado.dispositivo_id,
-        token_pwa: temToken ? estado.licenca.token_pwa : ""
+        token_pwa: estado.licenca.token_pwa
       })
     }).then(function (r) {
       return r.ok ? r.json() : null;
@@ -540,6 +722,22 @@
     var telTutor = String(dados.telefone || "").trim();
     var endTutor = String(dados.endereco || "").trim();
 
+    var escolhido = dados.pet_id ? buscarPet(dados.pet_id) : null;
+    if (escolhido && escolhido.nome.toLowerCase() === nomePet.toLowerCase()) {
+      var donoEsc = buscarTutor(escolhido.tutor_id);
+      if (donoEsc) {
+        donoEsc.telefone = donoEsc.telefone || telTutor;
+        donoEsc.endereco = donoEsc.endereco || endTutor;
+        if (dados.agressivo) {
+          escolhido.agressivo = true;
+        }
+        if (dados.tem_alergia) {
+          escolhido.tem_alergia = true;
+        }
+        return { tutor: donoEsc, pet: escolhido };
+      }
+    }
+
     var tutor = null;
     if (nomeTutor) {
       for (var i = 0; i < estado.tutores.length; i += 1) {
@@ -562,7 +760,7 @@
         nome: nomeTutor || ("Tutor de " + nomePet),
         telefone: telTutor,
         consentimento_lgpd: Boolean(telTutor),
-        cep: "",
+        cep: String(dados.cep || ""),
         endereco: endTutor,
         numero: "",
         bairro: "",
@@ -592,9 +790,9 @@
         id: novoId(),
         tutor_id: tutor.id,
         nome: nomePet,
-        especie: dados.especie || "cao",
+        especie: dados.especie || "",
         raca: dados.raca || "",
-        porte: dados.porte || "medio",
+        porte: dados.porte || "",
         peso_kg: "",
         agressivo: Boolean(dados.agressivo),
         temperamento: "",
@@ -636,14 +834,73 @@
     return partes.join(" + ") || "Banho & Tosa";
   }
 
-  function montarUrlWhatsapp(telefone, mensagem) {
+  function normalizarFone(telefone) {
     var dig = String(telefone || "").replace(/\D/g, "");
-    var prefixo = "https://wa.me/";
-    if (dig.length >= 10 && dig.length <= 11) {
-      dig = "55" + dig;
+    if ((dig.length === 12 || dig.length === 13) && dig.indexOf("55") === 0) {
+      dig = dig.slice(2);
     }
-    var base = dig ? (prefixo + dig) : prefixo;
-    return base + "?text=" + encodeURIComponent(mensagem);
+    return (dig.length === 10 || dig.length === 11) && dig.charAt(0) !== "0" ? dig : "";
+  }
+
+  function mascararFone(texto) {
+    var d = String(texto || "").replace(/\D/g, "");
+    if (d.length > 11 && d.indexOf("55") === 0) {
+      d = d.slice(2);
+    }
+    d = d.slice(0, 11);
+    if (d.length <= 2) {
+      return d;
+    }
+    var resto = d.slice(2);
+    var corte = d.length > 10 ? 5 : 4;
+    return "(" + d.slice(0, 2) + ") " + (resto.length > corte ? resto.slice(0, corte) + "-" + resto.slice(corte) : resto);
+  }
+
+  function montarUrlWhatsapp(telefone, mensagem) {
+    var dig = normalizarFone(telefone);
+    return dig ? ("https://wa.me/55" + dig + "?text=" + encodeURIComponent(mensagem)) : "";
+  }
+
+  /* Sem número válido o link fica sem destino e apenas avisa (ver ouvinte de data-sem-numero). */
+  function prepararLinkWhats(a, telefone, mensagem) {
+    var url = montarUrlWhatsapp(telefone, mensagem);
+    if (url) {
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.removeAttribute("data-sem-numero");
+      return;
+    }
+    a.removeAttribute("href");
+    a.setAttribute("data-sem-numero", "Cadastre o WhatsApp do tutor na aba Pets antes de enviar.");
+    a.setAttribute("role", "button");
+    a.setAttribute("tabindex", "0");
+  }
+
+  function enviarParaLoja(mensagem) {
+    var url = montarUrlWhatsapp(estado.whatsapp_avisos, mensagem);
+    if (url) {
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
+    mostrarToast("Salve primeiro o WhatsApp da loja para enviar.");
+    trocarAba("avisos");
+    var inp = document.getElementById("avisos-whatsapp-proprio");
+    inp.scrollIntoView({ block: "center" });
+    inp.focus();
+  }
+
+  function atualizarBotoesEnvio() {
+    var btnDia = document.getElementById("btn-whats-lista-dia");
+    if (btnDia) {
+      btnDia.disabled = agendamentosAtivosPorData(hojeIso()).length === 0;
+    }
+    var btnCaixa = document.getElementById("btn-caixa-whats");
+    if (btnCaixa) {
+      btnCaixa.disabled = !movimentosDoPeriodoCaixa().some(function (m) {
+        return !m.estornado && (parseInt(m.valor_centavos, 10) || 0) > 0;
+      });
+    }
   }
 
   /* ------------------------------------------------------------------ Checklist, Pacotes, Repetir Último & Recibo C7 */
@@ -715,7 +972,7 @@
   }
 
   function darBaixaPacoteNoAgendamento(ag, pac) {
-    if (!exigirLicencaParaNovo()) {
+    if (!exigirAcessoOperacional()) {
       return;
     }
     if (!ag || !pac || !pac.ativo) {
@@ -887,6 +1144,7 @@
       document.getElementById("ag-taxa").value = formatarInputValor(ag.taxa_entrega_centavos || 0);
       document.getElementById("ag-end").value = ag.endereco_entrega || (achado.tutor && achado.tutor.endereco) || "";
       document.getElementById("ag-obs").value = ag.observacoes || "";
+      atualizarCamposAgenda();
       mostrarToast("Último atendimento preenchido!");
     });
     wrap.appendChild(btn);
@@ -922,6 +1180,9 @@
   }
 
   function abrirModalChecklist(ag) {
+    if (!exigirAcessoOperacional()) {
+      return;
+    }
     var pet = buscarPet(ag.pet_id);
     var tutor = pet ? buscarTutor(pet.tutor_id) : null;
     var chk = ag.checklist_entrada || {};
@@ -935,13 +1196,13 @@
     var btnW = document.getElementById("btn-chk-whats");
     if (btnW) {
       var txt = "Olá! Checklist de entrada do(a) " + ((pet && pet.nome) || ag.pet_nome || "Pet") + " no " + (estado.nome_loja || "Banho & Tosa") + ": " + (resumoChecklistTexto(chk) || "Sem observações especiais.");
-      btnW.href = montarUrlWhatsapp((tutor && tutor.telefone) || "", txt);
+      prepararLinkWhats(btnW, tutor && tutor.telefone, txt);
     }
     abrirModal("modal-checklist");
   }
 
   function abrirModalPacote(petIdPre) {
-    if (!exigirLicencaParaNovo()) {
+    if (!exigirAcessoOperacional()) {
       return;
     }
     var sel = document.getElementById("pac-pet-id");
@@ -992,6 +1253,10 @@
     var wrap = document.getElementById("caixa-meta-progresso-wrap");
     var txt = document.getElementById("caixa-meta-texto");
     var barra = document.getElementById("caixa-meta-barra");
+    var bloco = document.getElementById("meta-caixa-bloco");
+    if (bloco) {
+      bloco.classList.toggle("oculto", caixaPeriodo !== "hoje");
+    }
     var metaC = parseInt(estado.meta_diaria_centavos || 0, 10) || 0;
     if (inp && document.activeElement !== inp) {
       inp.value = formatarInputValor(metaC);
@@ -1101,6 +1366,9 @@
   }
 
   function reordenarFila(agId, direcao) {
+    if (!exigirAcessoOperacional()) {
+      return;
+    }
     var espera = itensDaFila("agendado");
     var idx = -1;
     for (var i = 0; i < espera.length; i += 1) {
@@ -1127,6 +1395,9 @@
   }
 
   function marcarProximoFila(agId) {
+    if (!exigirAcessoOperacional()) {
+      return;
+    }
     var espera = itensDaFila("agendado");
     var menor = 10;
     for (var i = 0; i < espera.length; i += 1) {
@@ -1232,6 +1503,9 @@
       var btnIniciar = el("button", "btn btn-primario btn-peq", "Iniciar");
       btnIniciar.type = "button";
       btnIniciar.addEventListener("click", function () {
+        if (!exigirAcessoOperacional()) {
+          return;
+        }
         ag.status = "em_atendimento";
         ag.prioridade = false;
         salvarEstado();
@@ -1242,6 +1516,9 @@
       var btnPronto = el("button", "btn btn-sucesso btn-peq", "Marcar Pronto");
       btnPronto.type = "button";
       btnPronto.addEventListener("click", function () {
+        if (!exigirAcessoOperacional()) {
+          return;
+        }
         ag.status = "pronto";
         ag.pronto_em = new Date().toISOString();
         salvarEstado();
@@ -1255,9 +1532,7 @@
         msgPronto += "\nChecklist registrado: " + resumoChk + ".";
       }
       var btnWhats = el("a", "btn btn-whats btn-peq", "Avisar WhatsApp");
-      btnWhats.href = montarUrlWhatsapp(telTutor, msgPronto);
-      btnWhats.target = "_blank";
-      btnWhats.rel = "noopener noreferrer";
+      prepararLinkWhats(btnWhats, telTutor, msgPronto);
       acoes.appendChild(btnWhats);
 
       if (!ag.pago_caixa) {
@@ -1274,9 +1549,9 @@
         btnRec.addEventListener("click", function () { abrirModalReceber(ag); });
         acoes.appendChild(btnRec);
       } else {
-        var btnReciboW = el("a", "btn btn-whats btn-peq", "Enviar recibo no WhatsApp (grátis)");
+        var btnReciboW = el("a", "btn btn-whats btn-peq", "Enviar recibo no WhatsApp");
         var pacTxt = (ag.pacote_id && ag.pacote_uso_num && ag.pacote_total) ? ("Baixa do pacote " + ag.pacote_uso_num + "/" + ag.pacote_total) : "";
-        btnReciboW.href = montarUrlWhatsapp(telTutor, montarReciboWhatsappTexto({
+        prepararLinkWhats(btnReciboW, telTutor, montarReciboWhatsappTexto({
           data: ag.data || hojeIso(),
           hora: ag.hora || horaAtualHHMM(),
           pet_nome: nomePet,
@@ -1286,13 +1561,14 @@
           pacote_texto: pacTxt,
           checklist_texto: resumoChk
         }));
-        btnReciboW.target = "_blank";
-        btnReciboW.rel = "noopener noreferrer";
         acoes.appendChild(btnReciboW);
 
         var btnEnt = el("button", "btn btn-claro btn-peq", "Concluir Entrega");
         btnEnt.type = "button";
         btnEnt.addEventListener("click", function () {
+          if (!exigirAcessoOperacional()) {
+            return;
+          }
           ag.status = "entregue";
           ag.na_sala_espera = false;
           salvarEstado();
@@ -1353,9 +1629,14 @@
       }
     }
     atualizarTopoCaixa();
+    atualizarBotoesEnvio();
+    atualizarBannerAlerta();
   }
 
   function abrirModalReceber(ag) {
+    if (!exigirAcessoOperacional()) {
+      return;
+    }
     if (ag.pago_caixa) {
       mostrarToast("Este atendimento já foi recebido no caixa.");
       return;
@@ -1384,7 +1665,7 @@
       "FICHA DE ATENDIMENTO (RECIBO NÃO FISCAL)",
       "----------------------------------------",
       "Pet: " + ((pet && pet.nome) || ag.pet_nome),
-      "Data/Hora: " + formatarDataBr(ag.data) + " às " + (ag.hora || ""),
+      "Data/Hora: " + formatarDataBr(ag.data) + (ag.hora ? " às " + ag.hora : ""),
       "Serviços: " + textoServicosAg(ag)
     ];
     if (tutor && tutor.nome) {
@@ -1485,7 +1766,7 @@
     var tutor = pet ? buscarTutor(pet.tutor_id) : null;
     var card = el("article", "card-pet");
     var topo = el("div", "card-pet-topo");
-    topo.appendChild(el("h4", "card-pet-nome", (ag.hora || "09:00") + " — " + ((pet && pet.nome) || ag.pet_nome)));
+    topo.appendChild(el("h4", "card-pet-nome", (ag.hora || "Sem hora") + " — " + ((pet && pet.nome) || ag.pet_nome)));
     topo.appendChild(el("span", "contador-pill", ag.status));
     card.appendChild(topo);
 
@@ -1526,6 +1807,9 @@
       var btnChegou = el("button", "btn btn-primario btn-peq", "Chegou → Sala de Espera");
       btnChegou.type = "button";
       btnChegou.addEventListener("click", function () {
+        if (!exigirAcessoOperacional()) {
+          return;
+        }
         ag.na_sala_espera = true;
         ag.chegou_ms = Date.now();
         ag.chegou_em = new Date().toISOString();
@@ -1540,6 +1824,9 @@
     var btnCanc = el("button", "btn btn-perigo btn-peq", "Cancelar");
     btnCanc.type = "button";
     btnCanc.addEventListener("click", function () {
+      if (!exigirAcessoOperacional()) {
+        return;
+      }
       ag.status = "cancelado";
       ag.na_sala_espera = false;
       salvarEstado();
@@ -1560,7 +1847,7 @@
   }
 
   function renderizarAgenda() {
-    var btns = document.querySelectorAll(".btn-visao");
+    var btns = document.querySelectorAll(".btn-visao[data-visao]");
     for (var i = 0; i < btns.length; i += 1) {
       btns[i].classList.toggle("ativo", btns[i].dataset.visao === visaoAgenda);
     }
@@ -1695,7 +1982,7 @@
     }
     if (btnSum) {
       btnSum.classList.toggle("ativo", petsFiltro === "sumidos");
-      btnSum.textContent = sumidosTotal > 0 ? ("Sumidos (> 20 dias) · " + sumidosTotal) : "Sumidos (> 20 dias)";
+      btnSum.textContent = sumidosTotal > 0 ? ("Sumidos há mais de 20 dias · " + sumidosTotal) : "Sumidos há mais de 20 dias";
     }
 
     var termo = String((document.getElementById("busca-tutores") || {}).value || "").trim().toLowerCase();
@@ -1708,11 +1995,14 @@
       if (petsFiltro === "sumidos" && (diasSem === null || diasSem <= 20)) {
         continue;
       }
-      var textoBusca = (pet.nome + " " + (pet.raca || "") + " " + (tutor ? tutor.nome + " " + tutor.telefone : "")).toLowerCase();
+      var textoBusca = (pet.nome + " " + (pet.raca || "") + " " + (tutor ? tutor.nome + " " + tutor.telefone + " " + String(tutor.telefone || "").replace(/\D/g, "") + " " + (tutor.cep || "") : "")).toLowerCase();
       if (termo && textoBusca.indexOf(termo) === -1) {
         continue;
       }
       encontrados += 1;
+      if (encontrados > limitePets) {
+        continue;
+      }
       var card = el("article", "card-pet");
       card.appendChild(el("h4", "card-pet-nome", pet.nome + (pet.raca ? (" (" + pet.raca + ")") : "")));
       var meta = [];
@@ -1720,7 +2010,10 @@
         meta.push("Tutor: " + tutor.nome);
       }
       if (tutor && tutor.telefone) {
-        meta.push(tutor.telefone);
+        meta.push(mascararFone(tutor.telefone) || tutor.telefone);
+      }
+      if (tutor && tutor.cep) {
+        meta.push("CEP " + tutor.cep);
       }
       if (tutor && tutor.endereco) {
         meta.push(tutor.endereco);
@@ -1755,23 +2048,44 @@
         var btnEd = el("button", "btn btn-claro btn-peq", "Editar");
         btnEd.type = "button";
         btnEd.addEventListener("click", function () {
+          if (!exigirAcessoOperacional()) {
+            return;
+          }
           document.getElementById("pet-edit-id").value = String(pAlvo.id);
           document.getElementById("pet-nome").value = pAlvo.nome || "";
-          document.getElementById("pet-especie").value = pAlvo.especie || "cao";
+          document.getElementById("pet-especie").value = pAlvo.especie || "";
           document.getElementById("pet-raca").value = pAlvo.raca || "";
-          document.getElementById("pet-porte").value = pAlvo.porte || "medio";
+          document.getElementById("pet-porte").value = pAlvo.porte || "";
           document.getElementById("pet-tutor-nome").value = (tAlvo && tAlvo.nome) || "";
           document.getElementById("pet-tutor-tel").value = (tAlvo && tAlvo.telefone) || "";
           document.getElementById("pet-tutor-end").value = (tAlvo && tAlvo.endereco) || "";
           document.getElementById("pet-alergias").value = pAlvo.alergias || "";
           document.getElementById("pet-agressivo").checked = Boolean(pAlvo.agressivo);
-          document.getElementById("pet-tem-alergia").checked = Boolean(pAlvo.tem_alergia);
+          document.getElementById("pet-tem-alergia").checked = Boolean(pAlvo.tem_alergia || pAlvo.alergias);
+          document.getElementById("pet-tutor-cep").value = (tAlvo && tAlvo.cep) || "";
+          atualizarCampoAlergia();
           document.getElementById("pet-pref-taxi").checked = Boolean(tAlvo && tAlvo.prefere_taxi_dog);
           document.getElementById("pet-obs").value = pAlvo.observacoes || "";
           document.getElementById("btn-pet-cancelar").classList.remove("oculto");
+          abrirFormNovo("cartao-pet");
           window.scrollTo(0, 0);
         });
         acoes.appendChild(btnEd);
+
+        var btnAg = el("button", "btn btn-primario btn-peq", "Agendar");
+        btnAg.type = "button";
+        btnAg.addEventListener("click", function () { agendarPet(pAlvo.id); });
+        acoes.appendChild(btnAg);
+
+        var btnFila = el("button", "btn btn-claro btn-peq", "Sala de Espera");
+        btnFila.type = "button";
+        btnFila.addEventListener("click", function () { colocarPetNaFila(pAlvo.id); });
+        acoes.appendChild(btnFila);
+
+        var btnExc = el("button", "btn btn-perigo btn-peq", "Excluir");
+        btnExc.type = "button";
+        btnExc.addEventListener("click", function () { excluirPet(pAlvo.id); });
+        acoes.appendChild(btnExc);
 
         var btnPac = el("button", "btn btn-claro btn-peq", "Pacote");
         btnPac.type = "button";
@@ -1783,16 +2097,18 @@
         if (dAlvo !== null && dAlvo > 20) {
           var nomeTut = (tAlvo && tAlvo.nome) ? tAlvo.nome : "tudo bem";
           var msgSum = "Oi " + nomeTut + ", faz " + dAlvo + " dias do último banho do(a) " + pAlvo.nome + " aqui no " + (estado.nome_loja || "Banho & Tosa") + "! Quer agendar um horário?";
-          var btnChamar = el("a", "btn btn-whats btn-peq", "Chamar no WhatsApp (grátis)");
-          btnChamar.href = montarUrlWhatsapp((tAlvo && tAlvo.telefone) || "", msgSum);
-          btnChamar.target = "_blank";
-          btnChamar.rel = "noopener noreferrer";
+          var btnChamar = el("a", "btn btn-whats btn-peq", "Chamar no WhatsApp");
+          prepararLinkWhats(btnChamar, tAlvo && tAlvo.telefone, msgSum);
           acoes.appendChild(btnChamar);
         }
       })(pet, tutor, diasSem);
       card.appendChild(acoes);
       box.appendChild(card);
     }
+    botaoCarregarMais(box, encontrados - limitePets, function () {
+      limitePets += ITENS_POR_PAGINA;
+      renderizarTutoresPets();
+    });
     if (!encontrados) {
       box.appendChild(el("p", "vazio-estado", petsFiltro === "sumidos" ? "Nenhum pet sumido há mais de 20 dias." : "Nenhum pet cadastrado ainda."));
     }
@@ -1808,31 +2124,45 @@
     if (!estado.servicos.length) {
       box.appendChild(el("p", "vazio-estado", "Nenhum serviço cadastrado. Crie os seus acima ou toque em Carregar exemplos."));
     } else {
-      for (var i = 0; i < estado.servicos.length; i += 1) {
+      for (var i = 0; i < Math.min(estado.servicos.length, limiteServicos); i += 1) {
         var s = estado.servicos[i];
         var card = el("article", "card-pet");
         var topo = el("div", "card-pet-topo");
         topo.appendChild(el("h4", "card-pet-nome", s.nome));
         topo.appendChild(el("span", "contador-pill", formatarBRL(s.valor_centavos)));
         card.appendChild(topo);
-        var meta = (s.duracao_min || 60) + " min" + (s.observacao ? (" · " + s.observacao) : "");
-        card.appendChild(el("p", "card-pet-meta", meta));
+        var meta = [];
+        if (s.duracao_min) {
+          meta.push(s.duracao_min + " min");
+        }
+        if (s.observacao) {
+          meta.push(s.observacao);
+        }
+        if (meta.length) {
+          card.appendChild(el("p", "card-pet-meta", meta.join(" · ")));
+        }
 
         var acoes = el("div", "acoes-card");
         (function (srv) {
           var btnEd = el("button", "btn btn-claro btn-peq", "Editar");
           btnEd.type = "button";
           btnEd.addEventListener("click", function () {
+            if (!exigirAcessoOperacional()) {
+              return;
+            }
             document.getElementById("srv-edit-id").value = String(srv.id);
             document.getElementById("srv-nome").value = srv.nome;
             document.getElementById("srv-valor").value = formatarInputValor(srv.valor_centavos);
-            document.getElementById("srv-duracao").value = String(srv.duracao_min || 60);
+            document.getElementById("srv-duracao").value = srv.duracao_min ? String(srv.duracao_min) : "";
             document.getElementById("srv-obs").value = srv.observacao || "";
             document.getElementById("btn-srv-cancelar").classList.remove("oculto");
           });
           var btnDel = el("button", "btn btn-perigo btn-peq", "Remover");
           btnDel.type = "button";
           btnDel.addEventListener("click", function () {
+            if (!exigirAcessoOperacional()) {
+              return;
+            }
             estado.servicos = estado.servicos.filter(function (x) { return x.id !== srv.id; });
             salvarEstado();
             renderizarServicos();
@@ -1844,6 +2174,10 @@
         card.appendChild(acoes);
         box.appendChild(card);
       }
+      botaoCarregarMais(box, estado.servicos.length - limiteServicos, function () {
+        limiteServicos += ITENS_POR_PAGINA;
+        renderizarServicos();
+      });
     }
     renderizarCheckboxesServicos();
   }
@@ -1875,7 +2209,7 @@
         }
         sinais.push(ent);
       }
-      var linha = "- " + (ag.hora || "09:00") + " | " + ((pet && pet.nome) || ag.pet_nome);
+      var linha = "- " + (ag.hora || "Sem hora") + " | " + ((pet && pet.nome) || ag.pet_nome);
       if (tutor && tutor.nome) {
         linha += " (" + tutor.nome + ")";
       }
@@ -2012,7 +2346,7 @@
   }
 
   function abrirFormMovCaixa(tipo) {
-    if (!exigirLicencaParaNovo()) {
+    if (!exigirAcessoOperacional()) {
       return;
     }
     var form = document.getElementById("form-mov-caixa");
@@ -2067,7 +2401,7 @@
   }
 
   function estornarMovimentoCaixa(movId) {
-    if (!exigirLicencaParaNovo()) {
+    if (!exigirAcessoOperacional()) {
       return;
     }
     var movs = Array.isArray(estado.caixa_movimentos) ? estado.caixa_movimentos : [];
@@ -2203,6 +2537,11 @@
     renderizarBlocoTurno();
     popularSelectPetsCaixa();
 
+    atualizarBotoesEnvio();
+    var titExtrato = document.getElementById("caixa-extrato-titulo");
+    if (titExtrato) {
+      titExtrato.textContent = caixaPeriodo === "mes" ? "Lançamentos do mês (" + movs.length + ")" : "Extrato do Período";
+    }
     var lista = document.getElementById("lista-caixa-extrato");
     if (!lista) {
       return;
@@ -2220,7 +2559,7 @@
       }
       return (b.id || 0) - (a.id || 0);
     });
-    for (var i = 0; i < ordenados.length; i += 1) {
+    for (var i = 0; i < Math.min(ordenados.length, limiteExtrato); i += 1) {
       var m = ordenados[i];
       var item = el("div", "mov-item" + (m.estornado ? " mov-estornado" : ""));
       var cab = el("div", "mov-cab");
@@ -2250,8 +2589,8 @@
         if (m.tipo !== "saida") {
           var petMov = m.pet_id ? buscarPet(m.pet_id) : null;
           var tutMov = petMov ? buscarTutor(petMov.tutor_id) : null;
-          var btnRecMov = el("a", "btn btn-whats btn-peq", "Enviar recibo no WhatsApp (grátis)");
-          btnRecMov.href = montarUrlWhatsapp((tutMov && tutMov.telefone) || "", montarReciboWhatsappTexto({
+          var btnRecMov = el("a", "btn btn-whats btn-peq", "Enviar recibo no WhatsApp");
+          prepararLinkWhats(btnRecMov, tutMov && tutMov.telefone, montarReciboWhatsappTexto({
             data: m.data || hojeIso(),
             hora: m.hora || "00:00",
             pet_nome: m.pet_nome || (petMov && petMov.nome) || "",
@@ -2260,8 +2599,6 @@
             valor_centavos: m.valor_centavos || 0,
             forma: m.forma || "pix"
           }));
-          btnRecMov.target = "_blank";
-          btnRecMov.rel = "noopener noreferrer";
           acoes.appendChild(btnRecMov);
         }
         if (movConfirmandoEstornoId === m.id) {
@@ -2295,6 +2632,10 @@
       }
       lista.appendChild(item);
     }
+    botaoCarregarMais(lista, ordenados.length - limiteExtrato, function () {
+      limiteExtrato += ITENS_POR_PAGINA;
+      renderizarCaixa();
+    });
   }
 
   function renderizarAvisos() {
@@ -2314,6 +2655,9 @@
           btnRem.setAttribute("aria-label", "Remover horário " + h);
           (function (alvoH) {
             btnRem.addEventListener("click", function () {
+              if (!exigirAcessoOperacional()) {
+                return;
+              }
               estado.horarios_aviso = estado.horarios_aviso.filter(function (x) { return x !== alvoH; });
               salvarEstado();
               renderizarAvisos();
@@ -2327,9 +2671,15 @@
     if (prev) {
       prev.textContent = montarResumoDiaTexto(hojeIso());
     }
+    var perm = document.getElementById("notif-status");
+    if (perm) {
+      var p = "Notification" in window ? window.Notification.permission : "";
+      perm.textContent = "Notificações do navegador: " + (p === "granted" ? "Ativas" : p === "denied" ? "Bloqueadas" : p ? "Não ativadas" : "Não suportadas neste navegador");
+    }
+    atualizarBotoesEnvio();
     var inpWhats = document.getElementById("avisos-whatsapp-proprio");
     if (inpWhats && document.activeElement !== inpWhats) {
-      inpWhats.value = estado.whatsapp_avisos || "";
+      inpWhats.value = mascararFone(estado.whatsapp_avisos);
     }
   }
 
@@ -2350,20 +2700,28 @@
     }
     if (disparou) {
       salvarEstado();
-      var texto = montarResumoDiaTexto(hoje);
-      var banner = document.getElementById("banner-alerta-dia");
-      var bTxt = document.getElementById("banner-alerta-texto");
-      if (banner && bTxt) {
-        bTxt.textContent = texto;
-        banner.classList.remove("oculto");
-      }
-      if ("Notification" in window && window.Notification.permission === "granted") {
+      atualizarBannerAlerta();
+      if (situacaoLicenca().liberado && agendamentosAtivosPorData(hoje).length && "Notification" in window && window.Notification.permission === "granted") {
         try {
-          new window.Notification("Agenda Banho & Tosa", { body: texto.slice(0, 180) });
+          new window.Notification("Agenda Banho & Tosa", { body: montarResumoDiaTexto(hoje).slice(0, 180) });
         } catch (_e) {
           /* ignora se navegador bloquear */
         }
       }
+    }
+  }
+
+  function atualizarBannerAlerta() {
+    var banner = document.getElementById("banner-alerta-dia");
+    if (!banner || !estado) {
+      return;
+    }
+    var hoje = hojeIso();
+    var disparado = Object.keys(estado.avisos_disparados || {}).some(function (k) { return k.indexOf(hoje + "|") === 0; });
+    var mostrar = disparado && estado.aviso_entendido_dia !== hoje && abaAtual !== "avisos" && agendamentosAtivosPorData(hoje).length > 0;
+    banner.classList.toggle("oculto", !mostrar);
+    if (mostrar) {
+      document.getElementById("banner-alerta-texto").textContent = montarResumoDiaTexto(hoje);
     }
   }
 
@@ -2395,7 +2753,7 @@
     }
     linhas.push("END:VCALENDAR");
     baixarArquivo("avisos-banho-tosa.ics", linhas.join("\r\n"), "text/calendar;charset=utf-8");
-    mostrarToast("Arquivo .ics gerado para o calendário/alarme do celular!");
+    mostrarToast("Arquivo de calendário gerado. Abra-o para criar o alarme no celular.");
   }
 
   /* ------------------------------------------------------------------ Ponte .json 100% compatível com ERP v0.13.31 */
@@ -2442,7 +2800,7 @@
         observacoes: String(p.observacoes || "")
       };
     });
-    var agsOut = estado.agendamentos.map(function (a) {
+    var agsOut = estado.agendamentos.filter(function (a) { return buscarPet(a.pet_id); }).map(function (a) {
       var pet = buscarPet(a.pet_id);
       return {
         pet_id: parseInt(a.pet_id, 10),
@@ -2491,9 +2849,6 @@
     var payload = gerarPayloadExportacaoV01331();
     var nomeArq = "fluxo-banho-tosa-" + hojeIso() + ".json";
     var conteudo = JSON.stringify(payload, null, 2);
-    estado.ultimo_backup_ms = Date.now();
-    salvarEstado();
-    renderizarBannerBackupSemanal();
 
     if (preferirShare && typeof window.File === "function" && navigator.share && navigator.canShare) {
       try {
@@ -2503,9 +2858,10 @@
             files: [arq],
             title: "Backup Fluxo Banho & Tosa",
             text: "Cópia de segurança do aplicativo Fluxo Banho & Tosa"
-          }).catch(function (err) {
+          }).then(registrarBackupFeito).catch(function (err) {
             if (!err || err.name !== "AbortError") {
               baixarArquivo(nomeArq, conteudo, "application/json;charset=utf-8");
+              registrarBackupFeito();
             }
           });
           return payload;
@@ -2515,7 +2871,27 @@
       }
     }
     baixarArquivo(nomeArq, conteudo, "application/json;charset=utf-8");
+    registrarBackupFeito();
     return payload;
+  }
+
+  function registrarBackupFeito() {
+    estado.ultimo_backup_ms = Date.now();
+    salvarEstado();
+    renderizarBannerBackupSemanal();
+    renderizarUltimoBackup();
+  }
+
+  function renderizarUltimoBackup() {
+    var no = document.getElementById("backup-ultimo");
+    if (!no) {
+      return;
+    }
+    var ms = parseInt(estado.ultimo_backup_ms || 0, 10) || 0;
+    var d = new Date(ms);
+    no.textContent = ms
+      ? "Último backup: " + pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + "/" + d.getFullYear() + " às " + pad2(d.getHours()) + ":" + pad2(d.getMinutes())
+      : "Nenhum backup salvo ainda neste celular.";
   }
 
   function baixarArquivo(nome, conteudo, mime) {
@@ -2533,6 +2909,9 @@
   }
 
   function importarPayloadV01331(dados) {
+    if (!exigirAcessoOperacional()) {
+      throw new Error("Acesso em pausa.");
+    }
     if (!dados || typeof dados !== "object") {
       throw new Error("Arquivo inválido.");
     }
@@ -2919,6 +3298,12 @@
     } else {
       renderizarFila();
     }
+    atualizarBannerAlerta();
+    window.scrollTo(0, 0);
+    var conteudo = document.querySelector(".conteudo-app");
+    if (conteudo) {
+      conteudo.scrollTop = 0;
+    }
   }
 
   function renderizarTudo() {
@@ -2930,6 +3315,9 @@
     renderizarCaixa();
     renderizarTutoresPets();
     renderizarAvisos();
+    popularSeletores();
+    atualizarBannerAlerta();
+    renderizarUltimoBackup();
     var inpLoja = document.getElementById("cfg-nome-loja");
     if (inpLoja) {
       inpLoja.value = estado.nome_loja || "";
@@ -2953,6 +3341,349 @@
         }
       });
     }
+  }
+
+  /* ------------------------------------------------------------------ Formulários recolhidos, seletores e ações */
+  function alternarFormNovo(id, abrir) {
+    var cartao = document.getElementById(id);
+    var btn = document.querySelector('[data-abre="' + id + '"]');
+    if (!cartao || !btn) {
+      return;
+    }
+    cartao.classList.toggle("oculto", !abrir);
+    btn.textContent = abrir ? "Fechar formulário" : btn.getAttribute("data-rotulo");
+    btn.setAttribute("aria-expanded", abrir ? "true" : "false");
+  }
+
+  function abrirFormNovo(id) {
+    popularSeletores();
+    atualizarCamposAgenda();
+    alternarFormNovo(id, true);
+  }
+
+  function fecharFormNovo(id) {
+    alternarFormNovo(id, false);
+  }
+
+  function preencherSelect(id, primeira, itens) {
+    var sel = document.getElementById(id);
+    if (!sel) {
+      return;
+    }
+    var atual = sel.value;
+    limparNo(sel);
+    [["", primeira]].concat(itens).forEach(function (par) {
+      var opt = el("option", "", par[1]);
+      opt.value = par[0];
+      sel.appendChild(opt);
+    });
+    sel.value = atual;
+    if (sel.selectedIndex < 0) {
+      sel.value = "";
+    }
+  }
+
+  function popularSeletores() {
+    var pets = estado.pets.map(function (p) {
+      var t = buscarTutor(p.tutor_id);
+      return [String(p.id), p.nome + (t && t.nome ? " (" + t.nome + ")" : "")];
+    });
+    preencherSelect("enc-pet-sel", "Novo pet (digitar o nome abaixo)", pets);
+    preencherSelect("ag-pet-sel", "Novo pet (digitar o nome abaixo)", pets);
+    preencherSelect("enc-srv-sel", "Digitar à mão", estado.servicos.map(function (s) {
+      return [String(s.id), s.nome + " (" + formatarBRL(s.valor_centavos) + ")"];
+    }));
+  }
+
+  function preencherComPet(prefixo, petId) {
+    var pet = buscarPet(petId);
+    if (!pet) {
+      return;
+    }
+    var tutor = buscarTutor(pet.tutor_id);
+    document.getElementById(prefixo + "-pet").value = pet.nome;
+    document.getElementById(prefixo + "-tutor").value = (tutor && tutor.nome) || "";
+    document.getElementById(prefixo + "-tel").value = (tutor && tutor.telefone) || "";
+    if (prefixo === "enc") {
+      document.getElementById("enc-agressivo").checked = Boolean(pet.agressivo);
+      document.getElementById("enc-alergia").checked = Boolean(pet.tem_alergia || pet.alergias);
+    } else {
+      document.getElementById("ag-end").value = (tutor && tutor.endereco) || "";
+    }
+    var alerta = document.getElementById(prefixo + "-pet-alerta");
+    var avisos = [];
+    if (pet.agressivo) {
+      avisos.push("AGRESSIVO");
+    }
+    if (pet.tem_alergia || pet.alergias) {
+      avisos.push("ALERGIA" + (pet.alergias ? ": " + pet.alergias : ""));
+    }
+    alerta.textContent = avisos.join(" · ");
+    alerta.classList.toggle("oculto", !avisos.length);
+    if (prefixo === "enc") {
+      atualizarChipRepetirEncaixe();
+    } else {
+      atualizarChipRepetirAgenda();
+    }
+  }
+
+  function atualizarCamposAgenda() {
+    var comTaxi = document.getElementById("ag-entrega").value !== "balcao";
+    var repete = document.getElementById("ag-rep").value !== "nenhuma";
+    document.getElementById("ag-taxa-wrap").classList.toggle("oculto", !comTaxi);
+    document.getElementById("ag-end-wrap").classList.toggle("oculto", !comTaxi);
+    document.getElementById("ag-rep-qtd-wrap").classList.toggle("oculto", !repete);
+  }
+
+  function atualizarCampoAlergia() {
+    document.getElementById("pet-alergias-wrap").classList.toggle("oculto", !document.getElementById("pet-tem-alergia").checked);
+  }
+
+  function agendarPet(petId) {
+    if (!exigirAcessoOperacional()) {
+      return;
+    }
+    trocarAba("agenda");
+    document.getElementById("ag-data").value = dataAgenda;
+    abrirFormNovo("cartao-agendamento");
+    document.getElementById("ag-pet-sel").value = String(petId);
+    preencherComPet("ag", petId);
+  }
+
+  function colocarPetNaFila(petId) {
+    if (!exigirAcessoOperacional()) {
+      return;
+    }
+    var pet = buscarPet(petId);
+    if (!pet) {
+      return;
+    }
+    var jaNaFila = estado.agendamentos.some(function (a) {
+      return a.pet_id === petId && a.na_sala_espera && a.status !== "entregue" && a.status !== "cancelado";
+    });
+    if (jaNaFila) {
+      mostrarToast(pet.nome + " já está na Sala de Espera.");
+      return;
+    }
+    var agora = Date.now();
+    estado.agendamentos.push({
+      id: novoId(), pet_id: pet.id, pet_nome: pet.nome, servico: "banho", servicos_json: [], servico_avulso: "",
+      profissional: "", data: hojeIso(), hora: horaAtualHHMM(), duracao_min: 60, valor_centavos: 0,
+      tipo_entrega: "balcao", taxa_entrega_centavos: 0, endereco_entrega: "", status: "agendado", observacoes: "",
+      na_sala_espera: true, ordem_fila: (itensDaFila("agendado").length + 1) * 10, prioridade: false,
+      chegou_ms: agora, chegou_em: new Date(agora).toISOString(), pronto_em: "", pago_caixa: false,
+      checklist_entrada: null, pacote_id: 0
+    });
+    salvarEstado();
+    renderizarTudo();
+    mostrarToast(pet.nome + " entrou na Sala de Espera!");
+  }
+
+  function excluirPet(petId) {
+    if (!exigirAcessoOperacional()) {
+      return;
+    }
+    var pet = buscarPet(petId);
+    if (!pet || !window.confirm("Excluir a ficha de " + pet.nome + "? Os agendamentos em aberto e pacotes desse pet são cancelados. O que já entrou no Caixa continua registrado.")) {
+      return;
+    }
+    estado.agendamentos.forEach(function (a) {
+      if (a.pet_id === petId && a.status !== "entregue") {
+        a.status = "cancelado";
+        a.na_sala_espera = false;
+      }
+    });
+    (estado.pacotes_banho || []).forEach(function (p) {
+      if (p.pet_id === petId) {
+        p.ativo = false;
+      }
+    });
+    estado.pets = estado.pets.filter(function (p) { return p.id !== petId; });
+    if (!estado.pets.some(function (p) { return p.tutor_id === pet.tutor_id; })) {
+      estado.tutores = estado.tutores.filter(function (t) { return t.id !== pet.tutor_id; });
+    }
+    salvarEstado();
+    renderizarTudo();
+    mostrarToast("Ficha excluída.");
+  }
+
+  function botaoCarregarMais(box, restantes, aoTocar) {
+    if (restantes <= 0) {
+      return;
+    }
+    var btn = el("button", "btn btn-claro btn-mais", "Carregar mais (faltam " + restantes + ")");
+    btn.type = "button";
+    btn.addEventListener("click", aoTocar);
+    box.appendChild(btn);
+  }
+
+  /* ------------------------------------------------------------------ Preços, rodapé e tema */
+  function totalCicloCentavos(mensal, ciclo) {
+    if (ciclo === "SEMESTRAL") {
+      return Math.floor((mensal * 6 * 90 + 50) / 100);
+    }
+    return ciclo === "ANUAL" ? mensal * 10 : mensal;
+  }
+
+  function atualizarPrecoAssinatura() {
+    var plano = document.getElementById("chk-plano").value === "pro" ? "pro" : "basico";
+    var ciclo = document.getElementById("chk-ciclo").value;
+    var total = totalCicloCentavos(precosMensais[plano], ciclo);
+    var texto = formatarBRL(total) + (ciclo === "SEMESTRAL" ? " a cada 6 meses" : ciclo === "ANUAL" ? " por ano" : "/mês");
+    var detalhe = "Plano " + (plano === "pro" ? "Pro" : "Básico");
+    if (ciclo === "SEMESTRAL") {
+      detalhe += " · 10% de desconto sobre 6 × " + formatarBRL(precosMensais[plano]);
+    } else if (ciclo === "ANUAL") {
+      detalhe += " · 2 meses grátis (10 × " + formatarBRL(precosMensais[plano]) + ")";
+    }
+    document.getElementById("chk-preco-valor").textContent = texto;
+    document.getElementById("chk-preco-detalhe").textContent = detalhe + ". Cupom, se válido, é aplicado ao gerar o pagamento.";
+    document.getElementById("chk-aviso-pro").classList.toggle("oculto", plano !== "pro");
+    var sel = document.getElementById("chk-plano");
+    sel.options[0].textContent = "Básico " + formatarBRL(precosMensais.basico) + "/mês";
+    sel.options[1].textContent = "Pro " + formatarBRL(precosMensais.pro) + "/mês";
+  }
+
+  /* Mesmo catálogo ao vivo do /assinar/ (CORS só no domínio oficial); sem ele vale a tabela acima. */
+  function carregarPrecosAoVivo() {
+    var host = String(window.location.hostname || "").toLowerCase();
+    if (host !== "erpfluxo.com.br" && host !== "www.erpfluxo.com.br") {
+      return;
+    }
+    window.fetch(API_BASE + "/public/v1/catalogo", { method: "GET", cache: "no-store" }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (d) {
+      var o = d && d.ofertas && d.ofertas.banho_tosa;
+      if (o && o.basico > 0 && o.pro >= o.basico && Math.floor(o.basico) === o.basico && Math.floor(o.pro) === o.pro) {
+        precosMensais = { basico: o.basico, pro: o.pro };
+        atualizarPrecoAssinatura();
+      }
+    }).catch(function () {});
+  }
+
+  function renderizarRodape() {
+    var no = document.getElementById("rodape-plano");
+    if (!no || !estado) {
+      return;
+    }
+    var lic = estado.licenca;
+    var texto = "Sem assinatura";
+    if (lic && lic.token_pwa) {
+      texto = "Plano " + (lic.plano === "pro" ? "Pro" : "Básico") + " · válido até " + formatarDataBr(lic.valida_ate_utc);
+    } else if (estado.teste && estado.teste.expira_utc) {
+      texto = "Teste grátis · até " + formatarDataBr(estado.teste.expira_utc);
+    }
+    no.textContent = texto + " · versão " + VERSAO_APP;
+  }
+
+  function aplicarTema(tema) {
+    var t = tema === "neutro" || tema === "escuro" ? tema : "claro";
+    document.documentElement.setAttribute("data-tema", t);
+    var sel = document.getElementById("sel-tema");
+    if (sel) {
+      sel.value = t;
+    }
+  }
+
+  function ligarInterface() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-abre]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-abre");
+        if (!document.getElementById(id).classList.contains("oculto")) {
+          fecharFormNovo(id);
+          return;
+        }
+        if (!exigirAcessoOperacional()) {
+          return;
+        }
+        if (id === "cartao-agendamento") {
+          document.getElementById("ag-data").value = dataAgenda;
+        }
+        abrirFormNovo(id);
+      });
+    });
+    ["enc", "ag"].forEach(function (prefixo) {
+      document.getElementById(prefixo + "-pet-sel").addEventListener("change", function () {
+        if (this.value) {
+          preencherComPet(prefixo, parseInt(this.value, 10));
+        } else {
+          document.getElementById(prefixo + "-pet-alerta").classList.add("oculto");
+        }
+      });
+    });
+    document.getElementById("enc-srv-sel").addEventListener("change", function () {
+      var id = parseInt(this.value || "0", 10);
+      estado.servicos.forEach(function (s) {
+        if (s.id === id) {
+          document.getElementById("enc-servico").value = s.nome;
+          document.getElementById("enc-valor").value = formatarInputValor(s.valor_centavos);
+        }
+      });
+    });
+    document.getElementById("ag-entrega").addEventListener("change", atualizarCamposAgenda);
+    document.getElementById("ag-rep").addEventListener("change", atualizarCamposAgenda);
+    document.getElementById("pet-tem-alergia").addEventListener("change", atualizarCampoAlergia);
+    ["enc-tel", "ag-tel", "pet-tutor-tel", "avisos-whatsapp-proprio", "chk-whats", "bloq-whats"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", function () { this.value = mascararFone(this.value); });
+    });
+    document.getElementById("pet-tutor-cep").addEventListener("input", function () {
+      var d = this.value.replace(/\D/g, "").slice(0, 8);
+      this.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
+    });
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[data-sem-numero]") : null;
+      if (a) {
+        ev.preventDefault();
+        mostrarToast(a.getAttribute("data-sem-numero"));
+      }
+    });
+    document.getElementById("btn-bloqueio-ativar").addEventListener("click", function () {
+      var bruto = document.getElementById("bloq-whats").value.trim();
+      var numero = normalizarFone(bruto);
+      if (bruto && !numero) {
+        avisoAtivacao = "WhatsApp inválido. Use DDD + número ou deixe em branco.";
+        renderizarFaixaLicenca();
+        return;
+      }
+      avisoAtivacao = "Ativando...";
+      renderizarFaixaLicenca();
+      ancorarTeste(numero, function (erro) {
+        avisoAtivacao = erro;
+        if (!erro && numero) {
+          estado.whatsapp_avisos = numero;
+          salvarEstado();
+        }
+        renderizarTudo();
+      });
+    });
+    document.getElementById("btn-bloqueio-validar").addEventListener("click", validarRelogio);
+    document.getElementById("btn-bloqueio-assinar").addEventListener("click", function () {
+      abrirModal("modal-assinar");
+      if (estado.pedido_pendente) {
+        exibirPedidoCheckout(estado.pedido_pendente);
+      }
+    });
+    document.getElementById("btn-bloqueio-exportar").addEventListener("click", function () {
+      compartilharOuBaixarBackupJson(false);
+      mostrarToast("Backup exportado. Guarde o arquivo fora do celular.");
+    });
+    document.getElementById("chk-plano").addEventListener("change", atualizarPrecoAssinatura);
+    document.getElementById("chk-ciclo").addEventListener("change", atualizarPrecoAssinatura);
+    document.getElementById("sel-tema").addEventListener("change", function () {
+      aplicarTema(this.value);
+      try {
+        window.localStorage.setItem(CHAVE_TEMA, this.value);
+      } catch (_e) {
+        /* preferência só desta sessão */
+      }
+    });
+    var instalado = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || Boolean(window.navigator.standalone);
+    if (instalado) {
+      document.getElementById("link-voltar-site").classList.add("oculto");
+    }
+    window.addEventListener("online", reancorarComWhatsapp);
+    atualizarPrecoAssinatura();
+    carregarPrecosAoVivo();
   }
 
   /* ------------------------------------------------------------------ Eventos e inicialização */
@@ -3012,7 +3743,7 @@
     document.getElementById("btn-abrir-backup").addEventListener("click", function () { abrirModal("modal-backup"); });
     document.getElementById("btn-assinar-agora").addEventListener("click", function () {
       if (estado && estado.relogio_recuado) {
-        verificarLicencaSilenciosa(true);
+        validarRelogio();
         return;
       }
       abrirModal("modal-assinar");
@@ -3045,7 +3776,7 @@
         var msg = document.getElementById("backup-msg");
         if (msg) {
           msg.className = "aviso-status aviso-ok";
-          msg.textContent = "Cópia .json pronta para compartilhar ou salvar fora do celular.";
+          msg.textContent = "Cópia pronta para compartilhar ou guardar fora do celular.";
           msg.classList.remove("oculto");
         }
       });
@@ -3065,7 +3796,7 @@
     /* Encaixe Rápido (só nome do pet é obrigatório) */
     document.getElementById("form-encaixe").addEventListener("submit", function (ev) {
       ev.preventDefault();
-      if (!exigirLicencaParaNovo()) {
+      if (!exigirAcessoOperacional()) {
         return;
       }
       var nomePet = document.getElementById("enc-pet").value.trim();
@@ -3079,7 +3810,8 @@
         tutor_nome: document.getElementById("enc-tutor").value.trim(),
         telefone: document.getElementById("enc-tel").value.trim(),
         agressivo: document.getElementById("enc-agressivo").checked,
-        tem_alergia: document.getElementById("enc-alergia").checked
+        tem_alergia: document.getElementById("enc-alergia").checked,
+        pet_id: parseInt(document.getElementById("enc-pet-sel").value || "0", 10)
       });
       var agoraMs = Date.now();
       var ag = {
@@ -3117,12 +3849,13 @@
       if (wrapRepEnc) {
         wrapRepEnc.classList.add("oculto");
       }
+      fecharFormNovo("cartao-encaixe");
       renderizarTudo();
       mostrarToast(criado.pet.nome + " entrou na Sala de Espera!");
     });
 
     /* Agenda */
-    var visBtns = document.querySelectorAll(".btn-visao");
+    var visBtns = document.querySelectorAll(".btn-visao[data-visao]");
     for (var v = 0; v < visBtns.length; v += 1) {
       visBtns[v].addEventListener("click", function () {
         visaoAgenda = this.dataset.visao;
@@ -3135,7 +3868,7 @@
 
     document.getElementById("form-agendamento").addEventListener("submit", function (ev) {
       ev.preventDefault();
-      if (!exigirLicencaParaNovo()) {
+      if (!exigirAcessoOperacional()) {
         return;
       }
       var nomePet = document.getElementById("ag-pet").value.trim();
@@ -3147,7 +3880,8 @@
         pet_nome: nomePet,
         tutor_nome: document.getElementById("ag-tutor").value.trim(),
         telefone: document.getElementById("ag-tel").value.trim(),
-        endereco: document.getElementById("ag-end").value.trim()
+        endereco: document.getElementById("ag-entrega").value === "balcao" ? "" : document.getElementById("ag-end").value.trim(),
+        pet_id: parseInt(document.getElementById("ag-pet-sel").value || "0", 10)
       });
       var checks = document.querySelectorAll("#ag-servicos-check input[type='checkbox']:checked");
       var srvs = [];
@@ -3155,14 +3889,14 @@
         srvs.push({ nome: checks[c].dataset.nome, valor_centavos: parseInt(checks[c].dataset.centavos || "0", 10) || 0 });
       }
       var dataBase = document.getElementById("ag-data").value || hojeIso();
-      var horaBase = document.getElementById("ag-hora").value || "09:00";
+      var horaBase = document.getElementById("ag-hora").value || "";
       var rep = document.getElementById("ag-rep").value || "nenhuma";
       var qtdRep = rep === "nenhuma" ? 1 : Math.max(2, Math.min(12, parseInt(document.getElementById("ag-rep-qtd").value, 10) || 4));
       var avulso = document.getElementById("ag-avulso").value.trim();
       var valorC = parseCentavos(document.getElementById("ag-valor").value);
-      var taxaC = parseCentavos(document.getElementById("ag-taxa").value);
       var tipoEnt = document.getElementById("ag-entrega").value || "balcao";
-      var endEnt = document.getElementById("ag-end").value.trim();
+      var taxaC = tipoEnt === "balcao" ? 0 : parseCentavos(document.getElementById("ag-taxa").value);
+      var endEnt = tipoEnt === "balcao" ? "" : document.getElementById("ag-end").value.trim();
       var obs = document.getElementById("ag-obs").value.trim();
       var profAg = String((document.getElementById("ag-profissional") || {}).value || "").trim();
       var chkAg = lerChecklistForm("ag");
@@ -3202,13 +3936,14 @@
       salvarEstado();
       ev.target.reset();
       document.getElementById("ag-data").value = dataAgenda;
-      document.getElementById("ag-hora").value = "09:00";
       document.getElementById("ag-valor").value = "0,00";
       document.getElementById("ag-taxa").value = "0,00";
       var wrapRepAg = document.getElementById("ag-repetir-wrap");
       if (wrapRepAg) {
         wrapRepAg.classList.add("oculto");
       }
+      atualizarCamposAgenda();
+      fecharFormNovo("cartao-agendamento");
       renderizarTudo();
       mostrarToast(qtdRep > 1 ? (qtdRep + " agendamentos salvos!") : "Agendamento salvo!");
     });
@@ -3216,6 +3951,9 @@
     /* Tutores & Pets */
     document.getElementById("form-pet").addEventListener("submit", function (ev) {
       ev.preventDefault();
+      if (!exigirAcessoOperacional()) {
+        return;
+      }
       var nomePet = document.getElementById("pet-nome").value.trim();
       if (!nomePet) {
         mostrarToast("Digite pelo menos o nome do pet.");
@@ -3225,6 +3963,9 @@
       var tNome = document.getElementById("pet-tutor-nome").value.trim();
       var tTel = document.getElementById("pet-tutor-tel").value.trim();
       var tEnd = document.getElementById("pet-tutor-end").value.trim();
+      var tCep = document.getElementById("pet-tutor-cep").value.trim();
+      var temAlergia = document.getElementById("pet-tem-alergia").checked;
+      var alergias = temAlergia ? document.getElementById("pet-alergias").value.trim() : "";
       var prefTaxi = document.getElementById("pet-pref-taxi").checked;
 
       if (editId) {
@@ -3235,14 +3976,15 @@
           petEd.raca = document.getElementById("pet-raca").value.trim();
           petEd.porte = document.getElementById("pet-porte").value;
           petEd.agressivo = document.getElementById("pet-agressivo").checked;
-          petEd.tem_alergia = document.getElementById("pet-tem-alergia").checked || Boolean(document.getElementById("pet-alergias").value.trim());
-          petEd.alergias = document.getElementById("pet-alergias").value.trim();
+          petEd.tem_alergia = temAlergia;
+          petEd.alergias = alergias;
           petEd.observacoes = document.getElementById("pet-obs").value.trim();
           var tEd = buscarTutor(petEd.tutor_id);
           if (tEd) {
             if (tNome) { tEd.nome = tNome; }
             tEd.telefone = tTel;
             tEd.endereco = tEnd;
+            tEd.cep = tCep;
             tEd.prefere_taxi_dog = prefTaxi;
           }
         }
@@ -3257,8 +3999,9 @@
           endereco: tEnd,
           prefere_taxi_dog: prefTaxi,
           agressivo: document.getElementById("pet-agressivo").checked,
-          tem_alergia: document.getElementById("pet-tem-alergia").checked,
-          alergias: document.getElementById("pet-alergias").value.trim(),
+          tem_alergia: temAlergia,
+          alergias: alergias,
+          cep: tCep,
           observacoes: document.getElementById("pet-obs").value.trim()
         });
       }
@@ -3266,6 +4009,8 @@
       ev.target.reset();
       document.getElementById("pet-edit-id").value = "";
       document.getElementById("btn-pet-cancelar").classList.add("oculto");
+      atualizarCampoAlergia();
+      fecharFormNovo("cartao-pet");
       renderizarTudo();
       mostrarToast("Ficha do pet salva!");
     });
@@ -3273,12 +4018,18 @@
       document.getElementById("form-pet").reset();
       document.getElementById("pet-edit-id").value = "";
       this.classList.add("oculto");
+      atualizarCampoAlergia();
+      fecharFormNovo("cartao-pet");
     });
-    document.getElementById("busca-tutores").addEventListener("input", renderizarTutoresPets);
+    document.getElementById("busca-tutores").addEventListener("input", function () {
+      limitePets = ITENS_POR_PAGINA;
+      renderizarTutoresPets();
+    });
     var btnsPetsFiltro = document.querySelectorAll("[data-pets-filtro]");
     for (var pf = 0; pf < btnsPetsFiltro.length; pf += 1) {
       btnsPetsFiltro[pf].addEventListener("click", function () {
         petsFiltro = this.getAttribute("data-pets-filtro") || "todos";
+        limitePets = ITENS_POR_PAGINA;
         renderizarTutoresPets();
       });
     }
@@ -3292,7 +4043,7 @@
     if (formPacote) {
       formPacote.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        if (!exigirLicencaParaNovo()) {
+        if (!exigirAcessoOperacional()) {
           return;
         }
         var petId = parseInt(document.getElementById("pac-pet-id").value || "0", 10);
@@ -3354,6 +4105,9 @@
     if (formChkModal) {
       formChkModal.addEventListener("submit", function (ev) {
         ev.preventDefault();
+        if (!exigirAcessoOperacional()) {
+          return;
+        }
         var agId = parseInt(document.getElementById("chk-modal-ag-id").value || "0", 10);
         var ag = null;
         for (var i = 0; i < estado.agendamentos.length; i += 1) {
@@ -3382,7 +4136,7 @@
         var btnW = document.getElementById("btn-chk-whats");
         if (btnW) {
           var txt = "Olá! Checklist de entrada do(a) " + ((pet && pet.nome) || ag.pet_nome || "Pet") + " no " + (estado.nome_loja || "Banho & Tosa") + ": " + (resumoChecklistTexto(ag.checklist_entrada) || "Sem observações especiais.");
-          btnW.href = montarUrlWhatsapp((tutor && tutor.telefone) || "", txt);
+          prepararLinkWhats(btnW, tutor && tutor.telefone, txt);
         }
         mostrarToast("Checklist salvo!");
       });
@@ -3391,6 +4145,9 @@
     /* Serviços & Preços */
     document.getElementById("form-servico").addEventListener("submit", function (ev) {
       ev.preventDefault();
+      if (!exigirAcessoOperacional()) {
+        return;
+      }
       var nome = document.getElementById("srv-nome").value.trim();
       if (!nome) {
         mostrarToast("Digite o nome do serviço.");
@@ -3398,7 +4155,11 @@
       }
       var editId = parseInt(document.getElementById("srv-edit-id").value || "0", 10);
       var valorC = parseCentavos(document.getElementById("srv-valor").value);
-      var dur = parseInt(document.getElementById("srv-duracao").value, 10) || 60;
+      if (valorC <= 0) {
+        mostrarToast("Informe o preço: precisa ser maior que R$ 0,00.");
+        return;
+      }
+      var dur = parseInt(document.getElementById("srv-duracao").value, 10) || 0;
       var obs = document.getElementById("srv-obs").value.trim();
       if (editId) {
         for (var i = 0; i < estado.servicos.length; i += 1) {
@@ -3415,8 +4176,6 @@
       salvarEstado();
       ev.target.reset();
       document.getElementById("srv-edit-id").value = "";
-      document.getElementById("srv-valor").value = "0,00";
-      document.getElementById("srv-duracao").value = "60";
       document.getElementById("btn-srv-cancelar").classList.add("oculto");
       renderizarServicos();
       mostrarToast("Serviço salvo!");
@@ -3424,10 +4183,12 @@
     document.getElementById("btn-srv-cancelar").addEventListener("click", function () {
       document.getElementById("form-servico").reset();
       document.getElementById("srv-edit-id").value = "";
-      document.getElementById("srv-valor").value = "0,00";
       this.classList.add("oculto");
     });
     document.getElementById("btn-srv-exemplos").addEventListener("click", function () {
+      if (!exigirAcessoOperacional()) {
+        return;
+      }
       var exemplos = [
         { nome: "Banho Porte Pequeno", valor_centavos: 5500, duracao_min: 50, observacao: "Banho e secagem" },
         { nome: "Banho + Tosa Higiênica", valor_centavos: 7500, duracao_min: 70, observacao: "" },
@@ -3450,6 +4211,9 @@
 
     /* Avisos do Dia */
     document.getElementById("btn-add-horario").addEventListener("click", function () {
+      if (!exigirAcessoOperacional()) {
+        return;
+      }
       var h = String(document.getElementById("novo-horario-aviso").value || "").trim();
       if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(h)) {
         mostrarToast("Escolha um horário válido (HH:MM).");
@@ -3465,11 +4229,12 @@
     });
     document.getElementById("btn-pedir-notif").addEventListener("click", function () {
       if (!("Notification" in window)) {
-        mostrarToast("Este navegador não suporta notificações. Use o botão Exportar (.ics).");
+        mostrarToast("Este navegador não suporta notificações. Use o Calendário/Alarme do celular.");
         return;
       }
       window.Notification.requestPermission().then(function (perm) {
-        mostrarToast(perm === "granted" ? "Notificações ativadas!" : "Permissão não concedida. Use o aviso na tela ou .ics.");
+        mostrarToast(perm === "granted" ? "Notificações ativadas!" : "Permissão não concedida. Use o Calendário/Alarme do celular.");
+        renderizarAvisos();
       });
     });
     document.getElementById("btn-exportar-ics").addEventListener("click", exportarAvisosIcs);
@@ -3478,12 +4243,20 @@
       if (!inp) {
         return;
       }
-      var limpo = String(inp.value || "").replace(/\D/g, "");
+      if (!exigirAcessoOperacional()) {
+        return;
+      }
+      var limpo = normalizarFone(inp.value);
+      if (!limpo && String(inp.value || "").trim()) {
+        mostrarToast("WhatsApp inválido. Use DDD + número.");
+        return;
+      }
       estado.whatsapp_avisos = limpo;
-      inp.value = limpo;
+      inp.value = mascararFone(limpo);
       salvarEstado();
+      reancorarComWhatsapp();
       if (mostrarFeedback) {
-        mostrarToast(limpo ? "WhatsApp para avisos salvo!" : "WhatsApp removido — envio abrirá escolha de contato.");
+        mostrarToast(limpo ? "WhatsApp para avisos salvo!" : "WhatsApp removido. Salve um número para enviar.");
       }
     };
     document.getElementById("btn-salvar-whats-avisos").addEventListener("click", function () {
@@ -3493,13 +4266,15 @@
       salvarWhatsProprio(false);
     });
     document.getElementById("btn-whats-lista-dia").addEventListener("click", function () {
-      window.open(montarUrlWhatsapp(estado.whatsapp_avisos || "", montarResumoDiaTexto(hojeIso())), "_blank", "noopener,noreferrer");
+      enviarParaLoja(montarResumoDiaTexto(hojeIso()));
     });
     document.getElementById("btn-banner-whats").addEventListener("click", function () {
-      window.open(montarUrlWhatsapp(estado.whatsapp_avisos || "", montarResumoDiaTexto(hojeIso())), "_blank", "noopener,noreferrer");
+      enviarParaLoja(montarResumoDiaTexto(hojeIso()));
     });
     document.getElementById("btn-banner-fechar").addEventListener("click", function () {
-      document.getElementById("banner-alerta-dia").classList.add("oculto");
+      estado.aviso_entendido_dia = hojeIso();
+      salvarEstado();
+      atualizarBannerAlerta();
     });
 
     /* Aba Caixa */
@@ -3507,6 +4282,7 @@
     for (var pc = 0; pc < btnsPeriodoCaixa.length; pc += 1) {
       btnsPeriodoCaixa[pc].addEventListener("click", function () {
         caixaPeriodo = this.getAttribute("data-caixa-periodo") || "hoje";
+        limiteExtrato = ITENS_POR_PAGINA;
         renderizarCaixa();
       });
     }
@@ -3525,7 +4301,7 @@
     });
     document.getElementById("form-mov-caixa").addEventListener("submit", function (ev) {
       ev.preventDefault();
-      if (!exigirLicencaParaNovo()) {
+      if (!exigirAcessoOperacional()) {
         return;
       }
       var tipo = document.getElementById("mov-tipo").value === "saida" ? "saida" : "entrada";
@@ -3565,7 +4341,7 @@
       mostrarToast((tipo === "saida" ? "Saída " : "Entrada ") + formatarBRL(valorC) + " lançada!");
     });
     document.getElementById("btn-turno-abrir").addEventListener("click", function () {
-      if (!exigirLicencaParaNovo()) {
+      if (!exigirAcessoOperacional()) {
         return;
       }
       if (turnoAbertoAtual()) {
@@ -3591,7 +4367,7 @@
       mostrarToast("Turno aberto!");
     });
     document.getElementById("btn-turno-fechar").addEventListener("click", function () {
-      if (!exigirLicencaParaNovo()) {
+      if (!exigirAcessoOperacional()) {
         return;
       }
       var aberto = turnoAbertoAtual();
@@ -3610,11 +4386,14 @@
       mostrarToast("Turno fechado! Diferença: " + formatarBRLAssinado(aberto.diferenca_centavos));
     });
     document.getElementById("btn-caixa-whats").addEventListener("click", function () {
-      window.open(montarUrlWhatsapp(estado.whatsapp_avisos || "", montarResumoCaixaTexto()), "_blank", "noopener,noreferrer");
+      enviarParaLoja(montarResumoCaixaTexto());
     });
     var btnMetaCaixa = document.getElementById("btn-salvar-meta-caixa");
     if (btnMetaCaixa) {
       btnMetaCaixa.addEventListener("click", function () {
+        if (!exigirAcessoOperacional()) {
+          return;
+        }
         var inpMeta = document.getElementById("caixa-meta-diaria");
         estado.meta_diaria_centavos = parseCentavos(inpMeta ? inpMeta.value : "0");
         salvarEstado();
@@ -3626,6 +4405,9 @@
     /* Caixa e Ficha */
     document.getElementById("form-receber").addEventListener("submit", function (ev) {
       ev.preventDefault();
+      if (!exigirAcessoOperacional()) {
+        return;
+      }
       var agId = parseInt(document.getElementById("rec-ag-id").value || "0", 10);
       var ag = null;
       for (var i = 0; i < estado.agendamentos.length; i += 1) {
@@ -3687,7 +4469,7 @@
         if (txtConf) {
           txtConf.textContent = "Recebido " + formatarBRL(valorC) + " (" + rotuloFormaCaixa(formaRec) + ")! Deseja enviar o recibo no WhatsApp?";
         }
-        btnWPos.href = montarUrlWhatsapp((tutRec && tutRec.telefone) || "", montarReciboWhatsappTexto({
+        prepararLinkWhats(btnWPos, tutRec && tutRec.telefone, montarReciboWhatsappTexto({
           data: agoraIso,
           hora: agoraHora,
           pet_nome: (petRec && petRec.nome) || ag.pet_nome || "Pet",
@@ -3708,12 +4490,17 @@
       if (navigator.share) {
         navigator.share({ title: "Ficha Banho & Tosa", text: txt }).catch(function () {});
       } else {
-        window.open(montarUrlWhatsapp("", txt), "_blank", "noopener,noreferrer");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { mostrarToast("Ficha copiada. Cole na conversa que quiser."); });
+        }
       }
     });
 
     /* Backup & Nome da Loja */
     document.getElementById("btn-salvar-nome-loja").addEventListener("click", function () {
+      if (!exigirAcessoOperacional()) {
+        return;
+      }
       estado.nome_loja = document.getElementById("cfg-nome-loja").value.trim() || "Meu Banho & Tosa";
       salvarEstado();
       renderizarAvisos();
@@ -3723,7 +4510,7 @@
       compartilharOuBaixarBackupJson(false);
       var msg = document.getElementById("backup-msg");
       msg.className = "aviso-status aviso-ok";
-      msg.textContent = "Backup .json exportado (compatível com o Fluxo no Windows).";
+      msg.textContent = "Backup exportado (o Fluxo no computador consegue ler).";
       msg.classList.remove("oculto");
     });
     document.getElementById("input-importar-json").addEventListener("change", function (ev) {
@@ -3731,17 +4518,26 @@
       if (!arq) {
         return;
       }
+      if (!exigirAcessoOperacional()) {
+        ev.target.value = "";
+        return;
+      }
       var reader = new window.FileReader();
       reader.onload = function () {
         var msg = document.getElementById("backup-msg");
         try {
-          var res = importarPayloadV01331(JSON.parse(String(reader.result || "{}")));
+          var lido = JSON.parse(String(reader.result || "{}"));
+          if (!window.confirm("Trazer os dados deste arquivo?\n\nEle JUNTA com o que já está neste celular: nada é apagado. Se o arquivo tiver meta do dia ou WhatsApp, eles substituem os atuais.")) {
+            ev.target.value = "";
+            return;
+          }
+          var res = importarPayloadV01331(lido);
           msg.className = "aviso-status aviso-ok";
           msg.textContent = "Importado: " + res.servicos + " serviços, " + res.tutores + " tutores, " + res.pets + " pets, " + res.agendamentos + " agendamentos.";
           msg.classList.remove("oculto");
         } catch (_e) {
           msg.className = "aviso-status aviso-erro";
-          msg.textContent = "Arquivo .json inválido ou corrompido.";
+          msg.textContent = "Arquivo de backup inválido ou corrompido.";
           msg.classList.remove("oculto");
         }
         ev.target.value = "";
@@ -3773,6 +4569,16 @@
         setStatusCheckout("erro", "Informe o nome completo e um CPF (11 dígitos) ou CNPJ (14 dígitos) válido.");
         return;
       }
+      var whatsBruto = document.getElementById("chk-whats").value.trim();
+      var whatsNum = normalizarFone(whatsBruto);
+      if (whatsBruto && (!whatsNum || (whatsNum.length === 11 && whatsNum.charAt(2) !== "9"))) {
+        setStatusCheckout("erro", "WhatsApp inválido. Use DDD + número ou deixe em branco.");
+        return;
+      }
+      if (!document.getElementById("chk-termos").checked) {
+        setStatusCheckout("erro", "Para continuar, marque que leu e aceita os Termos de Uso e a Política de Privacidade.");
+        return;
+      }
       setStatusCheckout("info", "Gerando cobrança segura...");
       var cupomBruto = document.getElementById("chk-cupom").value.trim();
       var payloadCheckout = {
@@ -3782,8 +4588,12 @@
         ciclo: document.getElementById("chk-ciclo").value,
         forma_pagamento: document.getElementById("chk-forma").value,
         nome: nome,
-        cpf_cnpj: doc
+        cpf_cnpj: doc,
+        termos_aceitos_versao: TERMOS_VERSAO
       };
+      if (whatsNum) {
+        payloadCheckout.whatsapp = whatsNum;
+      }
       if (cupomBruto) {
         if (/^IND-/i.test(cupomBruto)) {
           payloadCheckout.codigo_indicacao = cupomBruto.toUpperCase();
@@ -3861,13 +4671,20 @@
     if (navigator.storage && typeof navigator.storage.persist === "function") {
       navigator.storage.persist().catch(function () {});
     }
-    carregarEstado(function (carregado) {
-      estado = Object.assign(estadoPadrao(), carregado || {});
+    try {
+      aplicarTema(window.localStorage.getItem(CHAVE_TEMA));
+    } catch (_e) {
+      aplicarTema("claro");
+    }
+    carregarEstado(function (salvo) {
+    lerEspelho(function (espelho) {
+      estado = Object.assign(estadoPadrao(), salvo || {});
       if (!estado.dispositivo_id) {
         estado.dispositivo_id = gerarIdDispositivo();
       }
-      if (!estado.trial_inicio_ms) {
-        estado.trial_inicio_ms = Date.now();
+      mesclarEspelho(espelho);
+      if (!estado.instalado_ms) {
+        estado.instalado_ms = estado.trial_inicio_ms || Date.now();
       }
       if (!estado.ultimo_agora_ms) {
         estado.ultimo_agora_ms = Date.now();
@@ -3884,6 +4701,7 @@
       }
       ligarSelecaoAutomaticaZero();
       ligarEventos();
+      ligarInterface();
       renderizarTudo();
       checarSlotsAvisos();
       verificarLicencaSilenciosa(false);
@@ -3893,6 +4711,8 @@
         renderizarBannerBackupSemanal();
         checarSlotsAvisos();
       }, 60000);
+      reancorarComWhatsapp();
+    });
     });
   });
 })();

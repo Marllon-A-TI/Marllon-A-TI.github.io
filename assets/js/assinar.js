@@ -9,6 +9,7 @@
   var STORAGE_KEY = "fluxo_checkout_web_pedido_v1";
   var INTERVALO_POLL_MS = 16000;
   var MAX_POLLS = 112;
+  var TERMOS_VERSAO = "2026-12";
 
   /* Tabela espelho apenas para prévia visual; o valor cobrado é sempre calculado no servidor. */
   var PRECOS_MENSAL_CENTAVOS = {
@@ -369,9 +370,6 @@
     if ($("bump-combo")) {
       $("bump-combo").checked = estado.edicao === "petshop_completo";
     }
-    if ($("bump-pro")) {
-      $("bump-pro").checked = estado.plano === "pro";
-    }
     var downsellBox = $("aviso-downsell");
     if (downsellBox) {
       downsellBox.hidden = !(estado.trocouParaBasico && estado.plano === "basico");
@@ -446,6 +444,116 @@
       $("desc-plano-basico").textContent = "Operação completa da loja: PDV, granel, lotes, fiados, XML de compra, financeiro e NFC-e própria, RJ (" + formatarCentavos(t.petshop.basico) + mes + ").";
       $("desc-plano-pro").textContent = "Tudo do Pet Shop + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (" + formatarCentavos(t.petshop.pro) + mes + ").";
     }
+    atualizarTextosDaOferta();
+    atualizarRetorno(mensal);
+  }
+
+  /* Textos do resumo que mudam com a oferta: o Banho & Tosa não mostra nada de loja nem exige computador. */
+  var TEXTOS_OFERTA = {
+    banho_tosa: {
+      ilimitado: "atendimentos, agenda, caixa, tutores, pets e serviços.",
+      notaFiscal: "Recibo não fiscal do atendimento; a NFS-e do serviço é emitida no portal da prefeitura",
+      baixar: "../baixar/",
+      demo: "../demo/banho-tosa/",
+      unidade: "banhos",
+      unidadeSing: "banho",
+      ticket: 45,
+      rotuloTicket: "Valor médio de 1 banho (R$)",
+      pergunta: "Ajuste o valor médio do banho no seu salão:"
+    },
+    petshop: {
+      ilimitado: "vendas, caixa, produtos, estoque, agendamentos e clientes.",
+      notaFiscal: "NFC-e própria para produtos (lojas do RJ); o serviço de banho sai com recibo e NFS-e no portal da prefeitura",
+      baixar: "../baixar/",
+      demo: "../demo/petshop/",
+      unidade: "vendas",
+      unidadeSing: "venda",
+      ticket: 75,
+      rotuloTicket: "Valor médio de uma venda (R$)",
+      pergunta: "Ajuste o valor médio de uma venda na sua loja:"
+    }
+  };
+  TEXTOS_OFERTA.petshop_completo = TEXTOS_OFERTA.petshop;
+
+  function definirTexto(id, texto) {
+    var el = $(id);
+    if (el) {
+      el.textContent = texto;
+    }
+  }
+
+  function atualizarTextosDaOferta() {
+    var o = TEXTOS_OFERTA[estado.edicao] || TEXTOS_OFERTA.petshop;
+    var soServico = estado.edicao === "banho_tosa";
+    definirTexto("res-ilimitado", o.ilimitado);
+    definirTexto("res-nota-fiscal", o.notaFiscal);
+    if ($("res-teste-baixar")) {
+      $("res-teste-baixar").setAttribute("href", o.baixar);
+    }
+    if ($("res-teste-demo")) {
+      $("res-teste-demo").setAttribute("href", o.demo);
+    }
+    var requisito = document.querySelector("[data-requisito-windows]");
+    if (requisito) {
+      requisito.hidden = soServico;
+    }
+    if ($("res-so-celular")) {
+      $("res-so-celular").hidden = !soServico;
+    }
+    if ($("pago-app-celular")) {
+      $("pago-app-celular").hidden = estado.edicao === "petshop";
+    }
+  }
+
+  /* Simulador de retorno: acompanha a oferta, o plano e o ciclo escolhidos (valor por loja, em centavos). */
+  function atualizarRetorno(mensalCentavos) {
+    var caixa = document.querySelector("[data-payback-box]");
+    if (!caixa) {
+      return;
+    }
+    var o = TEXTOS_OFERTA[estado.edicao] || TEXTOS_OFERTA.petshop;
+    var porMes = mensalCentavos;
+    if (estado.ciclo !== "MENSAL") {
+      porMes = calcularCicloCentavos(mensalCentavos, estado.ciclo).equivMes;
+    }
+    var nomeCiclo = estado.ciclo === "ANUAL" ? "anual" : (estado.ciclo === "SEMESTRAL" ? "semestral" : "mensal");
+    var nomePlano = estado.plano === "pro" ? "Pro" : "Básico";
+    caixa.setAttribute("data-payback-preco", String(porMes));
+    caixa.setAttribute("data-payback-unidade", o.unidade);
+    caixa.setAttribute("data-payback-unidade-sing", o.unidadeSing);
+    definirTexto("payback-tag", nomePlano + " " + formatarCentavos(porMes) + "/mês · ciclo " + nomeCiclo);
+    definirTexto("payback-texto", (ROTULO_EDICAO[estado.edicao] || "") + " · " + nomePlano + " no ciclo " + nomeCiclo + ", por loja. " + o.pergunta);
+    var rotulo = caixa.querySelector("label");
+    if (rotulo) {
+      rotulo.textContent = o.rotuloTicket;
+    }
+    var campo = caixa.querySelector("[data-payback-ticket]");
+    if (campo) {
+      if (!campo.getAttribute("data-editado")) {
+        campo.value = String(o.ticket);
+      }
+      campo.dispatchEvent(new Event("input"));
+    }
+  }
+
+  function formatarWhatsapp(bruto) {
+    var d = somenteDigitos(bruto);
+    if (d.length > 11 && d.indexOf("55") === 0) {
+      d = d.slice(2);
+    }
+    d = d.slice(0, 11);
+    if (d.length <= 2) {
+      return d;
+    }
+    var corte = d.length > 10 ? 7 : 6;
+    var meio = d.slice(2, corte);
+    var fim = d.slice(corte);
+    return "(" + d.slice(0, 2) + ") " + meio + (fim ? "-" + fim : "");
+  }
+
+  /* Mesma regra da nuvem: DDD + 8 ou 9 dígitos (celular começa com 9), sem o 55. */
+  function whatsappValido(d) {
+    return (d.length === 10 || d.length === 11) && d.charAt(0) !== "0" && d.charAt(1) !== "0" && (d.length === 10 || d.charAt(2) === "9");
   }
 
   function mostrarEtapa(nome) {
@@ -510,7 +618,7 @@
           card.className = "codigo-ativacao-item";
           var rotulo = document.createElement("span");
           rotulo.className = "codigo-ativacao-rotulo";
-          rotulo.textContent = (idx + 1) + ".ª loja (" + (idx === 0 ? "Matriz" : "Filial") + ") — 1 código por computador";
+          rotulo.textContent = (idx + 1) + ".ª loja (" + (idx === 0 ? "Matriz" : "Filial") + ") — 1 código por loja";
           var codeEl = document.createElement("code");
           codeEl.className = "codigo-ativacao-valor";
           codeEl.textContent = String(codValor || "");
@@ -694,6 +802,7 @@
     var nome = limparNome($("ck-nome").value);
     var doc = somenteDigitos($("ck-doc").value);
     var cupom = limparCupom($("ck-cupom").value);
+    var zap = $("ck-whatsapp") ? somenteDigitos(formatarWhatsapp($("ck-whatsapp").value)) : "";
     $("ck-nome").value = nome;
     $("ck-cupom").value = cupom;
 
@@ -717,6 +826,12 @@
       $("ck-doc").focus();
       return;
     }
+    if (zap && !whatsappValido(zap)) {
+      erroBox.textContent = "WhatsApp incompleto. Use DDD + número, ou deixe em branco.";
+      erroBox.hidden = false;
+      $("ck-whatsapp").focus();
+      return;
+    }
     if (!$("ck-aceite").checked) {
       erroBox.textContent = "Para continuar, marque que leu e aceita os Termos de Uso e a Política de Privacidade.";
       erroBox.hidden = false;
@@ -725,7 +840,7 @@
     }
 
     if (estado.qtdLojas === "4+") {
-      erroBox.textContent = "Redes com 4 ou mais lojas exigem liberação pela equipe. Fale pelos contatos dos Termos de Uso ou escolha 1, 2 ou 3 lojas.";
+      erroBox.textContent = "Redes com 4 ou mais lojas exigem liberação pela equipe. Use o botão Falar com a equipe ou escolha 1, 2 ou 3 lojas.";
       erroBox.hidden = false;
       return;
     }
@@ -743,8 +858,12 @@
       quantidade_lojas: qtdEnvio,
       adicionais: estado.edicao === "petshop_completo" ? ["banho_tosa"] : [],
       nome: nome,
-      cpf_cnpj: doc
+      cpf_cnpj: doc,
+      termos_aceitos_versao: TERMOS_VERSAO
     };
+    if (zap) {
+      payload.whatsapp = zap;
+    }
     if (cupom) {
       if (cupom.indexOf("IND-") === 0) {
         payload.codigo_indicacao = cupom;
@@ -845,15 +964,6 @@
         atualizarResumo();
       });
     }
-    if ($("bump-pro")) {
-      $("bump-pro").addEventListener("change", function (ev) {
-        estado.plano = ev.target.checked ? "pro" : "basico";
-        if (estado.plano === "pro") {
-          estado.trocouParaBasico = false;
-        }
-        atualizarResumo();
-      });
-    }
     ligarGrupo("data-edicao", "edicao");
     ligarGrupo("data-plano", "plano");
     ligarGrupo("data-qtd-lojas", "qtdLojas");
@@ -865,6 +975,21 @@
     });
 
     $("ck-cupom").addEventListener("input", atualizarResumo);
+
+    if ($("ck-whatsapp")) {
+      $("ck-whatsapp").addEventListener("input", function (ev) {
+        ev.target.value = formatarWhatsapp(ev.target.value);
+      });
+    }
+    var campoRetorno = document.querySelector("[data-payback-ticket]");
+    if (campoRetorno) {
+      campoRetorno.addEventListener("keydown", function () {
+        campoRetorno.setAttribute("data-editado", "1");
+      });
+      campoRetorno.addEventListener("change", function () {
+        campoRetorno.setAttribute("data-editado", "1");
+      });
+    }
 
     $("form-checkout").addEventListener("submit", enviarCheckout);
 

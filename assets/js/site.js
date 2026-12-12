@@ -17,6 +17,92 @@
     return n;
   }
 
+  /* Aberto direto do disco (file:///) não existe "index.html" automático: completa os links de pasta. */
+  function linkDeArquivo(href) {
+    var m = /^([^?#]*\/)([?#].*)?$/.exec(String(href || ""));
+    if (!m || /^[a-z][a-z0-9+.\-]*:/i.test(href) || href.indexOf("//") === 0) {
+      return href;
+    }
+    return m[1] + "index.html" + (m[2] || "");
+  }
+
+  function corrigirLink(a) {
+    var href = a.getAttribute("href");
+    var novo = linkDeArquivo(href);
+    if (novo !== href) {
+      a.setAttribute("href", novo);
+    }
+  }
+
+  function ligarLinksDeArquivo() {
+    if (window.location.protocol !== "file:") {
+      return;
+    }
+    var links = document.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i += 1) {
+      corrigirLink(links[i]);
+    }
+    /* Links criados ou alterados depois (demo, checkout, quiz, promoções) também são completados. */
+    if (window.MutationObserver) {
+      new window.MutationObserver(function (mudancas) {
+        mudancas.forEach(function (mudanca) {
+          var alvos = mudanca.type === "attributes" ? [mudanca.target] : Array.prototype.slice.call(mudanca.addedNodes);
+          alvos.forEach(function (no) {
+            if (!no.querySelectorAll) {
+              return;
+            }
+            if (no.tagName === "A" && no.getAttribute("href")) {
+              corrigirLink(no);
+            }
+            Array.prototype.forEach.call(no.querySelectorAll("a[href]"), corrigirLink);
+          });
+        });
+      }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["href"] });
+    }
+  }
+
+  function emailValido(email) {
+    return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email);
+  }
+
+  function linkWhatsapp(assunto) {
+    var numero = String(cfg.whatsappComercial || "").replace(/\D/g, "");
+    return /^55\d{10,11}$/.test(numero) ? "https://wa.me/" + numero + "?text=" + encodeURIComponent(assunto) : "";
+  }
+
+  /* "Falar com a equipe": WhatsApp quando preenchido no config_site.js; senão e-mail; senão o link do próprio HTML. */
+  function ligarContato() {
+    var email = String((cfg.fornecedor || {}).email || "").trim();
+    var links = document.querySelectorAll("[data-link-contato]");
+    for (var i = 0; i < links.length; i += 1) {
+      var assunto = links[i].getAttribute("data-contato-assunto") || "Quero falar sobre o Fluxo";
+      var zap = linkWhatsapp(assunto);
+      if (zap) {
+        links[i].setAttribute("href", zap);
+        links[i].setAttribute("target", "_blank");
+        links[i].setAttribute("rel", "noopener noreferrer");
+      } else if (emailValido(email)) {
+        links[i].setAttribute("href", "mailto:" + email + "?subject=" + encodeURIComponent(assunto));
+      }
+    }
+    var textos = document.querySelectorAll("[data-email-contato]");
+    for (var j = 0; j < textos.length; j += 1) {
+      if (emailValido(email)) {
+        textos[j].textContent = email;
+        textos[j].setAttribute("href", "mailto:" + email);
+      }
+    }
+    var geral = linkWhatsapp("Quero falar sobre o Fluxo");
+    if (geral) {
+      var botao = el("a", "whats-flutuante", "WhatsApp");
+      botao.setAttribute("href", geral);
+      botao.setAttribute("target", "_blank");
+      botao.setAttribute("rel", "noopener noreferrer");
+      botao.setAttribute("aria-label", "Falar com a equipe no WhatsApp");
+      document.body.appendChild(botao);
+    }
+  }
+
   /* PWA: o manifesto e o modo offline só fazem sentido quando o site está publicado (http/https).
      Aberto direto do disco (file:///) o navegador bloqueia ambos; então nem tentamos, e nada dá erro. */
   function ligarPwa() {
@@ -113,7 +199,7 @@
 
   function ligarDownload() {
     var url = urlInstaladorValida(cfg.urlInstaladorPetShop);
-    var botoes = document.querySelectorAll("[data-download-petshop]");
+    var botoes = document.querySelectorAll("[data-download-direto]"); /* os demais botões levam a /baixar/ */
     var status = document.querySelectorAll("[data-download-status]");
     var i;
     var versoes = document.querySelectorAll("[data-versao-instalador]");
@@ -156,10 +242,10 @@
     var alvos = document.querySelectorAll("[data-fornecedor]");
     for (var i = 0; i < alvos.length; i += 1) {
       var partes = [];
-      if (f.responsavel) {
-        partes.push("Responsável: " + String(f.responsavel));
+      if (f.marca) {
+        partes.push(String(f.marca));
       }
-      if (f.documento) {
+      if (/^CNPJ\s/.test(String(f.documento || ""))) {
         partes.push(String(f.documento));
       }
       if (f.cidade) {
@@ -323,10 +409,12 @@
 
   ligarPwa();
   document.addEventListener("DOMContentLoaded", function () {
+    ligarLinksDeArquivo();
     ligarMenu();
     ligarDialogoDownload();
     ligarDownload();
     ligarFornecedor();
+    ligarContato();
     ligarAvaliacoes();
     ligarImprimir();
     ligarAno();
@@ -481,14 +569,25 @@
 
   window.fluxoEnviarEventoFunil = enviarEventoFunil;
 
+  /* Uma contagem por visita: o botão que leva a /baixar/ e o botão de lá não podem contar duas vezes. */
+  function contarDownload() {
+    try {
+      if (window.sessionStorage.getItem("fluxo_download_contado")) {
+        return;
+      }
+      window.sessionStorage.setItem("fluxo_download_contado", "1");
+    } catch (_e) {
+      /* sessionStorage indisponível: conta mesmo assim */
+    }
+    enviarEventoFunil("download_24h", vertenteDaPagina() === "banho_tosa" ? "banho_tosa" : "petshop");
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     capturarUtms();
     enviarEventoFunil("visita");
     var downloads = document.querySelectorAll("[data-download-petshop]");
     for (var i = 0; i < downloads.length; i += 1) {
-      downloads[i].addEventListener("click", function () {
-        enviarEventoFunil("download_24h", "petshop");
-      });
+      downloads[i].addEventListener("click", contarDownload);
     }
     var demos = document.querySelectorAll('a[href*="demo/"]');
     for (var j = 0; j < demos.length; j += 1) {

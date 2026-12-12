@@ -32,16 +32,17 @@
 
   <header class="topo">
     <div class="recipiente topo-linha">
-      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+      <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
-        <li><a href="../petshop/index.html">Pet Shop</a></li>
-        <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
-        <li><a data-nav-promocoes href="../promocoes/index.html">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
-        <li><a href="../ferramentas/index.html">Ferramentas</a></li>
-        <li><a href="../diagnostico/index.html">Diagnóstico</a></li>
-        <li><a class="menu-cta" href="index.html" aria-current="page">Assinar</a></li>
-        <li><a href="../ajuda/index.html">Ajuda</a></li>
+        <li><a href="../">Início</a></li>
+        <li><a href="../petshop/">Pet Shop</a></li>
+        <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+        <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../ferramentas/">Ferramentas</a></li>
+        <li><a href="../diagnostico/">Diagnóstico</a></li>
+        <li><a class="menu-cta" href="./" aria-current="page">Assinar</a></li>
+        <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
     </div>
   </header>
@@ -49,9 +50,9 @@
   <main id="conteudo">
     <section class="assinar-heroi">
       <div class="recipiente">
-        <span class="selo">Instalação R$ 0,00 · Ativação automática</span>
+        <p class="selo-garantias">24h grátis sem cartão · Direito de arrependimento de 7 dias (CDC, art. 49) · Seus dados exportáveis sempre</p>
         <h1>Assine o Fluxo direto pelo site</h1>
-        <p class="lead">Escolha o sistema, o plano e pague com Pix ou cartão. Assim que o pagamento for confirmado, o Código de Ativação aparece aqui na tela para liberar o sistema no computador da sua loja na hora.</p>
+        <p class="lead">Escolha o sistema, o plano e pague com Pix ou cartão. Depois que o pagamento é confirmado, o Código de Ativação aparece aqui na tela para liberar o sistema.</p>
       </div>
     </section>
 
@@ -76,7 +77,7 @@
                     <span data-promo-slot="petshop:basico" hidden></span>
                   </button>
                   <button type="button" class="opcao-card" data-edicao="petshop_completo" data-vertente-bloco="petshop_completo" aria-pressed="false">
-                    <span class="opcao-selo">Economize R$ 39,99</span>
+                    <span class="opcao-selo">Mais barato junto</span>
                     <strong>Fluxo Pet Shop + Banho &amp; Tosa</strong>
                     <small>Combo completo · Básico R$ 89,99/mês · Pro R$ 139,99/mês</small>
                     <span data-promo-slot="petshop_completo:basico" hidden></span>
@@ -98,20 +99,16 @@
                 </div>
                 <div class="plano-explicacao">
                   <strong>Diferença clara do Pro:</strong>
-                  <span id="detalhe-plano-atual">No <strong>Básico</strong>, vendas, caixa, produtos, estoque, agendamentos e clientes são 100% ilimitados, com 3 relatórios prontos em 1 clique. No <strong>Pro (+ R$ 50,00/mês)</strong> entram o Copiloto Financeiro, o Leitor de Nota por Foto ou PDF e o Espelho Remoto no Celular (link temporário de 1h, 12h ou 24h só com números, sem nome/CPF, desligado por padrão). A cota mensal vale apenas para as chamadas de IA na nuvem; se acabar no mês, apenas Copiloto e Leitor por Foto/PDF pausam até o mês seguinte.</span>
+                  <span id="detalhe-plano-atual">No <strong>Básico</strong>, vendas, caixa, produtos, estoque, agendamentos e clientes são 100% ilimitados, com 3 relatórios prontos em 1 clique. No <strong>Pro (+ R$ 50,00/mês)</strong> entram o Copiloto Financeiro, o Leitor de Nota por Foto ou PDF e o Espelho Remoto no Celular (link temporário de 1h, 12h ou 24h só com números, sem nome/CPF, desligado por padrão). A cota de IA é de 300 usos por mês por loja (pergunta ao Copiloto vale 1; leitura de nota por Foto/PDF vale 5, até 30 por mês); se acabar, só esses dois recursos pausam até o mês seguinte.</span>
                 </div>
                 <div class="downsell-aviso" id="aviso-downsell" role="status" hidden>
-                  <strong>Tudo certo com o Básico:</strong> ele já tem vendas, caixa, estoque, granel e NFC-e (no Pet Shop e Combo) ilimitados. Você pode ativar o Pro depois em 1 clique dentro do sistema.
+                  <strong>Tudo certo com o Básico:</strong> ele já tem tudo para o dia a dia, sem limite de uso. Você pode ativar o Pro depois, dentro do sistema.
                 </div>
                 <div class="bump-caixa" id="caixa-order-bump" hidden>
                   <strong>Aproveite para completar sua loja (opcional):</strong>
                   <label class="bump-label" for="bump-combo">
                     <input type="checkbox" id="bump-combo">
-                    <span>Adicionar Banho &amp; Tosa (Combo — economize R$ 39,99 todo mês no conjunto)</span>
-                  </label>
-                  <label class="bump-label" for="bump-pro">
-                    <input type="checkbox" id="bump-pro">
-                    <span>Ativar Plano Pro (+ R$ 50,00/mês — Copiloto IA + Leitor Foto/PDF + Espelho Remoto)</span>
+                    <span>Adicionar Banho &amp; Tosa (Combo — economia de R$ 39,99/mês no Básico ou R$ 89,99 no Pro)</span>
                   </label>
                 </div>
               </div>
@@ -139,7 +136,7 @@
                   </button>
                 </div>
                 <div class="alerta-info" id="aviso-4-mais-lojas" role="status" hidden>
-                  <strong>Redes com 4 ou mais lojas:</strong> fazemos a liberação junto com você para manter o desconto de 30% OFF a partir da 3.&ordf; filial no mesmo CPF ou mesma raiz de CNPJ. Fale com a equipe pelos contatos dos <a href="../termos/index.html">Termos de Uso</a> ou assine até 3 lojas agora e peça a ampliação depois.
+                  <strong>Redes com 4 ou mais lojas:</strong> fazemos a liberação junto com você (30% OFF a partir da 3.&ordf; loja, mesmo CPF ou mesma raiz de CNPJ). <a class="botao botao-secundario" href="../termos/" data-link-contato data-contato-assunto="Tenho 4 ou mais lojas">Falar com a equipe</a> ou assine até 3 lojas agora e peça a ampliação depois.
                 </div>
               </div>
 
@@ -164,16 +161,16 @@
               </div>
 
               <div class="campo-grupo">
-                <span class="campo-rotulo">Forma de pagamento (Pix tem liberação instantânea em segundos)</span>
+                <span class="campo-rotulo">Forma de pagamento (o Pix costuma confirmar mais rápido)</span>
                 <div class="opcoes-grade" role="group" aria-label="Forma de pagamento">
                   <button type="button" class="opcao-card ativo" data-forma="pix" aria-pressed="true">
-                    <span class="ciclo-selo">Liberação instantânea em segundos</span>
+                    <span class="ciclo-selo">Confirma mais rápido</span>
                     <strong>Pix</strong>
-                    <small>QR Code na tela e ativação automática na hora.</small>
+                    <small>QR Code na tela; a ativação é automática quando o banco confirma.</small>
                   </button>
                   <button type="button" class="opcao-card" data-forma="cartao" aria-pressed="false">
                     <strong>Cartão de crédito</strong>
-                    <small>Pagamento na página segura da Asaas.</small>
+                    <small>Você digita o cartão numa página de pagamento segura.</small>
                   </button>
                 </div>
               </div>
@@ -190,9 +187,15 @@
               </div>
 
               <div class="campo-grupo">
+                <label class="campo-rotulo" for="ck-whatsapp">WhatsApp para te ajudar (opcional)</label>
+                <input type="tel" class="campo-input" id="ck-whatsapp" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="DDD + número">
+                <small class="nota-pequena">Usado só para falar com você sobre este pedido.</small>
+              </div>
+
+              <div class="campo-grupo">
                 <label class="campo-rotulo" for="ck-cupom">Cupom de desconto ou Indique um Vizinho (opcional)</label>
                 <input type="text" class="campo-input" id="ck-cupom" maxlength="24" autocomplete="off" placeholder="Digite um cupom ou código IND-XXXXXX">
-                <small class="nota-pequena">Indique um Vizinho (<code>IND-XXXXXX</code>): R$ 20,00 OFF no 1.&ordm; mês (não cumulativo — vale sempre o maior desconto).</small>
+                <small class="nota-pequena">O código é conferido com segurança no servidor antes do pagamento. Indique um Vizinho (<code>IND-XXXXXX</code>): R$ 20,00 OFF no 1.&ordm; mês (não soma com outro desconto; vale o maior).</small>
               </div>
 
               <div class="aviso-arrependimento" id="aviso-arrependimento">
@@ -203,7 +206,7 @@
 
               <label class="campo-aceite" for="ck-aceite">
                 <input type="checkbox" id="ck-aceite" required>
-                <span>Li e aceito os <a href="../termos/index.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../privacidade/index.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+                <span>Li e aceito os <a href="../termos/" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
               </label>
 
               <div class="alerta-erro" id="ck-erro" role="alert" hidden></div>
@@ -211,7 +214,7 @@
               <div class="assinar-acoes-full">
                 <button type="submit" class="botao botao-primario" id="btn-gerar-pagamento" disabled>Gerar pagamento</button>
               </div>
-              <p class="nota-pequena">Seus dados de cobrança vão direto para a processadora de pagamentos (Asaas). Preferindo testar antes, <a href="../petshop/index.html#download">baixe e use 24 horas grátis</a>.</p>
+              <p class="nota-pequena">Seus dados de cobrança vão direto para a empresa que processa o pagamento (Asaas). Preferindo testar antes, <a href="../baixar/">baixe e use 24 horas grátis</a>.</p>
             </form>
           </div>
 
@@ -232,9 +235,9 @@
             </div>
 
             <div class="pix-bloco" id="bloco-cartao" hidden>
-              <strong>Pague com cartão na página segura da Asaas</strong>
-              <p class="nota-pequena">A cobrança abre em uma nova aba segura (`asaas.com`). Depois de concluir, volte para esta página.</p>
-              <a class="botao botao-primario" id="btn-link-asaas" href="#conteudo" target="_blank" rel="noopener noreferrer">Abrir pagamento seguro (Asaas)</a>
+              <strong>Pague com cartão na página de pagamento segura</strong>
+              <p class="nota-pequena">A cobrança abre em uma nova aba. Depois de concluir, volte para esta página.</p>
+              <a class="botao botao-primario" id="btn-link-asaas" href="#conteudo" target="_blank" rel="noopener noreferrer">Abrir pagamento seguro</a>
             </div>
 
             <div class="alerta-erro" id="pag-erro" role="alert" hidden></div>
@@ -260,7 +263,7 @@
             </div>
 
             <div id="bloco-codigos-multiplos" hidden>
-              <p class="codigo-ativacao-instrucao">1 código por computador: cole cada código abaixo no computador principal da respectiva loja (o 1.&ordm; ativa a Matriz e os demais ativam cada filial já na mesma rede).</p>
+              <p class="codigo-ativacao-instrucao">1 código por loja: cole cada código abaixo no computador principal da respectiva loja (o 1.&ordm; ativa a Matriz e os demais ativam cada filial já na mesma rede).</p>
               <div class="lista-codigos-ativacao" id="lista-codigos-ativacao"></div>
             </div>
 
@@ -268,11 +271,12 @@
             <ol class="passos-ativacao">
               <li>Se ainda não instalou o programa, clique abaixo para baixar o instalador grátis (Windows 10 ou 11).</li>
               <li>Abra o Fluxo no computador principal da loja e acesse <strong>Backup, Licença &amp; Ajuda → Licença &amp; Status</strong> (ou clique em <strong>Ativar código</strong>).</li>
-              <li>Cole o código acima e confirme: a licença é liberada na hora, sem depender de ninguém.</li>
+              <li>Cole o código acima e confirme: a licença é liberada em seguida.</li>
             </ol>
 
+          <p class="nota-pequena" id="pago-app-celular" hidden>Usa o app do Banho &amp; Tosa no celular? Cole o mesmo código em <strong>Ativar código</strong>, dentro do <a href="../app-banho-tosa/">app</a>.</p>
             <div class="assinar-acoes">
-              <a class="botao botao-primario" href="../petshop/index.html#download" data-download-petshop>Baixar instalador (.exe)</a>
+              <a class="botao botao-primario" href="../baixar/" data-download-petshop data-download-direto>Baixar instalador (.exe)</a>
               <a class="botao botao-secundario" href="../petshop/guia-instalacao-petshop.html">Guia de instalação</a>
               <button type="button" class="botao botao-secundario" id="btn-fazer-outra">Fazer outra assinatura</button>
             </div>
@@ -299,18 +303,16 @@
           <p class="nota-pequena" id="res-equiv-economia" hidden></p>
           <p class="nota-pequena resumo-cupom-aviso" id="res-cupom-aviso" hidden>O desconto do cupom ou indicação é conferido e aplicado ao gerar o pagamento. O total acima ainda não inclui o desconto; o valor final aparece na próxima tela.</p>
           <div class="resumo-ilimitado">
-            <strong>100% ilimitado em todos os planos:</strong> vendas, caixa, produtos, estoque, agendamentos e clientes.
-          </div>
-          <div class="nota-licenca-avulsa">
-            <strong>Trocou ou perdeu o computador?</strong> Use seu Código de Recuperação ou fale com o suporte pelos contatos dos <a href="../termos/index.html">Termos de Uso</a> para transferir sua licença. Para abrir uma nova instalação independente fora da rede com desconto, é sempre possível assinar uma <strong>licença avulsa a preço cheio</strong>.
+            <strong>100% ilimitado em todos os planos:</strong> <span id="res-ilimitado">vendas, caixa, produtos, estoque, agendamentos e clientes.</span>
           </div>
           <ul class="lista-check">
-            <li>Instalação grátis e 100% autônoma</li>
-            <li>NFC-e própria para produtos no Pet Shop e no Combo (RJ; demais estados em breve). Banho &amp; Tosa: recibo não fiscal e NFS-e no portal da prefeitura</li>
-            <li>Uma assinatura por loja (outros PCs e celulares sem taxa extra)</li>
-            <li>Código de Ativação liberado na hora após confirmação</li>
+            <li>Instalação grátis, com guia passo a passo</li>
+            <li id="res-nota-fiscal">NFC-e própria para produtos (lojas do RJ); o serviço de banho sai com recibo e NFS-e no portal da prefeitura</li>
+            <li>Uma assinatura por loja (outros computadores e celulares sem taxa extra)</li>
+            <li>Código de Ativação na tela após a confirmação do pagamento</li>
           </ul>
-          <p class="nota-pequena resumo-multilojas"><strong>Tem 2 ou 3 lojas?</strong> Escolha acima e receba 1 código por computador na hora (20% OFF na 2.&ordf; loja e 30% OFF na 3.&ordf;, mesmo CPF ou mesma raiz de CNPJ). Para 4+ lojas ou filiais adicionadas depois, a Matriz gera um convite individual de 48h. <a href="../index.html#multilojas">Como funciona o Multi-Lojas</a>.</p>
+          <p class="nota-pequena resumo-multilojas"><strong>Tem 2 ou 3 lojas?</strong> Escolha acima e receba 1 código por loja (20% OFF na 2.&ordf; loja e 30% OFF na 3.&ordf;, mesmo CPF ou mesma raiz de CNPJ). Para 4+ lojas ou filiais adicionadas depois, a Matriz gera um convite individual de 48h. <a href="../#multilojas">Como funciona o Multi-Lojas</a>.</p>
+          <p class="nota-pequena" id="res-so-celular" hidden>Só o app no celular? Não precisa de computador. Para usar também no computador, veja os <a href="../baixar/">requisitos para baixar</a>.</p>
           <div class="win-req-caixa" data-requisito-windows>
             <p><strong>Requisito do PC:</strong> Funciona em qualquer PC com Windows 10 ou Windows 11 (64 bits) a partir de 4 GB de RAM. Não funciona em Windows 7 nem em versões 'Lite' modificadas.</p>
             <details class="win-guia-det">
@@ -322,22 +324,48 @@
               </ol>
             </details>
           </div>
-          <p class="nota-pequena">Quer testar antes de assinar? <a href="../petshop/index.html#download">Baixe grátis e use 24 horas completas</a> ou abra a <a href="../demo/petshop/index.html">demonstração no navegador</a>.</p>
+          <p class="nota-pequena">Quer testar antes de assinar? <a id="res-teste-baixar" href="../baixar/" data-download-petshop>Baixe grátis e use 24 horas completas</a> ou abra a <a id="res-teste-demo" href="../demo/petshop/">demonstração no navegador</a>.</p>
         </aside>
       </div>
       <div class="recipiente">
         <div class="payback-box" data-payback-box data-payback-preco="6999" data-payback-unidade="vendas" data-payback-unidade-sing="venda">
           <div class="payback-topo">
             <h3>Simulador ilustrativo de retorno da assinatura</h3>
-            <span class="tag tag-basico">A partir de R$ 59,99/mês (Banho &amp; Tosa) ou R$ 69,99/mês (Pet Shop)</span>
+            <span class="tag tag-basico" id="payback-tag">Básico R$ 69,99/mês</span>
           </div>
-          <p>No Básico (R$ 59,99/mês no Banho &amp; Tosa ou R$ 69,99/mês no Pet Shop), a mensalidade costuma equivaler a menos de 2 banhos/mês ou 1 saco de ração. Ajuste seu ticket médio:</p>
+          <p id="payback-texto">Pet Shop · Básico no ciclo mensal. Ajuste o valor médio de uma venda na sua loja:</p>
           <div class="payback-controle">
-            <label for="payback-ticket-assinar">Ticket médio da loja ou banho (R$)</label>
+            <label for="payback-ticket-assinar">Valor médio de uma venda (R$)</label>
             <input type="number" id="payback-ticket-assinar" min="5" max="2000" step="5" value="75" data-payback-ticket>
           </div>
           <p class="payback-resultado" data-payback-resultado aria-live="polite">Com ticket médio de R$ 75,00, a assinatura de R$ 69,99/mês equivale a menos de 1 venda/mês (estimativa ilustrativa).</p>
           <p class="payback-nota"><strong>Exemplo ilustrativo:</strong> cálculo em centavos sobre o valor digitado, apenas para referência visual do custo mensal — sem promessa de resultado financeiro.</p>
+        </div>
+      </div>
+    </section>
+    <section class="secao" id="duvidas">
+      <div class="recipiente">
+        <div class="secao-cabeca">
+          <span class="sobretitulo">Antes de pagar</span>
+          <h2>Dúvidas sobre a assinatura</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Trocou ou perdeu o computador?</summary>
+            <p>Use o seu Código de Recuperação ou fale com o suporte para transferir a licença. Para abrir outra instalação independente, fora da rede com desconto, sempre é possível assinar uma licença avulsa a preço cheio.</p>
+          </details>
+          <details>
+            <summary>Como funciona o cupom de desconto?</summary>
+            <p>Digite o código no formulário. Ele é conferido com segurança no servidor e o valor final aparece antes do pagamento. Descontos não se somam: vale o maior.</p>
+          </details>
+          <details>
+            <summary>Posso desistir depois de pagar?</summary>
+            <p>Sim. Em até 7 dias depois do pagamento você recebe o valor de volta, integral, pelo mesmo meio de pagamento (Art. 49 do Código de Defesa do Consumidor).</p>
+          </details>
+          <details>
+            <summary>E se eu parar de assinar?</summary>
+            <p>Seus dados continuam no seu computador e a exportação segue sempre liberada: planilhas, XMLs das notas e cópia de segurança.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -347,44 +375,44 @@
     <div class="recipiente">
       <div class="rodape-grade rodape-grade-4">
         <div>
-          <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+          <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
           <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
         </div>
         <div>
           <h4>Sistemas</h4>
           <ul>
-            <li><a href="../petshop/index.html">Pet Shop</a></li>
-            <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
-            <li><a href="../app-banho-tosa/index.html">App Celular Banho &amp; Tosa</a></li>
-            <li><a href="../promocoes/index.html">Promoções</a></li>
+            <li><a href="../petshop/">Pet Shop</a></li>
+            <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+            <li><a href="../app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../promocoes/">Promoções</a></li>
           </ul>
         </div>
         <div>
           <h4>Recursos</h4>
           <ul>
-            <li><a href="../ferramentas/index.html">Ferramentas</a></li>
-            <li><a href="../diagnostico/index.html">Diagnóstico</a></li>
-            <li><a href="../guias/index.html">Guias Práticos</a></li>
-            <li><a href="../rj/index.html">Cidades do RJ</a></li>
-            <li><a href="../changelog/index.html">Novidades</a></li>
+            <li><a href="../ferramentas/">Ferramentas</a></li>
+            <li><a href="../diagnostico/">Diagnóstico</a></li>
+            <li><a href="../guias/">Guias Práticos</a></li>
+            <li><a href="../rj/">Cidades do RJ</a></li>
+            <li><a href="../changelog/">Novidades</a></li>
           </ul>
         </div>
         <div>
           <h4>Suporte</h4>
           <ul>
-            <li><a href="../ajuda/index.html">Ajuda</a></li>
-            <li><a href="index.html">Assinar</a></li>
-            <li><a href="../privacidade/index.html">Política de Privacidade</a></li>
-            <li><a href="../termos/index.html">Termos de Uso</a></li>
+            <li><a href="../ajuda/">Ajuda</a></li>
+            <li><a href="./">Assinar</a></li>
+            <li><a href="../seguranca/">Segurança e seus dados</a></li>
+            <li><a href="../baixar/">Baixar</a></li>
           </ul>
         </div>
       </div>
       <div class="rodape-legal">
-        <a href="../privacidade/index.html">Política de Privacidade</a>
+        <a href="../privacidade/">Política de Privacidade</a>
         <span class="rodape-sep" aria-hidden="true">·</span>
-        <a href="../termos/index.html">Termos de Uso</a>
+        <a href="../termos/">Termos de Uso</a>
       </div>
-      <p class="rodape-fornecedor" data-fornecedor>Responsável: Marllon · São Gonçalo – RJ · atendimento descrito nos Termos de Uso</p>
+      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
       <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
     </div>
   </footer>

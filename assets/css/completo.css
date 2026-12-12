@@ -683,6 +683,12 @@
   color: var(--texto);
 }
 
+.multi-passo .multi-passo-num {
+  display: inline-flex;
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
 .multi-passo span {
   display: block;
   font-size: 0.88rem;

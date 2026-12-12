@@ -28,16 +28,17 @@
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <div class="recipiente topo-linha">
-      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+      <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
-        <li><a href="../petshop/index.html">Pet Shop</a></li>
-        <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
-        <li><a href="../promocoes/index.html" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
-        <li><a href="../ferramentas/index.html">Ferramentas</a></li>
-        <li><a href="../diagnostico/index.html">Diagnóstico</a></li>
-        <li><a class="menu-cta" href="../assinar/index.html">Assinar</a></li>
-        <li><a href="index.html" aria-current="page">Ajuda</a></li>
+        <li><a href="../">Início</a></li>
+        <li><a href="../petshop/">Pet Shop</a></li>
+        <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+        <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../ferramentas/">Ferramentas</a></li>
+        <li><a href="../diagnostico/">Diagnóstico</a></li>
+        <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
+        <li><a href="./" aria-current="page">Ajuda</a></li>
       </ul>
     </div>
   </header>
@@ -46,9 +47,9 @@
       <div class="secao-cabeca">
         <span class="sobretitulo">Central de Ajuda</span>
         <h1>Como podemos ajudar?</h1>
-        <p>15 temas e 50 tutoriais passo a passo, em português simples. Começa pela instalação dos equipamentos do balcão. O mesmo conteúdo está dentro do sistema, em Ajuda, e funciona sem internet.</p>
+        <p>16 temas e 60 tutoriais passo a passo, em português simples. Começa pela instalação dos equipamentos do balcão. O mesmo conteúdo está dentro do sistema, em Ajuda, e funciona sem internet.</p>
       </div>
-      <form class="ajuda-busca" role="search" action="index.html" method="get">
+      <form class="ajuda-busca" role="search" action="./" method="get">
         <label for="ajuda-busca">O que você precisa fazer?</label>
         <div class="ajuda-busca-linha">
           <input type="search" id="ajuda-busca" name="q" autocomplete="off" placeholder="Ex.: balança, impressora não imprime, abrir saco, fiado, NFC-e..." data-ajuda-busca>
@@ -70,8 +71,9 @@
             <li data-ajuda-indice="secao-financeiro"><a href="#secao-financeiro">Financeiro, Boletos e Lucro Real</a></li>
             <li data-ajuda-indice="secao-clientes-fiados"><a href="#secao-clientes-fiados">Clientes e Fiados</a></li>
             <li data-ajuda-indice="secao-banho-tosa"><a href="#secao-banho-tosa">Banho e Tosa</a></li>
+            <li data-ajuda-indice="secao-app-celular-banho-tosa"><a href="#secao-app-celular-banho-tosa">App Celular Banho &amp; Tosa</a></li>
             <li data-ajuda-indice="secao-radio-avisos"><a href="#secao-radio-avisos">Rádio da Loja e Avisos no Celular</a></li>
-            <li data-ajuda-indice="secao-nfce-contador"><a href="#secao-nfce-contador">NFC-e e Portal do Contador</a></li>
+            <li data-ajuda-indice="secao-nfce-contador"><a href="#secao-nfce-contador">Pacote do Contador e NFC-e</a></li>
             <li data-ajuda-indice="secao-backup-seguranca"><a href="#secao-backup-seguranca">Backup, Segurança e Troca de Computador</a></li>
             <li data-ajuda-indice="secao-plano-pro"><a href="#secao-plano-pro">Plano Pro (Copiloto, Leitor por Foto/PDF e Espelho Remoto)</a></li>
             <li data-ajuda-indice="secao-assinatura-suporte"><a href="#secao-assinatura-suporte">Assinatura, Planos e Suporte</a></li>
@@ -101,7 +103,7 @@
               <ol>
                 <li>Ligue o leitor no USB do computador (ou pareie pelo Bluetooth do Windows, se for sem fio).</li>
                 <li>Abra Backup, Licença &amp; Ajuda &gt; Equipamentos do Balcão e, em Testes rápidos, clique no campo Leitor de código de barras e bipe um produto. O número precisa aparecer no campo.</li>
-                <li>No caixa (F1), deixe o cursor no campo de busca e bipe: o produto entra na venda na hora.</li>
+                <li>No caixa (F10), deixe o cursor no campo de busca e bipe: o produto entra na venda na hora.</li>
                 <li>Produto novo sem cadastro? Bipe na tela de Novo produto (tecla N) para preencher o código automaticamente.</li>
               </ol>
               <p class="ajuda-dica"><strong>Dica:</strong> Se o número aparece mas não confirma sozinho, o leitor está sem o &quot;Enter&quot; no final. No manual do leitor há um código de configuração para ligar o Enter automático.</p>
@@ -113,7 +115,7 @@
                 <li>Na balança, cadastre o produto vendido por quilo com um código de até 5 números e anote esse código para o mesmo produto no Fluxo.</li>
                 <li>Configure a balança para imprimir etiquetas no padrão de peso (o mais comum em pet shop) ou de preço total.</li>
                 <li>Pese a ração, imprima a etiqueta e cole no saquinho.</li>
-                <li>No caixa (F1), bipe a etiqueta: o Fluxo encontra o produto, lê o peso e calcula o valor pelo preço do quilo cadastrado no sistema.</li>
+                <li>No caixa (F10), bipe a etiqueta: o Fluxo encontra o produto, lê o peso e calcula o valor pelo preço do quilo cadastrado no sistema.</li>
                 <li>Para conferir, use Equipamentos do Balcão &gt; Testes rápidos &gt; Balança, ou a aba Balança do painel Pet, e cole o número da etiqueta.</li>
               </ol>
               <p class="ajuda-dica"><strong>Dica:</strong> O preço que vale é sempre o do Fluxo, nunca o impresso na etiqueta: se mudar o preço do quilo, mude também na balança para o cliente ver o mesmo valor.</p>
@@ -218,9 +220,9 @@
             <p class="ajuda-resumo">Venda rápida, leitor, granel, pagamento dividido, troco, atalhos, impressão e devolução.</p>
             <details class="ajuda-artigo" id="artigo-venda-rapida" data-ajuda-artigo data-palavras="vender venda pdv caixa balcão f1 buscar produto carrinho finalizar">
               <summary>Fazer uma venda rápida</summary>
-              <p>A tela Vender (F1) foi feita para o balcão: busque pelo nome, pelo código ou bipe o produto.</p>
+              <p>A tela Vender (F10) foi feita para o balcão: busque pelo nome, pelo código ou bipe o produto.</p>
               <ol>
-                <li>Aperte F1 (ou clique em Vender).</li>
+                <li>Aperte F10 (ou clique em Vender).</li>
                 <li>Digite parte do nome do produto ou bipe o código de barras. Ajuste a quantidade se precisar.</li>
                 <li>Confira o total, escolha a forma de pagamento e clique em Finalizar.</li>
                 <li>Imprima o comprovante ou siga para a próxima venda.</li>
@@ -246,13 +248,13 @@
                 <li>Para vender fiado, escolha o cliente e a forma Fiado (veja Clientes e Fiados).</li>
               </ol>
             </details>
-            <details class="ajuda-artigo" id="artigo-atalhos-teclado" data-ajuda-artigo data-palavras="atalho atalhos teclado f1 f2 f3 f4 f6 f7 f8 f9 alt+s tecla">
+            <details class="ajuda-artigo" id="artigo-atalhos-teclado" data-ajuda-artigo data-palavras="atalho atalhos teclado f10 f2 f3 f4 f6 f7 f8 f9 alt+s tecla">
               <summary>Atalhos de teclado</summary>
               <p>Os atalhos aceleram o balcão e podem ser trocados por usuário em Personalizar atalhos.</p>
               <ol>
-                <li>F1 Vender · F2 A receber (fiados) · F3 Caixa · F4 Produtos · F6 Estoque · F7 Reposição · F8 Histórico de vendas · F9 Painel.</li>
+                <li>F10 Vender · F2 A receber (fiados) · F3 Caixa · F4 Produtos · F6 Estoque · F7 Reposição · F8 Histórico de vendas · Alt+P Painel · Alt+B Banho &amp; Tosa · Alt+T Tutores &amp; Pets · Alt+R Entregas · Alt+C Financeiro. No PDV, F9 estaciona o carrinho.</li>
                 <li>N cria um novo produto e Alt+S abre um saco para granel direto no caixa.</li>
-                <li>Para mudar, abra o menu do seu usuário &gt; Personalizar atalhos, escolha a tecla nova (F1 a F12, letras, números ou combinações como Ctrl+Shift+P) e salve.</li>
+                <li>Para mudar, abra o menu do seu usuário &gt; Personalizar atalhos, escolha a tecla nova (letras, números, F2 a F10 ou combinações como Ctrl+Shift+P) e salve. F1, F5, F9, F11 e F12 são reservadas.</li>
               </ol>
             </details>
             <details class="ajuda-artigo" id="artigo-imprimir-devolver" data-ajuda-artigo data-palavras="reimprimir segunda via comprovante devolução devolver troca estorno cancelar venda histórico">
@@ -297,7 +299,7 @@
               <ol>
                 <li>Aperte F3 (Caixa).</li>
                 <li>Clique em Abrir caixa e informe o dinheiro que está na gaveta para troco.</li>
-                <li>Pronto: o caixa (F1) já pode vender.</li>
+                <li>Pronto: o caixa (F10) já pode vender.</li>
               </ol>
             </details>
             <details class="ajuda-artigo" id="artigo-sangria-suprimento" data-ajuda-artigo data-palavras="sangria suprimento retirar dinheiro colocar dinheiro reforço troco">
@@ -475,31 +477,93 @@
                 <li>No caixa, a conta aparece pronta para receber. O Banho &amp; Tosa sai com recibo não fiscal; a nota de serviço (NFS-e) é feita na prefeitura.</li>
               </ol>
             </details>
+            <details class="ajuda-artigo" id="artigo-sala-de-espera" data-ajuda-artigo data-palavras="sala de espera fila encaixe próximo">
+              <summary>Sala de Espera</summary>
+              <p>Quem chegou, quem está no banho e quem já pode ir embora.</p>
+              <ol>
+                <li>Abra Banho &amp; Tosa &gt; Sala de Espera.</li>
+                <li>Coloque o pet na Sala de Espera; para um encaixe basta o nome do pet.</li>
+                <li>Mude a ordem com as setas ou marque quem é o próximo.</li>
+                <li>Quando ficar pronto, avise o tutor pelo WhatsApp e envie a conta para o caixa.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-pacotes-banho" data-ajuda-artigo data-palavras="pacote pacotes cartela renovação">
+              <summary>Pacotes (cartela de banho)</summary>
+              <p>Venda vários banhos de uma vez e dê baixa a cada visita.</p>
+              <ol>
+                <li>Abra a ficha do tutor e crie o pacote com a quantidade de banhos.</li>
+                <li>Em cada atendimento, dê baixa em 1 clique: a ficha mostra quantos já foram usados.</li>
+                <li>No último banho o sistema lembra de oferecer a renovação.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-taxi-dog" data-ajuda-artigo data-palavras="táxi dog taxi buscar entregar endereço">
+              <summary>Táxi Dog e entrega</summary>
+              <p>Guarde o endereço de quem usa busca e entrega.</p>
+              <ol>
+                <li>No cadastro do tutor, preencha o endereço (opcional) e marque que costuma usar Táxi Dog.</li>
+                <li>No agendamento, marque Entrega / Táxi Dog.</li>
+                <li>A ficha e a fila mostram o que precisa sair da loja.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-app-celular-banho-tosa" data-ajuda-secao>
+            <h2>11. App Celular Banho &amp; Tosa</h2>
+            <p class="ajuda-resumo">O aplicativo instalado pelo site, para quem atende banho e tosa. Funciona no aparelho, mesmo sem internet.</p>
+            <details class="ajuda-artigo" id="artigo-app-instalar" data-ajuda-artigo data-palavras="app aplicativo instalar celular pwa iphone android">
+              <summary>Instalar o app no celular</summary>
+              <p>Instale pelo navegador e use 24 horas grátis.</p>
+              <ol>
+                <li>No celular, abra erpfluxo.com.br, entre em Banho &amp; Tosa e toque em Instalar no Celular.</li>
+                <li>Toque em Instalar aplicativo (no iPhone: Compartilhar e depois Adicionar à Tela de Início).</li>
+                <li>Abra pelo ícone e toque em Começar teste grátis de 24h.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-app-usar" data-ajuda-artigo data-palavras="espera agenda caixa pets serviços">
+              <summary>O que o app faz</summary>
+              <p>Espera, agenda, caixa, pets, serviços e avisos na palma da mão.</p>
+              <ol>
+                <li>Espera: coloque o pet na fila, mesmo só com o nome.</li>
+                <li>Agenda: veja por dia, semana, mês ou ano.</li>
+                <li>Caixa: lance entradas e saídas e confira o total do dia.</li>
+                <li>Pets e Serviços: guarde tutores, cuidados e preços.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-app-backup" data-ajuda-artigo data-palavras="backup exportar importar ponte trocar de celular">
+              <summary>Guardar os dados e passar para o computador</summary>
+              <p>Os dados ficam no aparelho: exporte o arquivo de tempos em tempos.</p>
+              <ol>
+                <li>Toque em Backup &amp; PC e depois em Exportar Backup.</li>
+                <li>Guarde o arquivo fora do celular (e-mail, nuvem ou computador).</li>
+                <li>Para levar ao computador da loja, use a Ponte de arquivo no sistema.</li>
+                <li>Para restaurar, toque em Importar Backup e escolha o arquivo.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O app não troca dados sozinho com o computador; a troca é pelo arquivo.</p>
+            </details>
           </section>
           <section class="ajuda-secao" id="secao-radio-avisos" data-ajuda-secao>
-            <h2>11. Rádio da Loja e Avisos no Celular</h2>
-            <p class="ajuda-resumo">Som ambiente, anúncios em voz, caixa Bluetooth e alertas no Telegram e WhatsApp.</p>
+            <h2>12. Rádio da Loja e Avisos no Celular</h2>
+            <p class="ajuda-resumo">Som ambiente, anúncios em voz, caixa Bluetooth e alertas no Telegram.</p>
             <details class="ajuda-artigo" id="artigo-som-ambiente" data-ajuda-artigo data-palavras="rádio som música anúncio voz propaganda caixa de som bluetooth volume">
               <summary>Som ambiente e anúncios em voz</summary>
               <p>Toque música ambiente e anúncios em voz automática ou áudio gravado.</p>
               <ol>
-                <li>Abra Vendas &gt; Som &amp; Anúncios.</li>
+                <li>Abra Vendas &amp; Caixa &gt; Rádio da Loja.</li>
                 <li>Escolha a música ambiente e crie anúncios (texto falado pelo sistema ou áudio gravado) com o horário.</li>
                 <li>Para usar caixa Bluetooth, pareie a caixa no Windows e ajuste os volumes na aba Bluetooth &amp; Volumes.</li>
               </ol>
             </details>
             <details class="ajuda-artigo" id="artigo-alertas-telegram-whatsapp" data-ajuda-artigo data-palavras="telegram whatsapp aviso alerta notificação celular estoque baixo reposição">
-              <summary>Avisos automáticos no Telegram e WhatsApp</summary>
+              <summary>Avisos automáticos no Telegram</summary>
               <p>Receba no celular avisos de estoque baixo, contas vencendo e outros alertas.</p>
               <ol>
                 <li>Abra Reposição &amp; Avisos (F7).</li>
-                <li>Ligue o Telegram ou o WhatsApp e siga o passo a passo da tela para ligar o seu número.</li>
+                <li>Ligue o Telegram e siga o passo a passo da tela. O envio automático por WhatsApp ainda não está disponível.</li>
                 <li>Escolha quais avisos quer receber. O status mostra Ligado ou Desligado.</li>
               </ol>
             </details>
           </section>
           <section class="ajuda-secao" id="secao-nfce-contador" data-ajuda-secao>
-            <h2>12. NFC-e e Portal do Contador</h2>
+            <h2>13. Pacote do Contador e NFC-e</h2>
             <p class="ajuda-resumo">Emissão no Pet Shop e Combo (RJ), funcionamento sem internet e pacote mensal do contador.</p>
             <details class="ajuda-artigo" id="artigo-emitir-nfce" data-ajuda-artigo data-palavras="nfc-e nfce nota fiscal cupom fiscal emitir nota sefaz rj imposto">
               <summary>Emitir NFC-e (Pet Shop e Combo, RJ)</summary>
@@ -532,7 +596,7 @@
             </details>
           </section>
           <section class="ajuda-secao" id="secao-backup-seguranca" data-ajuda-secao>
-            <h2>13. Backup, Segurança e Troca de Computador</h2>
+            <h2>14. Backup, Segurança e Troca de Computador</h2>
             <p class="ajuda-resumo">Cópia automática protegida, Código de Recuperação e restauração.</p>
             <details class="ajuda-artigo" id="artigo-copia-seguranca" data-ajuda-artigo data-palavras="backup cópia de segurança copia salvar dados perder dados nuvem">
               <summary>Cópia de segurança automática</summary>
@@ -564,7 +628,7 @@
             </details>
           </section>
           <section class="ajuda-secao" id="secao-plano-pro" data-ajuda-secao>
-            <h2>14. Plano Pro (Copiloto, Leitor por Foto/PDF e Espelho Remoto)</h2>
+            <h2>15. Plano Pro (Copiloto, Leitor por Foto/PDF e Espelho Remoto)</h2>
             <p class="ajuda-resumo">O que o Plano Pro adiciona e o que é ilimitado.</p>
             <details class="ajuda-artigo" id="artigo-copiloto" data-ajuda-artigo data-palavras="copiloto pergunta assistente inteligência ia perguntar consultas rápidas">
               <summary>Copiloto Financeiro</summary>
@@ -593,9 +657,31 @@
                 <li>Botões rápidos e Central de Ajuda não gastam cota.</li>
               </ol>
             </details>
+            <details class="ajuda-artigo" id="artigo-leitor-foto-pdf" data-ajuda-artigo data-palavras="leitor de nota foto pdf cota">
+              <summary>Leitor de Nota por Foto/PDF: como funciona a cota</summary>
+              <p>Recurso do Plano Pro que transforma a foto ou o PDF da nota em um rascunho para conferir.</p>
+              <ol>
+                <li>Ligue o recurso no computador principal.</li>
+                <li>Em Entrada de Mercadorias, escolha Foto/PDF e envie uma imagem nítida (PDF de até 3 páginas).</li>
+                <li>Confira item por item: nada entra no estoque sem a sua confirmação.</li>
+                <li>Cada leitura gasta 5 usos da cota de 300 por mês, com limite de 30 leituras por mês.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> XML da nota e notas do seu CNPJ não gastam cota.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-painel-do-dono" data-ajuda-artigo data-palavras="painel dono celular pin preço à distância">
+              <summary>Painel Mobile do Dono (Pro)</summary>
+              <p>Acompanhe a loja pelo celular e, com o seu PIN, mude preços à distância.</p>
+              <ol>
+                <li>No computador principal, abra Espelho Remoto e gere o código para o celular.</li>
+                <li>No celular, digite o código e crie um PIN de 4 a 6 números.</li>
+                <li>Veja o resumo, os caixas e o estoque crítico; as mudanças de preço são aplicadas pelo computador da loja.</li>
+                <li>Perdeu o celular? Desconecte no computador principal.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O Espelho Remoto é só consulta rápida por link temporário; o Painel é o que permite ações autorizadas.</p>
+            </details>
           </section>
           <section class="ajuda-secao" id="secao-assinatura-suporte" data-ajuda-secao>
-            <h2>15. Assinatura, Planos e Suporte</h2>
+            <h2>16. Assinatura, Planos e Suporte</h2>
             <p class="ajuda-resumo">Diferença entre as ofertas, pagamento e como falar com o suporte.</p>
             <details class="ajuda-artigo" id="artigo-ofertas" data-ajuda-artigo data-palavras="plano planos oferta preço banho e tosa pet shop combo básico pro diferença">
               <summary>Banho &amp; Tosa, Pet Shop ou Combo?</summary>
@@ -620,17 +706,37 @@
             </details>
             <details class="ajuda-artigo" id="artigo-falar-suporte" data-ajuda-artigo data-palavras="suporte ajuda atendimento contato falar chamado horário problema">
               <summary>Falar com o suporte</summary>
-              <p>Central de Ajuda e Robôs de Suporte 24h. Equipe de Suporte das 10h às 20h (horário de Brasília).</p>
+              <p>Comece pela Central de Ajuda. Atendimento humano das 10h às 20h (horário de Brasília).</p>
               <ol>
                 <li>Pesquise aqui na Central de Ajuda: a maioria das dúvidas se resolve na hora.</li>
                 <li>No sistema, abra Backup, Licença &amp; Ajuda &gt; Central de Ajuda &gt; Assistente de Atendimento e descreva o problema.</li>
                 <li>Se não resolver, registre o pedido de atendimento: a Equipe de Suporte responde das 10h às 20h.</li>
               </ol>
             </details>
+            <details class="ajuda-artigo" id="artigo-multi-lojas" data-ajuda-artigo data-palavras="multi-lojas filial duas lojas convite rede">
+              <summary>Mais de uma loja (Multi-Lojas)</summary>
+              <p>Cada loja tem o próprio código; as filiais têm desconto.</p>
+              <ol>
+                <li>A 1.ª loja paga o valor normal, a 2.ª tem 20% de desconto e a 3.ª tem 30%.</li>
+                <li>As lojas precisam ser do mesmo CPF ou da mesma raiz de CNPJ.</li>
+                <li>Na loja principal, gere o convite da filial: ele vale 48 horas e só uma vez.</li>
+                <li>Com 4 ou mais lojas, fale com a equipe.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-gerente" data-ajuda-artigo data-palavras="gerente permissões funcionário aprovação">
+              <summary>Usuário Gerente</summary>
+              <p>Dê acesso à operação sem mostrar lucro, taxas e assinatura.</p>
+              <ol>
+                <li>No computador principal, o dono cria o usuário com o papel Gerente.</li>
+                <li>Em O que o Gerente pode fazer, marque o que ele pode alterar.</li>
+                <li>Se preferir, as mudanças ficam em Aprovações do Gerente até você confirmar.</li>
+              </ol>
+            </details>
           </section>
           <section class="ajuda-secao ajuda-suporte">
             <h2>Ainda precisa de ajuda?</h2>
-            <p><strong>Central de Ajuda e Robôs de Suporte:</strong> 24h por dia. <strong>Equipe de Suporte:</strong> das 10h às 20h (horário de Brasília). Veja os <a href="../termos/index.html">Termos de Uso</a>.</p>
+            <p>Fale com a equipe das 10h às 20h (horário de Brasília). Conte o que aconteceu e em qual tela.</p>
+            <p><a class="botao botao-primario" href="../termos/" data-link-contato data-contato-assunto="Preciso de ajuda">Falar com a equipe</a></p>
           </section>
         </div>
       </div>
@@ -641,44 +747,44 @@
     <div class="recipiente">
       <div class="rodape-grade rodape-grade-4">
         <div>
-          <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+          <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
           <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
         </div>
         <div>
           <h4>Sistemas</h4>
           <ul>
-            <li><a href="../petshop/index.html">Pet Shop</a></li>
-            <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
-            <li><a href="../app-banho-tosa/index.html">App Celular Banho &amp; Tosa</a></li>
-            <li><a href="../promocoes/index.html">Promoções</a></li>
+            <li><a href="../petshop/">Pet Shop</a></li>
+            <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+            <li><a href="../app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../promocoes/">Promoções</a></li>
           </ul>
         </div>
         <div>
           <h4>Recursos</h4>
           <ul>
-            <li><a href="../ferramentas/index.html">Ferramentas</a></li>
-            <li><a href="../diagnostico/index.html">Diagnóstico</a></li>
-            <li><a href="../guias/index.html">Guias Práticos</a></li>
-            <li><a href="../rj/index.html">Cidades do RJ</a></li>
-            <li><a href="../changelog/index.html">Novidades</a></li>
+            <li><a href="../ferramentas/">Ferramentas</a></li>
+            <li><a href="../diagnostico/">Diagnóstico</a></li>
+            <li><a href="../guias/">Guias Práticos</a></li>
+            <li><a href="../rj/">Cidades do RJ</a></li>
+            <li><a href="../changelog/">Novidades</a></li>
           </ul>
         </div>
         <div>
           <h4>Suporte</h4>
           <ul>
-            <li><a href="index.html">Ajuda</a></li>
-            <li><a href="../assinar/index.html">Assinar</a></li>
-            <li><a href="../privacidade/index.html">Política de Privacidade</a></li>
-            <li><a href="../termos/index.html">Termos de Uso</a></li>
+            <li><a href="./">Ajuda</a></li>
+            <li><a href="../assinar/">Assinar</a></li>
+            <li><a href="../seguranca/">Segurança e seus dados</a></li>
+            <li><a href="../baixar/">Baixar</a></li>
           </ul>
         </div>
       </div>
       <div class="rodape-legal">
-        <a href="../privacidade/index.html">Política de Privacidade</a>
+        <a href="../privacidade/">Política de Privacidade</a>
         <span class="rodape-sep" aria-hidden="true">·</span>
-        <a href="../termos/index.html">Termos de Uso</a>
+        <a href="../termos/">Termos de Uso</a>
       </div>
-      <p class="rodape-fornecedor" data-fornecedor>Responsável: Marllon · São Gonçalo – RJ · atendimento descrito nos Termos de Uso</p>
+      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
       <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
     </div>
   </footer>

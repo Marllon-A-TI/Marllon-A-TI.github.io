@@ -1,9 +1,10 @@
 /* Modo offline do site do Fluxo (PWA). Guarda só arquivos estáticos do próprio site.
  * Dados vivos (dados/avaliacoes.json) nunca são guardados: sempre vêm da rede.
  * Mídia (assets/media/: manifesto, .webm/.mp4 e posters) NUNCA entra no precache nem no cache: só baixa no play (4G).
- * v0.13.7: páginas, .js, .css e .json vêm SEMPRE da rede primeiro (o cache só cobre o modo offline). Antes, o cache
- * respondia primeiro e o visitante antigo via HTML/JS/CSS de versões passadas misturados (vídeos sumindo, rodapé
- * sem o fornecedor). A nova versão assume na hora (skipWaiting + clients.claim) e apaga os caches antigos.
+ * Estratégia: páginas e .json vêm da REDE primeiro (o cache só cobre o modo offline). CSS, JS e imagens respondem do
+ * cache e se atualizam por trás (a próxima visita já usa o novo). Ficam na rede primeiro o config_site.js (instalador
+ * e contato) e tudo de /app-banho-tosa/ (licença do app). A nova versão assume na hora (skipWaiting + clients.claim)
+ * e apaga os caches antigos do SITE, sem tocar no cache "fluxo-bt-espelho-v1" (trava das 24h do app no celular).
  * v0.13.9: Central de Ajuda (/ajuda/) no modo offline.
  * v0.13.11: aviso do Edge ("Manter mesmo assim") na janela de download e no guia.
  * v0.13.26: comerciais oficiais com áudio (#comerciais); vídeos seguem fora do cache (só baixam no play).
@@ -16,11 +17,16 @@
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-09-dla84497";
+var VERSAO = "fluxo-site-v0.13.44";
+/* Caches que não são do modo offline do site e nunca podem ser apagados (ver app-banho-tosa/app_bt.js). */
+var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1"];
 var ARQUIVOS = [
   "./ajuda/index.html",
   "./app-banho-tosa/app_bt.css",
   "./app-banho-tosa/app_bt.js",
+  "./app-banho-tosa/icone-bt-192.png",
+  "./app-banho-tosa/icone-bt-512.png",
+  "./app-banho-tosa/icone-bt-maskable-512.png",
   "./app-banho-tosa/icone-bt.svg",
   "./app-banho-tosa/index.html",
   "./app-banho-tosa/manifest.webmanifest",
@@ -86,6 +92,7 @@ var ARQUIVOS = [
   "./assinar/index.html",
   "./ativos/ferramentas.js",
   "./avaliar/index.html",
+  "./baixar/index.html",
   "./banho-tosa/index.html",
   "./changelog/index.html",
   "./demo/banho-tosa/index.html",
@@ -132,6 +139,7 @@ var ARQUIVOS = [
   "./rj/regiao-dos-lagos/index.html",
   "./rj/serrana/index.html",
   "./rj/sul-fluminense/index.html",
+  "./seguranca/index.html",
   "./termos/index.html",
   "./assets/img/produtos/arranhador-gato.webp",
   "./assets/img/produtos/bandana-pet.webp",
@@ -166,7 +174,7 @@ var ARQUIVOS = [
   "./assets/img/produtos/tapete-higienico-30un.webp"
 ];
 
-var RE_SEMPRE_REDE = /(\.html|\.js|\.css|\.json|\.webmanifest|\/)$/i;
+var RE_SEMPRE_REDE = /(\.html|\.json|\.webmanifest|\/|\/config_site\.js)$/i;
 
 self.addEventListener("install", function (ev) {
   self.skipWaiting();
@@ -181,7 +189,7 @@ self.addEventListener("activate", function (ev) {
   ev.waitUntil(
     caches.keys().then(function (nomes) {
       return Promise.all(nomes.filter(function (n) {
-        return n !== VERSAO;
+        return n !== VERSAO && CACHES_PRESERVADOS.indexOf(n) < 0;
       }).map(function (n) {
         return caches.delete(n);
       }));
@@ -203,10 +211,23 @@ function guardar(req, resp) {
   return resp;
 }
 
+function doSite(req) {
+  return caches.open(VERSAO).then(function (cache) {
+    return cache.match(req, { ignoreSearch: true });
+  });
+}
+
 function doCache(req) {
-  return caches.match(req, { ignoreSearch: true }).then(function (guardado) {
+  return doSite(req).then(function (guardado) {
     if (guardado) {
       return guardado;
+    }
+    var caminho = new URL(req.url).pathname;
+    if (caminho.charAt(caminho.length - 1) === "/") {
+      /* endereço limpo (/petshop/) sem internet: a página guardada é o index.html da pasta */
+      return doSite(new Request(new URL("index.html", req.url.split(/[?#]/)[0]).href)).then(function (pagina) {
+        return pagina || caches.match("./index.html");
+      });
     }
     if (req.mode === "navigate") {
       return caches.match("./index.html");
@@ -227,7 +248,7 @@ self.addEventListener("fetch", function (ev) {
   if (url.pathname.indexOf("/assets/media/") >= 0 || /\.(webm|mp4)$/i.test(url.pathname)) {
     return; /* vídeo e manifesto de mídia: sempre da rede, nunca guardados no celular */
   }
-  if (req.mode === "navigate" || RE_SEMPRE_REDE.test(url.pathname)) {
+  if (req.mode === "navigate" || RE_SEMPRE_REDE.test(url.pathname) || url.pathname.indexOf("/app-banho-tosa/") >= 0) {
     /* Rede primeiro: o visitante sempre vê a versão publicada; o cache só entra sem internet. */
     ev.respondWith(
       fetch(req.mode === "navigate" ? new Request(req.url, { cache: "no-cache", credentials: "same-origin" })
@@ -239,12 +260,16 @@ self.addEventListener("fetch", function (ev) {
     );
     return;
   }
-  /* Imagens e ícones: cache primeiro (não mudam de conteúdo sem mudar a VERSAO). */
+  /* CSS, JS e imagens: responde na hora com o que está guardado e atualiza por trás. */
+  var daRede = fetch(new Request(req, { cache: "no-cache" })).then(function (resp) {
+    return guardar(req, resp);
+  });
+  ev.waitUntil(daRede.catch(function () {
+    /* sem internet: fica a cópia guardada */
+  }));
   ev.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(function (guardado) {
-      return guardado || fetch(req).then(function (resp) {
-        return guardar(req, resp);
-      });
+    doSite(req).then(function (guardado) {
+      return guardado || daRede;
     })
   );
 });

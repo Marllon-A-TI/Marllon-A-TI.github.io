@@ -269,7 +269,7 @@
 
   /* ------------------------------------------------------------------ estado */
   var E;
-  var ui = { filtro: "todos", busca: "", modo: "unico", forma: "dinheiro", parcelasUnico: 1, parcelas: [], largura: 80, telaAtual: "pdv" };
+  var ui = { filtro: "todos", busca: "", modo: "unico", forma: "dinheiro", parcelasUnico: 1, parcelas: [], largura: 80, telaAtual: "pdv", vista: "cupom", orcamento: null };
 
   function carregar() {
     try {
@@ -381,15 +381,16 @@
     var topo = h("div", { class: "pcard-topo" }, [
       h("img", { src: srcProduto(p), alt: "", width: "64", height: "64", class: "pcard-foto" }),
       p.pesavel ? h("span", { class: "badge text-bg-info pcard-tag-granel", text: "Granel KG" }) : null,
-      h("span", { class: "badge pcard-estoque " + corEstoque, text: "Estoque: " + estoqueTexto(p) })
+      h("span", { class: "badge pcard-estoque " + corEstoque, text: p.estoque <= 0 ? "Esgotado" : "Estoque: " + estoqueTexto(p) })
     ]);
     var corpo = h("div", { class: "card-body p-2" }, [
       h("div", { class: "small text-muted text-truncate", text: p.codigo }),
-      h("div", { class: "fw-semibold pcard-nome", text: p.nome }),
+      h("div", { class: "fw-semibold pcard-nome", text: p.nome.replace(/(\d) (g|kg|ml)\b/g, "$1\u00a0$2") }),
       h("div", { class: "fs-6 fw-bold text-primary text-money mt-1 pcard-preco" }, [moeda(p.preco) + " ", h("small", { class: "fw-normal text-muted", text: "/ " + (p.pesavel ? "KG" : "UN") })])
     ]);
     var menos = h("button", { type: "button", class: "btn btn-outline-secondary btn-menos", "aria-label": "Diminuir", text: "−" });
-    var campo = h("input", { type: "text", inputmode: "decimal", class: "form-control text-center pcard-qtd", "aria-label": "Quantidade de " + p.nome, autocomplete: "off" });
+    var campo = h("input", { type: "text", inputmode: "decimal", class: "form-control text-center pcard-qtd", "aria-label": "Quantidade de " + p.nome + (p.pesavel ? " em quilos (aceita fração, ex.: 1,250)" : ""), autocomplete: "off" });
+    var unidadeKg = p.pesavel ? h("span", { class: "input-group-text pcard-kg", title: "Peso fracionado: digite, por exemplo, 1,250", text: "kg" }) : null;
     campo.value = qtd > 0 ? (p.pesavel ? kg(qtd) : String(qtd)) : "0";
     var mais = h("button", { type: "button", class: "btn btn-primary btn-mais", "aria-label": "Adicionar", text: "+" });
     var passo = p.pesavel ? PASSO_GRANEL_G : 1;
@@ -410,8 +411,13 @@
     });
     var cartao = h("article", { class: "card shadow-sm pcard" + (p.estoque <= 0 ? " esgotado" : "") + (qtd > 0 ? " no-pedido" : ""), "data-id": String(p.id) }, [
       topo, corpo,
-      h("div", { class: "card-footer bg-white p-2 border-top-0" }, [h("div", { class: "input-group input-group-sm" }, [menos, campo, mais])])
+      h("div", { class: "card-footer bg-white p-2 border-top-0" }, [h("div", { class: "input-group input-group-sm" }, [menos, campo, unidadeKg, mais])])
     ]);
+    if (p.estoque <= 0) {
+      menos.disabled = true;
+      mais.disabled = true;
+      campo.disabled = true;
+    }
     return cartao;
   }
 
@@ -488,7 +494,11 @@
     if (desconto > subtotal) {
       desconto = subtotal;
     }
-    return { itens: itens, subtotal: subtotal, desconto: desconto, total: subtotal - desconto, descontoInvalido: bruto === null };
+    var taxa = 0;
+    if ($("pdv-entrega").checked) {
+      taxa = lerDecimal($("ent-taxa").value, 2) || 0;
+    }
+    return { itens: itens, subtotal: subtotal, desconto: desconto, taxa: taxa, total: subtotal - desconto + (itens.length ? taxa : 0), descontoInvalido: bruto === null };
   }
 
   function renderizarPedido() {
@@ -502,6 +512,8 @@
     $("v-subtotal").textContent = moeda(c.subtotal);
     $("linha-desconto").hidden = c.desconto <= 0;
     $("v-desconto").textContent = "- " + moeda(c.desconto);
+    $("linha-taxa").hidden = c.taxa <= 0;
+    $("v-taxa").textContent = moeda(c.taxa);
     $("v-total").textContent = moeda(c.total);
     renderizarPagamento(c);
   }
@@ -511,11 +523,11 @@
     remover.addEventListener("click", function () {
       definir(it.id, 0);
     });
-    var qtdTxt = it.pesavel ? kg(it.qtd) + " kg × " + moeda(it.preco) + "/kg" : it.qtd + " un × " + moeda(it.preco);
+    var qtdTxt = it.pesavel ? " × " + moeda(it.preco) + "/kg" : it.qtd + " un × " + moeda(it.preco);
     return h("li", { class: "list-group-item px-0 py-1 small" }, [
       h("span", { class: "item-nome fw-semibold", text: it.nome }),
       h("span", { class: "item-acoes" }, [h("strong", { class: "text-money", text: moeda(it.total) }), remover]),
-      h("span", { class: "item-sub text-muted", text: qtdTxt })
+      h("span", { class: "item-sub text-muted" }, [it.pesavel ? h("span", { class: "badge text-bg-info item-peso", text: kg(it.qtd) + " kg" }) : null, qtdTxt])
     ]);
   }
 
@@ -554,6 +566,14 @@
     }
   }
 
+  function rotularParcelas(sel, total) {
+    for (var i = 0; i < sel.options.length; i += 1) {
+      var n = parseInt(sel.options[i].value, 10);
+      var base = n === 1 ? "1x (à vista)" : n + "x";
+      sel.options[i].textContent = total > 0 && n > 1 ? base + " de " + moeda(Math.floor(total / n)) : base;
+    }
+  }
+
   function somaParcelas() {
     var s = 0;
     var dinheiro = 0;
@@ -572,7 +592,13 @@
     $("box-pagamento-misto").hidden = !misto;
     $("btn-dividir").textContent = misto ? "Voltar para pagamento único" : "+ Dividir pagamento";
     $("box-parcelas-unico").hidden = ui.forma !== "credito";
-    $("box-recebido").hidden = ui.forma !== "dinheiro";
+    var entrega = $("pdv-entrega").checked;
+    var cobrarNaEntrega = entrega && $("ent-cobrar").checked;
+    $("box-entrega").hidden = !entrega;
+    $("box-ent-troco").hidden = !(cobrarNaEntrega && ui.forma === "dinheiro");
+    $("box-ent-maquininha").hidden = !(cobrarNaEntrega && (ui.forma === "debito" || ui.forma === "credito"));
+    $("box-recebido").hidden = ui.forma !== "dinheiro" || cobrarNaEntrega;
+    rotularParcelas($("parcelas-unico"), c.total);
     $("col-parcela-vezes").hidden = $("parcela-forma").value !== "credito";
 
     var troco = 0;
@@ -608,6 +634,11 @@
       var rec = lerDecimal($("valor-recebido").value, 2);
       troco = rec && rec > c.total ? rec - c.total : 0;
     }
+    /* Troco só existe quando há dinheiro na venda (ou quando ainda falta receber no pagamento dividido). */
+    var mostrarTroco = misto
+      ? (rotulo === "Falta receber" || somaParcelas().dinheiro > 0)
+      : (ui.forma === "dinheiro" && !cobrarNaEntrega);
+    $("linha-troco").hidden = !mostrarTroco;
     $("troco-rotulo").textContent = rotulo;
     $("v-troco").textContent = moeda(troco);
   }
@@ -641,6 +672,7 @@
   }
 
   function finalizar() {
+    ui.orcamento = null;
     var c = calcular();
     if (!c.itens.length) {
       mostrarAlerta("O pedido está vazio. Clique em + nos produtos.");
@@ -652,7 +684,24 @@
     }
     var pagamentos;
     var troco = 0;
-    if (ui.modo === "misto") {
+    var entrega = null;
+    if ($("pdv-entrega").checked) {
+      var cobrar = $("ent-cobrar").checked;
+      var comDinheiro = cobrar && ui.modo !== "misto" && ui.forma === "dinheiro";
+      var trocoPara = comDinheiro && $("ent-troco").value ? lerDecimal($("ent-troco").value, 2) : 0;
+      if (trocoPara === null || (trocoPara > 0 && trocoPara < c.total)) {
+        mostrarAlerta("O valor de \"Troco para\" precisa ser maior que o total, ou deixe em branco.");
+        return;
+      }
+      entrega = {
+        endereco: $("ent-endereco").value.trim(), telefone: $("ent-telefone").value.trim(), taxa: c.taxa, cobrar: cobrar,
+        trocoPara: trocoPara > c.total ? trocoPara : 0,
+        maquininha: cobrar && (ui.forma === "debito" || ui.forma === "credito") && $("ent-maquininha").checked
+      };
+    }
+    if (entrega && entrega.cobrar) {
+      pagamentos = [{ forma: ui.forma, valor: c.total, parcelas: ui.forma === "credito" ? parseInt($("parcelas-unico").value, 10) || 1 : 1 }];
+    } else if (ui.modo === "misto") {
       var s = somaParcelas();
       if (!ui.parcelas.length || s.soma < c.total) {
         mostrarAlerta("Ainda falta receber " + moeda(c.total - s.soma) + ". Adicione outro pagamento.");
@@ -694,18 +743,25 @@
         dinheiro += pagamentos[i].valor;
       }
     }
-    E.caixa.dinheiro += dinheiro - troco;
+    if (!(entrega && entrega.cobrar)) {
+      E.caixa.dinheiro += dinheiro - troco; /* cobrança na entrega só entra no caixa quando o entregador volta */
+    }
     E.seq.venda += 1;
     var venda = {
       id: E.seq.venda, hora: horaAgora(), cliente: $("pdv-identificacao").value.trim() || "Balcão",
-      itens: c.itens, subtotal: c.subtotal, desconto: c.desconto, total: c.total, pagamentos: pagamentos, troco: troco
+      itens: c.itens, subtotal: c.subtotal, desconto: c.desconto, total: c.total, pagamentos: pagamentos, troco: troco, entrega: entrega
     };
     E.vendas.push(venda);
     E.ultimo = { tipo: "venda", id: venda.id };
-    concluirPedido("Venda #" + venda.id + " concluída! Troco: " + moeda(troco) + ". Deseja imprimir o comprovante agora?");
+    var recado = troco > 0 && !(entrega && entrega.cobrar) ? " Troco: " + moeda(troco) + "." : "";
+    if (entrega) {
+      recado += " Entrega: comanda pronta para separar.";
+    }
+    concluirPedido("Venda #" + venda.id + " concluída!" + recado);
   }
 
   function confirmarFiado() {
+    ui.orcamento = null;
     var c = calcular();
     var cliente = $("pdv-identificacao").value.trim();
     if (!c.itens.length) {
@@ -726,7 +782,7 @@
     var f = { id: E.seq.fiado, data: hojeIso(0), cliente: cliente, venc: $("pdv-vencimento").value || hojeIso(30), total: c.total, situacao: "aberto", itens: c.itens };
     E.fiados.push(f);
     E.ultimo = { tipo: "fiado", id: f.id };
-    concluirPedido("Pedido fiado #" + f.id + " confirmado para " + cliente + " (vence em " + dataBr(f.venc) + "). Deseja imprimir o comprovante?");
+    concluirPedido("Pedido fiado #" + f.id + " confirmado para " + cliente + " (vence em " + dataBr(f.venc) + ").");
   }
 
   function mostrarCtaPosVenda() {
@@ -770,13 +826,13 @@
 
     var linkBaixar = document.createElement("a");
     linkBaixar.className = "btn btn-sm btn-success";
-    linkBaixar.href = "../../petshop/index.html#download";
+    linkBaixar.href = "../../baixar/";
     linkBaixar.textContent = "Baixar 24h grátis";
     acoes.appendChild(linkBaixar);
 
     var linkAssinar = document.createElement("a");
     linkAssinar.className = "btn btn-sm btn-outline-success";
-    linkAssinar.href = "../../assinar/index.html" + query;
+    linkAssinar.href = "../../assinar/" + query;
     linkAssinar.textContent = "Assinar Pet Shop";
     acoes.appendChild(linkAssinar);
 
@@ -803,14 +859,99 @@
     ui.modo = "unico";
     $("pdv-identificacao").value = "";
     $("pdv-vencimento").value = "";
-    $("pdv-desconto").value = "0,00";
-    $("valor-recebido").value = "0,00";
+    reiniciarFormularioVenda();
     mostrarAlerta("");
     salvar();
     $("aviso-venda-texto").textContent = msg;
     $("aviso-venda").hidden = false;
     mostrarCtaPosVenda();
     renderizarTudo();
+    ui.vista = "comanda";
+    abrirComprovante();
+  }
+
+  /* Nova venda sempre começa no padrão: dinheiro, 1x, sem desconto e sem entrega. */
+  function reiniciarFormularioVenda() {
+    $("pdv-desconto").value = "0,00";
+    $("valor-recebido").value = "0,00";
+    ui.forma = "dinheiro";
+    ui.parcelasUnico = 1;
+    ui.modo = "unico";
+    ui.parcelas = [];
+    $("parcelas-unico").value = "1";
+    $("parcela-vezes").value = "1";
+    $("parcela-forma").value = "dinheiro";
+    $("pdv-entrega").checked = false;
+    $("ent-cobrar").checked = false;
+    $("ent-maquininha").checked = false;
+    $("ent-endereco").value = "";
+    $("ent-telefone").value = "";
+    $("ent-taxa").value = "0,00";
+    $("ent-troco").value = "";
+    preencherFormas();
+  }
+
+  /* ------------------------------------------------------------------ venda suspensa e orçamento */
+  function suspenderVenda() {
+    var c = calcular();
+    if (!c.itens.length) {
+      mostrarAlerta("Monte o pedido antes de suspender.");
+      return;
+    }
+    E.suspensas = E.suspensas || [];
+    E.seqSuspensa = (E.seqSuspensa || 0) + 1;
+    E.suspensas.push({ id: E.seqSuspensa, hora: horaAgora(), cliente: $("pdv-identificacao").value.trim() || "Balcão", carrinho: E.carrinho, total: c.total - c.taxa });
+    E.carrinho = {};
+    $("pdv-identificacao").value = "";
+    reiniciarFormularioVenda();
+    salvar();
+    renderizarPdv();
+    avisar("Venda suspensa. O estoque não mudou.");
+  }
+
+  function retomarVenda(id) {
+    if (itensDoCarrinho().length) {
+      mostrarAlerta("Finalize ou suspenda o pedido atual antes de retomar outro.");
+      return;
+    }
+    var lista = E.suspensas || [];
+    for (var i = 0; i < lista.length; i += 1) {
+      if (lista[i].id === id) {
+        var s = lista.splice(i, 1)[0];
+        E.carrinho = s.carrinho;
+        $("pdv-identificacao").value = s.cliente === "Balcão" ? "" : s.cliente;
+        break;
+      }
+    }
+    salvar();
+    mostrarAlerta("");
+    renderizarPdv();
+  }
+
+  function renderizarSuspensas() {
+    var box = $("lista-suspensas");
+    var lista = E.suspensas || [];
+    limpar(box);
+    $("box-suspensas").hidden = !lista.length;
+    lista.forEach(function (s) {
+      var botaoRetomar = h("button", { type: "button", class: "btn btn-sm btn-outline-primary", text: "Retomar" });
+      botaoRetomar.addEventListener("click", function () {
+        retomarVenda(s.id);
+      });
+      box.appendChild(h("li", { class: "list-group-item d-flex justify-content-between align-items-center px-0" }, [
+        h("span", { text: s.hora + " · " + s.cliente + " · " + moeda(s.total) }), botaoRetomar
+      ]));
+    });
+  }
+
+  function abrirOrcamento() {
+    var c = calcular();
+    if (!c.itens.length) {
+      mostrarAlerta("Monte o pedido para gerar o orçamento.");
+      return;
+    }
+    ui.orcamento = { cliente: $("pdv-identificacao").value.trim() || "Balcão", itens: c.itens, subtotal: c.subtotal, desconto: c.desconto, taxa: c.taxa, total: c.total };
+    abrirComprovante();
   }
 
   function renderizarPdv() {
@@ -819,6 +960,7 @@
     renderizarPreVendas();
     renderizarGrade();
     renderizarPedido();
+    renderizarSuspensas();
   }
 
   function adicionarPorCodigo(texto) {
@@ -858,23 +1000,111 @@
   }
 
   /* ------------------------------------------------------------------ comprovante */
+  function linhaPapel(rotulo, valor) {
+    return h("div", { class: "linha-item" }, [h("span", { text: rotulo }), h("span", { text: valor })]);
+  }
+
+  function papelOrcamento(papel, doc) {
+    papel.appendChild(h("header", null, [
+      h("div", { class: "fw-semibold", text: "PET SHOP EXEMPLO" }),
+      h("div", { class: "fw-semibold", text: "ORÇAMENTO — não é cupom fiscal" }),
+      h("div", { text: "Data: " + dataBr(hojeIso(0)) + " " + horaAgora() })
+    ]));
+    papel.appendChild(h("div", { text: "Cliente: " + doc.cliente }));
+    papel.appendChild(h("div", { class: "separador" }));
+    doc.itens.forEach(function (it) {
+      papel.appendChild(linhaPapel(it.nome, valorBr(it.total)));
+      papel.appendChild(h("div", { class: "text-muted", text: it.pesavel ? kg(it.qtd) + " kg x " + valorBr(it.preco) + "/kg" : it.qtd + " un x " + valorBr(it.preco) }));
+    });
+    papel.appendChild(h("div", { class: "separador" }));
+    if (doc.desconto > 0) {
+      papel.appendChild(linhaPapel("Desconto", "-" + valorBr(doc.desconto)));
+    }
+    if (doc.taxa > 0) {
+      papel.appendChild(linhaPapel("Taxa de entrega", valorBr(doc.taxa)));
+    }
+    papel.appendChild(h("div", { class: "total-comp" }, [h("span", { text: "TOTAL" }), h("span", { text: moeda(doc.total) })]));
+    papel.appendChild(h("footer", { text: "Demonstração. O orçamento não baixa o estoque nem mexe no caixa." }));
+  }
+
+  function papelComanda(papel, doc) {
+    var ent = doc.entrega;
+    var forma = rotuloForma(doc.pagamentos[0].forma);
+    papel.appendChild(h("header", null, [
+      h("div", { class: "fw-bold comanda-faixa", text: "PEDIDO PARA ENTREGA" }),
+      h("div", { text: "Pedido #" + doc.id + " · " + dataBr(hojeIso(0)) + " " + doc.hora })
+    ]));
+    var volumes = 0;
+    doc.itens.forEach(function (it) {
+      volumes += it.pesavel ? 1 : it.qtd;
+      papel.appendChild(h("div", { class: "comanda-item" }, [h("span", { text: "[ ] " }), h("strong", { text: it.pesavel ? kg(it.qtd) + " KG " : it.qtd + "x " }), h("span", { text: it.nome })]));
+    });
+    papel.appendChild(h("div", { text: "Volumes para conferir: " + volumes }));
+    papel.appendChild(h("div", { class: "separador" }));
+    papel.appendChild(h("div", { text: "Cliente: " + doc.cliente }));
+    if (ent.telefone) {
+      papel.appendChild(h("div", { text: "Telefone: " + ent.telefone }));
+    }
+    if (ent.endereco) {
+      papel.appendChild(h("div", { text: "Endereço: " + ent.endereco }));
+    }
+    papel.appendChild(h("div", { class: "comanda-selo", text: ent.cobrar ? "COBRAR NA ENTREGA (" + forma + ")" : "JÁ PAGO (" + forma + ")" }));
+    if (ent.maquininha) {
+      papel.appendChild(h("div", { class: "comanda-selo", text: "LEVAR MAQUININHA" }));
+    }
+    if (ent.trocoPara > 0) {
+      papel.appendChild(h("div", { class: "fw-bold", text: "Troco para " + moeda(ent.trocoPara) + " → levar troco " + moeda(ent.trocoPara - doc.total) }));
+    }
+    papel.appendChild(h("div", { class: "separador" }));
+    papel.appendChild(linhaPapel("Subtotal", valorBr(doc.subtotal - doc.desconto)));
+    papel.appendChild(linhaPapel("Taxa de entrega", valorBr(ent.taxa)));
+    papel.appendChild(h("div", { class: "total-comp" }, [h("span", { text: "TOTAL" }), h("span", { text: moeda(doc.total) })]));
+    papel.appendChild(h("div", { text: "Entregador: ______________" }));
+    papel.appendChild(h("div", { text: "Recebido por: ______________" }));
+    papel.appendChild(h("footer", { text: "Demonstração — comanda de separação, sem valor fiscal." }));
+  }
+
   function abrirComprovante() {
-    if (!E.ultimo) {
-      return;
-    }
+    var orc = ui.orcamento;
     var doc = null;
-    var lista = E.ultimo.tipo === "venda" ? E.vendas : E.fiados;
-    for (var i = 0; i < lista.length; i += 1) {
-      if (lista[i].id === E.ultimo.id) {
-        doc = lista[i];
+    if (!orc) {
+      if (!E.ultimo) {
+        return;
       }
-    }
-    if (!doc) {
-      return;
+      var lista = E.ultimo.tipo === "venda" ? E.vendas : E.fiados;
+      for (var i = 0; i < lista.length; i += 1) {
+        if (lista[i].id === E.ultimo.id) {
+          doc = lista[i];
+        }
+      }
+      if (!doc) {
+        return;
+      }
     }
     var papel = $("papel-comprovante");
     limpar(papel);
     papel.className = "comprovante-papel " + (ui.largura === 58 ? "comprovante-58mm" : "comprovante-80mm");
+    var temComanda = !orc && !!doc.entrega;
+    var vista = orc ? "orcamento" : (temComanda && ui.vista === "comanda" ? "comanda" : "cupom");
+    $("titulo-comprovante").textContent = orc ? "Orçamento" : (vista === "comanda" ? "Comanda de entrega" : "Comprovante");
+    $("vista-documento").hidden = !temComanda;
+    var abasDoc = document.querySelectorAll("[data-vista]");
+    for (var a = 0; a < abasDoc.length; a += 1) {
+      abasDoc[a].classList.toggle("active", abasDoc[a].getAttribute("data-vista") === vista);
+    }
+    var larguraBotoes = document.querySelectorAll("[data-largura]");
+    for (var w = 0; w < larguraBotoes.length; w += 1) {
+      larguraBotoes[w].classList.toggle("ativo", parseInt(larguraBotoes[w].getAttribute("data-largura"), 10) === ui.largura);
+    }
+    if (vista !== "cupom") {
+      if (vista === "orcamento") {
+        papelOrcamento(papel, orc);
+      } else {
+        papelComanda(papel, doc);
+      }
+      abrirDialogo($("dialogo-comprovante"));
+      return;
+    }
     var ehVenda = E.ultimo.tipo === "venda";
     papel.appendChild(h("header", null, [
       h("div", { class: "fw-semibold", text: "PET SHOP EXEMPLO" }),
@@ -898,6 +1128,9 @@
       if (doc.desconto > 0) {
         papel.appendChild(h("div", { class: "linha-item" }, [h("span", { text: "Desconto" }), h("span", { text: "-" + valorBr(doc.desconto) })]));
       }
+      if (doc.entrega && doc.entrega.taxa > 0) {
+        papel.appendChild(linhaPapel("Taxa de entrega", valorBr(doc.entrega.taxa)));
+      }
     }
     papel.appendChild(h("div", { class: "total-comp" }, [h("span", { text: "TOTAL" }), h("span", { text: moeda(doc.total) })]));
     if (ehVenda) {
@@ -912,11 +1145,7 @@
     } else {
       papel.appendChild(h("div", { text: "Assinatura do cliente: ______________" }));
     }
-    papel.appendChild(h("footer", { text: "Demonstração — documento sem valor fiscal. No sistema de verdade, a NFC-e sai aqui com o QR Code." }));
-    var botoes = document.querySelectorAll("[data-largura]");
-    for (var b = 0; b < botoes.length; b += 1) {
-      botoes[b].classList.toggle("ativo", parseInt(botoes[b].getAttribute("data-largura"), 10) === ui.largura);
-    }
+    papel.appendChild(h("footer", { text: "Demonstração — documento sem valor fiscal. No sistema de verdade, lojas do RJ emitem a NFC-e com o QR Code." }));
     abrirDialogo($("dialogo-comprovante"));
   }
 
@@ -1847,7 +2076,7 @@
   var PASSOS = [
     {
       cap: 0, tela: "pdv", alvo: ".balcao-pedido-card", titulo: "Balcão Rápido (PDV)",
-      texto: "Clique em + nos produtos e finalize em segundos. Dá para dividir o pagamento entre Pix, dinheiro e cartão, parcelar no crédito e imprimir o comprovante em 58 ou 80 mm.",
+      texto: "Clique em + nos produtos e finalize a venda. Dá para dividir o pagamento entre Pix, dinheiro e cartão, parcelar no crédito e imprimir o comprovante em 58 ou 80 mm.",
       acao: "Pôr um bifinho no pedido", fazer: function () {
         ajustar(10, 1);
       }
@@ -1931,7 +2160,7 @@
     },
     {
       cap: 5, tela: "som", alvo: "#cartao-radio", titulo: "Rádio da Loja + NFC-e própria + caixa sem internet",
-      texto: "Anuncie promoções com a voz da loja, entre as músicas. No sistema instalado a NFC-e própria vem inclusa (lojas do RJ; demais estados em breve), e se a internet cair o caixa continua vendendo: a nota sai em contingência e é enviada depois, sozinha.",
+      texto: "Anuncie promoções com a voz da loja, entre as músicas. No sistema instalado a NFC-e própria vem inclusa (lojas do RJ), e se a internet cair o caixa continua vendendo: a nota sai em contingência e é enviada depois, sozinha.",
       acao: "Tocar anúncio de demonstração", fazer: function () {
         tocarAnuncioDemo();
       },
@@ -2106,6 +2335,13 @@
     }
     document.body.classList.toggle("perfil-vendedor", perfil === "vendedor");
     $("perfil-nota").textContent = PERFIS[perfil];
+    $("pdv-desconto-quem").textContent = perfil === "dono" ? "(Dono)" : "(só o dono)";
+    $("pdv-desconto").disabled = perfil !== "dono";
+    $("pdv-desconto-tipo").disabled = perfil !== "dono";
+    if (perfil !== "dono") {
+      $("pdv-desconto").value = "0,00";
+      renderizarPedido();
+    }
     if (!telaPermitida(ui.telaAtual, perfil)) {
       mostrarTela("pdv");
     }
@@ -2725,9 +2961,11 @@
     }
     E.ultimo = { tipo: "venda", id: venda.id };
     salvar();
-    $("aviso-venda-texto").textContent = "Venda #" + venda.id + " concluída (" + pv.descricao + ")! Troco: " + moeda(troco) + ". Deseja imprimir o comprovante agora?";
+    $("aviso-venda-texto").textContent = "Venda #" + venda.id + " concluída (" + pv.descricao + ")!" + (troco > 0 ? " Troco: " + moeda(troco) + "." : "");
     $("aviso-venda").hidden = false;
     renderizarTudo();
+    ui.orcamento = null;
+    abrirComprovante();
   }
 
   function renderizarPreVendas() {
@@ -3443,7 +3681,7 @@
             salvar();
           }
           avisar("Anúncio “" + a[2] + "” adicionado ao Som da Loja.");
-          renderizarAutomacoes();
+          renderizarTudo();
         });
         var ouvir = h("button", { type: "button", class: "btn btn-sm btn-outline-primary", text: "Ouvir" });
         ouvir.addEventListener("click", function () {
@@ -3455,7 +3693,7 @@
         ])]));
       })(ANUNCIOS_P4[i]);
     }
-    var topo = h("div", { class: "small text-muted", text: "Escolha e mande para o Som da Loja. Lá você decide se toca agora, de tempos em tempos ou num horário fixo. Na fila: " + E.radioFila.length + "." });
+    var topo = h("div", { class: "small text-muted", text: "Escolha e mande para a fila. Você decide se toca agora, de tempos em tempos ou num horário fixo. Na fila: " + E.radioFila.length + "." });
     corpo.appendChild(cartaoSecao("Anúncios prontos para a Rádio da Loja", lista, topo));
   }
 
@@ -3470,8 +3708,6 @@
       abaReposicao(corpo);
     } else if (p4.aba === "recompra") {
       abaRecompra(corpo);
-    } else if (p4.aba === "radio") {
-      abaRadio(corpo);
     } else {
       abaPerdas(corpo);
     }
@@ -3576,6 +3812,9 @@
     } else if (ui.telaAtual === "nfce") {
       renderizarNfce();
     } else if (ui.telaAtual === "som") {
+      var anuncios = $("som-anuncios");
+      limpar(anuncios);
+      abaRadio(anuncios);
       renderizarSom();
     } else if (ui.telaAtual === "cadastro") {
       renderizarCadastro();
@@ -3681,7 +3920,32 @@
       }
     });
 
-    $("btn-ver-comprovante").addEventListener("click", abrirComprovante);
+    $("btn-ver-comprovante").addEventListener("click", function () {
+      ui.orcamento = null;
+      abrirComprovante();
+    });
+    $("dialogo-comprovante").addEventListener("close", function () {
+      ui.orcamento = null;
+    });
+    var vistas = document.querySelectorAll("[data-vista]");
+    for (var v = 0; v < vistas.length; v += 1) {
+      vistas[v].addEventListener("click", function (ev) {
+        ui.vista = ev.currentTarget.getAttribute("data-vista");
+        abrirComprovante();
+      });
+    }
+    $("btn-suspender").addEventListener("click", suspenderVenda);
+    $("btn-orcamento").addEventListener("click", abrirOrcamento);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "F9" && ui.telaAtual === "pdv") {
+        ev.preventDefault();
+        suspenderVenda();
+      }
+    });
+    ["pdv-entrega", "ent-cobrar"].forEach(function (id) {
+      $(id).addEventListener("change", renderizarPedido);
+    });
+    $("ent-taxa").addEventListener("input", renderizarPedido);
     var larguras = document.querySelectorAll("[data-largura]");
     for (var l = 0; l < larguras.length; l += 1) {
       larguras[l].addEventListener("click", function (ev) {
@@ -3763,5 +4027,9 @@
     mostrarTela(validas.indexOf(inicial) >= 0 ? inicial : "pdv");
     ligarCadastro();
     ligarTour();
+    if (inicial === "abrir-saco") {
+      prepararDialogoSaco();
+      abrirDialogo($("dialogo-saco"));
+    }
   });
 })();

@@ -861,3 +861,40 @@ body.perfil-vendedor [data-oculto-vendedor] {
     display: none;
   }
 }
+
+/* Sessão 8: peso fracionado, comanda de entrega e topo enxuto. */
+.pcard-kg {
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+.item-peso {
+  margin-right: 2px;
+  font-size: 0.8rem;
+}
+
+.comanda-faixa {
+  border: 2px solid currentColor;
+  padding: 2px 6px;
+}
+
+.comanda-item {
+  padding: 2px 0;
+}
+
+.comanda-selo {
+  margin-top: 4px;
+  border: 1px dashed currentColor;
+  padding: 2px 4px;
+  font-weight: 700;
+}
+
+.faixa-demo .btn {
+  padding-top: 0.15rem;
+  padding-bottom: 0.15rem;
+}
+
+.tour-convite {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}

@@ -252,17 +252,6 @@
     return "inicio";
   }
 
-  /* Confere (só o cabeçalho, sem baixar o vídeo) se o arquivo existe de verdade no servidor. */
-  function arquivoExiste(url) {
-    return window.fetch(url, { method: "HEAD", cache: "no-cache", credentials: "same-origin" })
-      .then(function (r) {
-        return r.ok;
-      })
-      .catch(function () {
-        return false;
-      });
-  }
-
   /* v0.13.25: comerciais oficiais com áudio ("comerciais" no manifesto). Um em destaque (grande) e os outros em
      grade; cada um diz em que páginas aparece ("paginas") e onde é o destaque ("destaque"). O som só toca quando a
      pessoa aperta o play (nada de autoplay); tocar um pausa os outros. */
@@ -349,26 +338,18 @@
     if (!lista.length) {
       return;
     }
-    Promise.all(lista.map(function (c) {
-      return Promise.all([arquivoExiste(c.video), arquivoExiste(c.poster)]).then(function (r) {
-        return r[0] && r[1] ? c : null;
-      });
-    })).then(function (prontos) {
-      prontos = prontos.filter(Boolean);
-      if (!prontos.length) {
-        return;
+    /* O manifesto já declara os arquivos (o checador garante que existem): nenhum pedido extra antes de montar.
+       Se um vídeo falhar ao carregar, o cartão sai sozinho (evento "error"). */
+    var principal = lista.filter(function (c) {
+      return Array.isArray(c.item.destaque) && c.item.destaque.indexOf(pagina) >= 0;
+    })[0] || lista[0];
+    destaque.appendChild(criarCartaoComercial(principal, true, atualizar));
+    lista.forEach(function (c) {
+      if (c !== principal) {
+        grade.appendChild(criarCartaoComercial(c, false, atualizar));
       }
-      var principal = prontos.filter(function (c) {
-        return Array.isArray(c.item.destaque) && c.item.destaque.indexOf(pagina) >= 0;
-      })[0] || prontos[0];
-      destaque.appendChild(criarCartaoComercial(principal, true, atualizar));
-      prontos.forEach(function (c) {
-        if (c !== principal) {
-          grade.appendChild(criarCartaoComercial(c, false, atualizar));
-        }
-      });
-      atualizar();
     });
+    atualizar();
   }
 
   function ligarMidia() {
@@ -398,7 +379,7 @@
       { nome: "Ração Adultos (granel)", receitaCentavos: 283500, custoCentavos: 178200 }
     ],
     contas: [
-      { nome: "Distribuidora de rações", venceEmDias: 2, centavos: 184000 },
+      { nome: "Distribuidora de produtos", venceEmDias: 2, centavos: 184000 },
       { nome: "Energia elétrica", venceEmDias: 5, centavos: 38790 },
       { nome: "Aluguel da loja", venceEmDias: 12, centavos: 250000 }
     ]
@@ -425,6 +406,10 @@
       }).sort(function (a, b) { return b.lucro - a.lucro; })[0];
       return ["A ração que mais deu lucro no mês foi " + melhor.nome + ": " + reais(melhor.lucro) + ".",
         "Lucro = vendido menos o custo de compra registrado no estoque."];
+    },
+    servico: function () {
+      return ["O serviço que mais trouxe dinheiro no mês foi o banho e tosa completo: " + reais(384000) + ", em 32 atendimentos.",
+        "Somado dos atendimentos recebidos no caixa nos últimos 30 dias."];
     },
     contas: function () {
       var prox = EXEMPLO.contas.filter(function (c) { return c.venceEmDias <= 7; });
@@ -497,6 +482,7 @@
     var texto = raiz.querySelector("[data-validade-texto]");
     var revogar = raiz.querySelector("[data-revogar]");
     var estado = raiz.querySelector("[data-espelho-estado]");
+    var numeros = raiz.querySelector(".celular-numeros");
     botoes.forEach(function (b) {
       b.addEventListener("click", function () {
         botoes.forEach(function (o) {
@@ -507,6 +493,9 @@
         }
         if (estado) {
           estado.textContent = "Ligado agora";
+        }
+        if (numeros) {
+          numeros.hidden = false;
         }
       });
     });
@@ -520,6 +509,9 @@
         }
         if (estado) {
           estado.textContent = "Desligado";
+        }
+        if (numeros) {
+          numeros.hidden = true;
         }
       });
     }

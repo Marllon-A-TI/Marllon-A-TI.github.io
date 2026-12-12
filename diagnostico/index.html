@@ -23,16 +23,17 @@
 
   <header class="topo">
     <div class="recipiente topo-linha">
-      <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+      <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
-        <li><a href="../petshop/index.html">Pet Shop</a></li>
-        <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
-        <li><a data-nav-promocoes href="../promocoes/index.html">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
-        <li><a href="../ferramentas/index.html">Ferramentas</a></li>
-        <li><a href="index.html" aria-current="page">Diagnóstico</a></li>
-        <li><a class="menu-cta" href="../assinar/index.html">Assinar</a></li>
-        <li><a href="../ajuda/index.html">Ajuda</a></li>
+        <li><a href="../">Início</a></li>
+        <li><a href="../petshop/">Pet Shop</a></li>
+        <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+        <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../ferramentas/">Ferramentas</a></li>
+        <li><a href="./" aria-current="page">Diagnóstico</a></li>
+        <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
+        <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
     </div>
   </header>
@@ -48,7 +49,7 @@
           <div class="quiz-passo">
             <h2>1. Qual é o ramo da sua loja?</h2>
             <div class="quiz-opcoes" role="group" aria-label="Ramo da loja">
-              <button type="button" class="quiz-btn ativo" data-quiz-grupo="ramo" data-quiz-valor="petshop" aria-pressed="true">
+              <button type="button" class="quiz-btn" data-quiz-grupo="ramo" data-quiz-valor="petshop" aria-pressed="false">
                 <strong>Pet Shop / Casa de Ração</strong>
                 <small>Venda de sacos, granel, estoque e NFC-e (RJ).</small>
               </button>
@@ -66,7 +67,7 @@
           <div class="quiz-passo">
             <h2>2. Quantas lojas você opera hoje?</h2>
             <div class="quiz-opcoes" role="group" aria-label="Número de lojas">
-              <button type="button" class="quiz-btn ativo" data-quiz-grupo="lojas" data-quiz-valor="1" aria-pressed="true">
+              <button type="button" class="quiz-btn" data-quiz-grupo="lojas" data-quiz-valor="1" aria-pressed="false">
                 <strong>1 loja</strong>
                 <small>Operação em unidade única.</small>
               </button>
@@ -88,7 +89,7 @@
           <div class="quiz-passo">
             <h2>3. Qual rotina mais pesa no seu dia?</h2>
             <div class="quiz-opcoes" role="group" aria-label="Rotina principal">
-              <button type="button" class="quiz-btn ativo" data-quiz-grupo="rotina" data-quiz-valor="granel" aria-pressed="true">
+              <button type="button" class="quiz-btn" data-quiz-grupo="rotina" data-quiz-valor="granel" aria-pressed="false">
                 <strong>Ração a granel &amp; estoque</strong>
                 <small>Abrir saco fechado e controlar validade.</small>
               </button>
@@ -110,7 +111,7 @@
           <div class="quiz-passo">
             <h2>4. Qual equipamento você vai usar?</h2>
             <div class="quiz-opcoes" role="group" aria-label="Equipamento principal">
-              <button type="button" class="quiz-btn ativo" data-quiz-grupo="equipamento" data-quiz-valor="pc" aria-pressed="true">
+              <button type="button" class="quiz-btn" data-quiz-grupo="equipamento" data-quiz-valor="pc" aria-pressed="false">
                 <strong>PC Windows 10/11</strong>
                 <small>Computador no balcão (com 24h de teste grátis).</small>
               </button>
@@ -122,17 +123,18 @@
           </div>
 
           <button type="button" class="botao botao-primario" id="quiz-calcular">Ver diagnóstico e plano ideal</button>
+        <p class="quiz-aviso" id="quiz-aviso" role="status" hidden>Responda as 4 perguntas para ver a recomendação.</p>
 
           <div class="quiz-resultado" id="quiz-resultado" hidden>
             <h2 id="quiz-titulo-rec">Recomendado para você</h2>
             <p id="quiz-resumo-rec"></p>
             <p><strong id="quiz-estimativa"></strong></p>
             <div class="botoes">
-              <a class="botao botao-primario" id="quiz-btn-assinar" href="../assinar/index.html">Assinar plano recomendado</a>
-              <a class="botao botao-claro" id="quiz-btn-demo" href="../demo/petshop/index.html">Testar Demo agora</a>
-              <a class="botao botao-contorno-escuro" id="quiz-btn-app-bt" href="../app-banho-tosa/index.html" hidden>Abrir App Celular Banho &amp; Tosa</a>
+              <a class="botao botao-primario" id="quiz-btn-assinar" href="../assinar/">Assinar plano recomendado</a>
+              <a class="botao botao-claro" id="quiz-btn-demo" href="../demo/petshop/">Testar Demo agora</a>
+              <a class="botao botao-contorno-escuro" id="quiz-btn-app-bt" href="../app-banho-tosa/" hidden>Abrir App Celular Banho &amp; Tosa</a>
             </div>
-            <p class="quiz-nota-c7">Aviso de transparência: os valores de ganho de tempo e redução de perdas são estimativas ilustrativas para apoio à decisão. O resultado real varia conforme o movimento, o mix de produtos e as taxas da sua loja.</p>
+            <p class="quiz-nota-c7">Aviso de transparência: este diagnóstico não promete números de ganho. Ele só indica a oferta e os recursos que combinam com a sua rotina; o resultado real depende do movimento, do mix de produtos e das taxas da sua loja.</p>
           </div>
         </div>
       </div>
@@ -143,44 +145,44 @@
     <div class="recipiente">
       <div class="rodape-grade rodape-grade-4">
         <div>
-          <a class="marca" href="../index.html"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+          <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
           <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
         </div>
         <div>
           <h4>Sistemas</h4>
           <ul>
-            <li><a href="../petshop/index.html">Pet Shop</a></li>
-            <li><a href="../banho-tosa/index.html">Banho &amp; Tosa</a></li>
-            <li><a href="../app-banho-tosa/index.html">App Celular Banho &amp; Tosa</a></li>
-            <li><a href="../promocoes/index.html">Promoções</a></li>
+            <li><a href="../petshop/">Pet Shop</a></li>
+            <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+            <li><a href="../app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../promocoes/">Promoções</a></li>
           </ul>
         </div>
         <div>
           <h4>Recursos</h4>
           <ul>
-            <li><a href="../ferramentas/index.html">Ferramentas</a></li>
-            <li><a href="index.html">Diagnóstico</a></li>
-            <li><a href="../guias/index.html">Guias Práticos</a></li>
-            <li><a href="../rj/index.html">Cidades do RJ</a></li>
-            <li><a href="../changelog/index.html">Novidades</a></li>
+            <li><a href="../ferramentas/">Ferramentas</a></li>
+            <li><a href="./">Diagnóstico</a></li>
+            <li><a href="../guias/">Guias Práticos</a></li>
+            <li><a href="../rj/">Cidades do RJ</a></li>
+            <li><a href="../changelog/">Novidades</a></li>
           </ul>
         </div>
         <div>
           <h4>Suporte</h4>
           <ul>
-            <li><a href="../ajuda/index.html">Ajuda</a></li>
-            <li><a href="../assinar/index.html">Assinar</a></li>
-            <li><a href="../privacidade/index.html">Política de Privacidade</a></li>
-            <li><a href="../termos/index.html">Termos de Uso</a></li>
+            <li><a href="../ajuda/">Ajuda</a></li>
+            <li><a href="../assinar/">Assinar</a></li>
+            <li><a href="../seguranca/">Segurança e seus dados</a></li>
+            <li><a href="../baixar/">Baixar</a></li>
           </ul>
         </div>
       </div>
       <div class="rodape-legal">
-        <a href="../privacidade/index.html">Política de Privacidade</a>
+        <a href="../privacidade/">Política de Privacidade</a>
         <span class="rodape-sep" aria-hidden="true">·</span>
-        <a href="../termos/index.html">Termos de Uso</a>
+        <a href="../termos/">Termos de Uso</a>
       </div>
-      <p class="rodape-fornecedor" data-fornecedor>Responsável: Marllon · São Gonçalo – RJ · atendimento descrito nos Termos de Uso</p>
+      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
       <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
     </div>
   </footer>

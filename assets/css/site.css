@@ -153,7 +153,7 @@ kbd {
   position: sticky;
   top: 0;
   z-index: var(--z-topo);
-  background: rgba(11, 25, 48, 0.96);
+  background: var(--marinho);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: #fff;
 }
@@ -211,7 +211,7 @@ kbd {
   border-radius: var(--raio-p);
   color: #e2e8f0;
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 500;
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -377,9 +377,9 @@ kbd {
   gap: 8px;
   padding: 5px 12px 5px 10px;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #a7f3d0;
+  background: var(--esmeralda-fundo);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
   font-size: 0.85rem;
   font-weight: 600;
   margin-bottom: 20px;
@@ -391,6 +391,13 @@ kbd {
   height: 8px;
   border-radius: 50%;
   background: #34d399;
+}
+
+/* No herói (fundo escuro) o selo usa o verde claro; nas páginas claras, verde escuro. */
+.heroi .selo {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #a7f3d0;
 }
 
 .heroi h1 {
@@ -1955,6 +1962,34 @@ kbd {
 
 .oferta .botoes {
   margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.oferta .botoes .botao {
+  flex: 1 1 calc(50% - 5px);
+  justify-content: center;
+  text-align: center;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.oferta .botoes .oferta-acao-inteira {
+  flex-basis: 100%;
+}
+
+/* Planos e perguntas frequentes com a mesma largura de coluna. */
+#planos > .recipiente > * {
+  max-width: none;
+}
+
+.faq {
+  max-width: none;
+}
+
+.faq details p {
+  max-width: 80ch;
 }
 
 .local-pro {
@@ -2528,5 +2563,127 @@ kbd {
 
   .ferr-painel {
     padding: 18px;
+  }
+}
+
+/* Sessão 8 — garantias, contato, /baixar/ e avisos. */
+main h1,
+main h2 {
+  scroll-margin-top: 96px;
+}
+
+.selo-garantias {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 8px 14px;
+  border-radius: var(--raio-p);
+  background: var(--esmeralda-fundo);
+  border: 1px solid #a7f3d0;
+  color: #064e3b;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.heroi .selo-garantias {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #d1fae5;
+}
+
+[role="tab"] {
+  user-select: none;
+}
+
+.quiz-aviso,
+.ferr-nota-banho {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: var(--raio-p);
+  background: var(--ambar-fundo);
+  border: 1px solid #fde68a;
+  color: #78350f;
+  font-size: 0.92rem;
+}
+
+.baixar-cartao {
+  margin: 0 0 28px;
+  padding: 20px 22px;
+  border-radius: var(--raio-g);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+}
+
+.baixar-arquivo {
+  overflow-wrap: anywhere;
+}
+
+.whats-flutuante {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: var(--z-topo);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #065f46;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--sombra-2);
+}
+
+.whats-flutuante:hover,
+.whats-flutuante:focus-visible {
+  color: #fff;
+  background: #064e3b;
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .menu a {
+    padding: 8px 6px;
+    font-size: 0.86rem;
+  }
+}
+
+
+/* Barra fixa de ação no celular (Pet Shop e Banho & Tosa). */
+.barra-celular {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .barra-celular {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-topo);
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--cartao);
+    border-top: 1px solid var(--borda-forte);
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.12);
+  }
+
+  .barra-celular .botao {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  .barra-celular .botao-secundario {
+    flex: 0 0 auto;
+  }
+
+  .barra-celular ~ .whats-flutuante {
+    bottom: 76px;
+  }
+
+  body:has(.barra-celular) {
+    padding-bottom: 66px;
   }
 }

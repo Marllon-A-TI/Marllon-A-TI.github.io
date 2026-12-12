@@ -30,7 +30,7 @@
   <nav class="navbar navbar-expand-xl navbar-dark bg-primary sticky-top shadow-sm fluxo-navbar" aria-label="Navegação principal">
     <div class="container-fluid px-2 px-lg-4 gap-2">
       <div class="d-flex align-items-center gap-2">
-        <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold me-0" href="index.html">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold me-0" href="./">
           <img src="../../assets/vendor/fluxo-erp/logo.svg" alt="" width="28" height="28">
           <span>Fluxo Pet Shop</span>
         </a>
@@ -61,10 +61,10 @@
           </li>
         </ul>
         <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2 navbar-direita">
-          <a class="btn btn-sm btn-success fw-semibold" href="../../assinar/index.html?produto=petshop">Assinar agora</a>
+          <a class="btn btn-sm btn-success fw-semibold" href="../../assinar/?produto=petshop">Assinar agora</a>
           <button type="button" class="btn btn-sm btn-warning fw-semibold" id="btn-ver-tour">Tour guiado</button>
           <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar" title="Reiniciar demonstração">Reiniciar</button>
-          <a class="btn btn-sm btn-nav-app" href="../../petshop/index.html" title="Sair da demonstração">Sair</a>
+          <a class="btn btn-sm btn-nav-app" href="../../petshop/" title="Sair da demonstração">Sair</a>
         </div>
       </div>
     </div>
@@ -72,7 +72,7 @@
 
   <div class="alert alert-warning rounded-0 border-0 border-bottom mb-0 py-2 faixa-demo" role="note">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-lg-3">
-      <span class="small"><strong>Demonstração do sistema completo</strong> com produtos de exemplo. Os dados ficam guardados neste navegador e somem ao fechar a aba. <a href="../../index.html#plano-pro">Veja o Plano Pro na prática</a>.</span>
+      <span class="small"><strong>Demonstração</strong> com produtos de exemplo; nada é salvo de verdade. <a href="../../#plano-pro">Ver o Plano Pro</a></span>
       <div class="d-flex flex-wrap align-items-center gap-2 seletor-perfil" id="seletor-perfil">
         <span class="small fw-semibold">Ver como:</span>
         <div class="btn-group btn-group-sm" role="group" aria-label="Ver o sistema como">
@@ -80,12 +80,10 @@
           <button type="button" class="btn btn-outline-dark" data-perfil="gerente" aria-pressed="false">Gerente</button>
           <button type="button" class="btn btn-outline-dark" data-perfil="vendedor" aria-pressed="false">Vendedor</button>
         </div>
-        <span class="small perfil-nota" id="perfil-nota">Dono: vê tudo, inclusive lucro, taxas e assinatura.</span>
+        <span class="small perfil-nota d-none d-xxl-inline" id="perfil-nota">Dono: vê tudo, inclusive lucro, taxas e assinatura.</span>
       </div>
       <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-sm btn-primary fw-semibold" href="../../assinar/index.html?produto=petshop&amp;plano=basico">Assinar Básico</a>
-        <a class="btn btn-sm btn-success fw-semibold" href="../../assinar/index.html?produto=petshop&amp;plano=pro">Assinar Pro</a>
-        <a class="btn btn-sm btn-outline-dark" href="../../petshop/index.html#download">Baixar e testar 24h grátis</a>
+        <a class="btn btn-sm btn-outline-dark" href="../../baixar/" data-download-petshop>Baixar e testar 24h grátis</a>
       </div>
     </div>
   </div>
@@ -95,7 +93,7 @@
     <aside class="tour-convite alert alert-primary d-flex flex-wrap align-items-center gap-2 gap-md-3 py-2 mb-3" id="tour-convite" aria-labelledby="tour-convite-titulo" hidden>
       <div class="flex-grow-1 tour-convite-texto">
         <h2 class="h6 fw-bold mb-0" id="tour-convite-titulo">Conheça o Fluxo em 2 minutos</h2>
-        <p class="small mb-0">6 capítulos, 12 paradas: Balcão, Estoque &amp; Notas, Dinheiro de verdade, Equipe, Celular &amp; Multi-Lojas e Loja ao vivo. Você clica em tudo de verdade.</p>
+        <p class="small mb-0 d-none d-lg-block">6 capítulos curtos, clicando em tudo de verdade.</p>
       </div>
       <div class="d-flex flex-wrap gap-2">
         <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-iniciar">Iniciar tour (12 passos)</button>
@@ -111,7 +109,7 @@
         </div>
         <div class="d-flex flex-wrap gap-2">
           <button type="button" class="btn btn-sm btn-outline-secondary" data-ir="cadastro">+ Novo produto</button>
-          <button type="button" class="btn btn-sm btn-outline-info fw-semibold" id="btn-abrir-saco">Abrir saco</button>
+          <span id="abrir-saco"></span><button type="button" class="btn btn-sm btn-outline-info fw-semibold" id="btn-abrir-saco">Abrir saco</button>
           <button type="button" class="btn btn-sm btn-outline-primary" data-ir="fiados">A receber (Fiados)</button>
         </div>
       </div>
@@ -158,6 +156,7 @@
               <div class="bg-light border rounded p-2 mb-2 small">
                 <div class="d-flex justify-content-between"><span class="text-muted">Subtotal</span><span class="text-money" id="v-subtotal">R$ 0,00</span></div>
                 <div class="d-flex justify-content-between" id="linha-desconto" hidden><span class="text-muted">Desconto</span><span class="text-money text-warning" id="v-desconto">- R$ 0,00</span></div>
+                <div class="d-flex justify-content-between" id="linha-taxa" hidden><span class="text-muted">Taxa de entrega</span><span class="text-money" id="v-taxa">R$ 0,00</span></div>
                 <div class="d-flex justify-content-between align-items-center border-top mt-1 pt-1">
                   <span class="fw-semibold">Total a pagar</span>
                   <span class="fs-4 fw-bold text-primary text-money" id="v-total">R$ 0,00</span>
@@ -176,7 +175,7 @@
                   <input type="date" class="form-control form-control-sm" id="pdv-vencimento">
                 </div>
                 <div class="col-6">
-                  <label class="form-label small mb-1" for="pdv-desconto">Desconto <span class="text-muted">(Admin)</span></label>
+                  <label class="form-label small mb-1" for="pdv-desconto">Desconto <span class="text-muted" id="pdv-desconto-quem">(Dono)</span></label>
                   <div class="input-group input-group-sm">
                     <select class="form-select form-select-sm pdv-desconto-tipo-select" id="pdv-desconto-tipo" aria-label="Tipo de desconto">
                       <option value="valor">R$</option>
@@ -186,6 +185,37 @@
                   </div>
                 </div>
               </div>
+              <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="pdv-entrega">
+                <label class="form-check-label small fw-semibold" for="pdv-entrega">É para entrega</label>
+              </div>
+              <div class="border rounded p-2 mb-2 bg-light" id="box-entrega" hidden>
+                <label class="form-label small mb-1" for="ent-endereco">Endereço (opcional)</label>
+                <input type="text" class="form-control form-control-sm mb-2" id="ent-endereco" maxlength="120" placeholder="Rua, número, bairro" autocomplete="off">
+                <div class="row g-2 mb-2">
+                  <div class="col-7">
+                    <label class="form-label small mb-1" for="ent-telefone">Telefone (opcional)</label>
+                    <input type="text" inputmode="numeric" class="form-control form-control-sm" id="ent-telefone" maxlength="16" autocomplete="off">
+                  </div>
+                  <div class="col-5">
+                    <label class="form-label small mb-1" for="ent-taxa">Taxa (R$)</label>
+                    <input type="text" inputmode="decimal" class="form-control form-control-sm text-money" id="ent-taxa" value="0,00" autocomplete="off">
+                  </div>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="ent-cobrar">
+                  <label class="form-check-label small" for="ent-cobrar">Cobrar na entrega</label>
+                </div>
+                <div class="mt-2" id="box-ent-troco" hidden>
+                  <label class="form-label small mb-1" for="ent-troco">Troco para (R$, opcional)</label>
+                  <input type="text" inputmode="decimal" class="form-control form-control-sm text-money" id="ent-troco" placeholder="Ex.: 100,00" autocomplete="off">
+                </div>
+                <div class="form-check mt-2" id="box-ent-maquininha" hidden>
+                  <input class="form-check-input" type="checkbox" id="ent-maquininha">
+                  <label class="form-check-label small" for="ent-maquininha">Levar maquininha</label>
+                </div>
+              </div>
+
 
               <div class="mb-2">
                 <div class="d-flex justify-content-between align-items-center mb-1">
@@ -225,11 +255,19 @@
                 </div>
               </div>
 
-              <div class="d-flex justify-content-between small mb-3"><span class="text-muted" id="troco-rotulo">Troco estimado</span><strong class="text-money" id="v-troco">R$ 0,00</strong></div>
+              <div class="d-flex justify-content-between small mb-3" id="linha-troco"><span class="text-muted" id="troco-rotulo">Troco estimado</span><strong class="text-money" id="v-troco">R$ 0,00</strong></div>
 
               <div class="d-grid gap-2">
                 <button type="button" class="btn btn-success fw-semibold" id="btn-finalizar">Finalizar e Receber (Ctrl+Enter)</button>
                 <button type="button" class="btn btn-outline-primary" id="btn-fiado">Confirmar Pedido — receber depois / Fiado (Ctrl+Shift+Enter)</button>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" id="btn-suspender">Venda suspensa (F9)</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" id="btn-orcamento">Orçamento</button>
+                </div>
+              </div>
+              <div class="mt-3" id="box-suspensas" hidden>
+                <div class="small fw-semibold mb-1">Vendas suspensas</div>
+                <ul class="list-group list-group-flush small" id="lista-suspensas"></ul>
               </div>
             </div>
           </div>
@@ -239,9 +277,10 @@
       <details class="guia-tela mt-4">
         <summary>Como usar esta tela (Passo a passo de venda rápida e Fiado)</summary>
         <ol>
-          <li>Busque pelo nome ou código e use <strong>−</strong> / <strong>+</strong> nos cards. Na ração a granel, cada <strong>+</strong> soma 0,500 kg; você também pode digitar o peso.</li>
+          <li>Busque pelo nome ou código e use <strong>−</strong> / <strong>+</strong> nos cards. Na ração a granel, cada <strong>+</strong> soma 0,500&nbsp;kg; você também pode digitar o peso.</li>
           <li>Para abrir um saco fechado e lançar o peso no granel sem sair da tela, clique em <strong>Abrir saco</strong>.</li>
-          <li>Escolha a forma de pagamento ou clique em <strong>+ Dividir pagamento</strong> para misturar Pix, dinheiro e cartão.</li>
+          <li>Escolha a forma de pagamento ou clique em <strong>+ Dividir pagamento</strong> para misturar Pix, dinheiro e cartão. No crédito dá para parcelar.</li>
+          <li>Entrega? Ligue <strong>É para entrega</strong>: sai a comanda de separação. Cliente foi buscar a carteira? <strong>Venda suspensa (F9)</strong>. Quer só o preço? <strong>Orçamento</strong>.</li>
           <li>Clique em <strong>Finalizar e Receber</strong>, ou escreva o nome do cliente e clique em <strong>Fiado</strong> para receber depois.</li>
         </ol>
       </details>
@@ -290,7 +329,7 @@
       <div class="row g-3 mb-4">
         <div class="col-sm-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Caixa disponível (gaveta)</div><div class="kpi-valor text-money" id="k-caixa">R$ 0,00</div></div></div></div>
         <div class="col-sm-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Compromissos (7 dias)</div><div class="kpi-valor text-money text-warning" id="k-compromissos">R$ 0,00</div></div></div></div>
-        <div class="col-sm-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Ração a granel em estoque</div><div class="kpi-valor text-money" id="k-granel">0 kg</div></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Ração a granel em estoque</div><div class="kpi-valor text-money" id="k-granel">0&nbsp;kg</div></div></div></div>
         <div class="col-sm-6 col-xl-3"><div class="card shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Produtos com estoque baixo</div><div class="kpi-valor" id="k-baixo">0</div></div></div></div>
       </div>
       <h2 class="h6 text-uppercase text-muted fw-semibold mb-2">Lucro Real do dia</h2>
@@ -527,7 +566,6 @@
         <li class="nav-item"><button type="button" class="nav-link active" data-aut="perdas">Perdas</button></li>
         <li class="nav-item"><button type="button" class="nav-link" data-aut="reposicao">O que comprar</button></li>
         <li class="nav-item"><button type="button" class="nav-link" data-aut="recompra">Recompra</button></li>
-        <li class="nav-item"><button type="button" class="nav-link" data-aut="radio">Rádio da Loja</button></li>
       </ul>
       <div id="automacoes-corpo"></div>
     </section>
@@ -594,7 +632,7 @@
       </div>
       <div class="alert alert-success small py-2 mb-3" id="aviso-pacote-contador" role="status" hidden></div>
       <div class="row g-3 mb-3">
-        <div class="col-md-4"><div class="card border-start border-4 border-success shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Certificado A1 + CSC</div><div class="fw-bold text-success">Configurado (exemplo)</div><div class="small text-muted">Guardado trancado no Windows</div></div></div></div>
+        <div class="col-md-4"><div class="card border-start border-4 border-success shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Certificado digital da loja</div><div class="fw-bold text-success">Configurado (exemplo)</div><div class="small text-muted">Guardado trancado no Windows</div></div></div></div>
         <div class="col-md-4"><div class="card border-start border-4 border-primary shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Notas emitidas hoje</div><div class="kpi-valor" id="k-nfce-qtd">0</div></div></div></div>
         <div class="col-md-4"><div class="card border-start border-4 border-info shadow-sm h-100"><div class="card-body py-3"><div class="small text-muted">Modo contingência offline</div><div class="fw-bold">Automático</div><div class="small text-muted">Zero fila travada sem internet</div></div></div></div>
       </div>
@@ -657,6 +695,7 @@
           </div>
         </div>
       </div>
+      <div class="mt-3" id="som-anuncios"></div>
     </section>
 
     <!-- ===================== CELULAR DO DONO & MULTI-LOJAS (simulação do Painel Mobile do Dono, Plano Pro) ===================== -->
@@ -926,8 +965,8 @@
       <div class="alert alert-success small py-2 mb-2" id="tour-final" hidden>
         <span id="tour-final-texto"></span>
         <div class="d-grid gap-2 mt-2">
-          <a class="btn btn-primary btn-sm fw-semibold" href="../../assinar/index.html?produto=petshop">Assinar agora</a>
-          <a class="btn btn-success btn-sm fw-semibold" href="../../petshop/index.html#download">Baixar e testar 24h grátis</a>
+          <a class="btn btn-primary btn-sm fw-semibold" href="../../assinar/?produto=petshop">Assinar agora</a>
+          <a class="btn btn-success btn-sm fw-semibold" href="../../baixar/" data-download-petshop>Baixar e testar 24h grátis</a>
         </div>
       </div>
       <button type="button" class="btn btn-outline-primary btn-sm w-100 mb-2" id="tour-acao" hidden>Experimentar</button>
@@ -944,6 +983,10 @@
   <dialog class="janela-dialogo" id="dialogo-comprovante" aria-labelledby="titulo-comprovante">
     <div class="modal-header gap-2">
       <h2 class="modal-title h5" id="titulo-comprovante">Comprovante</h2>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Documento" id="vista-documento" hidden>
+        <button type="button" class="btn btn-outline-primary" data-vista="comanda">Comanda</button>
+        <button type="button" class="btn btn-outline-primary" data-vista="cupom">Cupom</button>
+      </div>
       <div class="btn-group btn-group-sm ms-auto largura-papel" role="group" aria-label="Largura do papel">
         <button type="button" class="btn btn-outline-secondary" data-largura="58">58 mm</button>
         <button type="button" class="btn btn-outline-secondary ativo" data-largura="80">80 mm</button>

@@ -1,4 +1,5 @@
 {
+  "id": "/app-banho-tosa/",
   "name": "Fluxo Banho & Tosa",
   "short_name": "Banho & Tosa",
   "description": "Agenda, Sala de Espera, Tutores, Serviços e Avisos do Banho & Tosa direto no celular, funcionando mesmo sem internet.",
@@ -6,20 +7,13 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f4f8fa",
   "theme_color": "#0b6e8f",
   "icons": [
-    {
-      "src": "icone-bt.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "icone-bt.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
-    }
+    { "src": "icone-bt-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-bt-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-bt-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icone-bt.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

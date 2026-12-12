@@ -52,11 +52,7 @@
       "duracao": 43.5,
       "paginas": [
         "inicio",
-        "petshop",
-        "banho-tosa"
-      ],
-      "destaque": [
-        "banho-tosa"
+        "petshop"
       ]
     },
     {
@@ -69,6 +65,9 @@
       "paginas": [
         "inicio",
         "petshop",
+        "banho-tosa"
+      ],
+      "destaque": [
         "banho-tosa"
       ]
     }

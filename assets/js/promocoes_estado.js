@@ -121,7 +121,7 @@
       }
 
       var link = el("a", "botao botao-primario", "Assinar com desconto");
-      link.href = raiz + "assinar/index.html?produto=" + encodeURIComponent(d.vertente_id) + "&plano=" + encodeURIComponent(d.plano_id);
+      link.href = raiz + "assinar/?produto=" + encodeURIComponent(d.vertente_id) + "&plano=" + encodeURIComponent(d.plano_id);
       card.appendChild(link);
       listaEl.appendChild(card);
     }
@@ -267,8 +267,45 @@
       || Boolean(cfg.permitirApiLocal);
   }
 
+  /* As duas consultas públicas valem por 5 minutos na aba: navegar pelo site não repete o pedido. */
+  var CHAVE_CACHE = "fluxo_publico_v1";
+  var VALIDADE_CACHE_MS = 5 * 60 * 1000;
+
+  function lerCache() {
+    try {
+      var c = JSON.parse(window.sessionStorage.getItem(CHAVE_CACHE) || "null");
+      var idade = c ? Date.now() - c.quando : -1;
+      if (idade >= 0 && idade < VALIDADE_CACHE_MS && Array.isArray(c.promos) && c.vertentes && typeof c.vertentes === "object") {
+        return c;
+      }
+    } catch (_e) {
+      /* sem armazenamento: consulta a nuvem */
+    }
+    return null;
+  }
+
+  function gravarCache(promos, vertentes) {
+    try {
+      window.sessionStorage.setItem(CHAVE_CACHE, JSON.stringify({ quando: Date.now(), promos: promos, vertentes: vertentes }));
+    } catch (_e) {
+      /* sem armazenamento: segue sem cache */
+    }
+  }
+
+  function aplicar(promos, vertentes) {
+    aplicarIsolamentoP0(vertentes);
+    aplicarIndicadorMenu(promos, vertentes);
+    aplicarSeloInline(promos, vertentes);
+    renderizarPaginaPromocoes(promos, vertentes);
+  }
+
   function iniciar() {
     if (!podeConsultarNuvem()) {
+      return;
+    }
+    var guardado = lerCache();
+    if (guardado) {
+      aplicar(guardado.promos, guardado.vertentes);
       return;
     }
     var reqPromos = fetch(API_BASE + "/public/v1/promocoes-ativas", { method: "GET", cache: "no-store" })
@@ -284,10 +321,10 @@
       var dadosStatus = res[1];
       var promos = dadosPromo && Array.isArray(dadosPromo.promocoes) ? dadosPromo.promocoes : [];
       var vertentes = dadosStatus && dadosStatus.vertentes && typeof dadosStatus.vertentes === "object" ? dadosStatus.vertentes : {};
-      aplicarIsolamentoP0(vertentes);
-      aplicarIndicadorMenu(promos, vertentes);
-      aplicarSeloInline(promos, vertentes);
-      renderizarPaginaPromocoes(promos, vertentes);
+      if (dadosPromo && dadosStatus) {
+        gravarCache(promos, vertentes);
+      }
+      aplicar(promos, vertentes);
     });
   }
 

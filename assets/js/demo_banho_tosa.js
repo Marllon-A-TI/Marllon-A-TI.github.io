@@ -741,13 +741,13 @@
 
     var linkApp = document.createElement("a");
     linkApp.className = "btn btn-sm btn-success";
-    linkApp.href = "../../app-banho-tosa/index.html";
+    linkApp.href = "../../app-banho-tosa/";
     linkApp.textContent = "Abrir App Celular (24h grátis)";
     acoes.appendChild(linkApp);
 
     var linkAssinar = document.createElement("a");
     linkAssinar.className = "btn btn-sm btn-outline-success";
-    linkAssinar.href = "../../assinar/index.html" + query;
+    linkAssinar.href = "../../assinar/" + query;
     linkAssinar.textContent = "Assinar Banho & Tosa";
     acoes.appendChild(linkAssinar);
 

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b6e8f">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; manifest-src 'self'; base-uri 'self'; form-action 'self'">
   <title>Fluxo Banho &amp; Tosa — Aplicativo do Celular</title>
-  <meta name="description" content="Aplicativo de Banho &amp; Tosa no celular: Sala de Espera, Agenda, Tutores &amp; Pets, Serviços e Avisos do Dia funcionando mesmo sem internet, com ponte .json para o computador.">
+  <meta name="description" content="Aplicativo de Banho &amp; Tosa no celular: Sala de Espera, Agenda, Tutores &amp; Pets, Serviços e Avisos do Dia funcionando mesmo sem internet, com ponte de arquivo para o computador.">
   <link rel="canonical" href="https://erpfluxo.com.br/app-banho-tosa/">
   <link rel="icon" type="image/svg+xml" href="./icone-bt.svg">
   <link rel="manifest" href="./manifest.webmanifest">
@@ -34,6 +34,25 @@
   </header>
 
   <main class="conteudo-app">
+    <section class="cartao painel-bloqueio oculto" id="painel-bloqueio" aria-live="polite">
+      <h2 class="cartao-titulo" id="bloqueio-titulo">Comece seu teste grátis de 24h</h2>
+      <p class="texto-suave" id="bloqueio-texto"></p>
+      <div id="bloqueio-ativacao">
+        <div class="campo">
+          <label for="bloq-whats">WhatsApp (opcional)</label>
+          <input type="tel" id="bloq-whats" placeholder="DDD + número" autocomplete="tel-national">
+        </div>
+        <p class="texto-suave">Serve para manter o mesmo prazo de teste se você reinstalar o app.</p>
+        <button type="button" class="btn btn-primario btn-largo" id="btn-bloqueio-ativar">Começar teste grátis de 24h</button>
+        <p class="aviso-status aviso-info oculto" id="bloqueio-aviso"></p>
+      </div>
+      <div class="pilha-botoes">
+        <button type="button" class="btn btn-primario oculto" id="btn-bloqueio-validar">Validar agora</button>
+        <button type="button" class="btn btn-destaque" id="btn-bloqueio-assinar">Assinar / Ativar código FLX-</button>
+        <button type="button" class="btn btn-claro" id="btn-bloqueio-exportar">Exportar Backup</button>
+      </div>
+    </section>
+
     <section class="banner-calmo banner-renovacao oculto" id="banner-renovacao" aria-live="polite">
       <span id="banner-renovacao-texto"></span>
       <button type="button" class="btn btn-destaque btn-peq" id="btn-renovacao-abrir">Renovar agora</button>
@@ -58,10 +77,16 @@
 
     <!-- ABA 1: SALA DE ESPERA -->
     <section id="aba-fila" class="painel-aba">
-      <div class="cartao">
+      <button type="button" class="btn btn-claro btn-largo btn-novo" data-abre="cartao-encaixe" data-rotulo="+ Novo encaixe" aria-expanded="false">+ Novo encaixe</button>
+      <div class="cartao oculto" id="cartao-encaixe">
         <h2 class="cartao-titulo">Encaixe Rápido na Sala de Espera</h2>
         <p class="texto-suave">Só o nome do pet já basta. Todos os outros campos são opcionais.</p>
         <form id="form-encaixe">
+          <div class="campo">
+            <label for="enc-pet-sel">Pet já cadastrado</label>
+            <select id="enc-pet-sel"><option value="">Novo pet (digitar o nome abaixo)</option></select>
+          </div>
+          <p class="alerta-pet oculto" id="enc-pet-alerta"></p>
           <div class="grade-2">
             <div class="campo">
               <label for="enc-pet">Nome do Pet *</label>
@@ -74,6 +99,10 @@
             <div class="campo">
               <label for="enc-tel">WhatsApp do Tutor (opcional)</label>
               <input type="tel" id="enc-tel" placeholder="Ex.: DDD + número" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="enc-srv-sel">Serviço cadastrado</label>
+              <select id="enc-srv-sel"><option value="">Digitar à mão</option></select>
             </div>
             <div class="campo">
               <label for="enc-servico">Serviço (opcional)</label>
@@ -150,25 +179,16 @@
 
     <!-- ABA 2: AGENDA -->
     <section id="aba-agenda" class="painel-aba oculto">
-      <div class="cartao">
-        <div class="barra-visoes" role="tablist" aria-label="Visões da Agenda">
-          <button type="button" class="btn-visao ativo" data-visao="dia">Dia</button>
-          <button type="button" class="btn-visao" data-visao="semana">Semana</button>
-          <button type="button" class="btn-visao" data-visao="mes">Mês</button>
-          <button type="button" class="btn-visao" data-visao="ano">Ano</button>
-        </div>
-        <div class="linha-flex">
-          <button type="button" class="btn btn-claro btn-peq" id="btn-ag-ant">◀ Anterior</button>
-          <button type="button" class="btn btn-claro btn-peq" id="btn-ag-hoje">Hoje</button>
-          <button type="button" class="btn btn-claro btn-peq" id="btn-ag-prox">Próximo ▶</button>
-          <strong id="ag-periodo-label"></strong>
-        </div>
-      </div>
-
-      <div class="cartao">
+      <button type="button" class="btn btn-claro btn-largo btn-novo" data-abre="cartao-agendamento" data-rotulo="+ Novo agendamento" aria-expanded="false">+ Novo agendamento</button>
+      <div class="cartao oculto" id="cartao-agendamento">
         <h2 class="cartao-titulo">Novo Agendamento</h2>
         <p class="texto-suave">Só o nome do pet é obrigatório. Cadastre Tutor + Pet juntos na hora.</p>
         <form id="form-agendamento">
+          <div class="campo">
+            <label for="ag-pet-sel">Pet já cadastrado</label>
+            <select id="ag-pet-sel"><option value="">Novo pet (digitar o nome abaixo)</option></select>
+          </div>
+          <p class="alerta-pet oculto" id="ag-pet-alerta"></p>
           <div class="grade-2">
             <div class="campo">
               <label for="ag-pet">Nome do Pet *</label>
@@ -187,8 +207,8 @@
               <input type="date" id="ag-data">
             </div>
             <div class="campo">
-              <label for="ag-hora">Hora</label>
-              <input type="time" id="ag-hora" value="09:00">
+              <label for="ag-hora">Hora (opcional)</label>
+              <input type="time" id="ag-hora">
             </div>
             <div class="campo">
               <label for="ag-valor">Valor Total em R$ (opcional)</label>
@@ -220,11 +240,11 @@
                 <option value="buscar_e_levar">Táxi Dog — Buscar e Levar</option>
               </select>
             </div>
-            <div class="campo">
+            <div class="campo oculto" id="ag-taxa-wrap">
               <label for="ag-taxa">Taxa Táxi Dog em R$ (opcional)</label>
               <input type="text" id="ag-taxa" inputmode="decimal" value="0,00" autocomplete="off">
             </div>
-            <div class="campo">
+            <div class="campo oculto" id="ag-end-wrap">
               <label for="ag-end">Endereço Táxi Dog (opcional)</label>
               <input type="text" id="ag-end" placeholder="Rua, número, bairro" autocomplete="off">
             </div>
@@ -237,7 +257,7 @@
                 <option value="mensal">Todo mês</option>
               </select>
             </div>
-            <div class="campo">
+            <div class="campo oculto" id="ag-rep-qtd-wrap">
               <label for="ag-rep-qtd">Quantas vezes (se repetir)</label>
               <input type="number" id="ag-rep-qtd" min="2" max="12" value="4">
             </div>
@@ -261,6 +281,21 @@
           </details>
           <button type="submit" class="btn btn-primario" id="btn-ag-salvar">Salvar Agendamento</button>
         </form>
+      </div>
+
+      <div class="cartao">
+        <div class="barra-visoes" role="tablist" aria-label="Visões da Agenda">
+          <button type="button" class="btn-visao ativo" data-visao="dia">Dia</button>
+          <button type="button" class="btn-visao" data-visao="semana">Semana</button>
+          <button type="button" class="btn-visao" data-visao="mes">Mês</button>
+          <button type="button" class="btn-visao" data-visao="ano">Ano</button>
+        </div>
+        <strong class="ag-periodo" id="ag-periodo-label"></strong>
+        <div class="grade-3">
+          <button type="button" class="btn btn-claro btn-peq" id="btn-ag-ant">◀ Anterior</button>
+          <button type="button" class="btn btn-claro btn-peq" id="btn-ag-hoje">Hoje</button>
+          <button type="button" class="btn btn-claro btn-peq" id="btn-ag-prox">Próximo ▶</button>
+        </div>
       </div>
 
       <div class="cartao">
@@ -305,7 +340,7 @@
           <span class="caixa-forma-pill">Cartão: <strong id="caixa-forma-cartao">R$ 0,00</strong></span>
         </div>
 
-        <div class="meta-caixa-bloco">
+        <div class="meta-caixa-bloco" id="meta-caixa-bloco">
           <div class="linha-flex">
             <div class="campo">
               <label for="caixa-meta-diaria">Meta do dia em R$ (opcional)</label>
@@ -321,7 +356,7 @@
 
         <div class="linha-flex caixa-acoes-rapidas">
           <button type="button" class="btn btn-sucesso" id="btn-caixa-nova-entrada">+ Nova Entrada / Venda avulsa</button>
-          <button type="button" class="btn btn-perigo" id="btn-caixa-nova-saida">- Nova Saída / Despesa</button>
+          <button type="button" class="btn btn-saida" id="btn-caixa-nova-saida">- Nova Saída / Despesa</button>
         </div>
 
         <form id="form-mov-caixa" class="caixa-form-mov oculto">
@@ -390,8 +425,8 @@
 
       <div class="cartao">
         <div class="caixa-extrato-cab">
-          <h2 class="cartao-titulo">Extrato do Período</h2>
-          <button type="button" class="btn btn-whats btn-peq" id="btn-caixa-whats">Enviar resumo do caixa no WhatsApp (grátis)</button>
+          <h2 class="cartao-titulo" id="caixa-extrato-titulo">Extrato do Período</h2>
+          <button type="button" class="btn btn-whats btn-peq" id="btn-caixa-whats">Enviar resumo do caixa no WhatsApp</button>
         </div>
         <div id="lista-caixa-extrato"></div>
       </div>
@@ -399,7 +434,8 @@
 
     <!-- ABA 3: TUTORES & PETS -->
     <section id="aba-tutores" class="painel-aba oculto">
-      <div class="cartao">
+      <button type="button" class="btn btn-claro btn-largo btn-novo" data-abre="cartao-pet" data-rotulo="+ Novo pet" aria-expanded="false">+ Novo pet</button>
+      <div class="cartao oculto" id="cartao-pet">
         <h2 class="cartao-titulo">Cadastrar Pet &amp; Tutor</h2>
         <p class="texto-suave">Apenas o nome do pet é obrigatório. Alertas aparecem na Sala de Espera e nos Avisos.</p>
         <form id="form-pet">
@@ -412,6 +448,7 @@
             <div class="campo">
               <label for="pet-especie">Espécie (opcional)</label>
               <select id="pet-especie">
+                <option value="">Não informado</option>
                 <option value="cao">Cão</option>
                 <option value="gato">Gato</option>
                 <option value="outro">Outro</option>
@@ -424,8 +461,9 @@
             <div class="campo">
               <label for="pet-porte">Porte (opcional)</label>
               <select id="pet-porte">
+                <option value="">Não informado</option>
                 <option value="pequeno">Pequeno</option>
-                <option value="medio" selected>Médio</option>
+                <option value="medio">Médio</option>
                 <option value="grande">Grande</option>
               </select>
             </div>
@@ -438,12 +476,12 @@
               <input type="tel" id="pet-tutor-tel" placeholder="Ex.: DDD + número" autocomplete="off">
             </div>
             <div class="campo">
-              <label for="pet-tutor-end">Endereço (opcional)</label>
-              <input type="text" id="pet-tutor-end" placeholder="Rua, número, bairro" autocomplete="off">
+              <label for="pet-tutor-cep">CEP (opcional)</label>
+              <input type="text" id="pet-tutor-cep" inputmode="numeric" placeholder="00000-000" autocomplete="off">
             </div>
             <div class="campo">
-              <label for="pet-alergias">Alergias / Cuidados (opcional)</label>
-              <input type="text" id="pet-alergias" placeholder="Ex.: Alergia a perfume forte" autocomplete="off">
+              <label for="pet-tutor-end">Endereço (opcional)</label>
+              <input type="text" id="pet-tutor-end" placeholder="Rua, número, bairro" autocomplete="off">
             </div>
           </div>
           <div class="linha-flex">
@@ -451,11 +489,15 @@
               <input type="checkbox" id="pet-agressivo"> Agressivo
             </label>
             <label class="check-linha">
-              <input type="checkbox" id="pet-tem-alergia"> Tem Alergia
+              <input type="checkbox" id="pet-tem-alergia"> Tem alergia
             </label>
             <label class="check-linha">
               <input type="checkbox" id="pet-pref-taxi"> Prefere Táxi Dog
             </label>
+          </div>
+          <div class="campo oculto" id="pet-alergias-wrap">
+            <label for="pet-alergias">Qual alergia? (opcional)</label>
+            <input type="text" id="pet-alergias" placeholder="Ex.: Alergia a perfume forte" autocomplete="off">
           </div>
           <div class="campo">
             <label for="pet-obs">Observações do Pet (opcional)</label>
@@ -475,11 +517,11 @@
         </div>
         <div class="pets-filtros" role="tablist" aria-label="Filtro de Pets">
           <button type="button" class="btn-visao ativo" data-pets-filtro="todos" id="btn-pets-filtro-todos">Todos</button>
-          <button type="button" class="btn-visao" data-pets-filtro="sumidos" id="btn-pets-filtro-sumidos">Sumidos (&gt; 20 dias)</button>
+          <button type="button" class="btn-visao" data-pets-filtro="sumidos" id="btn-pets-filtro-sumidos">Sumidos há mais de 20 dias</button>
         </div>
         <div class="campo">
           <label for="busca-tutores">Buscar Pet ou Tutor</label>
-          <input type="text" id="busca-tutores" placeholder="Digite nome do pet, tutor ou telefone..." autocomplete="off">
+          <input type="text" id="busca-tutores" placeholder="Nome do pet, tutor, telefone ou CEP..." autocomplete="off">
         </div>
         <div id="lista-tutores-pets"></div>
       </div>
@@ -489,7 +531,7 @@
     <section id="aba-servicos" class="painel-aba oculto">
       <div class="cartao">
         <h2 class="cartao-titulo">Meus Serviços &amp; Preços</h2>
-        <p class="texto-suave">Cadastre seus próprios serviços e preços livres. Ao tocar no valor 0,00 ele já seleciona para digitar direto.</p>
+        <p class="texto-suave">Cadastre seus próprios serviços e preços livres.</p>
         <form id="form-servico">
           <input type="hidden" id="srv-edit-id" value="">
           <div class="grade-2">
@@ -498,12 +540,12 @@
               <input type="text" id="srv-nome" placeholder="Ex.: Banho Pequeno, Tosa Bebê..." autocomplete="off">
             </div>
             <div class="campo">
-              <label for="srv-valor">Preço em R$</label>
-              <input type="text" id="srv-valor" inputmode="decimal" value="0,00" autocomplete="off">
+              <label for="srv-valor">Preço em R$ *</label>
+              <input type="text" id="srv-valor" inputmode="decimal" placeholder="0,00" autocomplete="off">
             </div>
             <div class="campo">
               <label for="srv-duracao">Duração em minutos (opcional)</label>
-              <input type="number" id="srv-duracao" min="10" max="480" value="60">
+              <input type="number" id="srv-duracao" min="10" max="480" placeholder="Ex.: 60">
             </div>
             <div class="campo">
               <label for="srv-obs">Observação (opcional)</label>
@@ -527,27 +569,29 @@
     <section id="aba-avisos" class="painel-aba oculto">
       <div class="cartao">
         <h2 class="cartao-titulo">Horários de Aviso do Dia</h2>
-        <p class="texto-suave">Escolha 0, 1 ou vários horários para o aplicativo avisar você com a lista completa de pets, alertas e Táxi Dog do dia.</p>
+        <p class="texto-suave">Escolha nenhum, um ou vários horários para o app mostrar a lista de pets, alertas e Táxi Dog do dia.</p>
+        <p class="aviso-status aviso-info">O alerta do navegador só toca com este app aberto. Para ser avisado com o app fechado, use <strong>Calendário / Alarme do celular</strong> abaixo.</p>
         <div class="linha-flex">
           <div class="campo">
             <label for="novo-horario-aviso">Adicionar horário</label>
-            <input type="time" id="novo-horario-aviso" value="08:00">
+            <input type="time" id="novo-horario-aviso">
           </div>
           <button type="button" class="btn btn-primario" id="btn-add-horario">Adicionar horário</button>
         </div>
         <div class="lista-horarios" id="lista-horarios"></div>
         <div class="campo">
-          <label for="avisos-whatsapp-proprio">Meu WhatsApp para envio em 1 toque (opcional, grátis)</label>
+          <label for="avisos-whatsapp-proprio">WhatsApp da loja para receber os resumos (opcional)</label>
           <div class="linha-flex">
-            <input type="tel" id="avisos-whatsapp-proprio" placeholder="Ex.: 11999998888 (DDD + número)" autocomplete="off">
+            <input type="tel" id="avisos-whatsapp-proprio" placeholder="(DDD) 9XXXX-XXXX" autocomplete="off">
             <button type="button" class="btn btn-claro btn-peq" id="btn-salvar-whats-avisos">Salvar WhatsApp</button>
           </div>
         </div>
-        <p class="texto-suave">Os avisos no celular e o envio no WhatsApp são 100% gratuitos (R$ 0,00). Se informar seu número acima, o envio abre direto na sua conversa.</p>
+        <p class="texto-suave">O envio pelo WhatsApp só funciona com o número da loja salvo acima, e abre direto nessa conversa.</p>
+        <p class="texto-suave" id="notif-status"></p>
         <div class="linha-flex">
           <button type="button" class="btn btn-claro" id="btn-pedir-notif">Ativar Notificações do Celular</button>
-          <button type="button" class="btn btn-claro" id="btn-exportar-ics">Exportar para Alarme / Calendário (.ics)</button>
-          <button type="button" class="btn btn-whats" id="btn-whats-lista-dia">Enviar Lista de Hoje no WhatsApp</button>
+          <button type="button" class="btn btn-claro" id="btn-exportar-ics">Calendário / Alarme do celular</button>
+          <button type="button" class="btn btn-whats" id="btn-whats-lista-dia">Enviar lista de hoje no WhatsApp</button>
         </div>
       </div>
 
@@ -556,6 +600,18 @@
         <pre id="resumo-dia-preview" class="ficha-impressao"></pre>
       </div>
     </section>
+
+    <footer class="rodape-app">
+      <p id="rodape-plano"></p>
+      <p><a href="../termos/" target="_blank" rel="noopener">Termos de Uso</a> · <a href="../privacidade/" target="_blank" rel="noopener">Política de Privacidade</a></p>
+      <p data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
+      <label for="sel-tema">Tema</label>
+      <select id="sel-tema">
+        <option value="claro">Claro</option>
+        <option value="neutro">Neutro</option>
+        <option value="escuro">Escuro</option>
+      </select>
+    </footer>
   </main>
 
   <nav class="nav-inferior" aria-label="Navegação principal">
@@ -614,7 +670,7 @@
           <div class="campo">
             <label for="chk-forma">Forma de Pagamento</label>
             <select id="chk-forma">
-              <option value="pix">Pix (liberação imediata)</option>
+              <option value="pix">Pix</option>
               <option value="cartao">Cartão de Crédito</option>
             </select>
           </div>
@@ -630,8 +686,22 @@
             <label for="chk-doc">CPF ou CNPJ *</label>
             <input type="text" id="chk-doc" inputmode="numeric" placeholder="Somente números" autocomplete="off">
           </div>
+          <div class="campo">
+            <label for="chk-whats">WhatsApp (opcional)</label>
+            <input type="tel" id="chk-whats" placeholder="(DDD) 9XXXX-XXXX" autocomplete="tel-national">
+          </div>
         </div>
-        <div class="linha-flex">
+        <p class="aviso-status aviso-info oculto" id="chk-aviso-pro">Atenção: os recursos do Pro (Copiloto, Leitor de Nota por Foto/PDF e Espelho Remoto) são do <strong>Fluxo no computador Windows</strong> e não rodam neste app de celular. Se você usa só o celular, fique no Básico.</p>
+        <div class="preco-assinatura" aria-live="polite">
+          <strong id="chk-preco-valor">R$ 59,99/mês</strong>
+          <span id="chk-preco-detalhe">Plano Básico.</span>
+        </div>
+        <label class="check-linha check-termos">
+          <input type="checkbox" id="chk-termos">
+          <span>Li e aceito os <a href="../termos/" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+        </label>
+        <p class="texto-suave">Direito de arrependimento: você pode desistir em até 7 dias da contratação, com devolução do valor pago (CDC, art. 49).</p>
+        <div class="pilha-botoes">
           <button type="submit" class="btn btn-primario" id="btn-gerar-pagamento">Gerar Pagamento</button>
           <button type="button" class="btn btn-claro" id="btn-toggle-codigo">Já tenho código FLX-...</button>
         </div>
@@ -672,33 +742,33 @@
         <h2 id="titulo-modal-backup">Backup &amp; Computador da Loja</h2>
         <button type="button" class="btn btn-claro btn-peq" data-fechar-modal="modal-backup">Fechar</button>
       </div>
-      <div class="campo">
+      <div class="campo so-liberado">
         <label for="cfg-nome-loja">Nome do seu Banho &amp; Tosa (opcional)</label>
         <input type="text" id="cfg-nome-loja" placeholder="Ex.: Banho &amp; Tosa Carinho Pet" autocomplete="off">
       </div>
-      <div class="linha-flex">
+      <div class="linha-flex so-liberado">
         <button type="button" class="btn btn-claro" id="btn-salvar-nome-loja">Salvar Nome</button>
       </div>
 
       <hr>
-      <h3>Ponte de Dados (.json) com o Computador</h3>
-      <p class="texto-suave">Exporte ou importe seus serviços, tutores, pets, agendamentos e horários de aviso em um arquivo .json compatível com o Fluxo no Windows (sempre liberado, mesmo se a assinatura vencer).</p>
-      <div class="linha-flex">
+      <h3>Ponte de arquivo com o computador</h3>
+      <p class="texto-suave">Os dados deste app ficam <strong>neste celular</strong>. Para levar ao computador (ou trazer de lá), use o arquivo de backup: não há sincronização automática.</p>
+      <p class="texto-suave" id="backup-ultimo"></p>
+      <div class="pilha-botoes">
         <button type="button" class="btn btn-primario" id="btn-compartilhar-json">Guardar cópia (WhatsApp / Drive)</button>
-        <button type="button" class="btn btn-claro" id="btn-exportar-json">Exportar Backup (.json)</button>
-        <label class="btn btn-claro" for="input-importar-json">Importar Backup (.json)</label>
+        <button type="button" class="btn btn-claro" id="btn-exportar-json">Exportar Backup</button>
+        <label class="btn btn-claro so-liberado" for="input-importar-json">Importar Backup</label>
         <input type="file" id="input-importar-json" class="oculto" accept=".json,application/json">
       </div>
       <div id="backup-msg" class="aviso-status oculto"></div>
 
       <div class="caixa-aviso-rede">
-        <h3>Conectar ao Computador da Loja (Tempo Real)</h3>
-        <p>Quando você usar também no computador da loja (Windows), basta ligar o <strong>Modo Rede na Loja</strong> no computador e ler o QR Code pelo celular para os dois alterarem os mesmos dados em tempo real.</p>
-        <p><strong>Atenção:</strong> Para o celular sincronizar em tempo real com o computador, os dois precisam estar na mesma rede Wi-Fi/internet. Se saírem da mesma rede, o celular para de sincronizar com o PC — mas o sistema continua funcionando sem internet.</p>
+        <h3>Ver o computador da loja ao vivo</h3>
+        <p>Isso não é este app: abra o <strong>navegador do celular</strong>, conectado ao <strong>Wi-Fi local do computador</strong>, com o <strong>Modo Rede na Loja</strong> ligado lá. Fora desse Wi-Fi o acesso ao vivo não funciona.</p>
       </div>
 
-      <div class="linha-flex">
-        <a class="btn btn-claro" href="../banho-tosa/index.html">Voltar para a página Banho &amp; Tosa</a>
+      <div class="linha-flex" id="link-voltar-site">
+        <a class="btn btn-claro" href="../banho-tosa/">Voltar para a página Banho &amp; Tosa</a>
       </div>
     </div>
   </div>
@@ -755,7 +825,7 @@
       <div id="rec-confirmado-area" class="aviso-status aviso-ok oculto">
         <p id="rec-confirmado-texto"></p>
         <div class="linha-flex">
-          <a id="btn-rec-whats-pos" class="btn btn-whats btn-peq" target="_blank" rel="noopener noreferrer">Enviar recibo no WhatsApp (grátis)</a>
+          <a id="btn-rec-whats-pos" class="btn btn-whats btn-peq" target="_blank" rel="noopener noreferrer">Enviar recibo no WhatsApp</a>
           <button type="button" class="btn btn-claro btn-peq" data-fechar-modal="modal-receber">Concluir</button>
         </div>
       </div>
@@ -784,7 +854,7 @@
         </div>
         <div class="linha-flex">
           <button type="submit" class="btn btn-primario">Salvar Checklist</button>
-          <a id="btn-chk-whats" class="btn btn-whats btn-peq" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp (grátis)</a>
+          <a id="btn-chk-whats" class="btn btn-whats btn-peq" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp</a>
         </div>
       </form>
     </div>
