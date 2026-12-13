@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
   <script src="../assets/js/promocoes_estado.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fluxo Banho & Tosa","operatingSystem":"Windows 10, Windows 11, Web PWA","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"59.99","priceCurrency":"BRL"}}</script>
@@ -65,30 +66,10 @@
           </ul>
         </div>
 
-        <figure class="janela">
+        <figure class="janela janela-real">
           <div class="janela-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="janela-barra" aria-hidden="true">
-            <strong><img src="../assets/vendor/fluxo-erp/logo.svg" alt="" width="20" height="20"> Fluxo Banho &amp; Tosa</strong>
-            <span class="ativo">Banho e Tosa</span><span class="apagado">Tutores &amp; Pets</span><span class="apagado">Vender</span><span class="apagado">Automações</span>
-          </div>
-          <div class="janela-titulo" aria-hidden="true"><b>Banho e Tosa — hoje</b><i>4 atendimentos</i></div>
-          <div class="janela-corpo" aria-hidden="true">
-            <div class="mini-agenda">
-              <div class="mini-ag pronto"><div><b>08:30 · Thor</b><em>Pronto</em></div><small>Banho e Tosa · R$ 85,00 · Bia</small></div>
-              <div class="mini-ag em-atendimento"><div><b>10:00 · Mel</b><em>Em atendimento</em></div><small>Hidratação · R$ 70,00</small><small class="alergia">Alergia: shampoo com perfume</small></div>
-              <div class="mini-ag"><div><b>14:00 · Paçoca</b><em>Agendado</em></div><small>Tosa Higiênica · R$ 45,00</small></div>
-              <div class="mini-ag"><div><b>16:30 · Luna</b><em>Agendado</em></div><small>Banho · R$ 55,00 · Gato</small></div>
-            </div>
-            <div class="mini-pedido">
-              <strong>Caixa</strong>
-              <div><span>Banho e Tosa · Thor</span><span>85,00</span></div>
-              <div><span>Laço de pelúcia</span><span>6,00</span></div>
-              <div><span>Pix</span><span>na hora</span></div>
-              <div class="total"><span>Total</span><span>R$ 91,00</span></div>
-              <span class="finalizar">Finalizar e Receber</span>
-            </div>
-          </div>
-          <figcaption class="janela-legenda">Agenda do dia e caixa com as mesmas cores e telas do sistema instalado.</figcaption>
+          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/banho_agenda_semana.webp" data-prova-largura="1366" data-prova-altura="900" data-prova-titulo="Agenda da semana (Banho &amp; Tosa)" data-prova-legenda="7 colunas de segunda a domingo, mini-anel de progresso por dia e selos AGRESSIVO e ALERGIA." data-prova-alt="Agenda semanal de Banho e Tosa do Fluxo com 7 colunas, mini-anéis de progresso e selos de alerta"><img src="../assets/img/provas/banho_agenda_semana.webp" alt="Agenda semanal de Banho e Tosa do Fluxo com 7 colunas, mini-anéis de progresso e selos de alerta" width="1366" height="900" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
+          <figcaption class="janela-legenda">Tela real do Fluxo v0.13.46 · dados de exemplo · <a href="../por-dentro/">ver todas as telas e impressos</a></figcaption>
         </figure>
       </div>
     </section>
@@ -250,6 +231,7 @@
         </div>
         <div class="tf-painel" role="tabpanel" id="tf-painel-espera" aria-labelledby="tf-aba-espera" tabindex="0">
           <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M3 11h18"/></svg>Sala de Espera &amp; Agenda</h3>
+          <figure class="prova-mini"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/banho_agenda_semana.webp" data-prova-largura="1366" data-prova-altura="900" data-prova-titulo="Agenda da semana (Banho &amp; Tosa)" data-prova-legenda="7 colunas de segunda a domingo, mini-anel de progresso por dia e selos AGRESSIVO e ALERGIA." data-prova-alt="Agenda semanal de Banho e Tosa do Fluxo com 7 colunas, mini-anéis de progresso e selos de alerta"><img src="../assets/img/provas/banho_agenda_semana.webp" alt="Agenda semanal de Banho e Tosa do Fluxo com 7 colunas, mini-anéis de progresso e selos de alerta" width="1366" height="900" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Agenda da semana (Banho &amp; Tosa)</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>7 colunas de segunda a domingo, mini-anel de progresso por dia e selos AGRESSIVO e ALERGIA.<span class="prova-mini-links"><a href="../por-dentro/#provas-banho">Ver todas as telas e impressos</a><a href="../demo/banho-tosa/">Testar na Demo</a></span></figcaption></figure>
           <ul class="tf-itens">
             <li class="tf-item"><h4>Sala de Espera com fila e prioridade</h4><p>Veja quem está aguardando, em atendimento ou pronto, reordene com 1 toque e faça encaixe rápido só pelo nome do pet.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
             <li class="tf-item"><h4>Agenda em 4 visões (Dia, Semana, Mês e Ano)</h4><p>Horários por profissional, sem encaixe duplicado, com atalho “Repetir último” e agendamento recorrente.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
@@ -259,6 +241,7 @@
         </div>
         <div class="tf-painel" role="tabpanel" id="tf-painel-fichas" aria-labelledby="tf-aba-fichas" tabindex="0">
           <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13l2 2 4-4"/></svg>Fichas, Pacotes &amp; Retorno</h3>
+          <figure class="prova-mini"><button type="button" class="prova-mini-botao prova-mini-retrato" data-prova-src="../assets/img/provas/impresso_ficha_banho.webp" data-prova-largura="644" data-prova-altura="1103" data-prova-titulo="Ficha do pet (Táxi Dog)" data-prova-legenda="Ficha para a mesa de banho com os alertas AGRESSIVO e ALERGIA em destaque." data-prova-alt="Ficha de banho impressa com selos de pet agressivo e alergia e dados de busca e entrega"><img src="../assets/img/provas/impresso_ficha_banho.webp" alt="Ficha de banho impressa com selos de pet agressivo e alergia e dados de busca e entrega" width="644" height="1103" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Ficha do pet (Táxi Dog)</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Ficha para a mesa de banho com os alertas AGRESSIVO e ALERGIA em destaque.<span class="prova-mini-links"><a href="../por-dentro/#provas-banho">Ver todas as telas e impressos</a><a href="../demo/banho-tosa/">Testar na Demo</a></span></figcaption></figure>
           <ul class="tf-itens">
             <li class="tf-item"><h4>Ficha do pet com alertas, alergias e Táxi Dog</h4><p>Porte, raça, temperamento, alerta de alergia ou pet bravo, endereço com Táxi Dog e histórico de banhos.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
             <li class="tf-item"><h4>Checklist opcional de entrada e saída</h4><p>Anote nós no pelo, pulgas ou acessórios entregues na recepção e compartilhe o resumo no WhatsApp.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
@@ -278,6 +261,7 @@
         </div>
         <div class="tf-painel" role="tabpanel" id="tf-painel-celular" aria-labelledby="tf-aba-celular" tabindex="0">
           <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App Celular PWA &amp; Ponte</h3>
+          <figure class="prova-mini"><button type="button" class="prova-mini-botao prova-mini-retrato" data-prova-src="../assets/img/provas/app_celular_semana.webp" data-prova-largura="780" data-prova-altura="1688" data-prova-titulo="App no celular (Banho &amp; Tosa)" data-prova-legenda="A mesma semana no celular: 7 colunas que rolam de lado e o anel de cada dia." data-prova-alt="App de celular do Fluxo Banho e Tosa mostrando a agenda da semana em 7 colunas"><img src="../assets/img/provas/app_celular_semana.webp" alt="App de celular do Fluxo Banho e Tosa mostrando a agenda da semana em 7 colunas" width="780" height="1688" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>App no celular (Banho &amp; Tosa)</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>A mesma semana no celular: 7 colunas que rolam de lado e o anel de cada dia.<span class="prova-mini-links"><a href="../por-dentro/#provas-banho">Ver todas as telas e impressos</a><a href="../demo/banho-tosa/">Testar na Demo</a></span></figcaption></figure>
           <ul class="tf-itens">
             <li class="tf-item"><h4>App Celular PWA instalável (24h grátis)</h4><p>Instale direto do navegador no Android ou iPhone sem loja de aplicativos, com Sala de Espera, Agenda, Pets, Serviços e Avisos.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
             <li class="tf-item"><h4>Caixa, Turnos e Meta do Dia no celular</h4><p>Controle entradas, saídas, Pix/dinheiro/cartão, turno de caixa e meta diária opcional direto no aparelho.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Incluso no Básico</li></ul></li>
@@ -603,7 +587,7 @@
             <h3>Instalador do Fluxo</h3>
             <p>Para computadores com Windows 10 ou Windows 11.</p>
             <ul class="download-dados">
-              <li><span>Versão</span><span data-versao-instalador>0.13.43</span></li>
+              <li><span>Versão</span><span data-versao-instalador>0.13.46</span></li>
               <li><span>Tamanho</span><span data-tamanho-instalador>cerca de 18 MB</span></li>
               <li><span>Custo da instalação</span><span>R$ 0,00</span></li>
               <li><span>Teste grátis</span><span>24 horas</span></li>
@@ -776,6 +760,7 @@
             <li><a href="../guias/">Guias Práticos</a></li>
             <li><a href="../rj/">Cidades do RJ</a></li>
             <li><a href="../changelog/">Novidades</a></li>
+            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
           </ul>
         </div>
         <div>

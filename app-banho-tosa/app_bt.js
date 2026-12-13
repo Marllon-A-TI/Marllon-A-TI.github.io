@@ -40,7 +40,7 @@
   var petsFiltro = "todos";
   var lembreteBackupDispensado = false;
 
-  var VERSAO_APP = "0.13.44";
+  var VERSAO_APP = "0.13.46";
   var TERMOS_VERSAO = "2026-12";
   var CACHE_ESPELHO = "fluxo-bt-espelho-v1";
   var URL_ESPELHO = "./__espelho_teste";
@@ -1631,6 +1631,7 @@
     atualizarTopoCaixa();
     atualizarBotoesEnvio();
     atualizarBannerAlerta();
+    atualizarAgendaAoVivo();
   }
 
   function abrirModalReceber(ag) {
@@ -1764,10 +1765,11 @@
   function construirCardAgenda(ag) {
     var pet = buscarPet(ag.pet_id);
     var tutor = pet ? buscarTutor(pet.tutor_id) : null;
-    var card = el("article", "card-pet");
+    var stCls = /^[a-z_]{3,20}$/.test(String(ag.status || "")) ? String(ag.status) : "agendado";
+    var card = el("article", "card-pet card-ag-status card-ag-" + stCls);
     var topo = el("div", "card-pet-topo");
     topo.appendChild(el("h4", "card-pet-nome", (ag.hora || "Sem hora") + " — " + ((pet && pet.nome) || ag.pet_nome)));
-    topo.appendChild(el("span", "contador-pill", ag.status));
+    topo.appendChild(el("span", "contador-pill pill-ag-" + stCls, ROTULOS_STATUS_AG[stCls] || ag.status));
     card.appendChild(topo);
 
     var meta = [];
@@ -1846,6 +1848,64 @@
     });
   }
 
+  var ROTULOS_STATUS_AG = { agendado: "Agendado", em_atendimento: "Em atendimento", pronto: "Pronto", entregue: "Entregue", cancelado: "Cancelado" };
+
+  /* v0.13.46: Agenda Semanal em 7 colunas (Seg–Dom) com mini-anel SVG de progresso por dia. */
+  var DIAS_SEMANA_SEG = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+  var SVG_NS = "http://www.w3.org/2000/svg";
+
+  function progressoDiaAgenda(itens) {
+    var total = 0;
+    var feitos = 0;
+    for (var i = 0; i < itens.length; i += 1) {
+      if (itens[i].status === "cancelado") {
+        continue;
+      }
+      total += 1;
+      if (itens[i].status === "pronto" || itens[i].status === "entregue") {
+        feitos += 1;
+      }
+    }
+    var pct = total > 0 ? Math.min(100, Math.floor((feitos * 100) / total)) : 0;
+    var nivel = total === 0 ? "vazio" : (feitos >= total ? "completo" : (feitos > 0 ? "parcial" : "zero"));
+    return {
+      feitos: feitos,
+      total: total,
+      pct: pct,
+      nivel: nivel,
+      texto: total === 0 ? "0/0" : (feitos + "/" + total + " · " + pct + "%")
+    };
+  }
+
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS(SVG_NS, tag);
+    for (var k in attrs) {
+      if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+        n.setAttribute(k, String(attrs[k]));
+      }
+    }
+    return n;
+  }
+
+  function construirMiniAnel(prog) {
+    var svg = svgEl("svg", { viewBox: "0 0 40 40", width: 40, height: 40, role: "img", "class": "mini-anel mini-anel-" + prog.nivel });
+    svg.setAttribute("aria-label", prog.total ? (prog.feitos + " de " + prog.total + " prontos ou entregues (" + prog.pct + "%)") : "Nenhum atendimento neste dia");
+    svg.appendChild(svgEl("circle", { "class": "mini-anel-trilha", cx: 20, cy: 20, r: 15, fill: "none", pathLength: 100 }));
+    if (prog.pct > 0) {
+      svg.appendChild(svgEl("circle", {
+        "class": "mini-anel-seg", cx: 20, cy: 20, r: 15, fill: "none", pathLength: 100,
+        "stroke-dasharray": prog.pct + " " + (100 - prog.pct), transform: "rotate(-90 20 20)"
+      }));
+    }
+    return svg;
+  }
+
+  function atualizarAgendaAoVivo() {
+    if (visaoAgenda === "semana" && document.getElementById("ag-visao-conteudo")) {
+      renderizarAgenda();
+    }
+  }
+
   function renderizarAgenda() {
     var btns = document.querySelectorAll(".btn-visao[data-visao]");
     for (var i = 0; i < btns.length; i += 1) {
@@ -1878,27 +1938,55 @@
 
     if (visaoAgenda === "semana") {
       var dRef = new Date(ano, mes, parseInt(p[2], 10));
-      var dom = somarDiasIso(dataAgenda, -dRef.getDay());
-      var sab = somarDiasIso(dom, 6);
+      var seg = somarDiasIso(dataAgenda, -((dRef.getDay() + 6) % 7));
+      var domSem = somarDiasIso(seg, 6);
+      var hojeSem = hojeIso();
       if (lbl) {
-        lbl.textContent = formatarDataBr(dom) + " a " + formatarDataBr(sab);
+        lbl.textContent = formatarDataBr(seg) + " a " + formatarDataBr(domSem);
       }
+      var gradeSem = el("div", "semana-7");
+      gradeSem.setAttribute("data-semana-7", "1");
+      var colHoje = null;
       for (var d = 0; d < 7; d += 1) {
-        var diaIso = somarDiasIso(dom, d);
+        var diaIso = somarDiasIso(seg, d);
         var itens = agendamentosAtivosPorData(diaIso);
-        var sec = el("div", "faixa-fila");
-        var cab = el("div", "faixa-cab");
-        cab.appendChild(el("h3", "", formatarDataBr(diaIso)));
-        cab.appendChild(el("span", "contador-pill", itens.length + " pet(s)"));
-        sec.appendChild(cab);
+        var prog = progressoDiaAgenda(itens);
+        var col = el("section", "semana-col" + (diaIso === hojeSem ? " semana-col-hoje" : ""));
+        col.setAttribute("data-dia", diaIso);
+        col.setAttribute("aria-label", DIAS_SEMANA_SEG[d] + " " + formatarDataBr(diaIso).slice(0, 5));
+        var cab = el("header", "semana-cab");
+        cab.appendChild(construirMiniAnel(prog));
+        var cabTxt = el("div", "semana-cab-texto");
+        var linkDia = el("button", "semana-dia-btn", DIAS_SEMANA_SEG[d] + " " + formatarDataBr(diaIso).slice(0, 5));
+        linkDia.type = "button";
+        (function (alvoIso) {
+          linkDia.addEventListener("click", function () {
+            dataAgenda = alvoIso;
+            visaoAgenda = "dia";
+            renderizarAgenda();
+          });
+        })(diaIso);
+        cabTxt.appendChild(linkDia);
+        var pTxt = el("span", "semana-progresso", prog.texto);
+        pTxt.setAttribute("data-progresso-dia", "1");
+        cabTxt.appendChild(pTxt);
+        cab.appendChild(cabTxt);
+        col.appendChild(cab);
         if (!itens.length) {
-          sec.appendChild(el("p", "texto-suave", "Livre"));
+          col.appendChild(el("p", "texto-suave semana-livre", "Livre"));
         } else {
           for (var k = 0; k < itens.length; k += 1) {
-            sec.appendChild(construirCardAgenda(itens[k]));
+            col.appendChild(construirCardAgenda(itens[k]));
           }
         }
-        cont.appendChild(sec);
+        if (diaIso === hojeSem) {
+          colHoje = col;
+        }
+        gradeSem.appendChild(col);
+      }
+      cont.appendChild(gradeSem);
+      if (colHoje && gradeSem.scrollWidth > gradeSem.clientWidth) {
+        gradeSem.scrollLeft = Math.max(0, colHoje.offsetLeft - gradeSem.offsetLeft - 8);
       }
       return;
     }

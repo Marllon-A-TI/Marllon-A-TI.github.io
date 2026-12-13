@@ -13,11 +13,13 @@
  * v0.13.32: app instalável do Banho & Tosa no celular (/app-banho-tosa/) funcionando sem internet com ponte .json.
  * v0.13.33: aba Caixa completa + atalho Caixa hoje no topo + WhatsApp opcional nos Avisos no /app-banho-tosa/.
  * v0.13.38: Onda 3 do PWA Banho & Tosa — segurança/licença em IndexedDB + relógio monotônico, zero sobreposição barra inferior, pacotes de banho, recibo WhatsApp C7, radar sumidos, meta diária e ponte .json v2.
+ * v0.13.47: provas visuais reais (/por-dentro/ + lightbox "Ver na tela"); as .webp de assets/img/provas/ NÃO entram no
+ *   precache (primeiro download offline enxuto): ficam no cache sob demanda (responde do cache e atualiza por trás).
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v0.13.44";
+var VERSAO = "fluxo-site-v0.13.47-provas-visuais";
 /* Caches que não são do modo offline do site e nunca podem ser apagados (ver app-banho-tosa/app_bt.js). */
 var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1"];
 var ARQUIVOS = [
@@ -84,6 +86,7 @@ var ARQUIVOS = [
   "./assets/js/editorial.js",
   "./assets/js/fotos_produtos.js",
   "./assets/js/promocoes_estado.js",
+  "./assets/js/provas_lightbox.js",
   "./assets/js/qrcode_svg.js",
   "./assets/js/site.js",
   "./assets/vendor/bootstrap/bootstrap.min.css",
@@ -108,6 +111,7 @@ var ARQUIVOS = [
   "./manifest.webmanifest",
   "./petshop/guia-instalacao-petshop.html",
   "./petshop/index.html",
+  "./por-dentro/index.html",
   "./privacidade/index.html",
   "./promocoes/index.html",
   "./rj/cidades/angra-dos-reis/index.html",

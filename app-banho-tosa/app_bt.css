@@ -1290,3 +1290,116 @@ a[data-sem-numero] {
     padding: 0;
   }
 }
+
+/* v0.13.46 — Agenda Semanal: 7 colunas Seg–Dom com mini-anel SVG de progresso por dia.
+   No celular (360–430px) as colunas rolam na horizontal DENTRO da grade (a página nunca estoura). */
+.semana-7 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(220px, 78vw));
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+  max-width: 100%;
+}
+
+@media (min-width: 900px) {
+  .semana-7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+}
+
+.semana-col {
+  min-width: 0;
+  scroll-snap-align: start;
+  background: var(--bt-leve);
+  border: 1px solid var(--bt-borda);
+  border-radius: var(--bt-raio);
+  padding: 8px;
+}
+
+.semana-col-hoje {
+  border-color: var(--bt-primaria);
+  box-shadow: inset 0 3px 0 var(--bt-primaria);
+}
+
+.semana-cab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--bt-borda);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.semana-cab-texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.semana-dia-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+  color: var(--bt-texto);
+  cursor: pointer;
+}
+
+.semana-col-hoje .semana-dia-btn {
+  color: var(--bt-primaria-esc);
+}
+
+.semana-progresso {
+  font-size: 0.8rem;
+  color: var(--bt-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.semana-livre {
+  margin: 4px 0;
+}
+
+.mini-anel {
+  flex: 0 0 auto;
+}
+
+.mini-anel-trilha {
+  stroke: var(--bt-borda);
+  stroke-width: 5;
+}
+
+.mini-anel-seg {
+  stroke: var(--bt-primaria);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.mini-anel-completo .mini-anel-seg {
+  stroke: var(--bt-verde);
+}
+
+.semana-col .card-pet {
+  margin-bottom: 8px;
+}
+
+/* Cores semânticas dos cartões da agenda: EM ATENDIMENTO azul, PRONTO verde, ENTREGUE neutro. */
+.card-ag-status {
+  border-left: 4px solid var(--bt-borda);
+}
+
+.card-ag-em_atendimento { border-left-color: var(--bt-taxi); }
+.card-ag-pronto { border-left-color: var(--bt-verde); }
+.card-ag-entregue { border-left-color: var(--bt-suave); }
+.pill-ag-em_atendimento { background: var(--bt-taxi-bg); color: var(--bt-taxi); }
+.pill-ag-pronto { background: var(--bt-verde-bg); color: var(--bt-verde); }
+:root[data-tema="escuro"] .pill-ag-em_atendimento { background: var(--bt-taxi-bg); color: var(--bt-taxi); }
+:root[data-tema="escuro"] .pill-ag-pronto { background: var(--bt-verde-bg); color: var(--bt-verde); }
