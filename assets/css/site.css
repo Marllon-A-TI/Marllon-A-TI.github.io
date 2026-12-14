@@ -2709,6 +2709,8 @@ main h2 {
   display: block;
   width: 100%;
   height: auto;
+  /* Enquanto a imagem carrega, um fundo neutro em vez de cartão branco vazio. */
+  background-color: #e8edf4;
 }
 
 .janela-real-botao:focus-visible,

@@ -355,8 +355,17 @@
 
     var equivEl = $("res-equiv-economia");
     if (equivEl) {
-      if (!ehQuatroMais && calc.economia > 0) {
-        equivEl.textContent = "Equivalente a " + formatarCentavos(calc.equivMes) + "/mês · economia total de " + formatarCentavos(calc.economia) + " no ciclo.";
+      var economiaRede = Math.max(0, (mensal * qtdInt - calc.totalMensalRede) * meses);
+      if (!ehQuatroMais && (calc.economia > 0 || economiaRede > 0)) {
+        var partesEco = [];
+        if (calc.economia > 0) {
+          partesEco.push(formatarCentavos(calc.economia) + " pelo ciclo");
+        }
+        if (economiaRede > 0) {
+          partesEco.push(formatarCentavos(economiaRede) + " pelo desconto Multi-Lojas");
+        }
+        var prefixoEq = meses > 1 ? "Equivalente a " + formatarCentavos(calc.equivMes) + "/mês · " : "";
+        equivEl.textContent = prefixoEq + "economia de " + partesEco.join(" + ") + (partesEco.length > 1 ? " (total " + formatarCentavos(calc.economia + economiaRede) + ")" : "") + ".";
         equivEl.hidden = false;
       } else {
         equivEl.hidden = true;
