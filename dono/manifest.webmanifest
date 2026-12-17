@@ -1,0 +1,26 @@
+{
+  "id": "/dono/",
+  "name": "Fluxo — App do Dono",
+  "short_name": "Fluxo Dono",
+  "description": "App do Dono do Fluxo: acompanhe caixas ao vivo, lucro real, boletos, perdas, entregas e ajuste preços com segurança. Funciona somente com internet.",
+  "lang": "pt-BR",
+  "start_url": "/dono/",
+  "scope": "/dono/",
+  "display": "standalone",
+  "background_color": "#0b1930",
+  "theme_color": "#0b1930",
+  "icons": [
+    {
+      "src": "../assets/img/icone-app.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/img/icone-app-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

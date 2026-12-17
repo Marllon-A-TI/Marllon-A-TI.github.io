@@ -2715,7 +2715,7 @@
     $("btn-xml-simular").addEventListener("click", simularXml);
     $("btn-xml-confirmar").addEventListener("click", confirmarXml);
     $("btn-xml-foto").addEventListener("click", function () {
-      $("xml-resultado").textContent = "Foto ou PDF da nota é do Plano Pro: a leitura é feita na nuvem e sempre volta como rascunho para você conferir antes de entrar no estoque. Aqui na demonstração, use o XML.";
+      $("xml-resultado").textContent = "No programa instalado, o Leitor de PDF e Foto roda localmente no seu computador (R$ 0,00) e abre um rascunho editável para você conferir antes do estoque. Aqui na demonstração do navegador, teste com o XML.";
     });
     var abas = document.querySelectorAll("[data-cel-aba]");
     for (var j = 0; j < abas.length; j += 1) {

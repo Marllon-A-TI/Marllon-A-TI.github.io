@@ -65,6 +65,17 @@
     return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email);
   }
 
+  function formatarTelefoneComercial(bruto) {
+    var d = String(bruto || "").replace(/\D/g, "");
+    if (d.length === 13 && d.indexOf("55") === 0) {
+      return "(" + d.slice(2, 4) + ") " + d.slice(4, 9) + "-" + d.slice(9);
+    }
+    if (d.length === 12 && d.indexOf("55") === 0) {
+      return "(" + d.slice(2, 4) + ") " + d.slice(4, 8) + "-" + d.slice(8);
+    }
+    return "";
+  }
+
   function linkWhatsapp(assunto) {
     var numero = String(cfg.whatsappComercial || "").replace(/\D/g, "");
     return /^55\d{10,11}$/.test(numero) ? "https://wa.me/" + numero + "?text=" + encodeURIComponent(assunto) : "";
@@ -73,6 +84,7 @@
   /* "Falar com a equipe": WhatsApp quando preenchido no config_site.js; senão e-mail; senão o link do próprio HTML. */
   function ligarContato() {
     var email = String((cfg.fornecedor || {}).email || "").trim();
+    var zapFmt = formatarTelefoneComercial(cfg.whatsappComercial);
     var links = document.querySelectorAll("[data-link-contato]");
     for (var i = 0; i < links.length; i += 1) {
       var assunto = links[i].getAttribute("data-contato-assunto") || "Quero falar sobre o Fluxo";
@@ -92,13 +104,25 @@
         textos[j].setAttribute("href", "mailto:" + email);
       }
     }
+    var exibZap = document.querySelectorAll("[data-whatsapp-exibicao]");
     var geral = linkWhatsapp("Quero falar sobre o Fluxo");
+    for (var w = 0; w < exibZap.length; w += 1) {
+      if (zapFmt && geral) {
+        exibZap[w].textContent = zapFmt;
+        if (exibZap[w].tagName === "A") {
+          exibZap[w].setAttribute("href", geral);
+          exibZap[w].setAttribute("target", "_blank");
+          exibZap[w].setAttribute("rel", "noopener noreferrer");
+        }
+        exibZap[w].hidden = false;
+      }
+    }
     if (geral) {
-      var botao = el("a", "whats-flutuante", "WhatsApp");
+      var botao = el("a", "whats-flutuante", zapFmt ? "WhatsApp · " + zapFmt : "WhatsApp");
       botao.setAttribute("href", geral);
       botao.setAttribute("target", "_blank");
       botao.setAttribute("rel", "noopener noreferrer");
-      botao.setAttribute("aria-label", "Falar com a equipe no WhatsApp");
+      botao.setAttribute("aria-label", "Falar com a equipe no WhatsApp" + (zapFmt ? " " + zapFmt : ""));
       document.body.appendChild(botao);
     }
   }
@@ -199,8 +223,14 @@
 
   function ligarDownload() {
     var url = urlInstaladorValida(cfg.urlInstaladorPetShop);
+    var urlHf = urlInstaladorValida(cfg.urlInstaladorHortifruti);
+    var urlPf = urlInstaladorValida(cfg.urlInstaladorPerfumaria);
     var botoes = document.querySelectorAll("[data-download-direto]"); /* os demais botões levam a /baixar/ */
+    var botoesHf = document.querySelectorAll("[data-download-direto-hortifruti]");
+    var botoesPf = document.querySelectorAll("[data-download-direto-perfumaria]");
     var status = document.querySelectorAll("[data-download-status]");
+    var statusHf = document.querySelectorAll("[data-download-status-hortifruti]");
+    var statusPf = document.querySelectorAll("[data-download-status-perfumaria]");
     var i;
     var versoes = document.querySelectorAll("[data-versao-instalador]");
     for (i = 0; i < versoes.length; i += 1) {
@@ -210,30 +240,60 @@
     for (i = 0; i < tamanhos.length; i += 1) {
       tamanhos[i].textContent = cfg.tamanhoInstaladorPetShop || "-";
     }
+    var versoesHf = document.querySelectorAll("[data-versao-instalador-hortifruti]");
+    for (i = 0; i < versoesHf.length; i += 1) {
+      versoesHf[i].textContent = cfg.versaoInstaladorHortifruti || "-";
+    }
+    var tamanhosHf = document.querySelectorAll("[data-tamanho-instalador-hortifruti]");
+    for (i = 0; i < tamanhosHf.length; i += 1) {
+      tamanhosHf[i].textContent = cfg.tamanhoInstaladorHortifruti || "-";
+    }
+    var versoesPf = document.querySelectorAll("[data-versao-instalador-perfumaria]");
+    for (i = 0; i < versoesPf.length; i += 1) {
+      versoesPf[i].textContent = cfg.versaoInstaladorPerfumaria || "-";
+    }
+    var tamanhosPf = document.querySelectorAll("[data-tamanho-instalador-perfumaria]");
+    for (i = 0; i < tamanhosPf.length; i += 1) {
+      tamanhosPf[i].textContent = cfg.tamanhoInstaladorPerfumaria || "-";
+    }
     for (i = 0; i < status.length; i += 1) {
       status[i].textContent = url
         ? "Download direto e gratuito. Depois de instalar, você tem 24 horas para usar tudo sem pagar nada."
         : "Clique em Baixar instalador para ver onde pegar o arquivo, baixar o guia completo ou testar a demonstração.";
     }
-    for (i = 0; i < botoes.length; i += 1) {
-      if (url) {
-        botoes[i].setAttribute("href", url);
-        botoes[i].setAttribute("download", "");
-        botoes[i].setAttribute("rel", "noopener");
-      }
-      botoes[i].addEventListener("click", function (ev) {
-        if (url) {
-          /* O navegador baixa o arquivo; a janela mostra o passo a passo logo em seguida. */
-          window.setTimeout(function () {
-            abrirDialogoDownload("baixando");
-          }, 50);
-          return;
-        }
-        if (abrirDialogoDownload("local")) {
-          ev.preventDefault();
-        }
-      });
+    for (i = 0; i < statusHf.length; i += 1) {
+      statusHf[i].textContent = urlHf
+        ? "Download direto e gratuito. Depois de instalar, você tem 24 horas para usar tudo sem pagar nada."
+        : "Clique em Baixar instalador para ver o passo a passo de instalação no Windows 10 ou 11.";
     }
+    for (i = 0; i < statusPf.length; i += 1) {
+      statusPf[i].textContent = urlPf
+        ? "Download direto e gratuito. Depois de instalar, você tem 24 horas para usar tudo sem pagar nada."
+        : "Instalador unificado v0.15.0 em preparação na próxima etapa; teste o Demo Interativo agora.";
+    }
+    function conectarBotao(listaBotoes, destinoUrl) {
+      for (var k = 0; k < listaBotoes.length; k += 1) {
+        if (destinoUrl) {
+          listaBotoes[k].setAttribute("href", destinoUrl);
+          listaBotoes[k].setAttribute("download", "");
+          listaBotoes[k].setAttribute("rel", "noopener");
+        }
+        listaBotoes[k].addEventListener("click", function (ev) {
+          if (destinoUrl) {
+            window.setTimeout(function () {
+              abrirDialogoDownload("baixando");
+            }, 50);
+            return;
+          }
+          if (abrirDialogoDownload("local")) {
+            ev.preventDefault();
+          }
+        });
+      }
+    }
+    conectarBotao(botoes, url);
+    conectarBotao(botoesHf, urlHf);
+    conectarBotao(botoesPf, urlPf);
   }
 
   /* Decreto 7.962/2013: identificação do fornecedor no rodapé de todas as páginas (dados só no config_site.js). */
@@ -471,7 +531,7 @@
   var cfg = window.FLUXO_SITE_CONFIG || {};
   var API_BASE = String(cfg.urlApiCheckout || "https://fluxo-api-cliente-45065395815.southamerica-east1.run.app").replace(/\/+$/, "");
   var EVENTOS_OK = { visita: true, demo_iniciado: true, quiz_concluido: true, download_24h: true, checkout_iniciado: true };
-  var VERTENTES_OK = { petshop: true, banho_tosa: true, petshop_completo: true, geral: true };
+  var VERTENTES_OK = { petshop: true, banho_tosa: true, petshop_completo: true, hortifruti: true, perfumaria: true, geral: true };
   var UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
   var RE_UTM = /^[a-z0-9][a-z0-9_.\-]{0,39}$/;
   var RE_PII = /@|\d{8,}|\d{3}\.\d{3}\.\d{3}|\(\d{2}\)/;
@@ -520,6 +580,12 @@
       return v;
     }
     var p = String(window.location.pathname || "").toLowerCase();
+    if (p.indexOf("perfumaria") >= 0) {
+      return "perfumaria";
+    }
+    if (p.indexOf("hortifruti") >= 0) {
+      return "hortifruti";
+    }
     if (p.indexOf("banho-tosa") >= 0) {
       return "banho_tosa";
     }
@@ -579,13 +645,17 @@
     } catch (_e) {
       /* sessionStorage indisponível: conta mesmo assim */
     }
-    enviarEventoFunil("download_24h", vertenteDaPagina() === "banho_tosa" ? "banho_tosa" : "petshop");
+    var vAtual = vertenteDaPagina();
+    enviarEventoFunil(
+      "download_24h",
+      vAtual === "banho_tosa" ? "banho_tosa" : (vAtual === "hortifruti" ? "hortifruti" : (vAtual === "perfumaria" ? "perfumaria" : "petshop"))
+    );
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     capturarUtms();
     enviarEventoFunil("visita");
-    var downloads = document.querySelectorAll("[data-download-petshop]");
+    var downloads = document.querySelectorAll("[data-download-petshop], [data-download-hortifruti], [data-download-perfumaria]");
     for (var i = 0; i < downloads.length; i += 1) {
       downloads[i].addEventListener("click", contarDownload);
     }
@@ -593,7 +663,10 @@
     for (var j = 0; j < demos.length; j += 1) {
       demos[j].addEventListener("click", function (ev) {
         var href = String(ev.currentTarget.getAttribute("href") || "");
-        enviarEventoFunil("demo_iniciado", href.indexOf("banho-tosa") >= 0 ? "banho_tosa" : "petshop");
+        var vDemo = href.indexOf("banho-tosa") >= 0 ? "banho_tosa"
+          : (href.indexOf("hortifruti") >= 0 ? "hortifruti"
+            : (href.indexOf("perfumaria") >= 0 ? "perfumaria" : "petshop"));
+        enviarEventoFunil("demo_iniciado", vDemo);
       });
     }
   });

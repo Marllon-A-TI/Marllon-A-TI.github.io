@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
-  <title>Diagnóstico Rápido: Descubra o Plano Ideal — Fluxo</title>
-  <meta name="description" content="Responda 4 perguntas rápidas no navegador e descubra qual oferta e plano do Fluxo combinam com a rotina da sua loja.">
+  <title>Diagnóstico Rápido: Descubra o Sistema Ideal — Fluxo</title>
+  <meta name="description" content="Responda 4 perguntas rápidas no navegador e descubra qual vertente do Fluxo (Hortifrúti, Banho &amp; Tosa, Pet Shop ou Combo) combina com a rotina da sua loja.">
   <link rel="canonical" href="https://erpfluxo.com.br/diagnostico/">
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -27,11 +27,11 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
+        <li><a href="../hortifruti/">Hortifrúti</a></li>
         <li><a href="../petshop/">Pet Shop</a></li>
         <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
         <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
-        <li><a href="../ferramentas/">Ferramentas</a></li>
-        <li><a href="./" aria-current="page">Diagnóstico</a></li>
+        <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
@@ -42,20 +42,24 @@
     <section class="secao">
       <div class="recipiente">
         <span class="selo">100% local no seu navegador · Zero cadastro obrigatório</span>
-        <h1>Calculadora de Diagnóstico &amp; Plano Ideal</h1>
-        <p class="lead">Responda 4 perguntas rápidas para receber a recomendação exata de sistema, plano e ciclo sem enviar nenhum dado pessoal.</p>
+        <h1>Calculadora de Diagnóstico &amp; Sistema Ideal</h1>
+        <p class="lead">Responda 4 perguntas rápidas para receber a recomendação exata da sua vertente no Plano Único Completo sem enviar nenhum dado pessoal.</p>
 
         <div class="quiz-caixa">
           <div class="quiz-passo">
-            <h2>1. Qual é o ramo da sua loja?</h2>
+            <h2>1. Qual é o ramo do seu comércio?</h2>
             <div class="quiz-opcoes" role="group" aria-label="Ramo da loja">
-              <button type="button" class="quiz-btn" data-quiz-grupo="ramo" data-quiz-valor="petshop" aria-pressed="false">
-                <strong>Pet Shop / Casa de Ração</strong>
-                <small>Venda de sacos, granel, estoque e NFC-e (RJ).</small>
+              <button type="button" class="quiz-btn" data-quiz-grupo="ramo" data-quiz-valor="hortifruti" aria-pressed="false">
+                <strong>Hortifrúti, Sacolão ou Mercearia</strong>
+                <small>PDV rápido com PLU, balança, Perdas &amp; Quebras e NFC-e 2027 (RJ).</small>
               </button>
               <button type="button" class="quiz-btn" data-quiz-grupo="ramo" data-quiz-valor="banho_tosa" aria-pressed="false">
                 <strong>Banho &amp; Tosa</strong>
-                <small>Agenda, ficha do pet, recibo e App Celular.</small>
+                <small>Agenda 7 colunas, ficha do pet, Táxi Dog, recibo e App Celular.</small>
+              </button>
+              <button type="button" class="quiz-btn" data-quiz-grupo="ramo" data-quiz-valor="petshop" aria-pressed="false">
+                <strong>Pet Shop / Casa de Ração</strong>
+                <small>Venda de sacos, granel em 1 clique, estoque e NFC-e 2027 (RJ).</small>
               </button>
               <button type="button" class="quiz-btn" data-quiz-grupo="ramo" data-quiz-valor="petshop_completo" aria-pressed="false">
                 <strong>Pet Shop + Banho &amp; Tosa</strong>
@@ -81,7 +85,7 @@
               </button>
               <button type="button" class="quiz-btn" data-quiz-grupo="lojas" data-quiz-valor="4+" aria-pressed="false">
                 <strong>4+ lojas</strong>
-                <small>20% OFF na 2.&ordf; loja e 30% OFF na 3.&ordf; (redes com 4+ lojas: liberação pela equipe ou licença avulsa).</small>
+                <small>20% OFF na 2.&ordf; loja e 30% OFF na 3.&ordf; (4+ lojas: liberação pela equipe).</small>
               </button>
             </div>
           </div>
@@ -90,20 +94,20 @@
             <h2>3. Qual rotina mais pesa no seu dia?</h2>
             <div class="quiz-opcoes" role="group" aria-label="Rotina principal">
               <button type="button" class="quiz-btn" data-quiz-grupo="rotina" data-quiz-valor="granel" aria-pressed="false">
-                <strong>Ração a granel &amp; estoque</strong>
-                <small>Abrir saco fechado e controlar validade.</small>
+                <strong>Peso, perdas ou ração a granel</strong>
+                <small>Balança EAN-13, perdas de perecíveis ou abrir saco em 1 clique.</small>
               </button>
               <button type="button" class="quiz-btn" data-quiz-grupo="rotina" data-quiz-valor="maquininha" aria-pressed="false">
-                <strong>Taxas da maquininha &amp; lucro</strong>
-                <small>Saber o lucro real após débito e crédito.</small>
+                <strong>Taxas da maquininha &amp; Lucro Real</strong>
+                <small>Saber o lucro líquido real após débito, crédito e quebras.</small>
               </button>
               <button type="button" class="quiz-btn" data-quiz-grupo="rotina" data-quiz-valor="agenda" aria-pressed="false">
                 <strong>Agenda de banho sem bagunça</strong>
-                <small>Horários por profissional e retorno do tutor.</small>
+                <small>Horários em 7 colunas, alertas AGRESSIVO/ALERGIA e retorno do tutor.</small>
               </button>
               <button type="button" class="quiz-btn" data-quiz-grupo="rotina" data-quiz-valor="entregas" aria-pressed="false">
-                <strong>Notas por foto/PDF &amp; Copiloto IA</strong>
-                <small>Economizar digitação e ver números fora da loja.</small>
+                <strong>Notas PDF/Foto, Encarte &amp; Controle Remoto</strong>
+                <small>Tudo incluído no Plano Único Completo, sem mensalidade extra.</small>
               </button>
             </div>
           </div>
@@ -113,28 +117,28 @@
             <div class="quiz-opcoes" role="group" aria-label="Equipamento principal">
               <button type="button" class="quiz-btn" data-quiz-grupo="equipamento" data-quiz-valor="pc" aria-pressed="false">
                 <strong>PC Windows 10/11</strong>
-                <small>Computador no balcão (com 24h de teste grátis).</small>
+                <small>Computador no balcão (com 24h de teste grátis sem cartão).</small>
               </button>
               <button type="button" class="quiz-btn" data-quiz-grupo="equipamento" data-quiz-valor="celular" aria-pressed="false">
                 <strong>Celular / Tablet</strong>
-                <small>Uso rápido no celular (ideal para Banho &amp; Tosa).</small>
+                <small>App offline para Banho &amp; Tosa ou Controle Remoto (/dono/) com internet.</small>
               </button>
             </div>
           </div>
 
-          <button type="button" class="botao botao-primario" id="quiz-calcular">Ver diagnóstico e plano ideal</button>
-        <p class="quiz-aviso" id="quiz-aviso" role="status" hidden>Responda as 4 perguntas para ver a recomendação.</p>
+          <button type="button" class="botao botao-primario" id="quiz-calcular">Ver diagnóstico e sistema ideal</button>
+          <p class="quiz-aviso" id="quiz-aviso" role="status" hidden>Responda as 4 perguntas para ver a recomendação.</p>
 
           <div class="quiz-resultado" id="quiz-resultado" hidden>
             <h2 id="quiz-titulo-rec">Recomendado para você</h2>
             <p id="quiz-resumo-rec"></p>
             <p><strong id="quiz-estimativa"></strong></p>
             <div class="botoes">
-              <a class="botao botao-primario" id="quiz-btn-assinar" href="../assinar/">Assinar plano recomendado</a>
-              <a class="botao botao-claro" id="quiz-btn-demo" href="../demo/petshop/">Testar Demo agora</a>
+              <a class="botao botao-primario" id="quiz-btn-assinar" href="../assinar/">Assinar Plano Único</a>
+              <a class="botao botao-claro" id="quiz-btn-demo" href="../hortifruti/">Ver detalhes</a>
               <a class="botao botao-contorno-escuro" id="quiz-btn-app-bt" href="../app-banho-tosa/" hidden>Abrir App Celular Banho &amp; Tosa</a>
             </div>
-            <p class="quiz-nota-c7">Aviso de transparência: este diagnóstico não promete números de ganho. Ele só indica a oferta e os recursos que combinam com a sua rotina; o resultado real depende do movimento, do mix de produtos e das taxas da sua loja.</p>
+            <p class="quiz-nota-c7">Aviso de transparência: este diagnóstico não promete números de ganho. Ele só indica a vertente e os recursos que combinam com a sua rotina.</p>
           </div>
         </div>
       </div>
@@ -146,26 +150,28 @@
       <div class="rodape-grade rodape-grade-4">
         <div>
           <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
-          <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
+          <p>Sistemas de gestão sob medida para o comércio de bairro no Rio de Janeiro.</p>
         </div>
         <div>
           <h4>Sistemas</h4>
           <ul>
-            <li><a href="../petshop/">Pet Shop</a></li>
+            <li><a href="../hortifruti/">Hortifrúti &amp; Mercearia</a></li>
+            <li><a href="../petshop/">Pet Shop &amp; Casa de Ração</a></li>
             <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
             <li><a href="../app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../dono/">Controle Remoto do Dono</a></li>
             <li><a href="../promocoes/">Promoções</a></li>
           </ul>
         </div>
         <div>
           <h4>Recursos</h4>
           <ul>
+            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
             <li><a href="../ferramentas/">Ferramentas</a></li>
-            <li><a href="./">Diagnóstico</a></li>
+            <li><a href="./" aria-current="page">Diagnóstico</a></li>
             <li><a href="../guias/">Guias Práticos</a></li>
             <li><a href="../rj/">Cidades do RJ</a></li>
             <li><a href="../changelog/">Novidades</a></li>
-            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
           </ul>
         </div>
         <div>
@@ -183,7 +189,7 @@
         <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="../termos/">Termos de Uso</a>
       </div>
-      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
+      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · WhatsApp comercial <span data-whatsapp-exibicao></span> · atendimento descrito nos Termos de Uso</p>
       <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
     </div>
   </footer>

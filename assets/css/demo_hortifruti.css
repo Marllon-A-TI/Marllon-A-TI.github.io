@@ -1,0 +1,295 @@
+/* Demonstração interativa do Fluxo Hortifrúti & Mercearia (v0.14.2) — Modo Caixa Rápido Express + Grade.
+ * Identidade verde-folha e âmbar, local no navegador / CSP estrita, zero estilo inline.
+ */
+:root {
+  --hf-verde-escuro: #0b4f2b;
+  --hf-verde: #15803d;
+  --hf-verde-claro: #dcfce7;
+  --hf-ambar: #d97706;
+  --hf-ambar-claro: #fef3c7;
+  --hf-visor-bg: #071f13;
+  --hf-visor-texto: #ecfdf5;
+  --hf-visor-destaque: #fbbf24;
+  --z-navbar: 1030;
+  --z-dialogo: 1060;
+  --z-toast: 1080;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.hf-navbar {
+  background-color: var(--hf-verde-escuro) !important;
+}
+
+.hf-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.86);
+  white-space: nowrap;
+}
+
+.hf-navbar .nav-link:hover,
+.hf-navbar .nav-link.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+  border-radius: 0.375rem;
+}
+
+.hf-navbar .btn-nav-app {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+}
+
+.hf-navbar .btn-nav-app:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.faixa-demo-hf {
+  background-color: var(--hf-ambar-claro);
+  color: #451a03;
+  border-bottom: 1px solid #fcd34d !important;
+}
+
+.text-money,
+.hf-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visores gigantes de alto contraste do Modo Caixa Rápido Express */
+.hf-visores-grade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 991.98px) {
+  .hf-visores-grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hf-visor {
+  background: var(--hf-visor-bg);
+  color: var(--hf-visor-texto);
+  border-radius: 0.65rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hf-visor-total {
+  background: linear-gradient(135deg, #0b4f2b 0%, #14532d 100%);
+  border-color: #22c55e;
+}
+
+.hf-visor-rotulo {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #a7f3d0;
+  font-weight: 600;
+}
+
+.hf-visor-valor {
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.hf-visor-total .hf-visor-valor {
+  color: var(--hf-visor-destaque);
+  font-size: 1.9rem;
+}
+
+.hf-visor-sub {
+  font-size: 0.78rem;
+  color: #d1fae5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Painel da Balança e Tara */
+.hf-balanca-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 0.65rem;
+  padding: 0.85rem;
+}
+
+.hf-tara-grupo .btn.ativo {
+  background-color: var(--hf-verde);
+  border-color: var(--hf-verde);
+  color: #ffffff;
+}
+
+.hf-selo-estavel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #166534;
+  background: #bbf7d0;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+/* Lista estilo cupom à esquerda */
+.hf-cupom-lista {
+  max-height: 360px;
+  overflow-y: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.hf-cupom-item {
+  border-bottom: 1px dashed #d1d5db;
+  padding: 0.5rem 0.25rem;
+}
+
+.hf-cupom-item:last-child {
+  border-bottom: 0;
+}
+
+.hf-selo-atacado {
+  background-color: var(--hf-ambar-claro);
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.12rem 0.4rem;
+  border-radius: 0.3rem;
+}
+
+/* Modo Grade de Produtos */
+.hf-grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.65rem;
+}
+
+.hf-prod-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  padding: 0.55rem;
+  text-align: left;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+
+.hf-prod-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--hf-verde);
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.12);
+}
+
+.hf-prod-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Cupom Térmico 58/80mm */
+.hf-recibo-termico {
+  background: #fffbeb;
+  border: 1px dashed #78350f;
+  border-radius: 0.4rem;
+  padding: 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  color: #1f2937;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* Cartazete Oferta do Dia */
+.hf-cartazete {
+  background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+  border: 4px solid #dc2626;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  text-align: center;
+  color: #111827;
+}
+
+.hf-cartazete-faixa {
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.75rem;
+  border-radius: 0.35rem;
+  display: inline-block;
+  margin-bottom: 0.65rem;
+}
+
+.hf-cartazete-preco {
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #b91c1c;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Modais leves sem Bootstrap JS */
+.hf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  z-index: var(--z-dialogo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.hf-modal-janela {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  max-width: 720px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Tour Guiado 5 passos */
+.hf-tour-barra {
+  background: #ecfdf5;
+  border: 2px solid var(--hf-verde);
+  border-radius: 0.65rem;
+  padding: 0.85rem 1rem;
+}
+
+.hf-destaque-tour {
+  outline: 3px solid var(--hf-ambar) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.25) !important;
+}
+
+/* Toast */
+.hf-toast {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: var(--z-toast);
+  background: #0b4f2b;
+  color: #ffffff;
+  padding: 0.7rem 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  font-size: 0.9rem;
+  font-weight: 600;
+}

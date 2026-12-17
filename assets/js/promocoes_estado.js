@@ -10,14 +10,14 @@
   var raiz = document.documentElement.getAttribute("data-raiz") || "./";
 
   var ROTULOS_VERTENTE = {
+    hortifruti: "Fluxo Hortifrúti & Mercearia",
     petshop: "Fluxo Pet Shop & Casa de Ração",
     banho_tosa: "Fluxo Banho & Tosa",
     petshop_completo: "Combo Pet Shop + Banho & Tosa"
   };
 
   var ROTULOS_PLANO = {
-    basico: "Plano Básico",
-    pro: "Plano Pro"
+    completo: "Plano Único Completo"
   };
 
   function el(tag, classe, texto) {

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <rect width="96" height="96" rx="18" fill="#dcfce7"/>
+  <circle cx="48" cy="42" r="24" fill="#16a34a" opacity="0.18"/>
+  <circle cx="48" cy="42" r="16" fill="#16a34a"/>
+  <path d="M48 20c5-6 12-6 14-2-4 3-9 5-14 2z" fill="#15803d"/>
+  <text x="48" y="82" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#16a34a">ALF</text>
+</svg>

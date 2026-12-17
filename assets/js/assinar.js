@@ -1,4 +1,5 @@
-/* Checkout público (/assinar/) — integração real com /v1/web/checkout/iniciar e /v1/web/checkout/status.
+/* Checkout público (/assinar/) — Plano Único Completo (v0.14.1), 4 vertentes ativas.
+ * Integração real com /v1/web/checkout/iniciar e /v1/web/checkout/status.
  * Somente DOM seguro (createElement/textContent), zero estilo inline, valores em centavos inteiros.
  */
 (function () {
@@ -11,17 +12,17 @@
   var MAX_POLLS = 112;
   var TERMOS_VERSAO = "2026-12";
 
-  /* Tabela espelho apenas para prévia visual; o valor cobrado é sempre calculado no servidor. */
+  /* Tabela espelho apenas para prévia visual (Plano Único Completo); o valor cobrado é sempre calculado no servidor. */
   var PRECOS_MENSAL_CENTAVOS = {
-    banho_tosa: { basico: 5999, pro: 10999 },
-    petshop: { basico: 6999, pro: 11999 },
-    petshop_completo: { basico: 8999, pro: 13999 }
+    hortifruti: { completo: 4999, basico: 4999, pro: 4999 },
+    perfumaria: { completo: 4999, basico: 4999, pro: 4999 },
+    banho_tosa: { completo: 4999, basico: 4999, pro: 4999 },
+    petshop: { completo: 6999, basico: 6999, pro: 6999 },
+    petshop_completo: { completo: 7999, basico: 7999, pro: 7999 }
   };
   var MESES_CICLO = { MENSAL: 1, SEMESTRAL: 6, ANUAL: 12 };
   var TETO_PRECO_CENTAVOS = 1000000;
 
-  /* v0.13.14: preço vigente ao vivo (GET /public/v1/catalogo, só leitura). Sem internet ou resposta estranha, a
-     tabela estática acima continua valendo. O valor cobrado continua sendo calculado SÓ no servidor. */
   function centavosValidos(v) {
     return typeof v === "number" && v > 0 && v <= TETO_PRECO_CENTAVOS && Math.floor(v) === v;
   }
@@ -32,13 +33,19 @@
       return false;
     }
     var novos = {};
-    var edicoes = ["banho_tosa", "petshop", "petshop_completo"];
+    var edicoes = ["hortifruti", "perfumaria", "banho_tosa", "petshop", "petshop_completo"];
     for (var i = 0; i < edicoes.length; i += 1) {
-      var o = ofertas[edicoes[i]];
-      if (!o || !centavosValidos(o.basico) || !centavosValidos(o.pro) || o.pro < o.basico) {
+      var ed = edicoes[i];
+      var o = ofertas[ed];
+      if (!o) {
+        novos[ed] = PRECOS_MENSAL_CENTAVOS[ed];
+        continue;
+      }
+      var valor = centavosValidos(o.completo) ? o.completo : (centavosValidos(o.basico) ? o.basico : 0);
+      if (!centavosValidos(valor)) {
         return false;
       }
-      novos[edicoes[i]] = { basico: o.basico, pro: o.pro };
+      novos[ed] = { completo: valor, basico: valor, pro: valor };
     }
     PRECOS_MENSAL_CENTAVOS = novos;
     return true;
@@ -48,7 +55,6 @@
     if (typeof fetch !== "function") {
       return;
     }
-    // A nuvem só libera o catálogo ao vivo para o domínio oficial (CORS); fora dele vale a tabela estática.
     var host = String(window.location.hostname || "").toLowerCase();
     if (window.location.protocol !== "https:" || (host !== "erpfluxo.com.br" && host !== "www.erpfluxo.com.br")) {
       return;
@@ -66,22 +72,24 @@
         /* Offline ou rota indisponível: segue com a tabela estática. */
       });
   }
+
   var ROTULO_EDICAO = {
+    hortifruti: "Fluxo Hortifrúti & Mercearia",
+    perfumaria: "Fluxo Perfumaria & Cosméticos",
     banho_tosa: "Fluxo Banho & Tosa",
     petshop: "Fluxo Pet Shop & Casa de Ração",
-    petshop_completo: "Fluxo Pet Shop + Banho & Tosa (Combo)"
+    petshop_completo: "Fluxo Combo (Pet Shop + Banho & Tosa)"
   };
-  var ROTULO_PLANO = { basico: "Plano Básico", pro: "Plano Pro (+ Copiloto, Leitor Foto/PDF e Espelho)" };
   var ROTULO_CICLO = { MENSAL: "Mensal (1 mês)", SEMESTRAL: "Semestral (6 meses)", ANUAL: "Anual (12 meses)" };
   var ROTULO_FORMA = { pix: "Pix", cartao: "Cartão de crédito" };
 
   var estado = {
     edicao: "petshop",
-    plano: "basico",
+    plano: "completo",
     qtdLojas: "1",
     ciclo: "MENSAL",
     forma: "pix",
-    trocouParaBasico: false,
+    isolado: false,
     pedido: null,
     timerPoll: null,
     tentativasPoll: 0,
@@ -217,8 +225,6 @@
       .replace(/(\d{4})(\d)/, "$1-$2");
   }
 
-  /* v0.13.7: extrai uma mensagem legível de QUALQUER formato de erro (string, {erro: {codigo, mensagem}},
-     {erro: "..."}, {mensagem}, {detail}, Error de rede/CORS). Nunca devolve "[object Object]". */
   var MSG_ERRO_PADRAO = "Não foi possível iniciar o pagamento agora. Tente novamente em instantes.";
 
   function textoLimpo(valor) {
@@ -267,7 +273,6 @@
     caixa.hidden = false;
   }
 
-  /* Higiene antes do envio: espaços extras no nome, só dígitos no documento, cupom em maiúsculas sem espaços. */
   function limparNome(bruto) {
     return String(bruto || "").replace(/\s+/g, " ").trim();
   }
@@ -322,9 +327,147 @@
     }
   }
 
+  /* Textos do resumo por oferta (C7 estrita: Banho & Tosa nunca promete NFC-e). */
+  var TEXTOS_OFERTA = {
+    banho_tosa: {
+      ilimitado: "atendimentos, agenda 7 colunas, caixa, tutores, pets e serviços.",
+      notaFiscal: "Recibo não fiscal do atendimento; a NFS-e do serviço é emitida no portal da prefeitura",
+      detalhe: "Gestão dedicada para estética pet: agenda 7 colunas, alertas AGRESSIVO/ALERGIA, Sala de Espera, Táxi Dog, App Celular sem internet, Assistente Lateral local e Controle Remoto do Dono (somente com internet). Recibo não fiscal; NFS-e na prefeitura.",
+      baixar: "../baixar/",
+      demo: "../demo/banho-tosa/",
+      unidade: "banhos",
+      unidadeSing: "banho",
+      ticket: 45,
+      rotuloTicket: "Valor médio de 1 atendimento de banho (R$)",
+      pergunta: "Ajuste o valor médio de um banho no seu salão:"
+    },
+    hortifruti: {
+      ilimitado: "vendas, PDV rápido PLU/balança, tara 1 clique, atacarejo, perdas, FEFO, etiquetas e Encarte do Dia.",
+      notaFiscal: "NFC-e própria para produtos (lojas do RJ, Certificado A1 + CSC e base pronta para 2027)",
+      detalhe: "Feito para Hortifrúti, Sacolão e Mercearia (Windows 10/11 + suporte universal a balanças novas e antigas): PDV Caixa Rápido Express por PLU e etiqueta EAN-13 com tara em 1 clique, atacarejo automático, Perdas & Quebras no Lucro Real, validade FEFO, etiquetas de gôndola, Encarte do Dia, Assistente Lateral local, Leitor PDF/Foto local e Controle Remoto do Dono (somente com internet).",
+      baixar: "../hortifruti/#download",
+      demo: "../demo/hortifruti/",
+      unidade: "vendas",
+      unidadeSing: "venda",
+      ticket: 45,
+      rotuloTicket: "Valor médio de uma compra na sua loja (R$)",
+      pergunta: "Ajuste o valor médio de uma compra no seu hortifrúti:"
+    },
+    perfumaria: {
+      ilimitado: "vendas, PDV em Grade Visual com variações (ml/fragrância/cor), Kits Presente, Vale-Troca sem preço, Vale-Presente, Fidelidade, Comissões e Revista Digital.",
+      notaFiscal: "NFC-e própria para produtos (lojas do RJ, Certificado A1 + CSC e base pronta para 2027)",
+      detalhe: "Feito para Perfumaria, Cosméticos & Presentes (Windows 10/11 + offline-first + Modo Caixa Autônomo + App do Dono Seguro): PDV Grade Visual com variações, Kits Presente com baixa automática, Vale-Troca 80mm sem preço, Vale-Presente, Fidelidade & Aniversariantes (wa.me), Provadores, Comissões por Vendedora, Encomendas de Revista e Revista/Catálogo Digital (R$ 0,00).",
+      baixar: "../perfumaria/#download",
+      demo: "../demo/perfumaria/",
+      unidade: "vendas",
+      unidadeSing: "venda",
+      ticket: 85,
+      rotuloTicket: "Valor médio de um presente ou venda na loja (R$)",
+      pergunta: "Ajuste o valor médio de uma venda na sua perfumaria:"
+    },
+    petshop: {
+      ilimitado: "vendas, caixa, ração a granel, produtos, estoque, entregas e clientes.",
+      notaFiscal: "NFC-e própria para produtos (lojas do RJ, Certificado A1 + CSC e base pronta para 2027)",
+      detalhe: "Operação completa para Pet Shop & Casa de Ração: PDV rápido, granel em 1 clique, lotes, fiados, Catálogo de Vendas / Encarte do Dia (R$ 0,00), Assistente Lateral local (R$ 0,00), Leitor XML/PDF/Foto local (R$ 0,00), Outros Aparelhos sem taxa e Controle Remoto do Dono (somente com internet).",
+      baixar: "../baixar/",
+      demo: "../demo/petshop/",
+      unidade: "vendas",
+      unidadeSing: "venda",
+      ticket: 75,
+      rotuloTicket: "Valor médio de uma venda na loja (R$)",
+      pergunta: "Ajuste o valor médio de uma venda na sua loja:"
+    },
+    petshop_completo: {
+      ilimitado: "vendas, caixa, ração a granel, estoque, Tutores & Pets e agenda de Banho & Tosa.",
+      notaFiscal: "NFC-e própria para produtos (RJ, pronta para 2027); serviço de banho usa recibo não fiscal e NFS-e na prefeitura",
+      detalhe: "Pet Shop + Banho & Tosa integrados no mesmo caixa: economia de R$ 39,99/mês frente aos dois separados, com Catálogo de Vendas, Assistente Lateral local, Leitor XML/PDF/Foto local, Outros Aparelhos na Loja sem taxa e Controle Remoto do Dono (somente com internet).",
+      baixar: "../baixar/",
+      demo: "../demo/petshop/",
+      unidade: "vendas",
+      unidadeSing: "venda",
+      ticket: 85,
+      rotuloTicket: "Valor médio de uma venda ou atendimento (R$)",
+      pergunta: "Ajuste o valor médio por atendimento na sua loja:"
+    }
+  };
+
+  function definirTexto(id, texto) {
+    var el = $(id);
+    if (el) {
+      el.textContent = texto;
+    }
+  }
+
+  function atualizarTextosDaOferta() {
+    var o = TEXTOS_OFERTA[estado.edicao] || TEXTOS_OFERTA.petshop;
+    var soServico = estado.edicao === "banho_tosa";
+    definirTexto("res-ilimitado", o.ilimitado);
+    definirTexto("res-nota-fiscal", o.notaFiscal);
+    definirTexto("detalhe-plano-atual", o.detalhe);
+    if ($("res-teste-baixar")) {
+      $("res-teste-baixar").setAttribute("href", o.baixar);
+    }
+    if ($("res-teste-demo")) {
+      $("res-teste-demo").setAttribute("href", o.demo);
+    }
+    var requisito = document.querySelector("[data-requisito-windows]");
+    if (requisito) {
+      requisito.hidden = soServico;
+    }
+    if ($("res-so-celular")) {
+      $("res-so-celular").hidden = !soServico;
+    }
+    if ($("pago-app-celular")) {
+      $("pago-app-celular").hidden = estado.edicao !== "banho_tosa" && estado.edicao !== "petshop_completo";
+    }
+    var blocos = document.querySelectorAll("[data-vertente-bloco]");
+    for (var i = 0; i < blocos.length; i += 1) {
+      var v = blocos[i].getAttribute("data-vertente-bloco");
+      blocos[i].hidden = estado.isolado && v !== estado.edicao;
+    }
+    if (estado.isolado) {
+      if ($("caixa-order-bump")) {
+        $("caixa-order-bump").hidden = true;
+      }
+      definirTexto("assinar-hero-titulo", "Assinar " + (ROTULO_EDICAO[estado.edicao] || "Fluxo"));
+      definirTexto("rotulo-escolha-sistema", "1. Sistema selecionado (Plano Único Completo — tudo incluso)");
+    }
+    if ($("link-outros-sistemas")) {
+      $("link-outros-sistemas").hidden = !estado.isolado;
+    }
+  }
+
+  function atualizarRetorno(mensalCentavos) {
+    var caixa = document.querySelector("[data-payback-box]");
+    if (!caixa) {
+      return;
+    }
+    var o = TEXTOS_OFERTA[estado.edicao] || TEXTOS_OFERTA.petshop;
+    var porMes = mensalCentavos;
+    if (estado.ciclo !== "MENSAL") {
+      porMes = calcularCicloCentavos(mensalCentavos, estado.ciclo).equivMes;
+    }
+    var nomeCiclo = estado.ciclo === "ANUAL" ? "anual" : (estado.ciclo === "SEMESTRAL" ? "semestral" : "mensal");
+    caixa.setAttribute("data-payback-preco", String(porMes));
+    caixa.setAttribute("data-payback-unidade", o.unidade);
+    caixa.setAttribute("data-payback-unidade-sing", o.unidadeSing);
+    definirTexto("payback-tag", "Plano Único " + formatarCentavos(porMes) + "/mês · ciclo " + nomeCiclo);
+    definirTexto("payback-texto", (ROTULO_EDICAO[estado.edicao] || "") + " · Plano Único Completo no ciclo " + nomeCiclo + ", por loja. " + o.pergunta);
+    var rotulo = caixa.querySelector("label");
+    if (rotulo) {
+      rotulo.textContent = o.rotuloTicket;
+    }
+    var campo = caixa.querySelector("[data-payback-ticket]");
+    if (campo) {
+      if (!campo.getAttribute("data-editado")) {
+        campo.value = String(o.ticket);
+      }
+      campo.dispatchEvent(new Event("input"));
+    }
+  }
+
   function atualizarResumo() {
     atualizarBotoesGrupo("data-edicao", estado.edicao);
-    atualizarBotoesGrupo("data-plano", estado.plano);
     atualizarBotoesGrupo("data-qtd-lojas", estado.qtdLojas);
     atualizarBotoesGrupo("data-ciclo", estado.ciclo);
     atualizarBotoesGrupo("data-forma", estado.forma);
@@ -336,7 +479,7 @@
     }
 
     var tabela = PRECOS_MENSAL_CENTAVOS[estado.edicao] || PRECOS_MENSAL_CENTAVOS.petshop;
-    var mensal = tabela[estado.plano] || tabela.basico;
+    var mensal = tabela.completo || tabela.basico;
     var meses = MESES_CICLO[estado.ciclo] || 1;
     var calc = calcularLojasCentavos(mensal, meses, qtdInt, estado.ciclo);
     var totalCentavos = calc.total;
@@ -374,14 +517,10 @@
 
     var bumpBox = $("caixa-order-bump");
     if (bumpBox) {
-      bumpBox.hidden = !(estado.edicao === "petshop" && estado.plano === "basico" && estado.qtdLojas === "1");
+      bumpBox.hidden = !(estado.edicao === "petshop" && estado.qtdLojas === "1");
     }
     if ($("bump-combo")) {
       $("bump-combo").checked = estado.edicao === "petshop_completo";
-    }
-    var downsellBox = $("aviso-downsell");
-    if (downsellBox) {
-      downsellBox.hidden = !(estado.trocouParaBasico && estado.plano === "basico");
     }
 
     var aviso4 = $("aviso-4-mais-lojas");
@@ -390,7 +529,7 @@
     }
 
     $("res-edicao").textContent = ROTULO_EDICAO[estado.edicao] || estado.edicao;
-    $("res-plano").textContent = ROTULO_PLANO[estado.plano] || estado.plano;
+    $("res-plano").textContent = "Plano Único Completo";
     if ($("res-lojas")) {
       $("res-lojas").textContent = ehQuatroMais
         ? "4+ lojas (equipe)"
@@ -440,109 +579,11 @@
     $("res-cupom").textContent = cupomVisivel ? cupomVisivel.slice(0, 24) : "";
     $("res-cupom-aviso").hidden = !cupomDigitado;
 
-    var t = PRECOS_MENSAL_CENTAVOS;
-    var mes = "/mês";
     if (estado.edicao === "banho_tosa") {
-      $("desc-plano-basico").textContent = "Gestão completa da estética: agenda, pets e tutores, pacotes, caixa, recibo e financeiro (" + formatarCentavos(t.banho_tosa.basico) + mes + "). NFS-e do serviço no portal da prefeitura.";
-      $("desc-plano-pro").textContent = "Tudo do Banho & Tosa + Copiloto, Leitor Foto/PDF e Espelho Remoto (" + formatarCentavos(t.banho_tosa.pro) + mes + ").";
-    } else if (estado.edicao === "petshop_completo") {
-      var economia = Math.max(0, t.banho_tosa.basico + t.petshop.basico - t.petshop_completo.basico);
-      $("desc-plano-basico").textContent = "Pet Shop + Banho & Tosa completos, 3 relatórios prontos e NFC-e própria dos produtos, RJ (" + formatarCentavos(t.petshop_completo.basico) + mes + (economia > 0 ? " · economize " + formatarCentavos(economia) : "") + ").";
-      $("desc-plano-pro").textContent = "Tudo do Combo + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (" + formatarCentavos(t.petshop_completo.pro) + mes + ").";
-    } else {
-      $("desc-plano-basico").textContent = "Operação completa da loja: PDV, granel, lotes, fiados, XML de compra, financeiro e NFC-e própria, RJ (" + formatarCentavos(t.petshop.basico) + mes + ").";
-      $("desc-plano-pro").textContent = "Tudo do Pet Shop + Copiloto Financeiro, Leitor Foto/PDF e Espelho Remoto (" + formatarCentavos(t.petshop.pro) + mes + ").";
+      definirTexto("res-nota-fiscal", TEXTOS_OFERTA.banho_tosa.notaFiscal);
     }
     atualizarTextosDaOferta();
     atualizarRetorno(mensal);
-  }
-
-  /* Textos do resumo que mudam com a oferta: o Banho & Tosa não mostra nada de loja nem exige computador. */
-  var TEXTOS_OFERTA = {
-    banho_tosa: {
-      ilimitado: "atendimentos, agenda, caixa, tutores, pets e serviços.",
-      notaFiscal: "Recibo não fiscal do atendimento; a NFS-e do serviço é emitida no portal da prefeitura",
-      baixar: "../baixar/",
-      demo: "../demo/banho-tosa/",
-      unidade: "banhos",
-      unidadeSing: "banho",
-      ticket: 45,
-      rotuloTicket: "Valor médio de 1 banho (R$)",
-      pergunta: "Ajuste o valor médio do banho no seu salão:"
-    },
-    petshop: {
-      ilimitado: "vendas, caixa, produtos, estoque, agendamentos e clientes.",
-      notaFiscal: "NFC-e própria para produtos (lojas do RJ); o serviço de banho sai com recibo e NFS-e no portal da prefeitura",
-      baixar: "../baixar/",
-      demo: "../demo/petshop/",
-      unidade: "vendas",
-      unidadeSing: "venda",
-      ticket: 75,
-      rotuloTicket: "Valor médio de uma venda (R$)",
-      pergunta: "Ajuste o valor médio de uma venda na sua loja:"
-    }
-  };
-  TEXTOS_OFERTA.petshop_completo = TEXTOS_OFERTA.petshop;
-
-  function definirTexto(id, texto) {
-    var el = $(id);
-    if (el) {
-      el.textContent = texto;
-    }
-  }
-
-  function atualizarTextosDaOferta() {
-    var o = TEXTOS_OFERTA[estado.edicao] || TEXTOS_OFERTA.petshop;
-    var soServico = estado.edicao === "banho_tosa";
-    definirTexto("res-ilimitado", o.ilimitado);
-    definirTexto("res-nota-fiscal", o.notaFiscal);
-    if ($("res-teste-baixar")) {
-      $("res-teste-baixar").setAttribute("href", o.baixar);
-    }
-    if ($("res-teste-demo")) {
-      $("res-teste-demo").setAttribute("href", o.demo);
-    }
-    var requisito = document.querySelector("[data-requisito-windows]");
-    if (requisito) {
-      requisito.hidden = soServico;
-    }
-    if ($("res-so-celular")) {
-      $("res-so-celular").hidden = !soServico;
-    }
-    if ($("pago-app-celular")) {
-      $("pago-app-celular").hidden = estado.edicao === "petshop";
-    }
-  }
-
-  /* Simulador de retorno: acompanha a oferta, o plano e o ciclo escolhidos (valor por loja, em centavos). */
-  function atualizarRetorno(mensalCentavos) {
-    var caixa = document.querySelector("[data-payback-box]");
-    if (!caixa) {
-      return;
-    }
-    var o = TEXTOS_OFERTA[estado.edicao] || TEXTOS_OFERTA.petshop;
-    var porMes = mensalCentavos;
-    if (estado.ciclo !== "MENSAL") {
-      porMes = calcularCicloCentavos(mensalCentavos, estado.ciclo).equivMes;
-    }
-    var nomeCiclo = estado.ciclo === "ANUAL" ? "anual" : (estado.ciclo === "SEMESTRAL" ? "semestral" : "mensal");
-    var nomePlano = estado.plano === "pro" ? "Pro" : "Básico";
-    caixa.setAttribute("data-payback-preco", String(porMes));
-    caixa.setAttribute("data-payback-unidade", o.unidade);
-    caixa.setAttribute("data-payback-unidade-sing", o.unidadeSing);
-    definirTexto("payback-tag", nomePlano + " " + formatarCentavos(porMes) + "/mês · ciclo " + nomeCiclo);
-    definirTexto("payback-texto", (ROTULO_EDICAO[estado.edicao] || "") + " · " + nomePlano + " no ciclo " + nomeCiclo + ", por loja. " + o.pergunta);
-    var rotulo = caixa.querySelector("label");
-    if (rotulo) {
-      rotulo.textContent = o.rotuloTicket;
-    }
-    var campo = caixa.querySelector("[data-payback-ticket]");
-    if (campo) {
-      if (!campo.getAttribute("data-editado")) {
-        campo.value = String(o.ticket);
-      }
-      campo.dispatchEvent(new Event("input"));
-    }
   }
 
   function formatarWhatsapp(bruto) {
@@ -560,7 +601,6 @@
     return "(" + d.slice(0, 2) + ") " + meio + (fim ? "-" + fim : "");
   }
 
-  /* Mesma regra da nuvem: DDD + 8 ou 9 dígitos (celular começa com 9), sem o 55. */
   function whatsappValido(d) {
     return (d.length === 10 || d.length === 11) && d.charAt(0) !== "0" && d.charAt(1) !== "0" && (d.length === 10 || d.charAt(2) === "9");
   }
@@ -669,7 +709,7 @@
   function renderizarPagamento(pedido) {
     estado.pedido = pedido;
     estado.edicao = pedido.edicao || estado.edicao;
-    estado.plano = pedido.plano || estado.plano;
+    estado.plano = "completo";
     if (pedido.quantidade_lojas) {
       estado.qtdLojas = String(pedido.quantidade_lojas);
     }
@@ -861,7 +901,7 @@
     var qtdEnvio = parseInt(estado.qtdLojas, 10) || 1;
     var payload = {
       edicao: estado.edicao,
-      plano: estado.plano,
+      plano: "completo",
       ciclo: estado.ciclo,
       forma: estado.forma,
       quantidade_lojas: qtdEnvio,
@@ -922,19 +962,27 @@
     } catch (_err) {
       return;
     }
-    var prod = String(params.get("produto") || params.get("edicao") || "").trim().toLowerCase();
+    var prod = String(params.get("oferta") || params.get("produto") || params.get("edicao") || "").trim().toLowerCase();
     var adic = String(params.get("adicional") || "").trim().toLowerCase();
-    if (prod === "petshop_completo" || prod === "combo" || prod === "petshop+banho_tosa" || prod === "petshop_banho_tosa" || (prod === "petshop" && adic === "banho_tosa")) {
+    var ofertaValida = false;
+    if (prod === "hortifruti" || prod === "mercearia" || prod === "sacolao") {
+      estado.edicao = "hortifruti";
+      ofertaValida = true;
+    } else if (prod === "perfumaria" || prod === "cosmeticos" || prod === "presentes") {
+      estado.edicao = "perfumaria";
+      ofertaValida = true;
+    } else if (prod === "petshop_completo" || prod === "combo" || prod === "petshop+banho_tosa" || prod === "petshop_banho_tosa" || (prod === "petshop" && adic === "banho_tosa")) {
       estado.edicao = "petshop_completo";
+      ofertaValida = true;
     } else if (prod === "banho_tosa" || prod === "banho-tosa" || prod === "banhotosa") {
       estado.edicao = "banho_tosa";
+      ofertaValida = true;
     } else if (prod === "petshop") {
       estado.edicao = "petshop";
+      ofertaValida = true;
     }
-    var pl = String(params.get("plano") || "").trim().toLowerCase();
-    if (pl === "pro" || pl === "basico") {
-      estado.plano = pl;
-    }
+    var iso = String(params.get("isolado") || "").trim();
+    estado.isolado = iso === "1" && ofertaValida;
     var ci = String(params.get("ciclo") || "").trim().toUpperCase();
     if (ci === "MENSAL" || ci === "SEMESTRAL" || ci === "ANUAL") {
       estado.ciclo = ci;
@@ -954,15 +1002,7 @@
       var botoes = document.querySelectorAll("[" + attr + "]");
       for (var i = 0; i < botoes.length; i += 1) {
         botoes[i].addEventListener("click", function (ev) {
-          var novoValor = ev.currentTarget.getAttribute(attr);
-          if (chave === "plano") {
-            if (estado.plano === "pro" && novoValor === "basico") {
-              estado.trocouParaBasico = true;
-            } else if (novoValor === "pro") {
-              estado.trocouParaBasico = false;
-            }
-          }
-          estado[chave] = novoValor;
+          estado[chave] = ev.currentTarget.getAttribute(attr);
           atualizarResumo();
         });
       }
@@ -974,7 +1014,6 @@
       });
     }
     ligarGrupo("data-edicao", "edicao");
-    ligarGrupo("data-plano", "plano");
     ligarGrupo("data-qtd-lojas", "qtdLojas");
     ligarGrupo("data-ciclo", "ciclo");
     ligarGrupo("data-forma", "forma");
@@ -1002,7 +1041,6 @@
 
     $("form-checkout").addEventListener("submit", enviarCheckout);
 
-    /* CDC + LGPD: o botão só libera depois do aceite dos Termos e da Política de Privacidade. */
     function sincronizarAceite() {
       $("btn-gerar-pagamento").disabled = estado.qtdLojas === "4+" || !$("ck-aceite").checked;
     }

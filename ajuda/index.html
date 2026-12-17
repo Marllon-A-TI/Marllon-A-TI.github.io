@@ -32,11 +32,11 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
+        <li><a href="../hortifruti/">Hortifrúti</a></li>
         <li><a href="../petshop/">Pet Shop</a></li>
         <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
         <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
-        <li><a href="../ferramentas/">Ferramentas</a></li>
-        <li><a href="../diagnostico/">Diagnóstico</a></li>
+        <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
         <li><a href="./" aria-current="page">Ajuda</a></li>
       </ul>
@@ -47,7 +47,7 @@
       <div class="secao-cabeca">
         <span class="sobretitulo">Central de Ajuda</span>
         <h1>Como podemos ajudar?</h1>
-        <p>16 temas e 60 tutoriais passo a passo, em português simples. Começa pela instalação dos equipamentos do balcão. O mesmo conteúdo está dentro do sistema, em Ajuda, e funciona sem internet.</p>
+        <p>17 temas e 63 tutoriais passo a passo, em português simples. Começa pela instalação dos equipamentos do balcão. O mesmo conteúdo está dentro do sistema, em Ajuda, e funciona sem internet.</p>
       </div>
       <form class="ajuda-busca" role="search" action="./" method="get">
         <label for="ajuda-busca">O que você precisa fazer?</label>
@@ -72,10 +72,11 @@
             <li data-ajuda-indice="secao-clientes-fiados"><a href="#secao-clientes-fiados">Clientes e Fiados</a></li>
             <li data-ajuda-indice="secao-banho-tosa"><a href="#secao-banho-tosa">Banho e Tosa</a></li>
             <li data-ajuda-indice="secao-app-celular-banho-tosa"><a href="#secao-app-celular-banho-tosa">App Celular Banho &amp; Tosa</a></li>
+            <li data-ajuda-indice="secao-hortifruti-mercearia"><a href="#secao-hortifruti-mercearia">Hortifrúti &amp; Mercearia (v0.14.0)</a></li>
             <li data-ajuda-indice="secao-radio-avisos"><a href="#secao-radio-avisos">Rádio da Loja e Avisos no Celular</a></li>
-            <li data-ajuda-indice="secao-nfce-contador"><a href="#secao-nfce-contador">Pacote do Contador e NFC-e</a></li>
+            <li data-ajuda-indice="secao-nfce-contador"><a href="#secao-nfce-contador">Pacote do Contador e NFC-e (2027)</a></li>
             <li data-ajuda-indice="secao-backup-seguranca"><a href="#secao-backup-seguranca">Backup, Segurança e Troca de Computador</a></li>
-            <li data-ajuda-indice="secao-plano-pro"><a href="#secao-plano-pro">Plano Pro (Copiloto, Leitor por Foto/PDF e Espelho Remoto)</a></li>
+            <li data-ajuda-indice="secao-recursos-inclusos"><a href="#secao-recursos-inclusos">Assistente Lateral, Leitor PDF/Foto, Catálogo e Controle Remoto</a></li>
             <li data-ajuda-indice="secao-assinatura-suporte"><a href="#secao-assinatura-suporte">Assinatura, Planos e Suporte</a></li>
           </ol>
         </nav>
@@ -373,7 +374,7 @@
           </section>
           <section class="ajuda-secao" id="secao-estoque" data-ajuda-secao>
             <h2>7. Estoque e Entrada de Mercadorias</h2>
-            <p class="ajuda-resumo">Entrada pela nota, por foto/PDF (Plano Pro) ou manual, com conferência e boletos.</p>
+            <p class="ajuda-resumo">Entrada pela nota, por foto/PDF (Plano Único Completo) ou manual, com conferência e boletos.</p>
             <details class="ajuda-artigo" id="artigo-entrada-xml" data-ajuda-artigo data-palavras="entrada mercadoria xml nota do fornecedor compra receber mercadoria estoque">
               <summary>Entrada pela nota do fornecedor (arquivo XML)</summary>
               <p>O arquivo XML da nota traz os itens, as quantidades e os custos prontos.</p>
@@ -383,9 +384,9 @@
                 <li>Na conferência, ligue cada item a um produto seu (ou crie novo), ajuste o que precisar e confirme.</li>
               </ol>
             </details>
-            <details class="ajuda-artigo" id="artigo-entrada-foto-pdf" data-ajuda-artigo data-palavras="foto da nota pdf leitor de nota plano pro ler nota papel">
-              <summary>Entrada por foto ou PDF da nota (Plano Pro)</summary>
-              <p>No Plano Pro, tire uma foto da nota (ou envie o PDF) e o sistema prepara um rascunho para você conferir.</p>
+            <details class="ajuda-artigo" id="artigo-entrada-foto-pdf" data-ajuda-artigo data-palavras="foto da nota pdf leitor de nota plano único completo ler nota papel">
+              <summary>Entrada por foto ou PDF da nota (Plano Único Completo)</summary>
+              <p>No Plano Único Completo, tire uma foto da nota (ou envie o PDF) e o sistema prepara um rascunho para você conferir.</p>
               <ol>
                 <li>Em Entrada de Mercadorias, escolha Foto/PDF.</li>
                 <li>Envie a imagem nítida da nota inteira.</li>
@@ -549,8 +550,39 @@
               <p class="ajuda-dica"><strong>Dica:</strong> O app não troca dados sozinho com o computador; a troca é pelo arquivo.</p>
             </details>
           </section>
+          <section class="ajuda-secao" id="secao-hortifruti-mercearia" data-ajuda-secao>
+            <h2>12. Hortifrúti &amp; Mercearia (v0.14.0)</h2>
+            <p class="ajuda-resumo">Recursos dedicados para sacolão, feira e mercearia de bairro no Plano Único Completo (R$ 49,99/mês).</p>
+            <details class="ajuda-artigo" id="artigo-hortifruti-pdv-plu" data-ajuda-artigo data-palavras="hortifruti plu balança tara atacarejo ean-13">
+              <summary>PDV rápido com PLU, balança EAN-13, tara e atacarejo</summary>
+              <p>Atendimento ágil na fila do sacolão sem precisar digitar nomes longos.</p>
+              <ol>
+                <li>Digite o código PLU curto do produto ou bipe a etiqueta da balança EAN-13 direto no caixa.</li>
+                <li>Use o desconto de tara em 1 clique para descontar bandeja, sacola ou caixa.</li>
+                <li>Configure múltiplos preços (varejo × atacarejo/caixa) para aplicar desconto automático por quantidade.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-hortifruti-perdas" data-ajuda-artigo data-palavras="perdas quebras perecíveis descarte lucro real fefo">
+              <summary>Perdas e Quebras de perecíveis no Lucro Real</summary>
+              <p>Registre murcha, avaria e descarte em 2 cliques para saber o lucro verdadeiro.</p>
+              <ol>
+                <li>Abra Perdas &amp; Quebras e escolha o produto, a quantidade descartada e o motivo.</li>
+                <li>O estoque baixa na hora e o custo da perda é descontado automaticamente do Lucro Real.</li>
+                <li>Acompanhe o resumo diário e semanal no Dashboard para ajustar compras no Ceasa.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-hortifruti-etiquetas" data-ajuda-artigo data-palavras="etiquetas gôndola cartazete oferta do dia preço">
+              <summary>Etiquetas de gôndola e cartazete Oferta do Dia</summary>
+              <p>Imprima preços de banca em folha A4, bobina térmica 58/80mm ou cartazete de oferta.</p>
+              <ol>
+                <li>Abra Etiquetas de Gôndola e selecione os produtos que mudaram de preço.</li>
+                <li>Escolha o formato: folha A4, bobina térmica 58/80mm ou cartazete Oferta do Dia.</li>
+                <li>Imprima direto no balcão sem precisar montar arte em outro programa.</li>
+              </ol>
+            </details>
+          </section>
           <section class="ajuda-secao" id="secao-radio-avisos" data-ajuda-secao>
-            <h2>12. Rádio da Loja e Avisos no Celular</h2>
+            <h2>13. Rádio da Loja e Avisos no Celular</h2>
             <p class="ajuda-resumo">Som ambiente, anúncios em voz, caixa Bluetooth e alertas no Telegram.</p>
             <details class="ajuda-artigo" id="artigo-som-ambiente" data-ajuda-artigo data-palavras="rádio som música anúncio voz propaganda caixa de som bluetooth volume">
               <summary>Som ambiente e anúncios em voz</summary>
@@ -572,7 +604,7 @@
             </details>
           </section>
           <section class="ajuda-secao" id="secao-nfce-contador" data-ajuda-secao>
-            <h2>13. Pacote do Contador e NFC-e</h2>
+            <h2>14. Pacote do Contador e NFC-e (2027)</h2>
             <p class="ajuda-resumo">Emissão no Pet Shop e Combo (RJ), funcionamento sem internet e pacote mensal do contador.</p>
             <details class="ajuda-artigo" id="artigo-emitir-nfce" data-ajuda-artigo data-palavras="nfc-e nfce nota fiscal cupom fiscal emitir nota sefaz rj imposto">
               <summary>Emitir NFC-e (Pet Shop e Combo, RJ)</summary>
@@ -603,9 +635,19 @@
               </ol>
               <p class="ajuda-dica"><strong>Dica:</strong> Guarde os XMLs por 5 anos. Mesmo com a licença vencida, o pacote continua liberado no computador principal.</p>
             </details>
+            <details class="ajuda-artigo" id="artigo-nfce-reforma-2027" data-ajuda-artigo data-palavras="nfce 2027 reforma tributária ibs cbs contador certificado a1 csc">
+              <summary>NFC-e e Reforma Tributária 2027 (IBS/CBS)</summary>
+              <p>Como funciona a emissão de NFC-e no varejo do RJ e o preparo para 2027.</p>
+              <ol>
+                <li>A NFC-e própria vem incluída no Plano Único Completo das vertentes de varejo (Hortifrúti &amp; Mercearia, Pet Shop e Combo), sem taxa por nota.</li>
+                <li>Exige Certificado Digital A1 e código CSC da loja cadastrados no computador principal (hoje focado no varejo do RJ).</li>
+                <li>Os campos da Reforma Tributária 2027 (IBS/CBS) já estão estruturados no sistema para ativação e validação junto ao contador da sua loja.</li>
+                <li>Em serviços (Banho &amp; Tosa), o atendimento gera recibo não fiscal e a NFS-e é emitida no portal da prefeitura ou no Emissor Nacional (gov.br).</li>
+              </ol>
+            </details>
           </section>
           <section class="ajuda-secao" id="secao-backup-seguranca" data-ajuda-secao>
-            <h2>14. Backup, Segurança e Troca de Computador</h2>
+            <h2>15. Backup, Segurança e Troca de Computador</h2>
             <p class="ajuda-resumo">Cópia automática protegida, Código de Recuperação e restauração.</p>
             <details class="ajuda-artigo" id="artigo-copia-seguranca" data-ajuda-artigo data-palavras="backup cópia de segurança copia salvar dados perder dados nuvem">
               <summary>Cópia de segurança automática</summary>
@@ -636,61 +678,51 @@
               </ol>
             </details>
           </section>
-          <section class="ajuda-secao" id="secao-plano-pro" data-ajuda-secao>
-            <h2>15. Plano Pro (Copiloto, Leitor por Foto/PDF e Espelho Remoto)</h2>
-            <p class="ajuda-resumo">O que o Plano Pro adiciona e o que é ilimitado.</p>
-            <details class="ajuda-artigo" id="artigo-copiloto" data-ajuda-artigo data-palavras="copiloto pergunta assistente inteligência ia perguntar consultas rápidas">
-              <summary>Copiloto Financeiro</summary>
-              <p>Faça perguntas como &quot;quanto lucrei este mês?&quot; e receba a resposta com os números da loja.</p>
+          <section class="ajuda-secao" id="secao-recursos-inclusos" data-ajuda-secao>
+            <h2>16. Assistente Lateral, Leitor PDF/Foto, Catálogo e Controle Remoto</h2>
+            <p class="ajuda-resumo">Tudo incluído no Plano Único Completo, sem limite mensal e sem taxa extra.</p>
+            <details class="ajuda-artigo" id="artigo-assistente-lateral" data-ajuda-artigo data-palavras="assistente copiloto lateral perguntas local">
+              <summary>Assistente Lateral local (R$ 0,00)</summary>
+              <p>Pergunte sobre vendas, Pix, lucro e boletos direto na gaveta lateral do sistema, sem internet.</p>
               <ol>
-                <li>Abra Financeiro &gt; Copiloto Financeiro.</li>
-                <li>Os botões rápidos funcionam em todos os planos e sem internet.</li>
-                <li>No Plano Pro, ligue o assistente e escreva a pergunta. Dúvidas de uso do sistema são respondidas pela Central de Ajuda, sem gastar a cota.</li>
-                <li>O Copiloto só lê informações: ele nunca altera vendas, estoque ou cadastros.</li>
+                <li>Clique no ícone do Assistente na barra lateral direita de qualquer tela do programa.</li>
+                <li>Use os botões rápidos ou digite sua pergunta em português (ex.: vendas no Pix da semana, contas a vencer, estoque crítico).</li>
+                <li>O cálculo roda localmente no computador da loja (R$ 0,00), sem enviar dados para fora e sem limite de uso.</li>
               </ol>
             </details>
-            <details class="ajuda-artigo" id="artigo-espelho-remoto" data-ajuda-artigo data-palavras="espelho espelho remoto celular ver de casa resumo do dia link">
-              <summary>Espelho Remoto (resumo no celular)</summary>
-              <p>Veja o resumo do dia da loja no celular, de qualquer lugar, por um link temporário.</p>
+            <details class="ajuda-artigo" id="artigo-leitor-foto-pdf" data-ajuda-artigo data-palavras="leitor de nota foto pdf xml entrada">
+              <summary>Leitor de Nota por PDF e Foto local (R$ 0,00)</summary>
+              <p>Leia PDF ou foto da nota de compra direto no computador da loja, com conferência antes do estoque.</p>
               <ol>
-                <li>No computador principal, abra Financeiro &gt; Espelho Remoto.</li>
-                <li>Ligue o espelho e gere o link.</li>
-                <li>Abra o link no celular. Para parar, clique em Desligar: todos os links deixam de funcionar.</li>
+                <li>Abra Entrada de Mercadorias e escolha a aba PDF ou Foto da nota.</li>
+                <li>Selecione o arquivo da nota do fornecedor: o leitor local extrai itens, quantidades e valores em segundos.</li>
+                <li>Confira cada linha no rascunho editável antes de confirmar a entrada no estoque.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Roda localmente no computador da loja (R$ 0,00) e também continua aceitando XML da NF-e.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-catalogo-encarte" data-ajuda-artigo data-palavras="catálogo encarte whatsapp ofertas png pdf">
+              <summary>Catálogo de Vendas / Encarte do Dia (R$ 0,00)</summary>
+              <p>Monte ofertas do dia em imagem PNG, PDF com fotos ou lista pronta para WhatsApp.</p>
+              <ol>
+                <li>Abra Catálogo / Encarte do Dia no menu do sistema.</li>
+                <li>Selecione os produtos em oferta e ajuste o preço promocional se desejar.</li>
+                <li>Exporte imagem PNG para Stories/Feed, PDF com fotos ou copie a lista formatada para grupos de WhatsApp.</li>
               </ol>
             </details>
-            <details class="ajuda-artigo" id="artigo-cota-pro" data-ajuda-artigo data-palavras="cota limite ilimitado plano pro básico quantas perguntas">
-              <summary>O que é ilimitado e o que tem cota</summary>
-              <p>Vendas, caixa, estoque, agenda, clientes e NFC-e são ilimitados nos dois planos. A cota mensal do Pro vale só para as perguntas abertas e a leitura de nota por foto/PDF.</p>
+            <details class="ajuda-artigo" id="artigo-controle-remoto-dono" data-ajuda-artigo data-palavras="controle remoto dono celular internet pin espelho">
+              <summary>Controle Remoto do Dono (/dono/) — funciona somente com internet</summary>
+              <p>Acompanhe faturamento, caixas e catálogo de fora da loja pelo endereço erpfluxo.com.br/dono/.</p>
               <ol>
-                <li>O saldo da cota aparece no Copiloto depois de cada pergunta.</li>
-                <li>Botões rápidos e Central de Ajuda não gastam cota.</li>
+                <li>No computador principal da loja (com internet ativa), abra Controle Remoto do Dono.</li>
+                <li>Escaneie o QR Code ou digite o código gerado em https://erpfluxo.com.br/dono/ no celular.</li>
+                <li>Veja faturamento, caixas abertos e alertas protegidos por PIN, sem nome nem CPF de clientes.</li>
+                <li>Perdeu o celular? Clique em Desconectar no computador principal para cortar o acesso na hora.</li>
               </ol>
-            </details>
-            <details class="ajuda-artigo" id="artigo-leitor-foto-pdf" data-ajuda-artigo data-palavras="leitor de nota foto pdf cota">
-              <summary>Leitor de Nota por Foto/PDF: como funciona a cota</summary>
-              <p>Recurso do Plano Pro que transforma a foto ou o PDF da nota em um rascunho para conferir.</p>
-              <ol>
-                <li>Ligue o recurso no computador principal.</li>
-                <li>Em Entrada de Mercadorias, escolha Foto/PDF e envie uma imagem nítida (PDF de até 3 páginas).</li>
-                <li>Confira item por item: nada entra no estoque sem a sua confirmação.</li>
-                <li>Cada leitura gasta 5 usos da cota de 300 por mês, com limite de 30 leituras por mês.</li>
-              </ol>
-              <p class="ajuda-dica"><strong>Dica:</strong> XML da nota e notas do seu CNPJ não gastam cota.</p>
-            </details>
-            <details class="ajuda-artigo" id="artigo-painel-do-dono" data-ajuda-artigo data-palavras="painel dono celular pin preço à distância">
-              <summary>Painel Mobile do Dono (Pro)</summary>
-              <p>Acompanhe a loja pelo celular e, com o seu PIN, mude preços à distância.</p>
-              <ol>
-                <li>No computador principal, abra Espelho Remoto e gere o código para o celular.</li>
-                <li>No celular, digite o código e crie um PIN de 4 a 6 números.</li>
-                <li>Veja o resumo, os caixas e o estoque crítico; as mudanças de preço são aplicadas pelo computador da loja.</li>
-                <li>Perdeu o celular? Desconecte no computador principal.</li>
-              </ol>
-              <p class="ajuda-dica"><strong>Dica:</strong> O Espelho Remoto é só consulta rápida por link temporário; o Painel é o que permite ações autorizadas.</p>
+              <p class="ajuda-dica"><strong>Dica:</strong> Enquanto Outros Aparelhos na Loja funciona sem internet no Wi-Fi local, o Controle Remoto do Dono funciona somente com internet.</p>
             </details>
           </section>
           <section class="ajuda-secao" id="secao-assinatura-suporte" data-ajuda-secao>
-            <h2>16. Assinatura, Planos e Suporte</h2>
+            <h2>17. Assinatura, Planos e Suporte</h2>
             <p class="ajuda-resumo">Diferença entre as ofertas, pagamento e como falar com o suporte.</p>
             <details class="ajuda-artigo" id="artigo-ofertas" data-ajuda-artigo data-palavras="plano planos oferta preço banho e tosa pet shop combo básico pro diferença">
               <summary>Banho &amp; Tosa, Pet Shop ou Combo?</summary>
@@ -726,7 +758,7 @@
               <summary>Mais de uma loja (Multi-Lojas)</summary>
               <p>Cada loja tem o próprio código; as filiais têm desconto.</p>
               <ol>
-                <li>A 1.ª loja paga o valor normal, a 2.ª tem 20% de desconto e a 3.ª tem 30%.</li>
+                <li>A 1.ª loja paga o valor normal do Plano Único Completo, a 2.ª tem 20% de desconto e a 3.ª tem 30%.</li>
                 <li>As lojas precisam ser do mesmo CPF ou da mesma raiz de CNPJ.</li>
                 <li>Na loja principal, gere o convite da filial: ele vale 48 horas e só uma vez.</li>
                 <li>Com 4 ou mais lojas, fale com a equipe.</li>
@@ -748,26 +780,28 @@
       <div class="rodape-grade rodape-grade-4">
         <div>
           <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
-          <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
+          <p>Sistemas de gestão sob medida para o comércio de bairro no Rio de Janeiro.</p>
         </div>
         <div>
           <h4>Sistemas</h4>
           <ul>
-            <li><a href="../petshop/">Pet Shop</a></li>
+            <li><a href="../hortifruti/">Hortifrúti &amp; Mercearia</a></li>
+            <li><a href="../petshop/">Pet Shop &amp; Casa de Ração</a></li>
             <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
             <li><a href="../app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../dono/">Controle Remoto do Dono</a></li>
             <li><a href="../promocoes/">Promoções</a></li>
           </ul>
         </div>
         <div>
           <h4>Recursos</h4>
           <ul>
+            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
             <li><a href="../ferramentas/">Ferramentas</a></li>
             <li><a href="../diagnostico/">Diagnóstico</a></li>
             <li><a href="../guias/">Guias Práticos</a></li>
             <li><a href="../rj/">Cidades do RJ</a></li>
             <li><a href="../changelog/">Novidades</a></li>
-            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
           </ul>
         </div>
         <div>
@@ -785,7 +819,7 @@
         <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="../termos/">Termos de Uso</a>
       </div>
-      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
+      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · WhatsApp comercial <span data-whatsapp-exibicao></span> · atendimento descrito nos Termos de Uso</p>
       <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
     </div>
   </footer>

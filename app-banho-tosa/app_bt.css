@@ -1295,7 +1295,7 @@ a[data-sem-numero] {
    No celular (360–430px) as colunas rolam na horizontal DENTRO da grade (a página nunca estoura). */
 .semana-7 {
   display: grid;
-  grid-template-columns: repeat(7, minmax(220px, 78vw));
+  grid-template-columns: repeat(7, minmax(310px, 88vw));
   gap: 10px;
   overflow-x: auto;
   overscroll-behavior-x: contain;

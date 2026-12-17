@@ -9,6 +9,33 @@
     equipamento: null
   };
 
+  var CATALOGO = {
+    hortifruti: {
+      nome: "Fluxo Hortifrúti & Mercearia",
+      preco: "R$ 49,99/mês",
+      linkDetalhes: "../hortifruti/",
+      rotuloDetalhes: "Conhecer Hortifrúti"
+    },
+    banho_tosa: {
+      nome: "Fluxo Banho & Tosa",
+      preco: "R$ 49,99/mês",
+      linkDetalhes: "../demo/banho-tosa/",
+      rotuloDetalhes: "Testar Demo agora"
+    },
+    petshop: {
+      nome: "Fluxo Pet Shop & Casa de Ração",
+      preco: "R$ 69,99/mês",
+      linkDetalhes: "../demo/petshop/",
+      rotuloDetalhes: "Testar Demo agora"
+    },
+    petshop_completo: {
+      nome: "Combo Pet Shop + Banho & Tosa",
+      preco: "R$ 79,99/mês",
+      linkDetalhes: "../demo/petshop/",
+      rotuloDetalhes: "Testar Demo agora"
+    }
+  };
+
   function $(id) {
     return document.getElementById(id);
   }
@@ -32,27 +59,19 @@
       return;
     }
     var produto = selecao.ramo;
-    var plano = selecao.rotina === "entregas" ? "pro" : "basico";
-    var nomeProduto = produto === "banho_tosa"
-      ? "Fluxo Banho & Tosa"
-      : (produto === "petshop_completo" ? "Combo Pet Shop + Banho & Tosa" : "Fluxo Pet Shop & Casa de Ração");
-    var nomePlano = plano === "pro" ? "Plano Pro" : "Plano Básico";
-
-    var precoMensal = produto === "banho_tosa"
-      ? (plano === "pro" ? "R$ 109,99/mês" : "R$ 59,99/mês")
-      : (produto === "petshop_completo"
-        ? (plano === "pro" ? "R$ 139,99/mês" : "R$ 89,99/mês")
-        : (plano === "pro" ? "R$ 119,99/mês" : "R$ 69,99/mês"));
+    var info = CATALOGO[produto] || CATALOGO.petshop;
 
     var dicas = [];
     if (selecao.rotina === "maquininha") {
       dicas.push("Ative o desconto automático das taxas de débito e crédito no painel de Lucro Real para enxergar a margem líquida de cada venda.");
     } else if (selecao.rotina === "granel") {
-      dicas.push("Use a função Abrir saco → granel em 1 clique para evitar perda de quilos na conversão do saco fechado.");
+      dicas.push(produto === "hortifruti"
+        ? "Use código PLU curto, etiqueta de balança EAN-13 com tara em 1 clique e Perdas & Quebras no Lucro Real."
+        : "Use a função Abrir saco → granel em 1 clique para evitar perda de quilos na conversão do saco fechado.");
     } else if (selecao.rotina === "agenda") {
-      dicas.push("Organize a agenda por profissional com ficha de alergias e envio direto do atendimento para o caixa.");
+      dicas.push("Organize a agenda em 7 colunas com alertas AGRESSIVO/ALERGIA, Sala de Espera e envio direto do atendimento ao caixa.");
     } else {
-      dicas.push("Com o Plano Pro você lê notas por foto ou PDF com IA, usa o Copiloto Financeiro e acompanha o Espelho Remoto no celular.");
+      dicas.push("Assistente Lateral local (R$ 0,00), Leitor XML/PDF/Foto local, Catálogo/Encarte do Dia e Controle Remoto do Dono (/dono/, somente com internet) já vêm incluídos no Plano Único Completo.");
     }
 
     if (selecao.lojas === "2") {
@@ -64,30 +83,24 @@
     if (produto === "banho_tosa") {
       dicas.push("Fiscal correto: no Banho & Tosa você emite recibo não fiscal na hora e NFS-e no portal da prefeitura.");
     } else {
-      dicas.push("No Pet Shop e no Combo (RJ), você emite NFC-e própria com Certificado A1 sem taxa por nota.");
+      dicas.push("No varejo no RJ, você emite NFC-e própria com Certificado A1 + CSC sem taxa por nota, já preparada para os campos IBS/CBS de 2027.");
     }
 
-    /* Sessão 9 (Regra 1): sem números de ganho inventados; só o que o sistema faz de fato. */
     var ganhoEstimado = selecao.lojas === "1"
-      ? "caixa, estoque e agenda no mesmo lugar, com o fechamento do dia conferido pelo sistema"
-      : "cada loja com os próprios dados e o fechamento de cada caixa conferido pelo sistema";
-    if (selecao.rotina === "granel" || selecao.rotina === "maquininha") {
-      ganhoEstimado += selecao.rotina === "granel"
-        ? "; o granel baixa do saco aberto e mostra onde o estoque não fecha"
-        : "; o Lucro Real mostra quanto cada maquininha descontou de taxa";
-    }
+      ? "caixa, estoque e fechamento do dia no mesmo lugar, funcionando mesmo se a internet cair"
+      : "cada loja com seus próprios dados isolados e visão consolidada no Controle Remoto do Dono (com internet)";
 
-    $("quiz-titulo-rec").textContent = "Recomendado para você: " + nomeProduto + " — " + nomePlano + " (" + precoMensal + ")";
+    $("quiz-titulo-rec").textContent = "Recomendado: " + info.nome + " — Plano Único Completo (" + info.preco + ")";
     $("quiz-resumo-rec").textContent = dicas.join(" ");
-    $("quiz-estimativa").textContent = "O que muda na prática: " + ganhoEstimado + ". O resultado depende da rotina de cada loja.";
+    $("quiz-estimativa").textContent = "O que muda na prática: " + ganhoEstimado + ".";
 
     var btnAssinar = $("quiz-btn-assinar");
     btnAssinar.href = "../assinar/?produto=" + encodeURIComponent(produto) +
-      "&plano=" + encodeURIComponent(plano) +
       "&lojas=" + encodeURIComponent(selecao.lojas) + "&ciclo=ANUAL";
 
     var btnDemo = $("quiz-btn-demo");
-    btnDemo.href = produto === "banho_tosa" ? "../demo/banho-tosa/" : "../demo/petshop/";
+    btnDemo.href = info.linkDetalhes;
+    btnDemo.textContent = info.rotuloDetalhes;
 
     var btnAppBt = $("quiz-btn-app-bt");
     btnAppBt.hidden = !(selecao.equipamento === "celular" || produto === "banho_tosa" || produto === "petshop_completo");

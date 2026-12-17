@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
-  <title>Assinar Fluxo — Pix ou Cartão com ativação na hora</title>
-  <meta name="description" content="Assine o Fluxo Banho &amp; Tosa (R$ 59,99/mês), Fluxo Pet Shop &amp; Casa de Ração (R$ 69,99/mês) ou Combo Pet Shop + Banho &amp; Tosa (R$ 89,99/mês) direto no site, com Pix ou cartão e Código de Ativação na hora.">
+  <title>Assinar Fluxo — Plano Único Completo com Pix ou Cartão</title>
+  <meta name="description" content="Assine o Fluxo no Plano Único Completo: Hortifrúti &amp; Mercearia (R$ 49,99/mês), Banho &amp; Tosa (R$ 49,99/mês), Pet Shop &amp; Casa de Ração (R$ 69,99/mês) ou Combo Pet Shop + Banho &amp; Tosa (R$ 79,99/mês), com Pix ou cartão e Código de Ativação na hora.">
   <link rel="canonical" href="https://erpfluxo.com.br/assinar/">
   <meta property="og:site_name" content="Fluxo">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://erpfluxo.com.br/assinar/">
-  <meta property="og:title" content="Assinar Fluxo — Pix ou Cartão com ativação na hora">
-  <meta property="og:description" content="Assine Banho &amp; Tosa, Pet Shop ou Combo completo com instalação R$ 0,00 e ativação imediata no computador da loja.">
+  <meta property="og:title" content="Assinar Fluxo — Plano Único Completo com Pix ou Cartão">
+  <meta property="og:description" content="Escolha o sistema, o ciclo e a quantidade de lojas. Instalação R$ 0,00, tudo incluso no Plano Único Completo e ativação imediata.">
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -36,11 +36,12 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
+        <li><a href="../hortifruti/">Hortifrúti</a></li>
+        <li><a href="../perfumaria/">Perfumaria</a></li>
         <li><a href="../petshop/">Pet Shop</a></li>
         <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
         <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
-        <li><a href="../ferramentas/">Ferramentas</a></li>
-        <li><a href="../diagnostico/">Diagnóstico</a></li>
+        <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a class="menu-cta" href="./" aria-current="page">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
@@ -50,9 +51,9 @@
   <main id="conteudo">
     <section class="assinar-heroi">
       <div class="recipiente">
-        <p class="selo-garantias">24h grátis sem cartão · Direito de arrependimento de 7 dias (CDC, art. 49) · Seus dados exportáveis sempre</p>
-        <h1>Assine o Fluxo direto pelo site</h1>
-        <p class="lead">Escolha o sistema, o plano e pague com Pix ou cartão. Depois que o pagamento é confirmado, o Código de Ativação aparece aqui na tela para liberar o sistema.</p>
+        <p class="selo-garantias">Plano Único Completo · 24h grátis sem cartão · Arrependimento de 7 dias (CDC, art. 49) · Seus dados exportáveis sempre</p>
+        <h1 id="assinar-hero-titulo">Assine o Fluxo direto pelo site</h1>
+        <p class="lead">Sem planos divididos nem recursos travados: escolha o sistema da sua loja, o ciclo e a quantidade de unidades. Após o pagamento por Pix ou cartão, o Código de Ativação aparece aqui na tela.</p>
       </div>
     </section>
 
@@ -61,60 +62,75 @@
         <div>
           <!-- ETAPA 1: FORMULÁRIO -->
           <div class="assinar-cartao" id="etapa-formulario">
-            <h2>1. Escolha seu plano e informe seus dados</h2>
+            <h2>1. Escolha o sistema, o ciclo e as lojas</h2>
             <form id="form-checkout" novalidate>
               <div class="campo-grupo">
-                <span class="campo-rotulo">Qual oferta você quer assinar?</span>
-                <div class="opcoes-grade-3" role="group" aria-label="Sistema">
+                <span class="campo-rotulo" id="rotulo-escolha-sistema">1. Escolha o sistema (Plano Único Completo — tudo incluso)</span>
+                <div class="opcoes-grade-4" id="grupo-opcoes-sistema" role="group" aria-label="Sistema">
+                  <button type="button" class="opcao-card" data-edicao="hortifruti" data-vertente-bloco="hortifruti" aria-pressed="false">
+                    <span class="opcao-selo">Novo</span>
+                    <strong>Fluxo Hortifrúti &amp; Mercearia</strong>
+                    <small>Plano Único Completo · R$ 49,99/mês</small>
+                    <span data-promo-slot="hortifruti:completo" hidden></span>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="perfumaria" data-vertente-bloco="perfumaria" aria-pressed="false">
+                    <span class="opcao-selo">Novo</span>
+                    <strong>Fluxo Perfumaria &amp; Cosméticos</strong>
+                    <small>Plano Único Completo · R$ 49,99/mês</small>
+                    <span data-promo-slot="perfumaria:completo" hidden></span>
+                  </button>
                   <button type="button" class="opcao-card" data-edicao="banho_tosa" data-vertente-bloco="banho_tosa" aria-pressed="false">
                     <strong>Fluxo Banho &amp; Tosa</strong>
-                    <small>Estética pet completa · Básico R$ 59,99/mês · Pro R$ 109,99/mês</small>
-                    <span data-promo-slot="banho_tosa:basico" hidden></span>
+                    <small>Plano Único Completo · R$ 49,99/mês</small>
+                    <span data-promo-slot="banho_tosa:completo" hidden></span>
                   </button>
                   <button type="button" class="opcao-card ativo" data-edicao="petshop" data-vertente-bloco="petshop" aria-pressed="true">
                     <strong>Fluxo Pet Shop &amp; Casa de Ração</strong>
-                    <small>Loja de ração completa · Básico R$ 69,99/mês · Pro R$ 119,99/mês</small>
-                    <span data-promo-slot="petshop:basico" hidden></span>
+                    <small>Plano Único Completo · R$ 69,99/mês</small>
+                    <span data-promo-slot="petshop:completo" hidden></span>
                   </button>
                   <button type="button" class="opcao-card" data-edicao="petshop_completo" data-vertente-bloco="petshop_completo" aria-pressed="false">
                     <span class="opcao-selo">Mais barato junto</span>
-                    <strong>Fluxo Pet Shop + Banho &amp; Tosa</strong>
-                    <small>Combo completo · Básico R$ 89,99/mês · Pro R$ 139,99/mês</small>
-                    <span data-promo-slot="petshop_completo:basico" hidden></span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="campo-grupo">
-                <span class="campo-rotulo">Plano (vendas, caixa, estoque, agendamentos e clientes são 100% ilimitados nos dois)</span>
-                <div class="opcoes-grade" role="group" aria-label="Plano">
-                  <button type="button" class="opcao-card ativo" data-plano="basico" aria-pressed="true">
-                    <strong>Plano Básico</strong>
-                    <small id="desc-plano-basico">Tudo do sistema local + 3 relatórios prontos em 1 clique + NFC-e própria (RJ) no Pet Shop e no Combo.</small>
-                  </button>
-                  <button type="button" class="opcao-card" data-plano="pro" aria-pressed="false">
-                    <strong>Plano Pro (+ R$ 50,00/mês)</strong>
-                    <small id="desc-plano-pro">Tudo do Básico + Copiloto Financeiro, Leitor de Nota por Foto/PDF e Espelho Remoto no Celular.</small>
+                    <strong>Fluxo Combo (Pet Shop + Banho &amp; Tosa)</strong>
+                    <small>Plano Único Completo · R$ 79,99/mês</small>
+                    <span data-promo-slot="petshop_completo:completo" hidden></span>
                   </button>
                 </div>
                 <div class="plano-explicacao">
-                  <strong>Diferença clara do Pro:</strong>
-                  <span id="detalhe-plano-atual">No <strong>Básico</strong>, tudo o que é do dia a dia da loja (vendas ou atendimentos, caixa, cadastros e agenda) é 100% ilimitado, com 3 relatórios prontos em 1 clique. No <strong>Pro (+ R$ 50,00/mês)</strong> entram o Copiloto Financeiro, o Leitor de Nota por Foto ou PDF e o Espelho Remoto no Celular (link temporário de 1h, 12h ou 24h só com números, sem nome/CPF, desligado por padrão). A cota de IA é de 300 usos por mês por loja (pergunta ao Copiloto vale 1; leitura de nota por Foto/PDF vale 5, até 30 por mês); se acabar, só esses dois recursos pausam até o mês seguinte.</span>
-                </div>
-                <div class="downsell-aviso" id="aviso-downsell" role="status" hidden>
-                  <strong>Tudo certo com o Básico:</strong> ele já tem tudo para o dia a dia, sem limite de uso. Você pode ativar o Pro depois, dentro do sistema.
+                  <strong>Tudo incluso sem cobrança extra:</strong>
+                  <span id="detalhe-plano-atual">Vendas, caixa, estoque, cadastros e relatórios 100% ilimitados, Catálogo de Vendas / Encarte do Dia (R$ 0,00), Assistente Lateral local (R$ 0,00), Leitor de Nota por XML, PDF e Foto local (R$ 0,00), Outros Aparelhos na Loja sem taxa por terminal (funciona sem internet) e Controle Remoto do Dono no celular (funciona somente com internet).</span>
                 </div>
                 <div class="bump-caixa" id="caixa-order-bump" hidden>
-                  <strong>Aproveite para completar sua loja (opcional):</strong>
+                  <strong>Tem estética pet junto com a loja? (opcional):</strong>
                   <label class="bump-label" for="bump-combo">
                     <input type="checkbox" id="bump-combo">
-                    <span>Adicionar Banho &amp; Tosa (Combo — economia de R$ 39,99/mês no Básico ou R$ 89,99 no Pro)</span>
+                    <span>Mudar para o Combo (Pet Shop + Banho &amp; Tosa por R$ 79,99/mês — economia de R$ 39,99/mês frente aos dois separados)</span>
                   </label>
                 </div>
               </div>
 
               <div class="campo-grupo">
-                <span class="campo-rotulo">Quantas lojas você quer assinar?</span>
+                <span class="campo-rotulo">2. Ciclo de pagamento</span>
+                <div class="opcoes-grade-3" role="group" aria-label="Ciclo">
+                  <button type="button" class="opcao-card ativo" data-ciclo="MENSAL" aria-pressed="true">
+                    <strong>Mensal</strong>
+                    <small id="ciclo-desc-mensal">1 mês · valor padrão</small>
+                  </button>
+                  <button type="button" class="opcao-card" data-ciclo="SEMESTRAL" aria-pressed="false">
+                    <span class="ciclo-selo">Semestral (10% OFF)</span>
+                    <strong>Semestral</strong>
+                    <small id="ciclo-desc-semestral">6 meses · 10% OFF</small>
+                  </button>
+                  <button type="button" class="opcao-card" data-ciclo="ANUAL" aria-pressed="false">
+                    <span class="ciclo-selo">Anual (2 meses grátis · Mais econômico)</span>
+                    <strong>Anual</strong>
+                    <small id="ciclo-desc-anual">12 meses · pague 10, use 12</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="campo-grupo">
+                <span class="campo-rotulo">3. Lojas (mesmo CPF ou mesma raiz de CNPJ)</span>
                 <div class="opcoes-grade-4" role="group" aria-label="Quantidade de lojas">
                   <button type="button" class="opcao-card ativo" data-qtd-lojas="1" aria-pressed="true">
                     <strong>1 loja</strong>
@@ -137,26 +153,6 @@
                 </div>
                 <div class="alerta-info" id="aviso-4-mais-lojas" role="status" hidden>
                   <strong>Redes com 4 ou mais lojas:</strong> fazemos a liberação junto com você (30% OFF a partir da 3.&ordf; loja, mesmo CPF ou mesma raiz de CNPJ). <a class="botao botao-secundario" href="../termos/" data-link-contato data-contato-assunto="Tenho 4 ou mais lojas">Falar com a equipe</a> ou assine até 3 lojas agora e peça a ampliação depois.
-                </div>
-              </div>
-
-              <div class="campo-grupo">
-                <span class="campo-rotulo">Ciclo de pagamento</span>
-                <div class="opcoes-grade-3" role="group" aria-label="Ciclo">
-                  <button type="button" class="opcao-card ativo" data-ciclo="MENSAL" aria-pressed="true">
-                    <strong>Mensal</strong>
-                    <small id="ciclo-desc-mensal">1 mês · valor padrão</small>
-                  </button>
-                  <button type="button" class="opcao-card" data-ciclo="SEMESTRAL" aria-pressed="false">
-                    <span class="ciclo-selo">Semestral (10% OFF)</span>
-                    <strong>Semestral</strong>
-                    <small id="ciclo-desc-semestral">6 meses · 10% OFF</small>
-                  </button>
-                  <button type="button" class="opcao-card" data-ciclo="ANUAL" aria-pressed="false">
-                    <span class="ciclo-selo">Anual (2 meses grátis · Mais econômico)</span>
-                    <strong>Anual</strong>
-                    <small id="ciclo-desc-anual">12 meses · pague 10, use 12</small>
-                  </button>
                 </div>
               </div>
 
@@ -216,6 +212,7 @@
               </div>
               <p class="nota-pequena">Seus dados de cobrança vão direto para a empresa que processa o pagamento (Asaas). Preferindo testar antes, <a href="../baixar/">baixe e use 24 horas grátis</a>.</p>
             </form>
+            <p class="nota-pequena" id="link-outros-sistemas" hidden><a href="./">Ver outros sistemas do Ecossistema Fluxo</a></p>
           </div>
 
           <!-- ETAPA 2: AGUARDANDO PAGAMENTO -->
@@ -244,7 +241,7 @@
 
             <div class="assinar-acoes">
               <button type="button" class="botao botao-primario" id="btn-verificar-agora">Já paguei — verificar agora</button>
-              <button type="button" class="botao botao-secundario" id="btn-novo-pedido">Voltar e escolher outro plano</button>
+              <button type="button" class="botao botao-secundario" id="btn-novo-pedido">Voltar e escolher outro sistema</button>
             </div>
           </div>
 
@@ -274,9 +271,9 @@
               <li>Cole o código acima e confirme: a licença é liberada em seguida.</li>
             </ol>
 
-          <p class="nota-pequena" id="pago-app-celular" hidden>Usa o app do Banho &amp; Tosa no celular? Cole o mesmo código em <strong>Ativar código</strong>, dentro do <a href="../app-banho-tosa/">app</a>.</p>
+            <p class="nota-pequena" id="pago-app-celular" hidden>Usa o app do Banho &amp; Tosa no celular? Cole o mesmo código em <strong>Ativar código</strong>, dentro do <a href="../app-banho-tosa/">app</a>.</p>
             <div class="assinar-acoes">
-              <a class="botao botao-primario" href="../baixar/" data-download-petshop data-download-direto>Baixar instalador (.exe)</a>
+              <a class="botao botao-primario" id="btn-pago-baixar" href="../baixar/" data-download-petshop data-download-direto>Baixar instalador (.exe)</a>
               <a class="botao botao-secundario" href="../petshop/guia-instalacao-petshop.html">Guia de instalação</a>
               <button type="button" class="botao botao-secundario" id="btn-fazer-outra">Fazer outra assinatura</button>
             </div>
@@ -287,8 +284,8 @@
         <aside class="assinar-cartao" aria-label="Resumo do pedido">
           <h2>Resumo da assinatura</h2>
           <ul class="resumo-lista">
-            <li><span>Sistema</span><strong id="res-edicao">Fluxo Pet Shop</strong></li>
-            <li><span>Plano</span><strong id="res-plano">Básico</strong></li>
+            <li><span>Sistema</span><strong id="res-edicao">Fluxo Pet Shop &amp; Casa de Ração</strong></li>
+            <li><span>Plano</span><strong id="res-plano">Plano Único Completo</strong></li>
             <li><span>Lojas</span><strong id="res-lojas">1 loja</strong></li>
             <li><span>Ciclo</span><strong id="res-ciclo">Mensal (1 mês)</strong></li>
             <li><span>Forma</span><strong id="res-forma">Pix</strong></li>
@@ -303,15 +300,17 @@
           <p class="nota-pequena" id="res-equiv-economia" hidden></p>
           <p class="nota-pequena resumo-cupom-aviso" id="res-cupom-aviso" hidden>O desconto do cupom ou indicação é conferido e aplicado ao gerar o pagamento. O total acima ainda não inclui o desconto; o valor final aparece na próxima tela.</p>
           <div class="resumo-ilimitado">
-            <strong>100% ilimitado em todos os planos:</strong> <span id="res-ilimitado">vendas, caixa, produtos, estoque, agendamentos e clientes.</span>
+            <strong>100% ilimitado no Plano Único Completo:</strong> <span id="res-ilimitado">vendas, caixa, produtos, estoque, clientes e relatórios.</span>
           </div>
           <ul class="lista-check">
-            <li>Instalação grátis, com guia passo a passo</li>
-            <li id="res-nota-fiscal">NFC-e própria para produtos (lojas do RJ); o serviço de banho sai com recibo e NFS-e no portal da prefeitura</li>
-            <li>Uma assinatura por loja (outros computadores e celulares sem taxa extra)</li>
+            <li>Instalação grátis (R$ 0,00) + 24h de teste sem cartão</li>
+            <li id="res-nota-fiscal">NFC-e própria para produtos (lojas do RJ, com Certificado A1 + CSC e base pronta para 2027)</li>
+            <li>Assistente Lateral local, Leitor PDF/Foto local e Catálogo / Encarte do Dia (R$ 0,00)</li>
+            <li>Outros Aparelhos na Loja sem taxa por terminal (funciona sem internet)</li>
+            <li>Controle Remoto do Dono no celular (<em>funciona somente com internet</em>)</li>
             <li>Código de Ativação na tela após a confirmação do pagamento</li>
           </ul>
-          <p class="nota-pequena resumo-multilojas"><strong>Tem 2 ou 3 lojas?</strong> Escolha acima e receba 1 código por loja (20% OFF na 2.&ordf; loja e 30% OFF na 3.&ordf;, mesmo CPF ou mesma raiz de CNPJ). Para 4+ lojas ou filiais adicionadas depois, a Matriz gera um convite individual de 48h. <a href="../#multilojas">Como funciona o Multi-Lojas</a>.</p>
+          <p class="nota-pequena resumo-multilojas"><strong>Tem 2 ou 3 lojas?</strong> Escolha acima e receba 1 código por loja (20% OFF na 2.&ordf; loja e 30% OFF na 3.&ordf;, mesmo CPF ou mesma raiz de CNPJ). <a href="../#multilojas">Como funciona o Multi-Lojas</a>.</p>
           <p class="nota-pequena" id="res-so-celular" hidden>Só o app no celular? Não precisa de computador. Para usar também no computador, veja os <a href="../baixar/">requisitos para baixar</a>.</p>
           <div class="win-req-caixa" data-requisito-windows>
             <p><strong>Requisito do PC:</strong> Funciona em qualquer PC com Windows 10 ou Windows 11 (64 bits) a partir de 4 GB de RAM. Não funciona em Windows 7 nem em versões 'Lite' modificadas.</p>
@@ -331,9 +330,9 @@
         <div class="payback-box" data-payback-box data-payback-preco="6999" data-payback-unidade="vendas" data-payback-unidade-sing="venda">
           <div class="payback-topo">
             <h3>Simulador ilustrativo de retorno da assinatura</h3>
-            <span class="tag tag-basico" id="payback-tag">Básico R$ 69,99/mês</span>
+            <span class="tag tag-basico" id="payback-tag">Plano Único R$ 69,99/mês</span>
           </div>
-          <p id="payback-texto">Pet Shop · Básico no ciclo mensal. Ajuste o valor médio de uma venda na sua loja:</p>
+          <p id="payback-texto">Fluxo Pet Shop &amp; Casa de Ração · Plano Único Completo no ciclo mensal. Ajuste o valor médio de uma venda na sua loja:</p>
           <div class="payback-controle">
             <label for="payback-ticket-assinar">Valor médio de uma venda (R$)</label>
             <input type="number" id="payback-ticket-assinar" min="5" max="2000" step="5" value="75" data-payback-ticket>
@@ -343,6 +342,7 @@
         </div>
       </div>
     </section>
+
     <section class="secao" id="duvidas">
       <div class="recipiente">
         <div class="secao-cabeca">
@@ -350,6 +350,10 @@
           <h2>Dúvidas sobre a assinatura</h2>
         </div>
         <div class="faq">
+          <details>
+            <summary>Tudo vem liberado mesmo sem plano mais caro?</summary>
+            <p>Sim. Cada vertente tem Plano Único Completo: vendas/atendimentos ilimitados, Catálogo / Encarte do Dia, Assistente Lateral local, Leitor PDF/Foto local, Outros Aparelhos na Loja sem taxa por terminal e Controle Remoto do Dono (somente com internet).</p>
+          </details>
           <details>
             <summary>Trocou ou perdeu o computador?</summary>
             <p>Use o seu Código de Recuperação ou fale com o suporte para transferir a licença. Para abrir outra instalação independente, fora da rede com desconto, sempre é possível assinar uma licença avulsa a preço cheio.</p>
@@ -376,33 +380,34 @@
       <div class="rodape-grade rodape-grade-4">
         <div>
           <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
-          <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
+          <p>Sistemas de gestão simples e honestos para cada comércio de bairro no Rio de Janeiro.</p>
         </div>
         <div>
           <h4>Sistemas</h4>
           <ul>
-            <li><a href="../petshop/">Pet Shop</a></li>
+            <li><a href="../hortifruti/">Hortifrúti &amp; Mercearia</a></li>
+            <li><a href="../perfumaria/">Perfumaria &amp; Cosméticos</a></li>
+            <li><a href="../petshop/">Pet Shop &amp; Casa de Ração</a></li>
             <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
             <li><a href="../app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
-            <li><a href="../promocoes/">Promoções</a></li>
           </ul>
         </div>
         <div>
           <h4>Recursos</h4>
           <ul>
+            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
+            <li><a href="../dono/">Controle Remoto do Dono</a></li>
             <li><a href="../ferramentas/">Ferramentas</a></li>
             <li><a href="../diagnostico/">Diagnóstico</a></li>
+            <li><a href="../promocoes/">Promoções</a></li>
             <li><a href="../guias/">Guias Práticos</a></li>
-            <li><a href="../rj/">Cidades do RJ</a></li>
-            <li><a href="../changelog/">Novidades</a></li>
-            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
           </ul>
         </div>
         <div>
           <h4>Suporte</h4>
           <ul>
             <li><a href="../ajuda/">Ajuda</a></li>
-            <li><a href="./">Assinar</a></li>
+            <li><a href="./" aria-current="page">Assinar</a></li>
             <li><a href="../seguranca/">Segurança e seus dados</a></li>
             <li><a href="../baixar/">Baixar</a></li>
           </ul>
@@ -428,7 +433,7 @@
         <p><strong>O download começou.</strong> O arquivo vai para a pasta Downloads. Depois:</p>
         <ol class="dialogo-passos">
           <li data-aviso-edge>Se o Edge avisar que o arquivo normalmente não é baixado, passe o mouse sobre o download, clique nos 3 pontinhos (<strong>...</strong>) → <strong>Manter</strong> → setinha ao lado de Excluir → <strong>Manter mesmo assim</strong>.</li>
-          <li>Abra o arquivo <strong>Instalador_Fluxo_PetShop</strong>.</li>
+          <li>Abra o instalador baixado do Fluxo.</li>
           <li>Se o Windows mostrar o aviso azul, clique em <strong>Mais informações</strong> e em <strong>Executar assim mesmo</strong>.</li>
           <li>Clique em <strong>Avançar</strong>, <strong>Instalar</strong> e <strong>Concluir</strong>.</li>
           <li>No sistema, abra <strong>Licença &amp; Status</strong> e cole seu Código de Ativação.</li>

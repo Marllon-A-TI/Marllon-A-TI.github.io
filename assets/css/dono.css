@@ -1,0 +1,512 @@
+/* App do Dono PWA (/dono/) — Mobile-First + Responsivo para Notebook, CSP estrita (zero inline). */
+.dono-heroi {
+  background: linear-gradient(155deg, var(--marinho) 0%, var(--marinho-2) 100%);
+  color: #fff;
+  padding: 40px 0 34px;
+}
+
+.dono-heroi h1 {
+  color: #fff;
+  max-width: 28ch;
+  margin-top: 8px;
+}
+
+.dono-heroi .lead {
+  color: var(--texto-claro);
+  max-width: 64ch;
+  margin-bottom: 8px;
+}
+
+.dono-selos-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dono-selo-internet,
+.dono-selo-loja {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.dono-selo-internet {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+}
+
+.dono-selo-internet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fbbf24;
+  flex: 0 0 auto;
+}
+
+.dono-selo-loja-online {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(52, 211, 153, 0.65);
+  color: #a7f3d0;
+}
+
+.dono-selo-loja-offline {
+  background: rgba(239, 68, 68, 0.22);
+  border: 1px solid rgba(248, 113, 113, 0.65);
+  color: #fecaca;
+}
+
+.dono-selo-loja-neutro {
+  background: rgba(148, 163, 184, 0.2);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  color: #e2e8f0;
+}
+
+.dono-btn-instalar {
+  background: #fff;
+  color: var(--marinho);
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dono-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.dono-grade-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.dono-cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-g);
+  padding: 22px;
+  box-shadow: var(--sombra-2);
+}
+
+.dono-cartao h2 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.dono-cartao h3 {
+  font-size: 1.08rem;
+  margin-bottom: 10px;
+  color: var(--marinho);
+}
+
+.dono-sub {
+  color: var(--texto-2);
+  font-size: 0.92rem;
+  margin-bottom: 12px;
+}
+
+.dono-status {
+  padding: 12px 14px;
+  border-radius: var(--raio-p);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 0.94rem;
+  margin-bottom: 16px;
+}
+
+.dono-status-ok {
+  background: var(--esmeralda-fundo);
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.dono-status-erro {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.dono-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--borda);
+}
+
+.dono-form-limpo {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.dono-form label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--texto);
+  margin-bottom: 4px;
+}
+
+.dono-input,
+.dono-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-p);
+  font: inherit;
+  font-size: 0.98rem;
+  color: var(--texto);
+  background: #fff;
+}
+
+.dono-input:focus,
+.dono-select:focus {
+  border-color: var(--royal);
+  outline: 3px solid #bfdbfe;
+  outline-offset: 1px;
+}
+
+.dono-passos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dono-passos-compacto {
+  max-width: 34rem;
+  margin: 18px auto;
+  text-align: left;
+}
+
+.dono-passos li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.dono-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--royal-claro);
+  color: var(--royal-escuro);
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.dono-passos strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--marinho);
+}
+
+.dono-passos span {
+  display: block;
+  color: var(--texto-2);
+  font-size: 0.92rem;
+}
+
+.dono-nota-seguranca {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--raio-p);
+  background: var(--esmeralda-fundo);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.9rem;
+}
+
+/* Tela 2: Aprovação 6 dígitos */
+.dono-aprovacao-caixa {
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.dono-tag-pendente {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.dono-codigo-6 {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--marinho);
+  background: #f1f5f9;
+  border: 2px dashed var(--royal);
+  border-radius: var(--raio-g);
+  padding: 16px 24px;
+  margin: 14px auto;
+  display: inline-block;
+}
+
+.dono-acoes-linha {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Tela 3: Painel Autenticado */
+.dono-barra-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-g);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+
+.dono-barra-esq,
+.dono-barra-dir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.dono-label-inline {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.dono-barra-esq .dono-select {
+  width: auto;
+  min-width: 180px;
+}
+
+.dono-nome-loja {
+  font-size: 1.05rem;
+  color: var(--marinho);
+}
+
+.dono-btn-sm {
+  padding: 8px 14px;
+  font-size: 0.88rem;
+}
+
+.dono-btn-sair {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.dono-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.dono-aba {
+  background: #fff;
+  color: var(--texto);
+  border: 1px solid var(--borda-forte);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dono-aba-ativa {
+  background: var(--marinho);
+  color: #fff;
+  border-color: var(--marinho);
+}
+
+.dono-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dono-kpi {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-g);
+  padding: 16px;
+}
+
+.dono-kpi-rotulo {
+  font-size: 0.84rem;
+  color: var(--texto-2);
+  margin-bottom: 4px;
+}
+
+.dono-kpi-valor {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--marinho);
+}
+
+.dono-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dono-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  background: #fff;
+}
+
+.dono-item-info {
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.dono-item-titulo {
+  font-weight: 700;
+  color: var(--marinho);
+  font-size: 0.95rem;
+}
+
+.dono-item-meta {
+  font-size: 0.84rem;
+  color: var(--texto-2);
+}
+
+.dono-item-valor {
+  font-weight: 700;
+  color: var(--marinho);
+  white-space: nowrap;
+}
+
+.dono-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.dono-badge-ok {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.dono-badge-aviso {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.dono-badge-erro {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.dono-badge-neutro {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.dono-cab-catalogo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dono-busca {
+  max-width: 340px;
+}
+
+.dono-prod-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dono-input-mini {
+  width: 96px;
+  padding: 6px 8px;
+  font-size: 0.88rem;
+}
+
+.dono-linha-input {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dono-mt {
+  margin-top: 18px;
+}
+
+.dono-vazio {
+  color: var(--texto-2);
+  font-size: 0.9rem;
+  margin: 4px 0;
+}
+
+@media (max-width: 900px) {
+  .dono-grade,
+  .dono-grade-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dono-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .dono-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dono-codigo-6 {
+    font-size: 2rem;
+    padding: 12px 16px;
+  }
+}

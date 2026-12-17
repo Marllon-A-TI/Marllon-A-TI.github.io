@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../" data-vertente="geral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Fluxo — App do Dono</title>
+  <meta name="description" content="App do Dono do Fluxo: acompanhe caixas ao vivo, lucro real, boletos, perdas, entregas e ajuste preços com segurança. Funciona somente com internet.">
+  <link rel="canonical" href="https://erpfluxo.com.br/dono/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/dono/">
+  <meta property="og:title" content="Fluxo — App do Dono">
+  <meta property="og:description" content="App do Dono do Fluxo instalável no celular e no notebook. Funciona somente com internet.">
+  <meta name="theme-color" content="#0b1930">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/dono.css">
+  <script src="../assets/js/config_site.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/promocoes_estado.js" defer></script>
+  <script src="../assets/js/dono.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="recipiente topo-linha">
+      <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+      <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
+      <ul class="menu" id="menu-principal">
+        <li><a href="../">Início</a></li>
+        <li><a href="../hortifruti/">Hortifrúti</a></li>
+        <li><a href="../petshop/">Pet Shop</a></li>
+        <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+        <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../por-dentro/">Por dentro</a></li>
+        <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
+        <li><a href="../ajuda/">Ajuda</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="dono-heroi">
+      <div class="recipiente">
+        <div class="dono-selos-linha">
+          <span class="dono-selo-internet" data-selo-somente-internet="1">Funciona somente com internet</span>
+          <span class="dono-selo-loja dono-selo-loja-neutro" id="dono-selo-loja" hidden>Verificando status da loja...</span>
+          <button type="button" class="dono-btn-instalar" id="btn-instalar-pwa" hidden>Instalar App no aparelho</button>
+        </div>
+        <h1>App do Dono — Controle Remoto Seguro</h1>
+        <p class="lead">Acompanhe caixas ao vivo, lucro real, boletos, perdas, entregas e ajuste preços de onde estiver — protegido por login, senha forte e aprovação obrigatória 1× no PC da loja.</p>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="recipiente">
+        <div class="dono-status" id="dono-status" role="status" hidden></div>
+
+        <!-- TELA 1: LOGIN + SENHA -->
+        <div class="dono-grade" id="tela-dono-login">
+          <div class="dono-cartao">
+            <h2>Entrar na sua conta do App do Dono</h2>
+            <p class="dono-sub">Use o e-mail/usuário e a senha forte configurados no PC Principal da sua loja.</p>
+
+            <form class="dono-form dono-form-limpo" id="form-dono-login" novalidate>
+              <div>
+                <label for="dono-usuario">E-mail ou usuário</label>
+                <input type="text" class="dono-input" id="dono-usuario" autocomplete="username" spellcheck="false" maxlength="120" required placeholder="dono@sualoja.com.br">
+              </div>
+              <div>
+                <label for="dono-senha">Senha</label>
+                <input type="password" class="dono-input" id="dono-senha" autocomplete="current-password" minlength="10" maxlength="128" required placeholder="Sua senha forte (mín. 10 caracteres)">
+              </div>
+              <div class="dono-acoes-form">
+                <button type="submit" class="botao botao-primario" id="btn-dono-entrar">Entrar com segurança</button>
+              </div>
+            </form>
+
+            <p class="dono-nota-seguranca">
+              <strong>Dupla proteção física:</strong> mesmo com sua senha, qualquer celular ou notebook novo só libera os dados após você clicar em <strong>Aprovar aparelho</strong> no PC Principal da loja. Perdeu o aparelho? Use o <strong>Botão de Pânico</strong> no PC para desconectar tudo na hora.
+            </p>
+          </div>
+
+          <aside class="dono-cartao" aria-labelledby="t-dono-passos">
+            <h2 id="t-dono-passos">Primeiro acesso em 3 passos</h2>
+            <ol class="dono-passos">
+              <li>
+                <span class="dono-num">1</span>
+                <div>
+                  <strong>Configure seu login no PC Principal da loja</strong>
+                  <span>No Fluxo, abra <em>Financeiro → Controle Remoto do Dono</em> e defina seu e-mail e senha forte (mín. 10 caracteres).</span>
+                </div>
+              </li>
+              <li>
+                <span class="dono-num">2</span>
+                <div>
+                  <strong>Faça login aqui neste celular ou notebook</strong>
+                  <span>Você receberá um código de 6 dígitos na tela enquanto o aparelho aguarda liberação.</span>
+                </div>
+              </li>
+              <li>
+                <span class="dono-num">3</span>
+                <div>
+                  <strong>Aprove 1× no PC da loja</strong>
+                  <span>Confira o código de 6 dígitos no PC e clique em <em>Aprovar aparelho</em>. Este painel desbloqueia sozinho.</span>
+                </div>
+              </li>
+            </ol>
+            <p class="nota-pequena">Precisa conectar outro aparelho <strong>dentro do Wi-Fi da loja</strong> (sem depender de internet)? Use <strong>Outros Aparelhos na Loja</strong> no sistema.</p>
+            <p><a href="../ajuda/">Central de Ajuda</a> · <a href="../baixar/">Baixar o Fluxo</a></p>
+          </aside>
+        </div>
+
+        <!-- TELA 2: AGUARDANDO APROVAÇÃO NO PC DA LOJA -->
+        <div class="dono-cartao dono-aprovacao-caixa" id="tela-dono-aprovacao" hidden>
+          <span class="dono-tag-pendente">Segunda barreira de segurança</span>
+          <h2>Aguardando aprovação na loja</h2>
+          <p class="dono-sub">Para proteger sua loja, este aparelho precisa ser aprovado uma única vez no computador principal.</p>
+          <div class="dono-codigo-6" id="dono-codigo-aprovacao" aria-live="polite">--- ---</div>
+          <ol class="dono-passos dono-passos-compacto">
+            <li>
+              <span class="dono-num">1</span>
+              <div>
+                <strong>Abra o Fluxo no PC da loja → Controle Remoto do Dono</strong>
+                <span>Vá na seção <em>2. Aparelhos Pendentes &amp; Aprovados</em>.</span>
+              </div>
+            </li>
+            <li>
+              <span class="dono-num">2</span>
+              <div>
+                <strong>Confira o código acima e clique em "Aprovar aparelho"</strong>
+                <span>Esta tela verifica automaticamente e abre o painel assim que você aprovar.</span>
+              </div>
+            </li>
+          </ol>
+          <div class="dono-acoes-linha">
+            <button type="button" class="botao botao-primario" id="btn-verificar-aprovacao">Verificar aprovação agora</button>
+            <button type="button" class="botao botao-secundario" id="btn-cancelar-aprovacao">Voltar ao login</button>
+          </div>
+        </div>
+
+        <!-- TELA 3: PAINEL AUTENTICADO (4 ABAS) -->
+        <div id="tela-dono-painel" hidden>
+          <div class="dono-barra-topo">
+            <div class="dono-barra-esq">
+              <label class="dono-label-inline" for="dono-seletor-loja" id="dono-label-loja" hidden>Loja:</label>
+              <select class="dono-select" id="dono-seletor-loja" hidden aria-label="Selecionar loja"></select>
+              <strong class="dono-nome-loja" id="dono-nome-loja">Minha Loja</strong>
+            </div>
+            <div class="dono-barra-dir">
+              <button type="button" class="botao botao-secundario dono-btn-sm" id="btn-dono-atualizar">Atualizar</button>
+              <button type="button" class="botao dono-btn-sair dono-btn-sm" id="btn-dono-sair">Sair</button>
+            </div>
+          </div>
+
+          <nav class="dono-abas" role="tablist" aria-label="Seções do App do Dono">
+            <button type="button" class="dono-aba dono-aba-ativa" role="tab" aria-selected="true" data-aba="resumo">Resumo &amp; Caixas</button>
+            <button type="button" class="dono-aba" role="tab" aria-selected="false" data-aba="produtos">Produtos &amp; Preços</button>
+            <button type="button" class="dono-aba" role="tab" aria-selected="false" data-aba="alertas">Alertas &amp; Operação</button>
+            <button type="button" class="dono-aba" role="tab" aria-selected="false" data-aba="seguranca">Aprovações &amp; Segurança</button>
+          </nav>
+
+          <!-- ABA 1: RESUMO & CAIXAS AO VIVO -->
+          <section class="dono-painel-aba" id="aba-resumo" data-painel-aba="resumo">
+            <div class="dono-kpis" id="dono-kpis"></div>
+            <div class="dono-grade-2">
+              <div class="dono-cartao">
+                <h3>Caixas ao vivo</h3>
+                <div id="dono-lista-caixas" class="dono-lista"></div>
+              </div>
+              <div class="dono-cartao">
+                <h3>Formas de pagamento</h3>
+                <div id="dono-lista-formas" class="dono-lista"></div>
+              </div>
+            </div>
+            <div class="dono-grade-2">
+              <div class="dono-cartao">
+                <h3>Sangrias &amp; reforços de caixa</h3>
+                <div id="dono-lista-movimentos" class="dono-lista"></div>
+              </div>
+              <div class="dono-cartao">
+                <h3>Últimas vendas (anonimizadas)</h3>
+                <div id="dono-lista-vendas" class="dono-lista"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ABA 2: PRODUTOS & PREÇOS -->
+          <section class="dono-painel-aba" id="aba-produtos" data-painel-aba="produtos" hidden>
+            <div class="dono-cartao">
+              <div class="dono-cab-catalogo">
+                <div>
+                  <h3>Produtos &amp; Preços</h3>
+                  <p class="dono-sub" id="dono-contagem-catalogo">0 produtos carregados</p>
+                </div>
+                <input type="search" class="dono-input dono-busca" id="dono-busca-produto" placeholder="Buscar por nome, código ou categoria..." aria-label="Buscar produto">
+              </div>
+              <div id="dono-lista-produtos" class="dono-lista"></div>
+            </div>
+            <div class="dono-cartao">
+              <h3>Fila de comandos enviados à loja</h3>
+              <div id="dono-lista-comandos" class="dono-lista"></div>
+            </div>
+          </section>
+
+          <!-- ABA 3: ALERTAS & OPERAÇÃO -->
+          <section class="dono-painel-aba" id="aba-alertas" data-painel-aba="alertas" hidden>
+            <div class="dono-grade-2">
+              <div class="dono-cartao">
+                <h3>Boletos vencendo (7 dias)</h3>
+                <div id="dono-lista-boletos" class="dono-lista"></div>
+              </div>
+              <div class="dono-cartao">
+                <h3>Estoque baixo</h3>
+                <div id="dono-lista-estoque" class="dono-lista"></div>
+              </div>
+            </div>
+            <div class="dono-grade-2">
+              <div class="dono-cartao">
+                <h3>Perdas &amp; quebras (hoje)</h3>
+                <div id="dono-lista-perdas" class="dono-lista"></div>
+              </div>
+              <div class="dono-cartao">
+                <h3>Entregas pendentes</h3>
+                <div id="dono-lista-entregas" class="dono-lista"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ABA 4: APROVAÇÕES & SEGURANÇA -->
+          <section class="dono-painel-aba" id="aba-seguranca" data-painel-aba="seguranca" hidden>
+            <div class="dono-grade-2">
+              <div class="dono-cartao">
+                <h3>Aprovações pendentes do Gerente</h3>
+                <div id="dono-lista-aprovacoes" class="dono-lista"></div>
+              </div>
+              <div class="dono-cartao">
+                <h3>Parâmetros de gestão</h3>
+                <form class="dono-form dono-form-limpo" id="form-desconto-maximo">
+                  <label for="dono-input-desconto">Desconto máximo do vendedor (%)</label>
+                  <div class="dono-linha-input">
+                    <input type="text" class="dono-input" id="dono-input-desconto" maxlength="6" placeholder="5,00">
+                    <button type="submit" class="botao botao-primario dono-btn-sm">Atualizar</button>
+                  </div>
+                </form>
+                <h3 class="dono-mt">Aparelhos conectados no Wi-Fi da loja (LAN)</h3>
+                <div id="dono-lista-lan" class="dono-lista"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="recipiente">
+      <div class="rodape-grade rodape-grade-4">
+        <div>
+          <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+          <p>Sistemas de gestão simples e honestos para cada comércio de bairro no Rio de Janeiro.</p>
+        </div>
+        <div>
+          <h4>Sistemas</h4>
+          <ul>
+            <li><a href="../hortifruti/">Hortifrúti &amp; Mercearia</a></li>
+            <li><a href="../petshop/">Pet Shop &amp; Casa de Ração</a></li>
+            <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+            <li><a href="../app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Recursos</h4>
+          <ul>
+            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
+            <li><a href="./" aria-current="page">App do Dono</a></li>
+            <li><a href="../ferramentas/">Ferramentas</a></li>
+            <li><a href="../diagnostico/">Diagnóstico</a></li>
+            <li><a href="../promocoes/">Promoções</a></li>
+            <li><a href="../guias/">Guias Práticos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="../ajuda/">Ajuda</a></li>
+            <li><a href="../assinar/">Assinar</a></li>
+            <li><a href="../seguranca/">Segurança e seus dados</a></li>
+            <li><a href="../baixar/">Baixar</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape-legal">
+        <a href="../privacidade/">Política de Privacidade</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../termos/">Termos de Uso</a>
+      </div>
+      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
+    </div>
+  </footer>
+</body>
+</html>

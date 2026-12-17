@@ -1,0 +1,211 @@
+/* Demo interativo do Fluxo Perfumaria & Cosméticos — identidade vinho/ameixa (#881337) + dourado (#d97706). */
+
+.pf-navbar {
+  background: linear-gradient(135deg, #4c0519 0%, #881337 100%);
+}
+
+.pf-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+
+.pf-navbar .nav-link:hover,
+.pf-navbar .nav-link.active {
+  color: #fff;
+  background: rgba(217, 119, 6, 0.25);
+}
+
+.btn-nav-app {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-nav-app:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.faixa-demo-pf {
+  background: #fff1f2;
+  color: #4c0519;
+  border-bottom: 1px solid #fecdd3;
+}
+
+.pf-tour-barra {
+  background: #fff;
+  border: 2px solid #881337;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 6px 18px rgba(76, 5, 25, 0.1);
+}
+
+.pf-badge-vinho {
+  background: #881337;
+  color: #fff;
+}
+
+.pf-btn-vinho {
+  background: #881337;
+  border-color: #881337;
+  color: #fff;
+}
+
+.pf-btn-vinho:hover,
+.pf-btn-vinho:focus-visible {
+  background: #6b0f2b;
+  border-color: #6b0f2b;
+  color: #fff;
+}
+
+.pf-btn-outline-vinho {
+  color: #881337;
+  border-color: #881337;
+  background: #fff;
+}
+
+.pf-btn-outline-vinho:hover,
+.pf-btn-outline-vinho.active {
+  background: #881337;
+  color: #fff;
+}
+
+.pf-grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.pf-card-produto {
+  border: 1px solid #f3e8ee;
+  border-radius: 10px;
+  padding: 10px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pf-card-produto:hover {
+  border-color: #881337;
+  box-shadow: 0 4px 12px rgba(136, 19, 55, 0.12);
+}
+
+.pf-card-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-card-topo img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.pf-card-nome {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.25;
+}
+
+.pf-card-meta {
+  font-size: 0.76rem;
+  color: #6b7280;
+}
+
+.pf-card-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.pf-card-preco {
+  font-weight: 800;
+  color: #881337;
+  font-size: 0.96rem;
+}
+
+.pf-tag-kit {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.pf-tag-var {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fce7f3;
+  color: #881337;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.pf-cupom-80mm {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.8rem;
+  background: #fffbeb;
+  border: 1px dashed #d97706;
+  border-radius: 8px;
+  padding: 12px;
+  white-space: pre-wrap;
+  color: #1f2937;
+}
+
+.pf-total-visor {
+  background: linear-gradient(135deg, #4c0519 0%, #881337 100%);
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.pf-total-valor {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.pf-encarte-previa {
+  border: 2px solid #881337;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
+  padding: 16px;
+}
+
+.pf-modal-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1080;
+}
+
+.pf-modal-fundo[hidden] {
+  display: none;
+}
+
+.pf-modal-caixa {
+  background: #fff;
+  border-radius: 12px;
+  max-width: 520px;
+  width: 100%;
+  padding: 18px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+  max-height: 90vh;
+  overflow-y: auto;
+}

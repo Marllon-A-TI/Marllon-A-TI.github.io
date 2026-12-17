@@ -3,8 +3,7 @@
  * - Inclinação sutil do cartão do herói ao ponteiro (só desktop com mouse).
  * - Vitrine: legendas sincronizadas com a rolagem. Motor de mídia lê assets/media/manifesto_midia.json
  *   (clipe da vitrine com scrub pela rolagem + bloco de comerciais oficiais), sem 404 e sem peso inicial.
- * - Prévia do Plano Pro: abas, perguntas do Copiloto (contas em centavos inteiros sobre DADOS DE EXEMPLO)
- *   e o Espelho Remoto no celular (validade 1h / 12h / 24h).
+ * - Prévia interativa do Assistente Lateral local e Controle Remoto do Dono (dados de exemplo em centavos).
  * Tudo desligado em `prefers-reduced-motion: reduce`. Só createElement/textContent.
  */
 (function () {
@@ -249,6 +248,9 @@
     if (/\/petshop\/?$/i.test(p)) {
       return "petshop";
     }
+    if (/\/hortifruti\/?$/i.test(p)) {
+      return "hortifruti";
+    }
     return "inicio";
   }
 
@@ -363,7 +365,7 @@
     });
   }
 
-  /* ---------- Prévia do Plano Pro ---------- */
+  /* ---------- Prévia do Assistente Lateral local e Controle Remoto ---------- */
   /* Dados de EXEMPLO (loja fictícia), em centavos inteiros. As contas abaixo são feitas de verdade sobre eles. */
   var EXEMPLO = {
     vendas: [

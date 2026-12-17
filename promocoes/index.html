@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Promoções e Condições Especiais — Fluxo</title>
-  <meta name="description" content="Confira as promoções ativas do Fluxo Pet Shop, Banho &amp; Tosa e Combo, ou aproveite os descontos fixos de Semestral (10% OFF), Anual (2 meses grátis) e Multi-Lojas.">
+  <meta name="description" content="Confira as promoções ativas e as condições fixas do Plano Único Completo do Fluxo: Semestral 10% OFF, Anual com 2 meses grátis e Multi-Lojas.">
   <link rel="canonical" href="https://erpfluxo.com.br/promocoes/">
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -26,11 +26,11 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
+        <li><a href="../hortifruti/">Hortifrúti</a></li>
         <li><a href="../petshop/">Pet Shop</a></li>
         <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
         <li><a data-nav-promocoes href="./" aria-current="page">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
-        <li><a href="../ferramentas/">Ferramentas</a></li>
-        <li><a href="../diagnostico/">Diagnóstico</a></li>
+        <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
@@ -40,36 +40,44 @@
   <main id="conteudo">
     <section class="secao">
       <div class="recipiente">
-        <span class="selo">Transparência de preços · Sem pegadinhas</span>
+        <span class="selo">Plano Único Completo · Transparência de preços</span>
         <h1>Promoções vigentes do Fluxo</h1>
-        <p class="lead" id="promocoes-status">Consultando ofertas ativas ou exibindo os planos padrão com desconto fixo para Semestral, Anual e Combo.</p>
+        <p class="lead" id="promocoes-status">Consultando ofertas ativas ou exibindo o Plano Único Completo com desconto fixo no Semestral (10% OFF), Anual (2 meses grátis) e Multi-Lojas.</p>
 
         <div class="promo-grade" id="promocoes-lista" hidden></div>
 
         <div class="promo-grade" id="promocoes-fallback">
+          <article class="seo-card" data-vertente-bloco="hortifruti">
+            <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
+            <h2>Fluxo Hortifrúti &amp; Mercearia</h2>
+            <p>Plano Único Completo <strong>R$ 49,99/mês</strong>. PDV rápido com PLU, balança EAN-13, Perdas &amp; Quebras, Etiquetas de Gôndola, Encarte do Dia e NFC-e 2027 (RJ).</p>
+            <a class="botao botao-primario" href="../assinar/?produto=hortifruti">Assinar Hortifrúti</a>
+            <a class="botao botao-secundario" href="../hortifruti/">Ver detalhes</a>
+            <a class="botao botao-secundario" href="../baixar/#hortifruti" data-download-hortifruti>Testar 24h grátis</a>
+          </article>
           <article class="seo-card" data-vertente-bloco="banho_tosa">
             <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
             <h2>Fluxo Banho &amp; Tosa</h2>
-            <p>Básico <strong>R$ 59,99/mês</strong> · Pro <strong>R$ 109,99/mês</strong>. Agenda, ficha do pet, recibo não fiscal e App no Celular.</p>
+            <p>Plano Único Completo <strong>R$ 49,99/mês</strong>. Agenda 7 colunas, ficha com alertas AGRESSIVO/ALERGIA, Táxi Dog, Sala de Espera, recibo e App Celular.</p>
             <a class="botao botao-primario" href="../assinar/?produto=banho_tosa">Assinar Banho &amp; Tosa</a>
             <a class="botao botao-secundario" href="../demo/banho-tosa/">Testar Demo</a>
-            <a class="botao botao-secundario" href="../app-banho-tosa/">Baixar e testar 24h grátis</a>
+            <a class="botao botao-secundario" href="../app-banho-tosa/">Instalar no Celular</a>
           </article>
           <article class="seo-card" data-vertente-bloco="petshop">
             <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
             <h2>Fluxo Pet Shop &amp; Casa de Ração</h2>
-            <p>Básico <strong>R$ 69,99/mês</strong> · Pro <strong>R$ 119,99/mês</strong>. Caixa, granel em 1 clique, entrada das notas de compra e NFC-e (lojas do RJ).</p>
+            <p>Plano Único Completo <strong>R$ 69,99/mês</strong>. PDV, granel em 1 clique, Catálogo de Vendas, Assistente Lateral, Leitor XML/PDF/Foto local e NFC-e 2027 (RJ).</p>
             <a class="botao botao-primario" href="../assinar/?produto=petshop">Assinar Pet Shop</a>
             <a class="botao botao-secundario" href="../demo/petshop/">Testar Demo</a>
-            <a class="botao botao-secundario" href="../baixar/" data-download-petshop>Baixar e testar 24h grátis</a>
+            <a class="botao botao-secundario" href="../baixar/" data-download-petshop>Testar 24h grátis</a>
           </article>
           <article class="seo-card" data-vertente-bloco="petshop_completo">
             <span class="promo-selo">Combo economiza R$ 39,99 todo mês</span>
             <h2>Combo Pet Shop + Banho &amp; Tosa</h2>
-            <p>Básico <strong>R$ 89,99/mês</strong> · Pro <strong>R$ 139,99/mês</strong>. Os dois sistemas integrados no mesmo caixa.</p>
+            <p>Plano Único Completo <strong>R$ 79,99/mês</strong>. Loja de ração e estética pet integrados no mesmo caixa, com tudo incluído.</p>
             <a class="botao botao-primario" href="../assinar/?produto=petshop_completo">Assinar Combo</a>
             <a class="botao botao-secundario" href="../demo/petshop/">Testar Demo</a>
-            <a class="botao botao-secundario" href="../baixar/" data-download-petshop>Baixar e testar 24h grátis</a>
+            <a class="botao botao-secundario" href="../baixar/" data-download-petshop>Testar 24h grátis</a>
           </article>
         </div>
 
@@ -85,26 +93,28 @@
       <div class="rodape-grade rodape-grade-4">
         <div>
           <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
-          <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
+          <p>Sistemas de gestão sob medida para o comércio de bairro no Rio de Janeiro.</p>
         </div>
         <div>
           <h4>Sistemas</h4>
           <ul>
-            <li><a href="../petshop/">Pet Shop</a></li>
+            <li><a href="../hortifruti/">Hortifrúti &amp; Mercearia</a></li>
+            <li><a href="../petshop/">Pet Shop &amp; Casa de Ração</a></li>
             <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
             <li><a href="../app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
-            <li><a href="./">Promoções</a></li>
+            <li><a href="../dono/">Controle Remoto do Dono</a></li>
+            <li><a href="./" aria-current="page">Promoções</a></li>
           </ul>
         </div>
         <div>
           <h4>Recursos</h4>
           <ul>
+            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
             <li><a href="../ferramentas/">Ferramentas</a></li>
             <li><a href="../diagnostico/">Diagnóstico</a></li>
             <li><a href="../guias/">Guias Práticos</a></li>
             <li><a href="../rj/">Cidades do RJ</a></li>
             <li><a href="../changelog/">Novidades</a></li>
-            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
           </ul>
         </div>
         <div>
@@ -122,7 +132,7 @@
         <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="../termos/">Termos de Uso</a>
       </div>
-      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
+      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · WhatsApp comercial <span data-whatsapp-exibicao></span> · atendimento descrito nos Termos de Uso</p>
       <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
     </div>
   </footer>

@@ -40,7 +40,7 @@
   var petsFiltro = "todos";
   var lembreteBackupDispensado = false;
 
-  var VERSAO_APP = "0.13.46";
+  var VERSAO_APP = "0.13.57";
   var TERMOS_VERSAO = "2026-12";
   var CACHE_ESPELHO = "fluxo-bt-espelho-v1";
   var URL_ESPELHO = "./__espelho_teste";
@@ -51,7 +51,7 @@
   var limiteServicos = ITENS_POR_PAGINA;
   var ancorandoTeste = false;
   var avisoAtivacao = "";
-  var precosMensais = { basico: 5999, pro: 10999 };
+  var precosMensais = { completo: 4999 };
 
   /* ------------------------------------------------------------------ Utilitários puros */
   function el(tag, classe, texto) {
@@ -3614,22 +3614,26 @@
   }
 
   function atualizarPrecoAssinatura() {
-    var plano = document.getElementById("chk-plano").value === "pro" ? "pro" : "basico";
     var ciclo = document.getElementById("chk-ciclo").value;
-    var total = totalCicloCentavos(precosMensais[plano], ciclo);
+    var precoBase = precosMensais.completo || 4999;
+    var total = totalCicloCentavos(precoBase, ciclo);
     var texto = formatarBRL(total) + (ciclo === "SEMESTRAL" ? " a cada 6 meses" : ciclo === "ANUAL" ? " por ano" : "/mês");
-    var detalhe = "Plano " + (plano === "pro" ? "Pro" : "Básico");
+    var detalhe = "Plano Único Completo";
     if (ciclo === "SEMESTRAL") {
-      detalhe += " · 10% de desconto sobre 6 × " + formatarBRL(precosMensais[plano]);
+      detalhe += " · 10% de desconto sobre 6 × " + formatarBRL(precoBase);
     } else if (ciclo === "ANUAL") {
-      detalhe += " · 2 meses grátis (10 × " + formatarBRL(precosMensais[plano]) + ")";
+      detalhe += " · 2 meses grátis (10 × " + formatarBRL(precoBase) + ")";
     }
     document.getElementById("chk-preco-valor").textContent = texto;
     document.getElementById("chk-preco-detalhe").textContent = detalhe + ". Cupom, se válido, é aplicado ao gerar o pagamento.";
-    document.getElementById("chk-aviso-pro").classList.toggle("oculto", plano !== "pro");
+    var avisoPro = document.getElementById("chk-aviso-pro");
+    if (avisoPro) {
+      avisoPro.classList.add("oculto");
+    }
     var sel = document.getElementById("chk-plano");
-    sel.options[0].textContent = "Básico " + formatarBRL(precosMensais.basico) + "/mês";
-    sel.options[1].textContent = "Pro " + formatarBRL(precosMensais.pro) + "/mês";
+    if (sel && sel.options && sel.options[0]) {
+      sel.options[0].textContent = "Plano Único Completo — " + formatarBRL(precoBase) + "/mês";
+    }
   }
 
   /* Mesmo catálogo ao vivo do /assinar/ (CORS só no domínio oficial); sem ele vale a tabela acima. */
@@ -3642,8 +3646,9 @@
       return r.ok ? r.json() : null;
     }).then(function (d) {
       var o = d && d.ofertas && d.ofertas.banho_tosa;
-      if (o && o.basico > 0 && o.pro >= o.basico && Math.floor(o.basico) === o.basico && Math.floor(o.pro) === o.pro) {
-        precosMensais = { basico: o.basico, pro: o.pro };
+      var val = o ? (o.completo || o.basico) : 0;
+      if (val > 0 && Math.floor(val) === val) {
+        precosMensais = { completo: val };
         atualizarPrecoAssinatura();
       }
     }).catch(function () {});
@@ -3657,7 +3662,7 @@
     var lic = estado.licenca;
     var texto = "Sem assinatura";
     if (lic && lic.token_pwa) {
-      texto = "Plano " + (lic.plano === "pro" ? "Pro" : "Básico") + " · válido até " + formatarDataBr(lic.valida_ate_utc);
+      texto = "Plano Único Completo · válido até " + formatarDataBr(lic.valida_ate_utc);
     } else if (estado.teste && estado.teste.expira_utc) {
       texto = "Teste grátis · até " + formatarDataBr(estado.teste.expira_utc);
     }

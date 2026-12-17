@@ -168,14 +168,20 @@
     var botoes = grupo.querySelectorAll("[data-filtro]");
     var cartoes = document.querySelectorAll("[data-provas-grupo]");
     var contador = document.querySelector("[data-provas-contador]");
+    var inicial = botoes.length ? (botoes[0].getAttribute("data-filtro") || "todas") : "todas";
     function aplicar(filtro) {
       var n = 0;
+      var mostrarTudo = filtro === "todas" || filtro === "tudo";
       Array.prototype.forEach.call(botoes, function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-filtro") === filtro ? "true" : "false");
       });
       Array.prototype.forEach.call(cartoes, function (c) {
-        var mostra = filtro === "tudo" || c.getAttribute("data-provas-grupo") === filtro;
+        var grupos = String(c.getAttribute("data-provas-grupo") || "").split(/\s+/);
+        var mostra = mostrarTudo || grupos.indexOf(filtro) >= 0;
         c.hidden = !mostra;
+        if (c.parentElement && c.parentElement.tagName === "LI") {
+          c.parentElement.hidden = !mostra;
+        }
         if (mostra) {
           n += 1;
         }
@@ -190,7 +196,7 @@
     Array.prototype.forEach.call(botoes, function (b) {
       b.addEventListener("click", function () { aplicar(b.getAttribute("data-filtro")); });
     });
-    aplicar("tudo");
+    aplicar(inicial);
   }
 
   function iniciar() {

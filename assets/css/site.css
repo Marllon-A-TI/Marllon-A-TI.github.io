@@ -2992,3 +2992,190 @@ html.provas-lb-aberto { overflow: hidden; }
   .provas-lb-nav { padding: 8px 10px; }
   .provas-lb-img { max-height: calc(100vh - 240px); }
 }
+
+/* ===================== v0.14.1 — Multi-Comércios, Hortifrúti, Plano Único, NFC-e 2027 e Fix /por-dentro/ ===================== */
+.ofertas.ofertas-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ofertas.ofertas-4 .oferta {
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ofertas.ofertas-4 .oferta .botoes {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.oferta-hortifruti {
+  border-color: #a7f3d0;
+  box-shadow: 0 1px 2px rgba(6, 95, 70, 0.08), 0 12px 28px rgba(6, 95, 70, 0.08);
+}
+
+.oferta-hortifruti .etiqueta {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.faixa-em-breve {
+  margin-top: 22px;
+  padding: 14px 18px;
+  border-radius: var(--raio);
+  background: var(--superficie);
+  border: 1px dashed var(--borda-forte);
+  color: var(--texto-2);
+  font-size: 0.94rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.faixa-em-breve strong {
+  color: var(--marinho);
+}
+
+.heroi-hortifruti {
+  background:
+    radial-gradient(900px 520px at 85% 10%, rgba(22, 163, 74, 0.35), rgba(22, 163, 74, 0) 70%),
+    linear-gradient(155deg, #0b2c1a 0%, #14432a 100%);
+}
+
+.heroi-hortifruti .selo {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(110, 231, 183, 0.45);
+  color: #bbf7d0;
+}
+
+.heroi-hortifruti .botao-primario {
+  background: #15803d;
+  box-shadow: 0 1px 2px rgba(21, 128, 61, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.heroi-hortifruti .botao-primario:hover {
+  background: #166534;
+}
+
+.heroi-perfumaria {
+  background:
+    radial-gradient(900px 520px at 85% 10%, rgba(217, 119, 6, 0.28), rgba(217, 119, 6, 0) 70%),
+    linear-gradient(155deg, #4c0519 0%, #881337 100%);
+}
+
+.heroi-perfumaria .selo {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.heroi-perfumaria .botao-primario {
+  background: #d97706;
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(136, 19, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.heroi-perfumaria .botao-primario:hover {
+  background: #b45309;
+}
+
+.caixa-nfce-2027 {
+  margin-top: 24px;
+  padding: 20px 22px;
+  border-radius: var(--raio);
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0c4a6e;
+  font-size: 0.95rem;
+}
+
+.caixa-nfce-2027 h3 {
+  color: #0c4a6e;
+  font-size: 1.12rem;
+  margin-bottom: 8px;
+}
+
+.caixa-nfce-2027 ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.caixa-nfce-2027 li {
+  margin-bottom: 5px;
+}
+
+.selo-unico {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--esmeralda-fundo);
+  color: var(--esmeralda);
+  border: 1px solid #a7f3d0;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.selo-internet {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ambar-fundo);
+  color: var(--ambar);
+  border: 1px solid #fde68a;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Fix v0.14.1 — Cartão vertical "App no celular" em /por-dentro/ dentro de moldura proporcional contida */
+.prova-celular .prova-cartao-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px 46px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 100%);
+  min-height: 360px;
+}
+
+.prova-celular .prova-cartao-botao img {
+  width: 205px;
+  height: 400px;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 22px;
+  border: 6px solid #0f172a;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+  background: #ffffff;
+}
+
+.provas-grade-alinhada {
+  align-items: stretch;
+}
+
+.provas-grade-alinhada .prova-cartao {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.provas-grade-alinhada .prova-cartao figcaption {
+  margin-top: auto;
+}
+
+@media (max-width: 1120px) {
+  .ofertas.ofertas-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .ofertas.ofertas-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

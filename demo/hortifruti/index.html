@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Demonstração — Fluxo Hortifrúti &amp; Mercearia</title>
+  <meta name="description" content="Demonstração interativa do Fluxo Hortifrúti &amp; Mercearia: PDV Modo Caixa Rápido Express, simulador de balança e tara em 1 clique, multiplicador 3*101, atacarejo automático, Tabela PLU F10, Troco Rápido, Preços do Dia CEASA, Perdas &amp; Quebras e Encarte do Dia.">
+  <link rel="canonical" href="https://erpfluxo.com.br/demo/hortifruti/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/demo/hortifruti/">
+  <meta property="og:title" content="Demonstração — Fluxo Hortifrúti &amp; Mercearia">
+  <meta property="og:description" content="Teste no navegador o PDV Caixa Rápido Express com balança, tara em 1 clique, atacarejo, Preços do Dia CEASA, Perdas no Lucro Real e Encarte do Dia.">
+  <meta name="theme-color" content="#0b4f2b">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/fluxo-erp/app.css">
+  <link rel="stylesheet" href="../../assets/css/demo_hortifruti.css">
+  <script src="../../assets/js/config_site.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/demo_hortifruti.js" defer></script>
+</head>
+<body class="bg-body-tertiary">
+  <nav class="navbar navbar-expand-xl navbar-dark sticky-top shadow-sm hf-navbar" aria-label="Navegação principal">
+    <div class="container-fluid px-2 px-lg-4 gap-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold me-0" href="./">
+        <img src="../../assets/vendor/fluxo-erp/logo.svg" alt="" width="28" height="28">
+        <span>Fluxo Hortifrúti</span>
+      </a>
+      <button type="button" class="navbar-toggler" id="navbar-toggler" aria-controls="navbar-linha" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-linha">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
+          <li class="nav-item"><button type="button" class="nav-link fw-semibold active" data-tela="pdv">Vender (PDV)</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="ceasa">Preços do Dia (CEASA)</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="perdas">Perdas &amp; Quebras</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="encarte">Encarte &amp; Cartazete</button></li>
+        </ul>
+        <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2 navbar-direita">
+          <a class="btn btn-sm btn-warning fw-semibold" href="../../assinar/?oferta=hortifruti&amp;isolado=1">Assinar por R$ 49,99/mês</a>
+          <button type="button" class="btn btn-sm btn-light fw-semibold" id="btn-ver-tour">Conheça em 90s</button>
+          <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar" title="Reiniciar demonstração">Reiniciar demo</button>
+          <a class="btn btn-sm btn-nav-app" href="../../hortifruti/" title="Sair da demonstração">Sair da demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="alert rounded-0 border-0 mb-0 py-2 faixa-demo-hf" role="note">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-lg-3">
+      <span class="small"><strong>Demonstração offline</strong> com 20 produtos fictícios de sacolão e mercearia. Nada é salvo fora desta aba.</span>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-sm btn-success fw-semibold" href="../../assinar/?oferta=hortifruti&amp;isolado=1">Assinar R$ 49,99/mês</a>
+        <a class="btn btn-sm btn-outline-dark" href="../../hortifruti/#download" data-download-hortifruti>Baixar e testar 24h grátis</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container-fluid px-2 px-lg-4 py-3">
+    <!-- Tour Guiado Opcional ("Conheça em 90 segundos") -->
+    <aside class="hf-tour-barra mb-3" id="tour-convite" aria-labelledby="tour-convite-titulo" hidden>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+          <h2 class="h6 fw-bold mb-0" id="tour-convite-titulo">Conheça o Fluxo Hortifrúti em 90 segundos</h2>
+          <p class="small mb-0 text-secondary">5 passos práticos: balança + tara, multiplicador 3*101 + atacarejo, Troco Rápido, CEASA/perdas e resumo honesto.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-success btn-sm fw-semibold" id="tour-iniciar">Iniciar tour (5 passos)</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-pular">Pular e explorar livre</button>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="hf-tour-barra mb-3" id="tour-ativo" aria-live="polite" hidden>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+          <span class="badge text-bg-success me-2" id="tour-passo-badge">Passo 1 de 5</span>
+          <strong id="tour-passo-titulo">Pesagem na balança + Tara em 1 clique</strong>
+          <p class="small mb-0 mt-1" id="tour-passo-texto"></p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="tour-anterior">Anterior</button>
+          <button type="button" class="btn btn-sm btn-success fw-semibold" id="tour-proximo">Próximo</button>
+          <a class="btn btn-sm btn-warning fw-semibold" id="tour-cta-assinar" href="../../assinar/?oferta=hortifruti&amp;isolado=1" hidden>Assinar por R$ 49,99/mês</a>
+          <button type="button" class="btn btn-sm btn-outline-dark" id="tour-fechar">Fechar tour</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== TELA 1: PDV (CAIXA RÁPIDO EXPRESS <-> GRADE) ===================== -->
+    <section data-painel="pdv" aria-labelledby="titulo-pdv">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <h1 class="h4 mb-0" id="titulo-pdv">Balcão de Vendas (PDV)</h1>
+          <span class="badge text-bg-success py-2 px-3">Caixa #1 · Modo Caixa Rápido Express</span>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <div class="btn-group btn-group-sm" role="group" aria-label="Modo de exibição do PDV">
+            <button type="button" class="btn btn-success active" id="btn-modo-express" aria-pressed="true">Caixa Rápido Express</button>
+            <button type="button" class="btn btn-outline-success" id="btn-modo-grade" aria-pressed="false">Modo Grade (Visual)</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-dark fw-semibold" id="btn-abrir-plu">Tabela PLU (F10)</button>
+          <button type="button" class="btn btn-sm btn-warning fw-semibold" id="btn-abrir-troco">Finalizar / Troco Rápido (F7)</button>
+        </div>
+      </div>
+
+      <!-- Visores gigantes de alto contraste -->
+      <div class="hf-visores-grade mb-3" id="bloco-visores">
+        <div class="hf-visor">
+          <span class="hf-visor-rotulo">Peso na Balança / Qtd</span>
+          <span class="hf-visor-valor" id="visor-peso">0,000 KG</span>
+          <span class="hf-visor-sub" id="visor-tara-info">Tara: 0 g (Sem tara)</span>
+        </div>
+        <div class="hf-visor">
+          <span class="hf-visor-rotulo">Preço Unitário</span>
+          <span class="hf-visor-valor" id="visor-unitario">R$ 0,00</span>
+          <span class="hf-visor-sub" id="visor-item-nome">Aguardando item (PLU ou balança)</span>
+        </div>
+        <div class="hf-visor">
+          <span class="hf-visor-rotulo">Subtotal do Item</span>
+          <span class="hf-visor-valor" id="visor-subtotal">R$ 0,00</span>
+          <span class="hf-visor-sub" id="visor-subtotal-info">Pronto para lançar</span>
+        </div>
+        <div class="hf-visor hf-visor-total">
+          <span class="hf-visor-rotulo">TOTAL DA COMPRA</span>
+          <span class="hf-visor-valor" id="visor-total-compra">R$ 0,00</span>
+          <span class="hf-visor-sub" id="visor-itens-contagem">0 itens no cupom</span>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <!-- Esquerda: Cupom da compra atual -->
+        <div class="col-lg-5">
+          <div class="card shadow-sm h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+              <h2 class="h6 mb-0">Cupom da Venda Atual</h2>
+              <button type="button" class="btn btn-sm btn-outline-danger" id="btn-limpar-cupom">Limpar cupom</button>
+            </div>
+            <div class="card-body p-2">
+              <div class="hf-cupom-lista" id="lista-cupom">
+                <p class="text-muted text-center py-4 mb-0">Cupom vazio. Digite um PLU (ex.: 101 ou 3*101) ou pese na balança.</p>
+              </div>
+            </div>
+            <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div>
+                <div class="small text-muted">Economia Atacarejo: <strong class="text-success hf-tabular" id="cupom-economia">R$ 0,00</strong></div>
+                <div class="fw-bold hf-tabular">Total: <span id="cupom-total-rodape">R$ 0,00</span></div>
+              </div>
+              <button type="button" class="btn btn-success fw-semibold" id="btn-fechar-venda-cupom">Receber / Troco (F7)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direita: Caixa Rápido Express (Balança + Campo Único) e Modo Grade -->
+        <div class="col-lg-7">
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <form id="form-pdv-express" class="row g-2 align-items-end mb-3">
+                <div class="col-sm-8">
+                  <label for="input-pdv-comando" class="form-label fw-semibold mb-1">Código PLU, multiplicador (<kbd>3*101</kbd>, <kbd>0,5*102</kbd>) ou etiqueta EAN-13</label>
+                  <input type="text" class="form-control form-control-lg" id="input-pdv-comando" placeholder="Ex.: 101, 3*101, 0,5*102 ou 2010100125009" autocomplete="off">
+                </div>
+                <div class="col-sm-4 d-grid">
+                  <button type="submit" class="btn btn-success btn-lg fw-semibold">Lançar no cupom</button>
+                </div>
+              </form>
+
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <button type="button" class="btn btn-sm btn-outline-success" data-atalho-cmd="101">PLU 101 · Banana</button>
+                <button type="button" class="btn btn-sm btn-outline-success" data-atalho-cmd="3*101">3*101 (Atacarejo!)</button>
+                <button type="button" class="btn btn-sm btn-outline-success" data-atalho-cmd="0,5*102">0,5*102 · Tomate</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-atalho-cmd="2010100125009">Bipar EAN-13 Balança</button>
+              </div>
+
+              <!-- Simulador de Balança ao Vivo + Tara 1 clique -->
+              <div class="hf-balanca-box" id="painel-balanca">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <strong>Balança do Balcão (Serial / USB)</strong>
+                    <span class="hf-selo-estavel" id="balanca-status">Estável</span>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-sm btn-success fw-semibold" id="btn-pesar-balanca">Colocar na balança / Pesar</button>
+                    <button type="button" class="btn btn-sm btn-outline-success" id="btn-lancar-peso-balanca">Lançar peso no PLU 101</button>
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2 hf-tara-grupo" role="group" aria-label="Tara em 1 clique">
+                  <span class="small fw-semibold me-1">Tara (1 clique):</span>
+                  <button type="button" class="btn btn-sm btn-outline-secondary ativo" data-tara-g="0">Sem tara (0g)</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" data-tara-g="15">Bandeja (15g)</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" data-tara-g="25">Saco (25g)</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" data-tara-g="400">Caixa (400g)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel Modo Grade (alternável em 1 clique) -->
+          <div class="card shadow-sm" id="painel-modo-grade" hidden>
+            <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <h2 class="h6 mb-0">Modo Grade — Clique para lançar (usa o peso da balança ou 1 unidade)</h2>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Filtrar categoria">
+                <button type="button" class="btn btn-success active" data-cat-filtro="Todas">Todas</button>
+                <button type="button" class="btn btn-outline-success" data-cat-filtro="Frutas">Frutas</button>
+                <button type="button" class="btn btn-outline-success" data-cat-filtro="Legumes &amp; Verduras">Legumes &amp; Verduras</button>
+                <button type="button" class="btn btn-outline-success" data-cat-filtro="Mercearia &amp; Ovos">Mercearia &amp; Ovos</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="hf-grade-produtos" id="grade-produtos"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TELA 2: PREÇOS DO DIA (CEASA) ===================== -->
+    <section data-painel="ceasa" aria-labelledby="titulo-ceasa" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-ceasa">Preços do Dia (CEASA)</h1>
+          <p class="small text-muted mb-0">Altere o preço de varejo ou atacarejo na tabela abaixo e veja atualizar imediatamente no PDV.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-success" data-ir="pdv">Voltar ao PDV</button>
+      </div>
+      <div class="card shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>PLU</th>
+                <th>Produto</th>
+                <th>Unid.</th>
+                <th>Custo CEASA</th>
+                <th>Preço Varejo (R$)</th>
+                <th>Preço Atacarejo (R$)</th>
+                <th>Qtd. Mín. Atacado</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-ceasa-corpo"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TELA 3: PERDAS & QUEBRAS ===================== -->
+    <section data-painel="perdas" aria-labelledby="titulo-perdas" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-perdas">Perdas &amp; Quebras no Lucro Real</h1>
+          <p class="small text-muted mb-0">Cada perda registrada baixa do estoque na hora e deduz diretamente do Lucro Real do dia.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-success" data-ir="pdv">Voltar ao PDV</button>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="card shadow-sm border-success">
+            <div class="card-body">
+              <div class="small text-muted">Faturamento Simulado (Hoje)</div>
+              <div class="h4 fw-bold text-success hf-tabular mb-0" id="dash-faturamento">R$ 1.840,00</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm border-danger">
+            <div class="card-body">
+              <div class="small text-muted">Perdas &amp; Quebras (Custo)</div>
+              <div class="h4 fw-bold text-danger hf-tabular mb-0" id="dash-perdas">R$ 0,00</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm border-primary">
+            <div class="card-body">
+              <div class="small text-muted">Lucro Real Líquido (Após Quebras)</div>
+              <div class="h4 fw-bold text-primary hf-tabular mb-0" id="dash-lucro-real">R$ 612,00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-5">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white"><h2 class="h6 mb-0">Registrar Perda / Quebra</h2></div>
+            <div class="card-body">
+              <form id="form-perda" class="vstack gap-2">
+                <div>
+                  <label for="perda-produto" class="form-label small fw-semibold">Produto</label>
+                  <select class="form-select" id="perda-produto"></select>
+                </div>
+                <div>
+                  <label for="perda-qtd" class="form-label small fw-semibold">Quantidade perdida (KG ou UN)</label>
+                  <input type="text" class="form-control" id="perda-qtd" value="2,000" required>
+                </div>
+                <div>
+                  <label for="perda-motivo" class="form-label small fw-semibold">Motivo</label>
+                  <select class="form-select" id="perda-motivo">
+                    <option value="Murcha / Descarte">Murcha / Descarte</option>
+                    <option value="Avaria no transporte">Avaria no transporte</option>
+                    <option value="Vencimento FEFO">Vencimento FEFO</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-danger fw-semibold mt-1">Registrar perda e atualizar Lucro Real</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white"><h2 class="h6 mb-0">Histórico de Perdas da Sessão</h2></div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                  <thead class="table-light">
+                    <tr><th>Hora</th><th>Produto</th><th>Qtd.</th><th>Motivo</th><th>Custo Perdido</th></tr>
+                  </thead>
+                  <tbody id="tabela-perdas-corpo">
+                    <tr><td colspan="5" class="text-center text-muted py-3">Nenhuma perda registrada ainda. Experimente registrar 2,000 KG de tomate.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TELA 4: ENCARTE DO DIA & CARTAZETE ===================== -->
+    <section data-painel="encarte" aria-labelledby="titulo-encarte" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-encarte">Encarte do Dia (WhatsApp) &amp; Cartazete de Oferta</h1>
+          <p class="small text-muted mb-0">Gere a lista pronta para grupos de WhatsApp e o cartazete de banca com os preços atualizados.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-success" data-ir="pdv">Voltar ao PDV</button>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+              <h2 class="h6 mb-0">Texto Pronto para WhatsApp</h2>
+              <button type="button" class="btn btn-sm btn-success fw-semibold" id="btn-copiar-encarte">Copiar texto</button>
+            </div>
+            <div class="card-body">
+              <textarea class="form-control font-monospace small" id="texto-encarte-wpp" rows="12" readonly></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center gap-2">
+              <h2 class="h6 mb-0">Cartazete de Banca</h2>
+              <select class="form-select form-select-sm w-auto" id="select-cartazete-produto" aria-label="Escolher produto do cartazete"></select>
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center">
+              <div class="hf-cartazete w-100" id="preview-cartazete">
+                <span class="hf-cartazete-faixa">OFERTA DO DIA</span>
+                <h3 class="h3 fw-bold mb-1" id="cartazete-nome">Banana Prata</h3>
+                <p class="small mb-2" id="cartazete-sub">PLU 101 · Fresquinha da CEASA</p>
+                <div class="hf-cartazete-preco" id="cartazete-preco">R$ 5,99</div>
+                <div class="fw-bold mt-1" id="cartazete-unid">o KG</div>
+                <div class="small text-dark mt-2 fw-semibold" id="cartazete-atacado">Atacarejo a partir de 3 KG: R$ 4,99/KG</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL F10: TABELA PLU -->
+  <div class="hf-modal-backdrop" id="modal-plu" role="dialog" aria-modal="true" aria-labelledby="modal-plu-titulo" hidden>
+    <div class="hf-modal-janela p-3">
+      <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+        <h2 class="h5 mb-0" id="modal-plu-titulo">Tabela PLU Rápida (F10)</h2>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-fechar-plu">Fechar (Esc)</button>
+      </div>
+      <input type="search" class="form-control mb-2" id="busca-plu" placeholder="Filtrar por código PLU ou nome (ex.: 101, tomate, ovos)...">
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr><th>PLU</th><th>Produto</th><th>Varejo</th><th>Atacarejo</th><th>Ação</th></tr>
+          </thead>
+          <tbody id="tabela-plu-corpo"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL F7: TROCO RÁPIDO + CUPOM TÉRMICO 58/80mm -->
+  <div class="hf-modal-backdrop" id="modal-troco" role="dialog" aria-modal="true" aria-labelledby="modal-troco-titulo" hidden>
+    <div class="hf-modal-janela p-3">
+      <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+        <h2 class="h5 mb-0" id="modal-troco-titulo">Receber Pagamento &amp; Troco Rápido (F7)</h2>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-fechar-troco">Fechar (Esc)</button>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="p-3 bg-light rounded border mb-2">
+            <div class="small text-muted">Total a pagar</div>
+            <div class="h3 fw-bold text-success hf-tabular mb-0" id="troco-total">R$ 0,00</div>
+          </div>
+          <div class="mb-2">
+            <span class="form-label small fw-semibold d-block">Forma de pagamento</span>
+            <div class="btn-group btn-group-sm w-100" role="group" aria-label="Forma de pagamento">
+              <button type="button" class="btn btn-success active" data-pgto="Dinheiro">Dinheiro</button>
+              <button type="button" class="btn btn-outline-success" data-pgto="Pix">Pix</button>
+              <button type="button" class="btn btn-outline-success" data-pgto="Débito">Débito</button>
+              <button type="button" class="btn btn-outline-success" data-pgto="Crédito">Crédito</button>
+            </div>
+          </div>
+          <div id="bloco-troco-dinheiro">
+            <label for="input-valor-recebido" class="form-label small fw-semibold">Valor recebido (R$)</label>
+            <input type="text" class="form-control mb-2 hf-tabular" id="input-valor-recebido" value="0,00">
+            <div class="d-flex flex-wrap gap-1 mb-2">
+              <button type="button" class="btn btn-sm btn-outline-dark" id="btn-troco-exato">Valor Exato</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" data-soma-nota="10">+R$ 10</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" data-soma-nota="20">+R$ 20</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" data-soma-nota="50">+R$ 50</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" data-soma-nota="100">+R$ 100</button>
+            </div>
+            <div class="alert alert-success py-2 mb-2">
+              <strong>Troco: <span class="hf-tabular" id="troco-calculado">R$ 0,00</span></strong>
+            </div>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="check-entrega">
+            <label class="form-check-label small fw-semibold" for="check-entrega">Entrega em domicílio (sacolão delivery)</label>
+          </div>
+          <div class="d-grid">
+            <button type="button" class="btn btn-success btn-lg fw-semibold" id="btn-confirmar-venda">Confirmar venda e gerar cupom</button>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="small fw-semibold mb-1 text-center">Prévia do Cupom Térmico (58 / 80 mm)</div>
+          <pre class="hf-recibo-termico" id="preview-cupom-termico"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hf-toast" id="hf-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
