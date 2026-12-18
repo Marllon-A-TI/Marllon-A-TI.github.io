@@ -34,8 +34,8 @@
         <li><a href="../perfumaria/">Perfumaria</a></li>
         <li><a href="../petshop/">Pet Shop</a></li>
         <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
-        <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
-        <li><a href="./" aria-current="page">Por dentro</a></li>
+        <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../por-dentro/" aria-current="page">Por dentro</a></li>
         <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
@@ -49,7 +49,7 @@
         <h1>Telas reais e impressos 58/80mm</h1>
         <p>Antes de baixar, veja como o sistema funciona de verdade: cada captura foi tirada direto dos programas oficiais sobre lojas fictícias de exemplo. Clique em qualquer imagem para ampliar.</p>
       </div>
-      <p class="provas-selo-geral">Telas e impressos reais do Fluxo (Pet Shop 0.14.2 · Hortifrúti 0.14.2 · Perfumaria 0.14.6) · dados de exemplo</p>
+      <p class="provas-selo-geral">Telas e impressos reais do Fluxo · dados de exemplo</p>
       <div class="provas-filtros" role="group" aria-label="Filtrar por vertente" data-provas-filtros>
         <button type="button" class="provas-filtro" data-filtro="todas" aria-pressed="true">Todas</button>
         <button type="button" class="provas-filtro" data-filtro="petshop" aria-pressed="false">Pet Shop</button>
@@ -60,7 +60,7 @@
       <p class="provas-contador" data-provas-contador aria-live="polite">31 imagens</p>
 
       <section class="provas-bloco" id="provas-petshop" data-provas-bloco aria-labelledby="t-provas-petshop">
-        <h2 id="t-provas-petshop">Pet Shop &amp; Casa de Ração (v0.13.57)</h2>
+        <h2 id="t-provas-petshop">Pet Shop &amp; Casa de Ração</h2>
         <p>Painel do dia, PDV com entregas, ração a granel, reposição, financeiro, Rádio da Loja, Catálogo de Vendas, Assistente Lateral local, Entrada por XML/PDF/Foto, Outros Aparelhos (sem internet) e Controle Remoto do Dono (com internet).</p>
         <ul class="provas-grade">
           <li><figure class="prova-cartao" data-provas-grupo="petshop"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/dashboard_svg.webp" data-prova-largura="1280" data-prova-altura="800" data-prova-titulo="Painel do dia (Dashboard)" data-prova-legenda="4 indicadores no topo, vendas de segunda a domingo com trilha de meta e as formas de pagamento." data-prova-alt="Painel do Fluxo com vendas pagas hoje, saldo do dia, compromissos de 7 dias, fiados, barras da semana e anel das formas de pagamento"><img src="../assets/img/provas/dashboard_svg.webp" alt="Painel do Fluxo com vendas pagas hoje, saldo do dia, compromissos de 7 dias, fiados, barras da semana e anel das formas de pagamento" width="1280" height="800" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Painel do dia (Dashboard)</strong><span>4 indicadores no topo, vendas de segunda a domingo com trilha de meta e as formas de pagamento.</span></figcaption></figure></li>
@@ -78,7 +78,7 @@
       </section>
 
       <section class="provas-bloco" id="provas-banho" data-provas-bloco aria-labelledby="t-provas-banho">
-        <h2 id="t-provas-banho">Banho &amp; Tosa + App no Celular (v0.13.57)</h2>
+        <h2 id="t-provas-banho">Banho &amp; Tosa + App no Celular</h2>
         <p>Agenda da semana em 7 colunas com mini-anel de progresso e alertas AGRESSIVO / ALERGIA no computador e no celular, enquadrada proporcionalmente sem cortes.</p>
         <ul class="provas-grade provas-grade-alinhada">
           <li><figure class="prova-cartao" data-provas-grupo="banho"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/banho_agenda_semana.webp" data-prova-largura="1366" data-prova-altura="900" data-prova-titulo="Agenda da semana (Banho &amp; Tosa)" data-prova-legenda="7 colunas de segunda a domingo, mini-anel de progresso por dia e selos AGRESSIVO e ALERGIA." data-prova-alt="Agenda semanal de Banho e Tosa do Fluxo com 7 colunas, mini-anéis de progresso e selos de alerta"><img src="../assets/img/provas/banho_agenda_semana.webp" alt="Agenda semanal de Banho e Tosa do Fluxo com 7 colunas, mini-anéis de progresso e selos de alerta" width="1366" height="900" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Agenda da semana (Banho &amp; Tosa)</strong><span>7 colunas de segunda a domingo, mini-anel de progresso por dia e selos AGRESSIVO e ALERGIA.</span></figcaption></figure></li>
@@ -87,7 +87,7 @@
       </section>
 
       <section class="provas-bloco" id="provas-hortifruti" data-provas-bloco aria-labelledby="t-provas-hortifruti">
-        <h2 id="t-provas-hortifruti">Hortifrúti &amp; Mercearia (v0.14.0)</h2>
+        <h2 id="t-provas-hortifruti">Hortifrúti &amp; Mercearia</h2>
         <p>Vertente dedicada para sacolão, feira e mercearia: PDV rápido com código PLU, balança EAN-13, tara em 1 clique e atacarejo, Perdas &amp; Quebras no Lucro Real, Etiquetas de Gôndola e Encarte do Dia.</p>
         <ul class="provas-grade">
           <li><figure class="prova-cartao" data-provas-grupo="hortifruti"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/hortifruti_dashboard.webp" data-prova-largura="1280" data-prova-altura="800" data-prova-titulo="Painel do Hortifrúti &amp; Mercearia" data-prova-legenda="Vendas pagas hoje, perdas e quebras de perecíveis no Lucro Real e resumo das formas de pagamento." data-prova-alt="Painel do Fluxo Hortifrúti e Mercearia com indicadores do dia, vendas da semana e cartão de perdas e quebras"><img src="../assets/img/provas/hortifruti_dashboard.webp" alt="Painel do Fluxo Hortifrúti e Mercearia com indicadores do dia, vendas da semana e cartão de perdas e quebras" width="1280" height="800" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Painel do Hortifrúti &amp; Mercearia</strong><span>Vendas pagas hoje, perdas e quebras de perecíveis no Lucro Real e resumo do caixa.</span></figcaption></figure></li>
@@ -99,7 +99,7 @@
       </section>
 
       <section class="provas-bloco" id="provas-perfumaria" data-provas-bloco aria-labelledby="t-provas-perfumaria">
-        <h2 id="t-provas-perfumaria">Perfumaria &amp; Cosméticos (v0.14.6)</h2>
+        <h2 id="t-provas-perfumaria">Perfumaria &amp; Cosméticos</h2>
         <p>Vertente dedicada para perfumarias, lojas de cosméticos e presentes: PDV em Grade Visual com variações (ml/fragrância/cor), Kits Presente com baixa automática, Vale-Presente, Vale-Troca térmico 80mm sem preço, Fidelidade &amp; Aniversariantes, Comissões por Vendedora, Encomendas de Revista e Revista/Catálogo Digital.</p>
         <ul class="provas-grade">
           <li><figure class="prova-cartao" data-provas-grupo="perfumaria"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/perfumaria_pdv_grade.webp" data-prova-largura="1366" data-prova-altura="840" data-prova-titulo="PDV em Grade Visual com Variações &amp; Presente" data-prova-legenda="Grade visual com filtros por marca/público/tipo, variações de volume (50ml/100ml) e opção 'Vai para presente?' em 1 clique." data-prova-alt="Balcão PDV em Grade Visual do Fluxo Perfumaria e Cosméticos com filtros, variações de ml e marcação de presente"><img src="../assets/img/provas/perfumaria_pdv_grade.webp" alt="Balcão PDV em Grade Visual do Fluxo Perfumaria e Cosméticos com filtros, variações de ml e marcação de presente" width="1366" height="840" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>PDV Grade Visual com Variações &amp; Presente</strong><span>Filtros por marca/público/tipo, variações (50ml/100ml) e marcação de presente em 1 clique.</span></figcaption></figure></li>

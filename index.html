@@ -37,14 +37,14 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="./" aria-current="page">Início</a></li>
-        <li><a href="hortifruti/">Hortifrúti</a></li>
-        <li><a href="perfumaria/">Perfumaria</a></li>
-        <li><a href="petshop/">Pet Shop</a></li>
-        <li><a href="banho-tosa/">Banho &amp; Tosa</a></li>
-        <li><a data-nav-promocoes href="promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
-        <li><a href="por-dentro/">Por dentro</a></li>
+        <li><a href="./hortifruti/">Hortifrúti</a></li>
+        <li><a href="./perfumaria/">Perfumaria</a></li>
+        <li><a href="./petshop/">Pet Shop</a></li>
+        <li><a href="./banho-tosa/">Banho &amp; Tosa</a></li>
+        <li><a data-nav-promocoes href="./promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="./por-dentro/">Por dentro</a></li>
         <li><a class="menu-cta" href="assinar/">Assinar</a></li>
-        <li><a href="ajuda/">Ajuda</a></li>
+        <li><a href="./ajuda/">Ajuda</a></li>
       </ul>
     </div>
   </header>
@@ -55,7 +55,7 @@
         <div>
           <span class="selo">Ecossistema Multi-Comércios · Plano Único Completo</span>
           <h1 class="ed-display">Sistemas de gestão feitos sob medida para cada comércio de bairro.</h1>
-          <p class="lead">O Fluxo roda direto no computador da loja — sem travar quando a internet cai — com tudo incluído num único plano transparente. Escolha a vertente feita para o seu balcão: <strong>Hortifrúti &amp; Mercearia</strong>, <strong>Banho &amp; Tosa</strong>, <strong>Pet Shop &amp; Casa de Ração</strong> ou <strong>Combo Pet</strong>.</p>
+          <p class="lead">O Fluxo roda direto no computador da loja — sem travar quando a internet cai — com tudo incluído num único plano transparente. Escolha a vertente feita para o seu balcão: <strong>Hortifrúti &amp; Mercearia</strong>, <strong>Perfumaria &amp; Cosméticos</strong>, <strong>Banho &amp; Tosa</strong>, <strong>Pet Shop &amp; Casa de Ração</strong> ou <strong>Combo Pet</strong>.</p>
           <div class="botoes">
             <a class="botao botao-primario" href="#ofertas">Escolher meu sistema</a>
             <a class="botao botao-contorno-claro" href="baixar/">Baixar e testar 24h grátis</a>
@@ -75,7 +75,7 @@
         <figure class="janela janela-real" data-inclinar>
           <div class="janela-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
           <button type="button" class="janela-real-botao" data-prova-src="assets/img/provas/dashboard_svg.webp" data-prova-largura="1280" data-prova-altura="800" data-prova-titulo="Painel do dia (Dashboard)" data-prova-legenda="4 indicadores no topo, vendas de segunda a domingo com trilha de meta e as formas de pagamento." data-prova-alt="Painel do Fluxo com vendas pagas hoje, saldo do dia, compromissos de 7 dias, fiados, barras da semana e anel das formas de pagamento"><img src="assets/img/provas/dashboard_svg.webp" alt="Painel do Fluxo com vendas pagas hoje, saldo do dia, compromissos de 7 dias, fiados, barras da semana e anel das formas de pagamento" width="1280" height="800" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
-          <figcaption class="janela-legenda">Telas reais do Fluxo v0.13.57 / Hortifrúti v0.14.0 · dados de exemplo · <a href="por-dentro/">ver todas as 23 telas e impressos</a></figcaption>
+          <figcaption class="janela-legenda">Telas reais do Fluxo · dados de exemplo · <a href="por-dentro/">ver todas as 31 telas e impressos</a></figcaption>
         </figure>
       </div>
     </section>
@@ -187,11 +187,13 @@
           </article>
 
           <article class="cartao oferta oferta-combo" data-vertente-bloco="petshop_completo">
-            <span class="selo-economia">Combo · economia R$ 39,99/mês</span>
-            <h3>Fluxo Combo (Pet Shop + Banho &amp; Tosa)</h3>
-            <p class="oferta-preco"><strong>R$ 79,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
-            <p class="nota-pequena" data-promo-slot="petshop_completo:completo" hidden></p>
-            <p class="oferta-entrega">Loja de ração e estética pet integrados no mesmo banco, caixa e financeiro.</p>
+            <div class="combo-info">
+              <span class="selo-economia">Combo · economia R$ 39,99/mês</span>
+              <h3>Fluxo Combo (Pet Shop + Banho &amp; Tosa)</h3>
+              <p class="oferta-preco"><strong>R$ 79,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
+              <p class="nota-pequena" data-promo-slot="petshop_completo:completo" hidden></p>
+              <p class="oferta-entrega">Loja de ração e estética pet integrados no mesmo banco, caixa e financeiro.</p>
+            </div>
             <ul class="lista-check">
               <li>Tudo do Pet Shop: PDV, granel 1 clique, entregas, lotes, fiados e boletos</li>
               <li>Tudo do Banho &amp; Tosa: Tutores &amp; Pets, alergias e Agenda integrada ao caixa</li>

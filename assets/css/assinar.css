@@ -479,3 +479,8 @@
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* v0.15.1 — o Combo ocupa as 2 colunas (sem cartão órfão) */
+.opcoes-grade-4 .opcao-card[data-edicao="petshop_completo"] {
+  grid-column: 1 / -1;
+}

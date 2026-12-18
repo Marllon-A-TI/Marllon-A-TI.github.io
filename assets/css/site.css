@@ -3076,13 +3076,13 @@ html.provas-lb-aberto { overflow: hidden; }
 }
 
 .heroi-perfumaria .botao-primario {
-  background: #d97706;
+  background: #b45309; /* branco sobre #b45309 = 5,0:1 (WCAG AA); o âmbar #d97706 dava 3,2:1 */
   color: #fff;
   box-shadow: 0 1px 2px rgba(136, 19, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .heroi-perfumaria .botao-primario:hover {
-  background: #b45309;
+  background: #92400e;
 }
 
 .caixa-nfce-2027 {
@@ -3178,4 +3178,81 @@ html.provas-lb-aberto { overflow: hidden; }
   .ofertas.ofertas-4 {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ===================== v0.15.1 — Polimento: Home 4×1 + Combo largo, 1.ª dobra, WhatsApp sem cobrir conteúdo ===================== */
+.ofertas.ofertas-4 .oferta-combo {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(220px, 0.7fr);
+  column-gap: 28px;
+  align-items: start;
+}
+
+.ofertas.ofertas-4 .oferta-combo > .lista-check {
+  margin: 0;
+}
+
+.ofertas.ofertas-4 .oferta-combo > .botoes {
+  align-self: center;
+  margin-top: 0;
+}
+
+@media (max-width: 1120px) {
+  .ofertas.ofertas-4 .oferta-combo {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+
+  .ofertas.ofertas-4 .oferta-combo > .botoes {
+    align-self: stretch;
+  }
+}
+
+/* 1.ª dobra: o H1 cede espaço para os botões aparecerem inteiros em 1366×768 e 390×844. */
+.heroi {
+  padding: 52px 0 64px;
+}
+
+.heroi h1.ed-display,
+.heroi h1 {
+  font-size: clamp(1.95rem, 1rem + 2.7vw, 3.1rem);
+  line-height: 1.06;
+  max-width: 19ch;
+  margin-bottom: 14px;
+}
+
+.heroi p.lead {
+  font-size: 1.05rem;
+  margin-bottom: 20px;
+}
+
+.heroi-notas {
+  margin-top: 18px;
+}
+
+@media (max-width: 900px) {
+  .heroi {
+    padding: 28px 0 40px;
+  }
+
+  .heroi h1.ed-display,
+  .heroi h1 {
+    font-size: clamp(1.7rem, 7vw, 2.2rem);
+    max-width: 22ch;
+  }
+
+  .heroi p.lead {
+    font-size: 0.98rem;
+    margin-bottom: 16px;
+  }
+}
+
+.whats-flutuante {
+  transition: opacity 0.15s ease;
+}
+
+.whats-flutuante.whats-recuado {
+  opacity: 0;
+  pointer-events: none;
 }

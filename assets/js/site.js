@@ -117,14 +117,52 @@
         exibZap[w].hidden = false;
       }
     }
-    if (geral) {
+    /* As demos simulam a tela cheia do ERP e não carregam o CSS do site: sem botão flutuante lá. */
+    var emDemo = /\/demo\//.test(window.location.pathname);
+    if (geral && !emDemo) {
       var botao = el("a", "whats-flutuante", zapFmt ? "WhatsApp · " + zapFmt : "WhatsApp");
       botao.setAttribute("href", geral);
       botao.setAttribute("target", "_blank");
       botao.setAttribute("rel", "noopener noreferrer");
       botao.setAttribute("aria-label", "Falar com a equipe no WhatsApp" + (zapFmt ? " " + zapFmt : ""));
       document.body.appendChild(botao);
+      evitarSobreposicaoWhats(botao);
     }
+  }
+
+  /* O botão flutuante do WhatsApp nunca cobre Total, "Ver na tela", legendas ou campos de formulário:
+     quando o retângulo dele cruza um desses elementos visíveis, ele se recolhe (some e deixa clicar embaixo). */
+  function evitarSobreposicaoWhats(botao) {
+    var seletor = ".resumo-total, .prova-ver, .janela-legenda, figcaption, .prova-mini-botao, .prova-cartao-botao, " +
+      ".janela-real-botao, .oferta-preco, .vc-cartao h3, input, select, textarea, .campo-rotulo, [data-evita-whats]";
+    var agendado = false;
+    function checar() {
+      agendado = false;
+      var r = botao.getBoundingClientRect();
+      var alturaJanela = window.innerHeight || document.documentElement.clientHeight;
+      var alvos = document.querySelectorAll(seletor);
+      var cobre = false;
+      for (var i = 0; i < alvos.length && !cobre; i += 1) {
+        var a = alvos[i].getBoundingClientRect();
+        if (a.width === 0 || a.height === 0 || a.bottom < 0 || a.top > alturaJanela) {
+          continue;
+        }
+        cobre = a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top;
+      }
+      if (botao.classList.contains("whats-recuado") !== cobre) {
+        botao.classList.toggle("whats-recuado", cobre);
+      }
+    }
+    function agendar() {
+      if (!agendado) {
+        agendado = true;
+        window.requestAnimationFrame(checar);
+      }
+    }
+    window.addEventListener("scroll", agendar, { passive: true });
+    window.addEventListener("resize", agendar, { passive: true });
+    window.setTimeout(agendar, 400);
+    window.setTimeout(agendar, 1500);
   }
 
   /* PWA: o manifesto e o modo offline só fazem sentido quando o site está publicado (http/https).

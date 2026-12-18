@@ -89,6 +89,24 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+/* O ERP pinta todo `.card button:not(.btn)` de azul com texto branco (especificidade 0,4,1); o cartão de produto
+   precisa vencer isso, senão fica azul com nome/marca/preço ilegíveis (1,0:1). */
+.card .pf-grade-produtos > button.pf-card-produto:not(.btn):not(.btn-close):not(.foto-opcao-btn) {
+  border: 1px solid #f3e8ee;
+  border-radius: 10px;
+  padding: 10px;
+  background: #fff;
+  color: #1f2937;
+  font-size: inherit;
+  font-weight: inherit;
+  text-align: left;
+}
+
+.card .pf-grade-produtos > button.pf-card-produto:not(.btn):not(.btn-close):not(.foto-opcao-btn):hover {
+  border-color: #881337;
+  background: #fff;
+}
+
 .pf-card-produto:hover {
   border-color: #881337;
   box-shadow: 0 4px 12px rgba(136, 19, 55, 0.12);
@@ -116,7 +134,7 @@
 
 .pf-card-meta {
   font-size: 0.76rem;
-  color: #6b7280;
+  color: #4b5563;
 }
 
 .pf-card-rodape {

@@ -35,6 +35,13 @@
   white-space: nowrap;
 }
 
+/* Abas inativas da barra azul: branco pleno (o padrão do Bootstrap, 55% de branco, dava 2,4:1). */
+.fluxo-navbar {
+  --bs-navbar-color: #ffffff;
+  --bs-navbar-hover-color: #ffffff;
+  --bs-navbar-disabled-color: rgba(255, 255, 255, 0.75);
+}
+
 .fluxo-navbar .navbar-direita .btn-nav-app {
   font-size: 0.85rem;
 }

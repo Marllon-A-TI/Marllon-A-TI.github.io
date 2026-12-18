@@ -7,7 +7,7 @@
     "hortifruti": "0.14.2",
     "perfumaria": "0.14.6"
   },
-  "selo": "Telas e impressos reais do Fluxo (Pet Shop 0.14.2 · Hortifrúti 0.14.2 · Perfumaria 0.14.6) · dados de exemplo",
+  "selo": "Telas e impressos reais do Fluxo · dados de exemplo",
   "gerado_por": "tools/capturar_provas_visuais_erp.py",
   "provas": [
     {
