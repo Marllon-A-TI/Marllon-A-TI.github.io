@@ -1,5 +1,5 @@
 /* Demonstração interativa do Fluxo Pet Shop.
- * Espelha as telas reais do ERP (PDV em grade, pedido, pagamento dividido/parcelado, comprovante 58/80 mm,
+ * Espelha as telas reais do ERP (Balcão em grade, pedido, pagamento dividido/parcelado, comprovante 58/80 mm,
  * abrir saco -> granel, fiados, dívidas/boletos, dashboard, rádio da loja, tutores & pets, banho e tosa e automações).
  * Regras: dinheiro sempre em centavos inteiros e peso em gramas inteiras (nunca número quebrado);
  * estado só no sessionStorage desta aba; telas montadas só com createElement/textContent; nenhum acesso à rede.
@@ -336,7 +336,7 @@
     }
   }
 
-  /* ------------------------------------------------------------------ PDV */
+  /* ------------------------------------------------------------------ Balcão de Vendas */
   function produtosFiltrados() {
     var termo = ui.busca.toLowerCase();
     var lista = [];
@@ -968,7 +968,7 @@
     if (!t) {
       return false;
     }
-    /* Etiqueta de balança EAN-13: 2 + PLU(5) + PESO em gramas(6) + dígito verificador */
+    /* Etiqueta de balança com código de barras: 2 + PLU(5) + PESO em gramas(6) + dígito verificador */
     if (/^2\d{12}$/.test(t)) {
       var soma = 0;
       for (var i = 0; i < 12; i += 1) {
@@ -1352,7 +1352,7 @@
   function barras(alvo, dados, classeCor) {
     limpar(alvo);
     if (!dados.length) {
-      alvo.appendChild(h("p", { class: "text-muted small", text: "Faça uma venda no PDV para ver o gráfico." }));
+      alvo.appendChild(h("p", { class: "text-muted small", text: "Faça uma venda no Balcão de Vendas para ver o gráfico." }));
       return;
     }
     var max = 0;
@@ -2075,7 +2075,7 @@
   var CAPITULOS = ["Balcão", "Estoque & Notas", "Dinheiro de verdade", "Equipe", "Celular & Multi-Lojas", "Loja ao vivo"];
   var PASSOS = [
     {
-      cap: 0, tela: "pdv", alvo: ".balcao-pedido-card", titulo: "Balcão Rápido (PDV)",
+      cap: 0, tela: "pdv", alvo: ".balcao-pedido-card", titulo: "Balcão Rápido",
       texto: "Clique em + nos produtos e finalize a venda. Dá para dividir o pagamento entre Pix, dinheiro e cartão, parcelar no crédito e imprimir o comprovante em 58 ou 80 mm.",
       acao: "Pôr um bifinho no pedido", fazer: function () {
         ajustar(10, 1);
@@ -2098,7 +2098,7 @@
     },
     {
       cap: 1, tela: "entrada", alvo: "#cartao-xml", titulo: "Entrada de Notas pelo XML (Básico e Pro)",
-      texto: "Chegou mercadoria? O XML da NF-e preenche produtos, quantidades, custos e boletos. Você ajusta o preço de venda vendo a margem na hora e confirma. Foto ou PDF da nota: só no Pro.",
+      texto: "Chegou mercadoria? O arquivo da nota do fornecedor (XML) preenche produtos, quantidades, custos e boletos. Você ajusta o preço de venda vendo a margem na hora e confirma. Foto ou PDF da nota: só no Pro.",
       acao: "Ler a nota de exemplo", fazer: function () {
         simularXml();
       }
@@ -2306,7 +2306,7 @@
   var PERFIS = {
     dono: "Dono: vê tudo, inclusive lucro, taxas e assinatura.",
     gerente: "Gerente: produtos, estoque, entrada de notas, granel e Banho & Tosa. Lucro, boletos, taxas, NFC-e e assinatura ficam só com o dono.",
-    vendedor: "Vendedor: vê só o Balcão (PDV) e o Abrir Saco do granel. Custo, lucro e taxas ficam escondidos."
+    vendedor: "Vendedor: vê só o Balcão de Vendas e o Abrir Saco do granel. Custo, lucro e taxas ficam escondidos."
   };
   var perfilAtual = "dono";
 
@@ -2649,7 +2649,7 @@
     window.setTimeout(function () {
       o.aplicada = true;
       if (escopo === "todas" || escopo === "centro") {
-        p.preco = preco; /* a loja desta demo aplica a ordem: o PDV já mostra o preço novo */
+        p.preco = preco; /* a loja desta demo aplica a ordem: o Balcão de Vendas já mostra o preço novo */
         salvar();
       }
       renderizarOrdens();
@@ -3116,7 +3116,7 @@
       }));
     }
     if (ag.status !== "cancelado" && cob.codigo === "nao_enviado") {
-      acoes.appendChild(botao("Enviar para o Caixa (PDV)", "btn-success", function () {
+      acoes.appendChild(botao("Enviar para o Caixa", "btn-success", function () {
         enviarParaCaixa(ag.id);
       }));
     } else if (cob.codigo === "no_caixa") {
@@ -3774,7 +3774,7 @@
     limpar(tbody);
     if (!vendas.length) {
       var trVazio = el("tr");
-      var tdVazio = el("td", "text-muted small py-3", "Finalize uma venda no Balcão (PDV) para ver a NFC-e aparecer aqui na hora.");
+      var tdVazio = el("td", "text-muted small py-3", "Finalize uma venda no Balcão de Vendas para ver a NFC-e aparecer aqui na hora.");
       tdVazio.setAttribute("colspan", "5");
       trVazio.appendChild(tdVazio);
       tbody.appendChild(trVazio);

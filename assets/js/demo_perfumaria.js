@@ -5,7 +5,7 @@
   var STORAGE_KEY = "fluxo_demo_perfumaria_v1";
   var TOUR_PASSOS = [
     {
-      titulo: "PDV em Grade Visual + Variações",
+      titulo: "Balcão em Grade Visual + Variações",
       texto: "Filtre por Marca, Público ou Tipo, clique em 'Perfume Essência Real' para escolher 50ml ou 100ml (EAN e estoque próprios), ou alterne para o Modo Caixa Rápido.",
       tela: "pdv"
     },
@@ -26,7 +26,7 @@
     },
     {
       titulo: "Plano Único Completo — R$ 49,99/mês",
-      texto: "R$ 49,99/mês com tudo liberado, 24h grátis sem cartão no Windows, Modo Caixa Autônomo offline e App do Dono Seguro no celular.",
+      texto: "R$ 49,99/mês com tudo liberado, 24h grátis sem cartão no Windows, Caixa reserva na rede da loja, sem internet e Controle Remoto do Dono no celular.",
       tela: "pdv",
       final: true
     }
@@ -815,17 +815,30 @@
     $("pdv-vale-status").textContent = "Venda concluída. Estoque de kits e componentes atualizado.";
 
     salvarEstado();
-    renderizarCatalogoPdv();
-    renderizarClientesSelect();
-    renderizarCupom();
-    renderizarKitsEVales();
-    renderizarFidelidade();
+    /* Cada redesenho é isolado: se um deles falhar, os outros e o recibo continuam funcionando e a tela nunca fica presa. */
+    [renderizarCatalogoPdv, renderizarClientesSelect, renderizarCupom, renderizarKitsEVales, renderizarFidelidade].forEach(function (desenhar) {
+      try {
+        desenhar();
+      } catch (erro) {
+        if (window.console && console.error) { console.error("Demo: falha ao atualizar a tela após a venda", erro); }
+      }
+    });
 
     var alerta = $("pdv-alerta");
     alerta.className = "alert alert-success py-2 px-3 small mb-0";
     alerta.textContent = "Venda #" + venda.numero + " finalizada (" + fmt(venda.liquido) + ")" + (paraPresente ? " com Vale-Troca 80mm sem preço!" : "!");
     alerta.hidden = false;
     abrirModalCupom(venda);
+  }
+
+  /* Fecha qualquer janela da demo e devolve o foco ao Balcão: nada fica por cima da tela depois do recibo. */
+  function fecharJanelasDaDemo() {
+    ["modal-cupom", "modal-variacoes"].forEach(function (id) {
+      var m = $(id);
+      if (m) { m.hidden = true; }
+    });
+    var voltar = $("btn-finalizar-venda");
+    if (voltar && typeof voltar.focus === "function") { voltar.focus({ preventScroll: true }); }
   }
 
   function renderizarKitsEVales() {
@@ -932,8 +945,8 @@
     var selBox = $("revista-selecao");
     limpar(selBox);
     estado.produtos.slice(0, 8).forEach(function (p) {
-      var lbl = el("label", "border rounded p-2 d-flex justify-content-between align-items-center bg-white");
-      var esq = el("span", "d-flex align-items-center gap-2");
+      var lbl = el("label", "pf-rev-item border rounded p-2 d-flex justify-content-between align-items-center gap-2 bg-white");
+      var esq = el("span", "pf-rev-nome d-flex align-items-center gap-2");
       var chk = el("input", "form-check-input");
       chk.type = "checkbox";
       chk.checked = estado.revistaSelecionados.indexOf(p.id) >= 0;
@@ -950,7 +963,7 @@
       esq.appendChild(chk);
       esq.appendChild(el("span", "small fw-semibold", p.nome));
       lbl.appendChild(esq);
-      lbl.appendChild(el("span", "small fw-bold text-danger", fmt(precoExibicao(p))));
+      lbl.appendChild(el("span", "pf-rev-preco small fw-bold", fmt(precoExibicao(p))));
       selBox.appendChild(lbl);
     });
     gerarPreviaRevista();
@@ -1072,8 +1085,13 @@
     $("btn-gerar-revista").addEventListener("click", gerarPreviaRevista);
 
     $("modal-var-fechar").addEventListener("click", function () { $("modal-variacoes").hidden = true; });
-    $("modal-cupom-fechar").addEventListener("click", function () { $("modal-cupom").hidden = true; });
-    $("modal-cupom-ok").addEventListener("click", function () { $("modal-cupom").hidden = true; });
+    $("modal-cupom-fechar").addEventListener("click", fecharJanelasDaDemo);
+    $("modal-cupom-ok").addEventListener("click", fecharJanelasDaDemo);
+    /* Clique no fundo escuro ou tecla Esc também fecham a janela (nunca deixa o fundo preso). */
+    ["modal-cupom", "modal-variacoes"].forEach(function (id) {
+      $(id).addEventListener("click", function (ev) { if (ev.target === $(id)) { fecharJanelasDaDemo(); } });
+    });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { fecharJanelasDaDemo(); } });
 
     $("btn-ver-tour").addEventListener("click", function () {
       estado.tourAtivo = true;

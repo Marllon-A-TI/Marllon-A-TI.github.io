@@ -104,7 +104,7 @@
     <section data-painel="pdv" aria-labelledby="titulo-pdv">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <h1 class="h4 mb-0" id="titulo-pdv">Balcão de Vendas (PDV)</h1>
+          <h1 class="h4 mb-0" id="titulo-pdv">Balcão de Vendas</h1>
           <span class="badge text-bg-success py-2 px-3 text-money" id="badge-caixa">Caixa #1 aberto</span>
         </div>
         <div class="d-flex flex-wrap gap-2">
@@ -132,7 +132,7 @@
             <button type="submit" class="btn btn-primary">Filtrar</button>
           </form>
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtros do PDV">
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtros do Balcão de Vendas">
               <button type="button" class="btn btn-sm btn-outline-primary ativo" data-filtro="todos"><span>Todas (<span id="qtd-todos">0</span>)</span></button>
               <button type="button" class="btn btn-sm btn-outline-primary" data-filtro="granel">Granel (KG)</button>
               <button type="button" class="btn btn-sm btn-outline-primary" data-filtro="unidade">Embalagem / Unidade</button>
@@ -290,7 +290,7 @@
     <section data-painel="fiados" aria-labelledby="titulo-fiados" hidden>
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h1 class="h4 mb-0" id="titulo-fiados">Pedidos a receber (Fiados)</h1>
-        <button type="button" class="btn btn-sm btn-primary" data-ir="pdv">+ Novo pedido no PDV</button>
+        <button type="button" class="btn btn-sm btn-primary" data-ir="pdv">+ Novo pedido no Balcão de Vendas</button>
       </div>
       <div class="card shadow-sm" id="cartao-fiados">
         <div class="table-responsive">
@@ -303,7 +303,7 @@
       <details class="guia-tela mt-4">
         <summary>Como usar esta tela</summary>
         <ol>
-          <li>Todo pedido confirmado como <strong>Fiado</strong> no PDV aparece aqui, com o vencimento.</li>
+          <li>Todo pedido confirmado como <strong>Fiado</strong> no Balcão de Vendas aparece aqui, com o vencimento.</li>
           <li>Ao receber, escolha a forma e clique em <strong>Receber</strong>. O valor entra no caixa aberto.</li>
           <li>Pedidos vencidos ficam em vermelho e contam no aviso da barra azul.</li>
         </ol>
@@ -410,14 +410,14 @@
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div>
           <h1 class="h4 mb-0" id="titulo-entrada">Entrada de Mercadorias &amp; Boletos</h1>
-          <div class="small text-muted">O XML da NF-e preenche tudo: você confere, ajusta o preço de venda e confirma.</div>
+          <div class="small text-muted">O arquivo da nota do fornecedor (XML) preenche tudo: você confere, ajusta o preço de venda e confirma.</div>
         </div>
         <div class="d-flex flex-wrap gap-2">
           <button type="button" class="btn btn-primary fw-semibold" id="btn-xml-simular">Simular leitura de NF-e (.xml)</button>
           <button type="button" class="btn btn-outline-secondary" id="btn-xml-foto">Foto ou PDF da nota <span class="badge text-bg-success ms-1">Pro</span></button>
         </div>
       </div>
-      <div class="alert alert-light border small mb-3" id="xml-explica"><strong>XML da NF-e:</strong> incluso no Básico e no Pro. <strong>Foto ou PDF da nota</strong> (quando o fornecedor não manda o XML): só no Pro, lido na nuvem. Nesta demonstração a nota é fictícia e nada sai do seu navegador.</div>
+      <div class="alert alert-light border small mb-3" id="xml-explica"><strong>XML da NF-e:</strong> incluso no Básico e no Pro. <strong>Foto ou PDF da nota</strong> (quando o fornecedor não manda o arquivo da nota): só no Pro, lido na nuvem. Nesta demonstração a nota é fictícia e nada sai do seu navegador.</div>
       <div class="card shadow-sm mb-3" id="cartao-xml">
         <div class="card-header bg-white d-flex flex-wrap justify-content-between gap-2">
           <span class="fw-semibold" id="xml-cabecalho">Nenhuma nota lida ainda</span>
@@ -434,7 +434,7 @@
         <div class="col-lg-6">
           <div class="card shadow-sm h-100">
             <div class="card-header bg-white fw-semibold">Boletos e parcelas da nota</div>
-            <ul class="list-group list-group-flush" id="lista-xml-boletos"><li class="list-group-item small text-muted">As duplicatas do XML aparecem aqui, com valor e vencimento.</li></ul>
+            <ul class="list-group list-group-flush" id="lista-xml-boletos"><li class="list-group-item small text-muted">As duplicatas do arquivo da nota aparecem aqui, com valor e vencimento.</li></ul>
           </div>
         </div>
         <div class="col-lg-6">

@@ -342,9 +342,9 @@
       pergunta: "Ajuste o valor médio de um banho no seu salão:"
     },
     hortifruti: {
-      ilimitado: "vendas, PDV rápido PLU/balança, tara 1 clique, atacarejo, perdas, FEFO, etiquetas e Encarte do Dia.",
+      ilimitado: "vendas, Balcão rápido PLU/balança, tara 1 clique, atacarejo, perdas, validade (vence primeiro), etiquetas e Encarte do Dia.",
       notaFiscal: "NFC-e própria para produtos (lojas do RJ, Certificado A1 + CSC e base pronta para 2027)",
-      detalhe: "Feito para Hortifrúti, Sacolão e Mercearia (Windows 10/11 + suporte universal a balanças novas e antigas): PDV Caixa Rápido Express por PLU e etiqueta EAN-13 com tara em 1 clique, atacarejo automático, Perdas & Quebras no Lucro Real, validade FEFO, etiquetas de gôndola, Encarte do Dia, Assistente Lateral local, Leitor PDF/Foto local e Controle Remoto do Dono (somente com internet).",
+      detalhe: "Feito para Hortifrúti, Sacolão e Mercearia (Windows 10/11 + suporte universal a balanças novas e antigas): Balcão em Caixa Rápido Express por PLU e etiqueta de código de barras com tara em 1 clique, atacarejo automático, Perdas & Quebras no Lucro Real, validade validade (vence primeiro), etiquetas de gôndola, Encarte do Dia, Assistente Lateral local, Leitor PDF/Foto local e Controle Remoto do Dono (somente com internet).",
       baixar: "../hortifruti/#download",
       demo: "../demo/hortifruti/",
       unidade: "vendas",
@@ -354,9 +354,9 @@
       pergunta: "Ajuste o valor médio de uma compra no seu hortifrúti:"
     },
     perfumaria: {
-      ilimitado: "vendas, PDV em Grade Visual com variações (ml/fragrância/cor), Kits Presente, Vale-Troca sem preço, Vale-Presente, Fidelidade, Comissões e Revista Digital.",
+      ilimitado: "vendas, Balcão em Grade Visual com variações (ml/fragrância/cor), Kits Presente, Vale-Troca sem preço, Vale-Presente, Fidelidade, Comissões e Revista Digital.",
       notaFiscal: "NFC-e própria para produtos (lojas do RJ, Certificado A1 + CSC e base pronta para 2027)",
-      detalhe: "Feito para Perfumaria, Cosméticos & Presentes (Windows 10/11 + offline-first + Modo Caixa Autônomo + App do Dono Seguro): PDV Grade Visual com variações, Kits Presente com baixa automática, Vale-Troca 80mm sem preço, Vale-Presente, Fidelidade & Aniversariantes (wa.me), Provadores, Comissões por Vendedora, Encomendas de Revista e Revista/Catálogo Digital (R$ 0,00).",
+      detalhe: "Feito para Perfumaria, Cosméticos & Presentes (Windows 10/11 + continua vendendo sem internet + Caixa reserva na rede da loja + Controle Remoto do Dono): Balcão em Grade Visual com variações, Kits Presente com baixa automática, Vale-Troca 80mm sem preço, Vale-Presente, Fidelidade & Aniversariantes (wa.me), Provadores, Comissões por Vendedora, Encomendas de Revista e Revista/Catálogo Digital (R$ 0,00).",
       baixar: "../perfumaria/#download",
       demo: "../demo/perfumaria/",
       unidade: "vendas",
@@ -368,7 +368,7 @@
     petshop: {
       ilimitado: "vendas, caixa, ração a granel, produtos, estoque, entregas e clientes.",
       notaFiscal: "NFC-e própria para produtos (lojas do RJ, Certificado A1 + CSC e base pronta para 2027)",
-      detalhe: "Operação completa para Pet Shop & Casa de Ração: PDV rápido, granel em 1 clique, lotes, fiados, Catálogo de Vendas / Encarte do Dia (R$ 0,00), Assistente Lateral local (R$ 0,00), Leitor XML/PDF/Foto local (R$ 0,00), Outros Aparelhos sem taxa e Controle Remoto do Dono (somente com internet).",
+      detalhe: "Operação completa para Pet Shop & Casa de Ração: Balcão rápido, granel em 1 clique, lotes, fiados, Catálogo de Vendas / Encarte do Dia (R$ 0,00), Assistente Lateral local (R$ 0,00), Leitor de nota (arquivo, PDF ou foto) local (R$ 0,00), Outros Aparelhos sem taxa e Controle Remoto do Dono (somente com internet).",
       baixar: "../baixar/",
       demo: "../demo/petshop/",
       unidade: "vendas",
@@ -380,7 +380,7 @@
     petshop_completo: {
       ilimitado: "vendas, caixa, ração a granel, estoque, Tutores & Pets e agenda de Banho & Tosa.",
       notaFiscal: "NFC-e própria para produtos (RJ, pronta para 2027); serviço de banho usa recibo não fiscal e NFS-e na prefeitura",
-      detalhe: "Pet Shop + Banho & Tosa integrados no mesmo caixa: economia de R$ 39,99/mês frente aos dois separados, com Catálogo de Vendas, Assistente Lateral local, Leitor XML/PDF/Foto local, Outros Aparelhos na Loja sem taxa e Controle Remoto do Dono (somente com internet).",
+      detalhe: "Pet Shop + Banho & Tosa integrados no mesmo caixa: economia de R$ 39,99/mês frente aos dois separados, com Catálogo de Vendas, Assistente Lateral local, Leitor de nota (arquivo, PDF ou foto) local, Outros Aparelhos na Loja sem taxa e Controle Remoto do Dono (somente com internet).",
       baixar: "../baixar/",
       demo: "../demo/petshop/",
       unidade: "vendas",

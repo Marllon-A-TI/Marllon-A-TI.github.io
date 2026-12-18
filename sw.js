@@ -19,7 +19,7 @@
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-18-dl95c21b";
+var VERSAO = "fluxo-site-v2026-12-18-dl3b5d1c";
 /* Caches que não são do modo offline do site e nunca podem ser apagados (ver app-banho-tosa/app_bt.js). */
 var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1"];
 var ARQUIVOS = [

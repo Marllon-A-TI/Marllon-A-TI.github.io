@@ -66,12 +66,12 @@
       dicas.push("Ative o desconto automático das taxas de débito e crédito no painel de Lucro Real para enxergar a margem líquida de cada venda.");
     } else if (selecao.rotina === "granel") {
       dicas.push(produto === "hortifruti"
-        ? "Use código PLU curto, etiqueta de balança EAN-13 com tara em 1 clique e Perdas & Quebras no Lucro Real."
+        ? "Use código PLU curto, etiqueta de balança com tara em 1 clique e Perdas & Quebras no Lucro Real."
         : "Use a função Abrir saco → granel em 1 clique para evitar perda de quilos na conversão do saco fechado.");
     } else if (selecao.rotina === "agenda") {
       dicas.push("Organize a agenda em 7 colunas com alertas AGRESSIVO/ALERGIA, Sala de Espera e envio direto do atendimento ao caixa.");
     } else {
-      dicas.push("Assistente Lateral local (R$ 0,00), Leitor XML/PDF/Foto local, Catálogo/Encarte do Dia e Controle Remoto do Dono (/dono/, somente com internet) já vêm incluídos no Plano Único Completo.");
+      dicas.push("Assistente Lateral local (R$ 0,00), Leitor de nota (arquivo, PDF ou foto) local, Catálogo/Encarte do Dia e Controle Remoto do Dono (/dono/, somente com internet) já vêm incluídos no Plano Único Completo.");
     }
 
     if (selecao.lojas === "2") {

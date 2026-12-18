@@ -588,7 +588,7 @@
     limparNo(lanEl);
     var lans = r.aparelhos_lan || [];
     if (!lans.length) {
-      lanEl.appendChild(criarEl("p", "dono-vazio", "Nenhum aparelho LAN extra conectado na loja."));
+      lanEl.appendChild(criarEl("p", "dono-vazio", "Nenhum aparelho extra conectado na loja."));
     } else {
       lans.forEach(function (d) {
         var it = criarEl("div", "dono-item");

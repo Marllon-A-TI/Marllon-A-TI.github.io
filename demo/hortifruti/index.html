@@ -6,14 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Demonstração — Fluxo Hortifrúti &amp; Mercearia</title>
-  <meta name="description" content="Demonstração interativa do Fluxo Hortifrúti &amp; Mercearia: PDV Modo Caixa Rápido Express, simulador de balança e tara em 1 clique, multiplicador 3*101, atacarejo automático, Tabela PLU F10, Troco Rápido, Preços do Dia CEASA, Perdas &amp; Quebras e Encarte do Dia.">
+  <meta name="description" content="Demonstração interativa do Fluxo Hortifrúti &amp; Mercearia: Balcão no Modo Caixa Rápido Express, simulador de balança e tara em 1 clique, multiplicador 3*101, atacarejo automático, Tabela PLU F10, Troco Rápido, Preços do Dia CEASA, Perdas &amp; Quebras e Encarte do Dia.">
   <link rel="canonical" href="https://erpfluxo.com.br/demo/hortifruti/">
   <meta property="og:site_name" content="Fluxo">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://erpfluxo.com.br/demo/hortifruti/">
   <meta property="og:title" content="Demonstração — Fluxo Hortifrúti &amp; Mercearia">
-  <meta property="og:description" content="Teste no navegador o PDV Caixa Rápido Express com balança, tara em 1 clique, atacarejo, Preços do Dia CEASA, Perdas no Lucro Real e Encarte do Dia.">
+  <meta property="og:description" content="Teste no navegador o Balcão em Caixa Rápido Express com balança, tara em 1 clique, atacarejo, Preços do Dia CEASA, Perdas no Lucro Real e Encarte do Dia.">
   <meta name="theme-color" content="#0b4f2b">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
@@ -35,7 +35,7 @@
       </button>
       <div class="collapse navbar-collapse" id="navbar-linha">
         <ul class="navbar-nav me-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
-          <li class="nav-item"><button type="button" class="nav-link fw-semibold active" data-tela="pdv">Vender (PDV)</button></li>
+          <li class="nav-item"><button type="button" class="nav-link fw-semibold active" data-tela="pdv">Vender</button></li>
           <li class="nav-item"><button type="button" class="nav-link" data-tela="ceasa">Preços do Dia (CEASA)</button></li>
           <li class="nav-item"><button type="button" class="nav-link" data-tela="perdas">Perdas &amp; Quebras</button></li>
           <li class="nav-item"><button type="button" class="nav-link" data-tela="encarte">Encarte &amp; Cartazete</button></li>
@@ -95,11 +95,11 @@
     <section data-painel="pdv" aria-labelledby="titulo-pdv">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <h1 class="h4 mb-0" id="titulo-pdv">Balcão de Vendas (PDV)</h1>
+          <h1 class="h4 mb-0" id="titulo-pdv">Balcão de Vendas</h1>
           <span class="badge text-bg-success py-2 px-3">Caixa #1 · Modo Caixa Rápido Express</span>
         </div>
         <div class="d-flex flex-wrap gap-2">
-          <div class="btn-group btn-group-sm" role="group" aria-label="Modo de exibição do PDV">
+          <div class="btn-group btn-group-sm" role="group" aria-label="Modo de exibição do Balcão de Vendas">
             <button type="button" class="btn btn-success active" id="btn-modo-express" aria-pressed="true">Caixa Rápido Express</button>
             <button type="button" class="btn btn-outline-success" id="btn-modo-grade" aria-pressed="false">Modo Grade (Visual)</button>
           </div>
@@ -161,7 +161,7 @@
             <div class="card-body">
               <form id="form-pdv-express" class="row g-2 align-items-end mb-3">
                 <div class="col-sm-8">
-                  <label for="input-pdv-comando" class="form-label fw-semibold mb-1">Código PLU, multiplicador (<kbd>3*101</kbd>, <kbd>0,5*102</kbd>) ou etiqueta EAN-13</label>
+                  <label for="input-pdv-comando" class="form-label fw-semibold mb-1">Código PLU, multiplicador (<kbd>3*101</kbd>, <kbd>0,5*102</kbd>) ou etiqueta de código de barras</label>
                   <input type="text" class="form-control form-control-lg" id="input-pdv-comando" placeholder="Ex.: 101, 3*101, 0,5*102 ou 2010100125009" autocomplete="off">
                 </div>
                 <div class="col-sm-4 d-grid">
@@ -173,7 +173,7 @@
                 <button type="button" class="btn btn-sm btn-outline-success" data-atalho-cmd="101">PLU 101 · Banana</button>
                 <button type="button" class="btn btn-sm btn-outline-success" data-atalho-cmd="3*101">3*101 (Atacarejo!)</button>
                 <button type="button" class="btn btn-sm btn-outline-success" data-atalho-cmd="0,5*102">0,5*102 · Tomate</button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" data-atalho-cmd="2010100125009">Bipar EAN-13 Balança</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-atalho-cmd="2010100125009">Bipar código de barras Balança</button>
               </div>
 
               <!-- Simulador de Balança ao Vivo + Tara 1 clique -->
@@ -223,9 +223,9 @@
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div>
           <h1 class="h4 mb-0" id="titulo-ceasa">Preços do Dia (CEASA)</h1>
-          <p class="small text-muted mb-0">Altere o preço de varejo ou atacarejo na tabela abaixo e veja atualizar imediatamente no PDV.</p>
+          <p class="small text-muted mb-0">Altere o preço de varejo ou atacarejo na tabela abaixo e veja atualizar imediatamente no Balcão de Vendas.</p>
         </div>
-        <button type="button" class="btn btn-sm btn-success" data-ir="pdv">Voltar ao PDV</button>
+        <button type="button" class="btn btn-sm btn-success" data-ir="pdv">Voltar ao Balcão de Vendas</button>
       </div>
       <div class="card shadow-sm">
         <div class="table-responsive">
@@ -255,7 +255,7 @@
           <h1 class="h4 mb-0" id="titulo-perdas">Perdas &amp; Quebras no Lucro Real</h1>
           <p class="small text-muted mb-0">Cada perda registrada baixa do estoque na hora e deduz diretamente do Lucro Real do dia.</p>
         </div>
-        <button type="button" class="btn btn-sm btn-success" data-ir="pdv">Voltar ao PDV</button>
+        <button type="button" class="btn btn-sm btn-success" data-ir="pdv">Voltar ao Balcão de Vendas</button>
       </div>
 
       <div class="row g-3 mb-3">
@@ -304,7 +304,7 @@
                   <select class="form-select" id="perda-motivo">
                     <option value="Murcha / Descarte">Murcha / Descarte</option>
                     <option value="Avaria no transporte">Avaria no transporte</option>
-                    <option value="Vencimento FEFO">Vencimento FEFO</option>
+                    <option value="Vencimento FEFO">Vencimento validade (vence primeiro)</option>
                   </select>
                 </div>
                 <button type="submit" class="btn btn-danger fw-semibold mt-1">Registrar perda e atualizar Lucro Real</button>
@@ -339,7 +339,7 @@
           <h1 class="h4 mb-0" id="titulo-encarte">Encarte do Dia (WhatsApp) &amp; Cartazete de Oferta</h1>
           <p class="small text-muted mb-0">Gere a lista pronta para grupos de WhatsApp e o cartazete de banca com os preços atualizados.</p>
         </div>
-        <button type="button" class="btn btn-sm btn-success" data-ir="pdv">Voltar ao PDV</button>
+        <button type="button" class="btn btn-sm btn-success" data-ir="pdv">Voltar ao Balcão de Vendas</button>
       </div>
       <div class="row g-3">
         <div class="col-lg-6">

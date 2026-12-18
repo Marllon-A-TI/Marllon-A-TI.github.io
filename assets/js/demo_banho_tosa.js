@@ -1,5 +1,5 @@
 /* Demonstração do Fluxo Banho & Tosa (edição enxuta). Dados fictícios, só neste navegador (sessionStorage).
- * Mesmo comportamento do ERP: agenda Agendado -> Em atendimento -> Pronto -> Entregue; "Enviar para o Caixa (PDV)"
+ * Mesmo comportamento do ERP: agenda Agendado -> Em atendimento -> Pronto -> Entregue; "Enviar para o Caixa"
  * cria UMA cobrança por atendimento (referência única); o caixa cobra pelo valor da agenda; nada é cobrado duas vezes.
  * Dinheiro sempre em centavos inteiros. Só createElement/textContent (CSP estrita, zero HTML montado em texto).
  */
@@ -287,7 +287,7 @@
       acoes.appendChild(bAvancar);
     }
     if (ag.status !== "cancelado" && cob.codigo === "nao_enviado") {
-      var bEnviar = h("button", { type: "button", class: "btn btn-sm btn-success", "data-enviar": String(ag.id), text: "Enviar para o Caixa (PDV)" });
+      var bEnviar = h("button", { type: "button", class: "btn btn-sm btn-success", "data-enviar": String(ag.id), text: "Enviar para o Caixa" });
       bEnviar.addEventListener("click", function () {
         enviarCaixa(ag.id);
       });
@@ -569,7 +569,7 @@
     renderizar();
   }
 
-  /* ------------------------------------------------------------------ caixa (PDV) */
+  /* ------------------------------------------------------------------ caixa (Balcão de Vendas) */
   function adicionarPrevenda(id) {
     var pv = prevenda(id);
     if (!pv || pv.venda) {
@@ -604,7 +604,7 @@
     var lista = $("lista-pre-vendas");
     limpar(lista);
     if (!pendentes.length) {
-      lista.appendChild(h("li", { class: "list-group-item small text-muted", text: "Nenhum serviço esperando. Na agenda, use \"Enviar para o Caixa (PDV)\"." }));
+      lista.appendChild(h("li", { class: "list-group-item small text-muted", text: "Nenhum serviço esperando. Na agenda, use \"Enviar para o Caixa\"." }));
     }
     for (var i = 0; i < pendentes.length; i += 1) {
       var pv = pendentes[i];
@@ -923,7 +923,7 @@
   var PASSOS = [
     { cap: 0, tela: "agenda", alvo: "card-novo-agendamento", titulo: "1. Agende um banho", texto: "Escolha o pet: se ele tem alergia, o aviso aparece em vermelho na hora. O valor sugerido vem do serviço e você pode mudar." },
     { cap: 0, tela: "agenda", alvo: "agenda-dias", titulo: "2. Ande o atendimento", texto: "Cada cartão mostra o status com cor. Clique no botão azul para passar de Agendado para Em atendimento, Pronto e Entregue." },
-    { cap: 1, tela: "agenda", alvo: "agenda-dias", titulo: "3. Envie ao caixa, uma vez só", texto: "\"Enviar para o Caixa (PDV)\" leva o valor da agenda ao caixa. Clicar de novo não cria outra cobrança." },
+    { cap: 1, tela: "agenda", alvo: "agenda-dias", titulo: "3. Envie ao caixa, uma vez só", texto: "\"Enviar para o Caixa\" leva o valor da agenda ao caixa. Clicar de novo não cria outra cobrança." },
     { cap: 1, tela: "pdv", alvo: "pdv-pre-vendas", titulo: "4. Cobre no Pix ou no cartão", texto: "O serviço espera aqui. Adicione ao pedido, junte um laço ou perfume se quiser e clique em Finalizar e Receber." },
     { cap: 2, tela: "automacoes", alvo: "card-lembretes", titulo: "5. Chame o cliente de volta", texto: "O lembrete de retorno mostra quem está na época do banho, pelo costume de cada pet. O Rádio da Loja tem anúncios prontos.", final: true }
   ];

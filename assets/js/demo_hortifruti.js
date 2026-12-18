@@ -59,7 +59,7 @@
     },
     {
       titulo: "5. Tudo incluso no balcão sem internet",
-      texto: "Plano Único Completo por R$ 49,99/mês, 24h grátis sem cartão, roda no balcão sem internet e conversa com balanças antigas e novas (Serial, USB e EAN-13).",
+      texto: "Plano Único Completo por R$ 49,99/mês, 24h grátis sem cartão, roda no balcão sem internet e conversa com balanças antigas e novas (cabo serial, USB e código de barras).",
       alvo: "tour-cta-assinar",
       tela: "pdv"
     }
@@ -211,7 +211,7 @@
     var raw = String(texto || "").trim();
     if (!raw) { return; }
 
-    /* Etiqueta EAN-13 de balança (prefixo 2: 2 + PLU 4 dígitos + peso 5 dígitos em gramas + DV) */
+    /* Etiqueta código de barras de balança (prefixo 2: 2 + PLU 4 dígitos + peso 5 dígitos em gramas + DV) */
     if (/^2\d{12}$/.test(raw)) {
       var pluEan = String(parseInt(raw.slice(1, 5), 10));
       var gramasEan = parseInt(raw.slice(5, 10), 10);
