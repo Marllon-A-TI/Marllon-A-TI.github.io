@@ -26,7 +26,7 @@
     },
     {
       titulo: "Plano Único Completo — R$ 49,99/mês",
-      texto: "R$ 49,99/mês com tudo liberado, 24h grátis sem cartão no Windows, Caixa reserva na rede da loja, sem internet e Controle Remoto do Dono no celular.",
+      texto: "R$ 49,99/mês com tudo liberado, 3 dias grátis sem cartão no Windows, Caixa reserva na rede da loja, sem internet e Controle Remoto do Dono no celular.",
       tela: "pdv",
       final: true
     }

@@ -15,11 +15,13 @@
  * v0.13.38: Onda 3 do PWA Banho & Tosa — segurança/licença em IndexedDB + relógio monotônico, zero sobreposição barra inferior, pacotes de banho, recibo WhatsApp C7, radar sumidos, meta diária e ponte .json v2.
  * v0.13.47: provas visuais reais (/por-dentro/ + lightbox "Ver na tela"); as .webp de assets/img/provas/ NÃO entram no
  *   precache (primeiro download offline enxuto): ficam no cache sob demanda (responde do cache e atualiza por trás).
+ * v0.15.1: App do Parceiro (/parceiro/): só arquivos estáticos entram no cache; as chamadas /public/v1/parceiro* vão SEMPRE direto
+ *   para a rede (nunca guardamos saldo, extrato ou sessão no aparelho). Rastreio ?parc= guardado só no localStorage da página.
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-18-dl3b5d1c";
+var VERSAO = "fluxo-site-v2026-12-19-dlb1df79";
 /* Caches que não são do modo offline do site e nunca podem ser apagados (ver app-banho-tosa/app_bt.js). */
 var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1"];
 var ARQUIVOS = [
@@ -138,6 +140,12 @@ var ARQUIVOS = [
   "./hortifruti/index.html",
   "./index.html",
   "./manifest.webmanifest",
+  "./parceiro/icone-parceiro-maskable.svg",
+  "./parceiro/icone-parceiro.svg",
+  "./parceiro/index.html",
+  "./parceiro/manifest.webmanifest",
+  "./parceiro/parceiro.css",
+  "./parceiro/parceiro.js",
   "./petshop/guia-instalacao-petshop.html",
   "./petshop/index.html",
   "./por-dentro/index.html",
@@ -296,6 +304,9 @@ self.addEventListener("fetch", function (ev) {
     return;
   }
   var url = new URL(req.url);
+  if (url.pathname.indexOf("/public/v1/parceiro") >= 0) {
+    return; /* App do Parceiro: dados financeiros e sessão NUNCA passam pelo cache (rede direta) */
+  }
   if (url.origin !== self.location.origin || url.pathname.indexOf("/dados/") >= 0) {
     return; /* fora do site ou dado vivo: vai direto para a rede */
   }

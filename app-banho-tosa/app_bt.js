@@ -10,7 +10,9 @@
   var DB_STORE = "estado";
   var DB_CHAVE = "principal";
   var LS_CHAVE = "fluxo_bt_estado_v1";
-  var DURACAO_TRIAL_MS = 24 * 60 * 60 * 1000;
+  var DURACAO_TRIAL_MS = 3 * 24 * 60 * 60 * 1000; /* padrão: 3 dias; a duração real vem do servidor (7 dias com código de parceiro) */
+  var DURACAO_TRIAL_MAX_MS = 8 * 24 * 60 * 60 * 1000;
+  var RE_PARC = /^PARC-[A-Z0-9]{2,20}$/;
   var RECUO_TOLERANCIA_MS = 10 * 60 * 1000;
   var LEMBRETE_BACKUP_MS = 7 * 24 * 60 * 60 * 1000;
   var cfgSite = window.FLUXO_SITE_CONFIG || {};
@@ -378,8 +380,17 @@
     estado.ultimo_agora_ms = Math.max(parseInt(estado.ultimo_agora_ms || 0, 10) || 0, parseInt(esp.ultimo_agora_ms || 0, 10) || 0);
   }
 
-  /* ------------------------------------------------------------------ Âncora do teste de 24h na nuvem */
-  function ancorarTeste(whats, cb) {
+  /* ------------------------------------------------------------------ Âncora do teste grátis na nuvem (3 dias; 7 com código de parceiro) */
+  function normalizarParceiro(bruto) {
+    var v = String(bruto || "").replace(/\s+/g, "").trim().toUpperCase();
+    return RE_PARC.test(v) ? v : "";
+  }
+
+  function parceiroSalvo() {
+    return typeof window.fluxoParceiroSalvo === "function" ? normalizarParceiro(window.fluxoParceiroSalvo()) : "";
+  }
+
+  function ancorarTeste(whats, cb, codigoParceiro) {
     var fim = cb || function () {};
     if (ancorandoTeste) {
       return;
@@ -392,6 +403,10 @@
     var corpo = { dispositivo_id: estado.dispositivo_id };
     if (whats) {
       corpo.whatsapp = whats;
+    }
+    var parc = codigoParceiro === undefined ? parceiroSalvo() : normalizarParceiro(codigoParceiro);
+    if (parc) {
+      corpo.codigo_parceiro = parc;
     }
     window.fetch(API_BASE + "/public/v1/pwa/teste/iniciar", {
       method: "POST",
@@ -431,11 +446,18 @@
       inicio = Math.min(inicio, estado.trial_inicio_ms);
     }
     var agora = Date.now();
+    /* O prazo vem do servidor (3 dias; 7 com código de parceiro); sem resposta válida vale o padrão de 3 dias. */
+    var duracao = DURACAO_TRIAL_MS;
+    var expiraSrv = Date.parse((d && d.expira_utc) || "");
+    var inicioSrv = Date.parse((d && d.inicio_utc) || "");
+    if (!isNaN(expiraSrv) && !isNaN(inicioSrv) && expiraSrv > inicioSrv && (expiraSrv - inicioSrv) <= DURACAO_TRIAL_MAX_MS) {
+      duracao = expiraSrv - inicioSrv;
+    }
     estado.teste = {
       inicio_ms: inicio,
       inicio_utc: new Date(inicio).toISOString(),
-      expira_utc: new Date(inicio + DURACAO_TRIAL_MS).toISOString(),
-      fim_ms: agora + (inicio + DURACAO_TRIAL_MS - servidor),
+      expira_utc: new Date(inicio + duracao).toISOString(),
+      fim_ms: agora + (inicio + duracao - servidor),
       comprovante: String(d.comprovante),
       com_whatsapp: comWhats || Boolean(anterior.com_whatsapp)
     };
@@ -456,7 +478,7 @@
     }
   }
 
-  /* ------------------------------------------------------------------ Licença (24h grátis + assinatura + carência 10d) */
+  /* ------------------------------------------------------------------ Licença (3 dias grátis + assinatura + carência 10d) */
   function situacaoLicenca() {
     atualizarRelogioMonotonico();
     var agora = Date.now();
@@ -484,15 +506,18 @@
     }
     var teste = estado.teste;
     if (!teste || !teste.comprovante) {
-      return { liberado: false, modo: "ativacao", texto: "Teste grátis de 24h ainda não ativado." };
+      return { liberado: false, modo: "ativacao", texto: "Teste grátis de 3 dias ainda não ativado." };
     }
     var restante = teste.fim_ms - agora;
     if (restante > 0) {
       var h = Math.floor(restante / 3600000);
       var m = Math.floor((restante % 3600000) / 60000);
+      if (h >= 48) {
+        return { liberado: true, modo: "trial", texto: "Teste grátis: " + Math.floor(h / 24) + " dias e " + (h % 24) + "h restantes" };
+      }
       return { liberado: true, modo: "trial", texto: "Teste grátis: " + h + "h " + pad2(m) + "m restantes" };
     }
-    return { liberado: false, modo: "expirada", texto: "Teste de 24h encerrado. Assine para continuar (Exportar Backup continua liberado)." };
+    return { liberado: false, modo: "expirada", texto: "Teste grátis encerrado. Assine para continuar (Exportar Backup continua liberado)." };
   }
 
   function exigirAcessoOperacional() {
@@ -534,7 +559,7 @@
       return;
     }
     var ativar = sit.modo === "ativacao";
-    var titulo = ativar ? "Comece seu teste grátis de 24h" : (sit.modo === "relogio_recuado" ? "Confira o relógio do celular" : "Seu acesso está em pausa");
+    var titulo = ativar ? "Comece seu teste grátis de 3 dias" : (sit.modo === "relogio_recuado" ? "Confira o relógio do celular" : "Seu acesso está em pausa");
     var texto = ativar
       ? "Na primeira ativação é preciso internet. Depois o app funciona mesmo sem sinal."
       : sit.texto + " Seus dados continuam guardados neste celular.";
@@ -3730,11 +3755,28 @@
         mostrarToast(a.getAttribute("data-sem-numero"));
       }
     });
+    var parcSalvo = parceiroSalvo();
+    if (parcSalvo) {
+      ["bloq-parceiro", "chk-parceiro"].forEach(function (idCampo) {
+        var campoP = document.getElementById(idCampo);
+        if (campoP && !campoP.value) {
+          campoP.value = parcSalvo;
+        }
+      });
+    }
     document.getElementById("btn-bloqueio-ativar").addEventListener("click", function () {
       var bruto = document.getElementById("bloq-whats").value.trim();
       var numero = normalizarFone(bruto);
       if (bruto && !numero) {
         avisoAtivacao = "WhatsApp inválido. Use DDD + número ou deixe em branco.";
+        renderizarFaixaLicenca();
+        return;
+      }
+      var campoParc = document.getElementById("bloq-parceiro");
+      var brutoParc = campoParc ? campoParc.value.replace(/\s+/g, "").trim() : "";
+      var parceiro = normalizarParceiro(brutoParc);
+      if (brutoParc && !parceiro) {
+        avisoAtivacao = "O código de parceiro tem o formato PARC-XXXX. Confira ou deixe em branco.";
         renderizarFaixaLicenca();
         return;
       }
@@ -3747,7 +3789,7 @@
           salvarEstado();
         }
         renderizarTudo();
-      });
+      }, parceiro);
     });
     document.getElementById("btn-bloqueio-validar").addEventListener("click", validarRelogio);
     document.getElementById("btn-bloqueio-assinar").addEventListener("click", function () {
@@ -4686,6 +4728,23 @@
       };
       if (whatsNum) {
         payloadCheckout.whatsapp = whatsNum;
+      }
+      var campoChkParc = document.getElementById("chk-parceiro");
+      var parcBruto = campoChkParc ? campoChkParc.value.replace(/\s+/g, "").trim() : "";
+      if (/^PARC-/i.test(cupomBruto)) {
+        parcBruto = parcBruto || cupomBruto;
+        cupomBruto = "";
+      }
+      if (parcBruto && !normalizarParceiro(parcBruto)) {
+        setStatusCheckout("erro", "O código de parceiro tem o formato PARC-XXXX. Confira ou deixe em branco.");
+        return;
+      }
+      if (parcBruto && /^IND-/i.test(cupomBruto)) {
+        setStatusCheckout("erro", "O código de parceiro e o Indique um Vizinho (IND-) não podem ser usados juntos. Apague um dos dois.");
+        return;
+      }
+      if (parcBruto) {
+        payloadCheckout.codigo_parceiro = normalizarParceiro(parcBruto);
       }
       if (cupomBruto) {
         if (/^IND-/i.test(cupomBruto)) {

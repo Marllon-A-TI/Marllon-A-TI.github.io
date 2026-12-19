@@ -35,7 +35,7 @@
 
   <main class="conteudo-app">
     <section class="cartao painel-bloqueio oculto" id="painel-bloqueio" aria-live="polite">
-      <h2 class="cartao-titulo" id="bloqueio-titulo">Comece seu teste grátis de 24h</h2>
+      <h2 class="cartao-titulo" id="bloqueio-titulo">Comece seu teste grátis de 3 dias</h2>
       <p class="texto-suave" id="bloqueio-texto"></p>
       <div id="bloqueio-ativacao">
         <div class="campo">
@@ -43,7 +43,12 @@
           <input type="tel" id="bloq-whats" placeholder="DDD + número" autocomplete="tel-national">
         </div>
         <p class="texto-suave">Serve para manter o mesmo prazo de teste se você reinstalar o app.</p>
-        <button type="button" class="btn btn-primario btn-largo" id="btn-bloqueio-ativar">Começar teste grátis de 24h</button>
+        <div class="campo">
+          <label for="bloq-parceiro">Código de parceiro (opcional — ex.: PARC-XXXX)</label>
+          <input type="text" id="bloq-parceiro" placeholder="PARC-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
+        </div>
+        <p class="texto-suave">Teste grátis de 3 dias. Com um código de parceiro, o teste vai para 7 dias (o preço continua o mesmo da tabela).</p>
+        <button type="button" class="btn btn-primario btn-largo" id="btn-bloqueio-ativar">Começar teste grátis de 3 dias</button>
         <p class="aviso-status aviso-info oculto" id="bloqueio-aviso"></p>
       </div>
       <div class="pilha-botoes">
@@ -676,6 +681,11 @@
           <div class="campo">
             <label for="chk-cupom">Cupom (opcional)</label>
             <input type="text" id="chk-cupom" placeholder="Se tiver um cupom" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="chk-parceiro">Código de parceiro (opcional — ex.: PARC-XXXX)</label>
+            <input type="text" id="chk-parceiro" placeholder="PARC-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
+            <small class="texto-suave">Mesmo preço da tabela, sem desconto extra. Não pode ser usado junto com o código IND- (Indique um Vizinho).</small>
           </div>
           <div class="campo">
             <label for="chk-nome">Nome Completo *</label>

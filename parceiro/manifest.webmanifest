@@ -1,0 +1,26 @@
+{
+  "id": "/parceiro/",
+  "name": "Fluxo — App do Parceiro",
+  "short_name": "Fluxo Parceiro",
+  "description": "App do Parceiro Fluxo: seu código, seus links de divulgação, suas comissões e seus repasses no celular. Funciona com internet.",
+  "lang": "pt-BR",
+  "start_url": "/parceiro/",
+  "scope": "/parceiro/",
+  "display": "standalone",
+  "background_color": "#0b1930",
+  "theme_color": "#0b1930",
+  "icons": [
+    {
+      "src": "./icone-parceiro.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icone-parceiro-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

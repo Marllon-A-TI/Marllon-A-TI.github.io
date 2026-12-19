@@ -296,17 +296,17 @@
     }
     for (i = 0; i < status.length; i += 1) {
       status[i].textContent = url
-        ? "Download direto e gratuito. Depois de instalar, você tem 24 horas para usar tudo sem pagar nada."
+        ? "Download direto e gratuito. Depois de instalar, você tem 3 dias para usar tudo sem pagar nada."
         : "Clique em Baixar instalador para ver onde pegar o arquivo, baixar o guia completo ou testar a demonstração.";
     }
     for (i = 0; i < statusHf.length; i += 1) {
       statusHf[i].textContent = urlHf
-        ? "Download direto e gratuito. Depois de instalar, você tem 24 horas para usar tudo sem pagar nada."
+        ? "Download direto e gratuito. Depois de instalar, você tem 3 dias para usar tudo sem pagar nada."
         : "Clique em Baixar instalador para ver o passo a passo de instalação no Windows 10 ou 11.";
     }
     for (i = 0; i < statusPf.length; i += 1) {
       statusPf[i].textContent = urlPf
-        ? "Download direto e gratuito. Depois de instalar, você tem 24 horas para usar tudo sem pagar nada."
+        ? "Download direto e gratuito. Depois de instalar, você tem 3 dias para usar tudo sem pagar nada."
         : "Instalador unificado v0.15.0 em preparação na próxima etapa; teste o Demo Interativo agora.";
     }
     function conectarBotao(listaBotoes, destinoUrl) {
@@ -708,4 +708,56 @@
       });
     }
   });
+})();
+
+/* v0.15.1 — Código de parceiro (?parc=PARC-XXXX): vale por 30 dias neste aparelho e preenche sozinho o campo do
+ * checkout e do app do celular. Só o código (sem dados pessoais) fica guardado; nunca é enviado a terceiros. */
+(function () {
+  "use strict";
+
+  var CHAVE = "fluxo_parc_v1";
+  var VALIDADE_MS = 30 * 24 * 60 * 60 * 1000;
+  var RE_PARC = /^PARC-[A-Z0-9]{2,20}$/;
+
+  function normalizar(bruto) {
+    var v = String(bruto || "").trim().toUpperCase();
+    return RE_PARC.test(v) ? v : "";
+  }
+
+  function lerSalvo() {
+    try {
+      var bruto = window.localStorage.getItem(CHAVE);
+      if (!bruto) {
+        return "";
+      }
+      var d = JSON.parse(bruto) || {};
+      var codigo = normalizar(d.codigo);
+      if (!codigo || !(Number(d.expira_ms) > Date.now())) {
+        window.localStorage.removeItem(CHAVE);
+        return "";
+      }
+      return codigo;
+    } catch (_e) {
+      return "";
+    }
+  }
+
+  function capturar() {
+    try {
+      var novo = normalizar(new URLSearchParams(window.location.search).get("parc"));
+      if (novo) {
+        window.localStorage.setItem(CHAVE, JSON.stringify({ codigo: novo, expira_ms: Date.now() + VALIDADE_MS }));
+        return novo;
+      }
+    } catch (_e) {
+      /* armazenamento indisponível: o código só vale nesta visita */
+    }
+    return lerSalvo();
+  }
+
+  window.fluxoParceiroSalvo = function () {
+    return lerSalvo();
+  };
+  window.fluxoParceiroNormalizar = normalizar;
+  capturar();
 })();

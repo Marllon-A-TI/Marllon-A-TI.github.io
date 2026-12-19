@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../" data-vertente="geral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fluxo — App do Parceiro</title>
+  <meta name="description" content="App do Parceiro Fluxo: seu código, seus links de divulgação, suas comissões e seus repasses no celular. Funciona com internet.">
+  <link rel="canonical" href="https://erpfluxo.com.br/parceiro/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0b1930">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="./parceiro.css">
+  <script src="../assets/js/config_site.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="./parceiro.js" defer></script>
+</head>
+<body class="parc-corpo">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="parc-topo">
+    <div class="recipiente parc-topo-linha">
+      <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+      <span class="parc-selo-internet">Funciona com internet</span>
+    </div>
+  </header>
+
+  <main id="conteudo" class="parc-principal">
+    <div class="recipiente parc-recipiente">
+      <h1 class="parc-titulo">App do Parceiro</h1>
+      <p class="parc-lead">Seu código, seus links, suas comissões e seus repasses, de onde você estiver.</p>
+
+      <div class="parc-aviso" id="parc-aviso" role="status" aria-live="polite" hidden></div>
+      <div class="parc-nota-instalar" id="parc-instalar" hidden>
+        <button type="button" class="parc-botao parc-botao-secundario" id="btn-parc-instalar">Instalar o app neste aparelho</button>
+      </div>
+
+      <!-- TELA 1: ENTRAR -->
+      <section class="parc-cartao" id="tela-entrar" aria-labelledby="t-entrar">
+        <h2 id="t-entrar">Entrar</h2>
+        <p class="parc-sub">Use o seu código de parceiro (exemplo: PARC-AB12) ou o e-mail cadastrado, mais a sua senha.</p>
+        <form class="parc-form" id="form-entrar" novalidate>
+          <div class="parc-campo">
+            <label for="parc-login">Código ou e-mail</label>
+            <input class="parc-input" id="parc-login" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120" required placeholder="PARC-XXXX ou voce@email.com">
+          </div>
+          <div class="parc-campo">
+            <label for="parc-senha">Senha</label>
+            <input class="parc-input" id="parc-senha" type="password" autocomplete="current-password" maxlength="128" required placeholder="Sua senha">
+          </div>
+          <button type="submit" class="parc-botao parc-botao-primario" id="btn-entrar">Entrar</button>
+        </form>
+        <p class="parc-nota">Primeiro acesso? Use a senha inicial que você recebeu da equipe do Fluxo. O app vai pedir para você criar a sua senha pessoal.</p>
+      </section>
+
+      <!-- TELA 2: DEFINIR / TROCAR SENHA -->
+      <section class="parc-cartao" id="tela-senha" aria-labelledby="t-senha" hidden>
+        <h2 id="t-senha">Definir minha senha pessoal</h2>
+        <p class="parc-sub" id="parc-senha-sub">Por segurança, crie agora a sua senha pessoal (mínimo de 10 caracteres).</p>
+        <form class="parc-form" id="form-senha" novalidate>
+          <div class="parc-campo">
+            <label for="parc-senha-atual">Senha atual</label>
+            <input class="parc-input" id="parc-senha-atual" type="password" autocomplete="current-password" maxlength="128" required>
+          </div>
+          <div class="parc-campo">
+            <label for="parc-senha-nova">Nova senha</label>
+            <input class="parc-input" id="parc-senha-nova" type="password" autocomplete="new-password" minlength="10" maxlength="128" required placeholder="Pelo menos 10 caracteres">
+          </div>
+          <div class="parc-campo">
+            <label for="parc-senha-repetir">Repetir a nova senha</label>
+            <input class="parc-input" id="parc-senha-repetir" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+          </div>
+          <button type="submit" class="parc-botao parc-botao-primario" id="btn-salvar-senha">Salvar minha senha</button>
+          <button type="button" class="parc-botao parc-botao-secundario" id="btn-cancelar-senha" hidden>Voltar</button>
+        </form>
+      </section>
+
+      <!-- TELA 3: PAINEL -->
+      <div id="tela-painel" hidden>
+        <div class="parc-barra">
+          <div>
+            <strong class="parc-nome" id="parc-nome">Parceiro</strong>
+            <span class="parc-codigo-mini" id="parc-codigo-mini"></span>
+          </div>
+          <div class="parc-barra-acoes">
+            <button type="button" class="parc-botao parc-botao-secundario parc-botao-pequeno" id="btn-atualizar">Atualizar</button>
+            <button type="button" class="parc-botao parc-botao-secundario parc-botao-pequeno" id="btn-trocar-senha">Trocar minha senha</button>
+            <button type="button" class="parc-botao parc-botao-perigo parc-botao-pequeno" id="btn-sair">Sair</button>
+          </div>
+        </div>
+
+        <section class="parc-cartao parc-alerta" id="parc-alerta-inatividade" hidden role="alert"></section>
+
+        <section class="parc-cartao" aria-labelledby="t-divulgar">
+          <h2 id="t-divulgar">Divulgação rápida</h2>
+          <p class="parc-sub">Seu código de parceiro. Quem entrar por um destes links fica ligado a você por 30 dias neste aparelho.</p>
+          <div class="parc-codigo-grande" id="parc-codigo-grande" aria-live="polite">PARC-----</div>
+          <div class="parc-acoes-linha">
+            <button type="button" class="parc-botao parc-botao-primario" id="btn-copiar-codigo">Copiar código</button>
+          </div>
+          <ul class="parc-links" id="parc-links"></ul>
+        </section>
+
+        <section class="parc-cartao" aria-labelledby="t-modelo">
+          <h2 id="t-modelo">Seu modelo de ganho</h2>
+          <p class="parc-modelo-texto" id="parc-modelo-texto"></p>
+          <p class="parc-modelo-b">Em qualquer modelo: contrato <strong>Semestral ou Anual</strong> pago à vista rende <strong>20% de uma vez</strong>.</p>
+          <div id="parc-escada" hidden>
+            <div class="parc-escada-topo">
+              <span id="parc-escada-faixa"></span>
+              <span id="parc-escada-faltam"></span>
+            </div>
+            <div class="parc-barra-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="parc-barra-prog">
+              <div class="parc-barra-prog-miolo" id="parc-barra-prog-miolo"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="parc-cartao" aria-labelledby="t-saldos">
+          <h2 id="t-saldos">Seus saldos</h2>
+          <div class="parc-saldos">
+            <div class="parc-saldo parc-saldo-carencia">
+              <span class="parc-saldo-rotulo">Em carência (7 dias)</span>
+              <strong class="parc-saldo-valor" id="saldo-carencia">R$ 0,00</strong>
+            </div>
+            <div class="parc-saldo parc-saldo-liberado">
+              <span class="parc-saldo-rotulo">Liberado para repasse</span>
+              <strong class="parc-saldo-valor" id="saldo-liberado">R$ 0,00</strong>
+            </div>
+            <div class="parc-saldo parc-saldo-pago">
+              <span class="parc-saldo-rotulo">Total já recebido</span>
+              <strong class="parc-saldo-valor" id="saldo-pago">R$ 0,00</strong>
+            </div>
+          </div>
+          <p class="parc-nota" id="parc-minimo"></p>
+        </section>
+
+        <section class="parc-cartao" aria-labelledby="t-extrato">
+          <h2 id="t-extrato">Extrato</h2>
+          <div class="parc-abas" role="tablist" aria-label="Extrato">
+            <button type="button" class="parc-aba parc-aba-ativa" role="tab" aria-selected="true" data-aba="vendas">Vendas e comissões</button>
+            <button type="button" class="parc-aba" role="tab" aria-selected="false" data-aba="repasses">Repasses recebidos</button>
+          </div>
+          <div id="aba-vendas" class="parc-lista" data-painel-aba="vendas"></div>
+          <div id="aba-repasses" class="parc-lista" data-painel-aba="repasses" hidden></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="parc-rodape">
+    <div class="recipiente">
+      <div class="rodape-legal">
+        <a href="../privacidade/">Política de Privacidade</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../termos/">Termos de Uso</a>
+      </div>
+      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
+    </div>
+  </footer>
+</body>
+</html>

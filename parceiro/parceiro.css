@@ -1,0 +1,497 @@
+/* App do Parceiro (/parceiro/) — mobile-first, botões grandes para usar na rua. CSP estrita: zero estilo inline. */
+.parc-corpo {
+  background: var(--superficie);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.parc-topo {
+  background: var(--marinho);
+  color: #fff;
+  padding: 10px 0;
+}
+
+.parc-topo .marca {
+  color: #fff;
+}
+
+.parc-topo-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.parc-selo-internet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+}
+
+.parc-selo-internet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fbbf24;
+}
+
+.parc-principal {
+  flex: 1 0 auto;
+  padding: 22px 0 40px;
+}
+
+.parc-recipiente {
+  max-width: 720px;
+}
+
+.parc-titulo {
+  margin: 0 0 4px;
+  font-size: 1.7rem;
+}
+
+.parc-lead {
+  margin: 0 0 16px;
+  color: #475569;
+}
+
+.parc-cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.parc-cartao h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+}
+
+.parc-sub,
+.parc-nota {
+  margin: 0 0 12px;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.parc-nota {
+  margin: 12px 0 0;
+  font-size: 0.88rem;
+}
+
+.parc-aviso {
+  border-radius: var(--raio-p);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-weight: 600;
+  border: 1px solid var(--borda-forte);
+  background: #fff;
+}
+
+.parc-aviso-erro {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.parc-aviso-ok {
+  background: var(--esmeralda-fundo);
+  border-color: #6ee7b7;
+  color: var(--esmeralda);
+}
+
+.parc-aviso-info {
+  background: var(--royal-claro);
+  border-color: #93c5fd;
+  color: var(--royal-escuro);
+}
+
+.parc-nota-instalar {
+  margin-bottom: 14px;
+}
+
+.parc-form {
+  display: grid;
+  gap: 14px;
+}
+
+.parc-campo label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.parc-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-p);
+  background: #fff;
+  color: var(--texto);
+  box-sizing: border-box;
+}
+
+.parc-input:focus-visible {
+  outline: 3px solid var(--royal-claro);
+  border-color: var(--royal);
+}
+
+.parc-botao {
+  min-height: 48px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--raio-p);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.parc-botao:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.parc-botao-primario {
+  background: var(--royal);
+  color: #fff;
+}
+
+.parc-botao-primario:hover:not(:disabled) {
+  background: var(--royal-escuro);
+}
+
+.parc-botao-secundario {
+  background: #fff;
+  color: var(--royal-escuro);
+  border-color: var(--borda-forte);
+}
+
+.parc-botao-perigo {
+  background: #fff;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.parc-botao-whats {
+  background: #047857;
+  color: #fff;
+}
+
+.parc-botao-pequeno {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+}
+
+.parc-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.parc-nome {
+  font-size: 1.1rem;
+}
+
+.parc-codigo-mini {
+  display: block;
+  color: #475569;
+  font-size: 0.88rem;
+}
+
+.parc-barra-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.parc-alerta {
+  font-weight: 600;
+}
+
+.parc-alerta-amarelo {
+  background: var(--ambar-fundo);
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.parc-alerta-vermelho {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.parc-codigo-grande {
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 16px 8px;
+  margin: 10px 0 12px;
+  border-radius: var(--raio);
+  background: var(--marinho);
+  color: #fff;
+  word-break: break-all;
+}
+
+.parc-acoes-linha {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.parc-acoes-linha .parc-botao {
+  flex: 1 1 auto;
+}
+
+.parc-links {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.parc-link-item {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.parc-link-rotulo {
+  font-weight: 700;
+}
+
+.parc-link-url {
+  color: #475569;
+  font-size: 0.82rem;
+  word-break: break-all;
+}
+
+.parc-link-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.parc-link-acoes .parc-botao {
+  flex: 1 1 140px;
+}
+
+.parc-modelo-texto,
+.parc-modelo-b {
+  margin: 0 0 10px;
+}
+
+.parc-escada-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+.parc-barra-prog {
+  height: 16px;
+  background: var(--borda);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.parc-barra-prog-miolo {
+  height: 100%;
+  background: var(--esmeralda);
+  border-radius: 999px;
+}
+
+.parc-saldos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.parc-saldo {
+  border-radius: var(--raio-p);
+  padding: 14px;
+  border: 1px solid var(--borda);
+  display: grid;
+  gap: 4px;
+}
+
+.parc-saldo-rotulo {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.parc-saldo-valor {
+  font-size: 1.5rem;
+}
+
+.parc-saldo-carencia {
+  background: var(--ambar-fundo);
+}
+
+.parc-saldo-liberado {
+  background: var(--esmeralda-fundo);
+}
+
+.parc-saldo-pago {
+  background: var(--royal-claro);
+}
+
+.parc-abas {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 12px;
+  flex-wrap: wrap;
+}
+
+.parc-aba {
+  flex: 1 1 140px;
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: var(--raio-p);
+  border: 1px solid var(--borda-forte);
+  background: #fff;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.parc-aba-ativa {
+  background: var(--royal);
+  border-color: var(--royal);
+  color: #fff;
+}
+
+.parc-lista {
+  display: grid;
+  gap: 10px;
+}
+
+.parc-linha {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.parc-linha-topo,
+.parc-linha-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.parc-linha-det,
+.parc-linha-nota {
+  color: #475569;
+  font-size: 0.88rem;
+}
+
+.parc-negativo {
+  color: #991b1b;
+}
+
+.parc-selo {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--borda);
+  color: var(--texto);
+}
+
+.parc-selo-liberada {
+  background: var(--esmeralda-fundo);
+  color: var(--esmeralda);
+}
+
+.parc-selo-em_carencia_7d {
+  background: var(--ambar-fundo);
+  color: #92400e;
+}
+
+.parc-selo-paga {
+  background: var(--royal-claro);
+  color: var(--royal-escuro);
+}
+
+.parc-selo-estornada,
+.parc-selo-retida_inatividade_60d {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.parc-vazio {
+  margin: 0;
+  color: #475569;
+}
+
+.parc-copia-oculta {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  opacity: 0;
+}
+
+.parc-rodape {
+  background: var(--marinho);
+  color: var(--texto-claro);
+  padding: 18px 0;
+  font-size: 0.85rem;
+}
+
+.parc-rodape a {
+  color: #fff;
+}
+
+@media (min-width: 640px) {
+  .parc-saldos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.parc-prog-0 { width: 0%; }
+.parc-prog-5 { width: 5%; }
+.parc-prog-10 { width: 10%; }
+.parc-prog-15 { width: 15%; }
+.parc-prog-20 { width: 20%; }
+.parc-prog-25 { width: 25%; }
+.parc-prog-30 { width: 30%; }
+.parc-prog-35 { width: 35%; }
+.parc-prog-40 { width: 40%; }
+.parc-prog-45 { width: 45%; }
+.parc-prog-50 { width: 50%; }
+.parc-prog-55 { width: 55%; }
+.parc-prog-60 { width: 60%; }
+.parc-prog-65 { width: 65%; }
+.parc-prog-70 { width: 70%; }
+.parc-prog-75 { width: 75%; }
+.parc-prog-80 { width: 80%; }
+.parc-prog-85 { width: 85%; }
+.parc-prog-90 { width: 90%; }
+.parc-prog-95 { width: 95%; }
+.parc-prog-100 { width: 100%; }

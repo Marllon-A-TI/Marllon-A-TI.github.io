@@ -818,7 +818,7 @@
     var negrito = document.createElement("strong");
     negrito.textContent = "Pronto para usar na sua loja? ";
     texto.appendChild(negrito);
-    texto.appendChild(document.createTextNode("Teste 24h grátis sem cartão no seu computador."));
+    texto.appendChild(document.createTextNode("Teste 3 dias grátis sem cartão no seu computador."));
     barra.appendChild(texto);
 
     var acoes = document.createElement("div");
@@ -827,7 +827,7 @@
     var linkBaixar = document.createElement("a");
     linkBaixar.className = "btn btn-sm btn-success";
     linkBaixar.href = "../../baixar/";
-    linkBaixar.textContent = "Baixar 24h grátis";
+    linkBaixar.textContent = "Baixar 3 dias grátis";
     acoes.appendChild(linkBaixar);
 
     var linkAssinar = document.createElement("a");
@@ -2164,7 +2164,7 @@
       acao: "Tocar anúncio de demonstração", fazer: function () {
         tocarAnuncioDemo();
       },
-      final: "Instalação R$ 0,00 com guia passo a passo, 24 horas grátis no seu computador e Pet Shop a partir de R$ 69,99/mês com NFC-e própria inclusa (RJ)."
+      final: "Instalação R$ 0,00 com guia passo a passo, 3 dias grátis no seu computador e Pet Shop a partir de R$ 69,99/mês com NFC-e própria inclusa (RJ)."
     }
   ];
 

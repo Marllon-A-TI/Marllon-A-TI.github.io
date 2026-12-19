@@ -59,7 +59,7 @@
     },
     {
       titulo: "5. Tudo incluso no balcão sem internet",
-      texto: "Plano Único Completo por R$ 49,99/mês, 24h grátis sem cartão, roda no balcão sem internet e conversa com balanças antigas e novas (cabo serial, USB e código de barras).",
+      texto: "Plano Único Completo por R$ 49,99/mês, 3 dias grátis sem cartão, roda no balcão sem internet e conversa com balanças antigas e novas (cabo serial, USB e código de barras).",
       alvo: "tour-cta-assinar",
       tela: "pdv"
     }

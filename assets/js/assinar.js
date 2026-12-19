@@ -843,6 +843,95 @@
     }, INTERVALO_POLL_MS);
   }
 
+  /* v0.15.1 — Código de parceiro (PARC-XXXX): conferido ao vivo; não soma com o Indique um Vizinho (IND-). */
+  var RE_PARC = /^PARC-[A-Z0-9]{2,20}$/;
+  var MSG_PARC_PADRAO = "Veio por um parceiro do Fluxo? Informe o código dele. O preço é o mesmo da tabela, sem desconto extra, e o teste grátis vai para 7 dias. O código de parceiro e o Indique um Vizinho não podem ser usados juntos.";
+  var timerParceiro = 0;
+  var contadorParceiro = 0;
+
+  function limparParceiro(bruto) {
+    return String(bruto || "").replace(/\s+/g, "").trim().toUpperCase();
+  }
+
+  function mensagemParceiro(texto, tipo) {
+    var caixa = $("ck-parceiro-msg");
+    if (!caixa) {
+      return;
+    }
+    caixa.textContent = texto;
+    caixa.className = "nota-pequena campo-msg" + (tipo ? " campo-msg-" + tipo : "");
+  }
+
+  function conflitoParceiroIndicacao() {
+    var parc = $("ck-parceiro") ? limparParceiro($("ck-parceiro").value) : "";
+    var cupom = $("ck-cupom") ? limparCupom($("ck-cupom").value) : "";
+    return Boolean(parc) && cupom.indexOf("IND-") === 0;
+  }
+
+  function validarParceiroAoVivo() {
+    var campo = $("ck-parceiro");
+    if (!campo) {
+      return;
+    }
+    var codigo = limparParceiro(campo.value);
+    contadorParceiro += 1;
+    var minha = contadorParceiro;
+    estado.parceiroConfirmado = "";
+    if (!codigo) {
+      mensagemParceiro(MSG_PARC_PADRAO, "");
+      return;
+    }
+    if (conflitoParceiroIndicacao()) {
+      mensagemParceiro("O código de parceiro e o Indique um Vizinho (IND-) não podem ser usados juntos. Use só um dos dois.", "erro");
+      return;
+    }
+    if (!RE_PARC.test(codigo)) {
+      mensagemParceiro("O código de parceiro tem o formato PARC-XXXX.", "erro");
+      return;
+    }
+    mensagemParceiro("Conferindo o código...", "");
+    fetch(API_BASE + "/public/v1/parceiros/validar-codigo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ codigo: codigo }),
+      cache: "no-store"
+    })
+      .then(function (resp) {
+        return resp.json().catch(function () {
+          return {};
+        }).then(function (dados) {
+          return { ok: resp.ok, status: resp.status, dados: dados };
+        });
+      })
+      .then(function (res) {
+        if (minha !== contadorParceiro) {
+          return;
+        }
+        if (res.ok && res.dados && res.dados.valido) {
+          estado.parceiroConfirmado = codigo;
+          var nome = String(res.dados.nome_exibicao || "").slice(0, 30) || "parceiro";
+          var dias = Number(res.dados.dias_teste) || 7;
+          mensagemParceiro("Parceiro confirmado: " + nome + " · Mesmo preço da tabela (sem desconto extra) · Benefício: " + dias + " dias grátis para testar o sistema", "ok");
+        } else if (res.status === 429) {
+          mensagemParceiro("Muitas conferências seguidas. Aguarde um pouco; o código também é conferido ao gerar o pagamento.", "erro");
+        } else if (res.status === 404 || res.status === 400) {
+          mensagemParceiro("Código de parceiro inválido ou inativo. Confira com quem indicou.", "erro");
+        } else {
+          mensagemParceiro("Não foi possível conferir agora. O código será conferido ao gerar o pagamento.", "");
+        }
+      })
+      .catch(function () {
+        if (minha === contadorParceiro) {
+          mensagemParceiro("Sem conexão para conferir agora. O código será conferido ao gerar o pagamento.", "");
+        }
+      });
+  }
+
+  function agendarValidacaoParceiro() {
+    window.clearTimeout(timerParceiro);
+    timerParceiro = window.setTimeout(validarParceiroAoVivo, 450);
+  }
+
   function enviarCheckout(ev) {
     ev.preventDefault();
     var erroBox = $("ck-erro");
@@ -851,6 +940,15 @@
     var nome = limparNome($("ck-nome").value);
     var doc = somenteDigitos($("ck-doc").value);
     var cupom = limparCupom($("ck-cupom").value);
+    var parceiro = $("ck-parceiro") ? limparParceiro($("ck-parceiro").value) : "";
+    if (cupom.indexOf("PARC-") === 0) {
+      parceiro = parceiro || cupom;
+      cupom = "";
+      $("ck-cupom").value = "";
+      if ($("ck-parceiro")) {
+        $("ck-parceiro").value = parceiro;
+      }
+    }
     var zap = $("ck-whatsapp") ? somenteDigitos(formatarWhatsapp($("ck-whatsapp").value)) : "";
     $("ck-nome").value = nome;
     $("ck-cupom").value = cupom;
@@ -879,6 +977,18 @@
       erroBox.textContent = "WhatsApp incompleto. Use DDD + número, ou deixe em branco.";
       erroBox.hidden = false;
       $("ck-whatsapp").focus();
+      return;
+    }
+    if (parceiro && cupom.indexOf("IND-") === 0) {
+      erroBox.textContent = "O código de parceiro e o Indique um Vizinho (IND-) não podem ser usados juntos. Apague um dos dois.";
+      erroBox.hidden = false;
+      $("ck-parceiro").focus();
+      return;
+    }
+    if (parceiro && !RE_PARC.test(parceiro)) {
+      erroBox.textContent = "O código de parceiro tem o formato PARC-XXXX. Confira ou deixe o campo em branco.";
+      erroBox.hidden = false;
+      $("ck-parceiro").focus();
       return;
     }
     if (!$("ck-aceite").checked) {
@@ -919,6 +1029,9 @@
       } else {
         payload.cupom = cupom;
       }
+    }
+    if (parceiro) {
+      payload.codigo_parceiro = parceiro;
     }
     if (typeof window.fluxoEnviarEventoFunil === "function") {
       window.fluxoEnviarEventoFunil("checkout_iniciado", estado.edicao);
@@ -1023,6 +1136,15 @@
     });
 
     $("ck-cupom").addEventListener("input", atualizarResumo);
+    if ($("ck-parceiro")) {
+      $("ck-parceiro").addEventListener("input", agendarValidacaoParceiro);
+      $("ck-cupom").addEventListener("input", agendarValidacaoParceiro);
+      var salvoParc = typeof window.fluxoParceiroSalvo === "function" ? window.fluxoParceiroSalvo() : "";
+      if (salvoParc && !$("ck-parceiro").value) {
+        $("ck-parceiro").value = salvoParc;
+        validarParceiroAoVivo();
+      }
+    }
 
     if ($("ck-whatsapp")) {
       $("ck-whatsapp").addEventListener("input", function (ev) {

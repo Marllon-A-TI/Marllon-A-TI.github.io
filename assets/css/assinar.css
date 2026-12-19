@@ -484,3 +484,14 @@
 .opcoes-grade-4 .opcao-card[data-edicao="petshop_completo"] {
   grid-column: 1 / -1;
 }
+
+/* v0.15.1 — mensagem do código de parceiro (conferido ao vivo). */
+.campo-msg-ok {
+  color: var(--esmeralda);
+  font-weight: 700;
+}
+
+.campo-msg-erro {
+  color: #991b1b;
+  font-weight: 700;
+}

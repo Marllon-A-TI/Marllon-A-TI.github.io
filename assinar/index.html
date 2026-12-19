@@ -51,7 +51,7 @@
   <main id="conteudo">
     <section class="assinar-heroi">
       <div class="recipiente">
-        <p class="selo-garantias">Plano Único Completo · 24h grátis sem cartão · Arrependimento de 7 dias (CDC, art. 49) · Seus dados exportáveis sempre</p>
+        <p class="selo-garantias">Plano Único Completo · 3 dias grátis sem cartão (7 dias com código de parceiro) · Arrependimento de 7 dias (CDC, art. 49) · Seus dados exportáveis sempre</p>
         <h1 id="assinar-hero-titulo">Assine o Fluxo direto pelo site</h1>
         <p class="lead">Sem planos divididos nem recursos travados: escolha o sistema da sua loja, o ciclo e a quantidade de unidades. Após o pagamento por Pix ou cartão, o Código de Ativação aparece aqui na tela.</p>
       </div>
@@ -191,7 +191,13 @@
               <div class="campo-grupo">
                 <label class="campo-rotulo" for="ck-cupom">Cupom de desconto ou Indique um Vizinho (opcional)</label>
                 <input type="text" class="campo-input" id="ck-cupom" maxlength="24" autocomplete="off" placeholder="Digite um cupom ou código IND-XXXXXX">
-                <small class="nota-pequena">O código é conferido com segurança no servidor antes do pagamento. Indique um Vizinho (<code>IND-XXXXXX</code>): R$ 20,00 OFF no 1.&ordm; mês (não soma com outro desconto; vale o maior).</small>
+                <small class="nota-pequena">O código é conferido com segurança no servidor antes do pagamento. Indique um Vizinho (<code>IND-XXXXXX</code>): R$ 14,99 OFF no 1.&ordm; mês (não soma com outro desconto; vale o maior).</small>
+              </div>
+
+              <div class="campo-grupo">
+                <label class="campo-rotulo" for="ck-parceiro">Código de parceiro (opcional — ex.: PARC-XXXX)</label>
+                <input type="text" class="campo-input" id="ck-parceiro" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PARC-XXXX">
+                <small class="nota-pequena campo-msg" id="ck-parceiro-msg" role="status" aria-live="polite">Veio por um parceiro do Fluxo? Informe o código dele. O preço é o mesmo da tabela, sem desconto extra, e o teste grátis vai para 7 dias. O código de parceiro e o Indique um Vizinho não podem ser usados juntos.</small>
               </div>
 
               <div class="aviso-arrependimento" id="aviso-arrependimento">
@@ -210,7 +216,7 @@
               <div class="assinar-acoes-full">
                 <button type="submit" class="botao botao-primario" id="btn-gerar-pagamento" disabled>Gerar pagamento</button>
               </div>
-              <p class="nota-pequena">Seus dados de cobrança vão direto para a empresa que processa o pagamento (Asaas). Preferindo testar antes, <a href="../baixar/">baixe e use 24 horas grátis</a>.</p>
+              <p class="nota-pequena">Seus dados de cobrança vão direto para a empresa que processa o pagamento (Asaas). Preferindo testar antes, <a href="../baixar/">baixe e use 3 dias grátis</a>.</p>
             </form>
             <p class="nota-pequena" id="link-outros-sistemas" hidden><a href="./">Ver outros sistemas do Ecossistema Fluxo</a></p>
           </div>
@@ -303,7 +309,7 @@
             <strong>100% ilimitado no Plano Único Completo:</strong> <span id="res-ilimitado">vendas, caixa, produtos, estoque, clientes e relatórios.</span>
           </div>
           <ul class="lista-check">
-            <li>Instalação grátis (R$ 0,00) + 24h de teste sem cartão</li>
+            <li>Instalação grátis (R$ 0,00) + 3 dias de teste sem cartão</li>
             <li id="res-nota-fiscal">NFC-e própria para produtos (lojas do RJ, com Certificado A1 + CSC e base pronta para 2027)</li>
             <li>Assistente Lateral local, Leitor PDF/Foto local e Catálogo / Encarte do Dia (R$ 0,00)</li>
             <li>Outros Aparelhos na Loja sem taxa por terminal (funciona sem internet)</li>
@@ -323,7 +329,7 @@
               </ol>
             </details>
           </div>
-          <p class="nota-pequena">Quer testar antes de assinar? <a id="res-teste-baixar" href="../baixar/" data-download-petshop>Baixe grátis e use 24 horas completas</a> ou abra a <a id="res-teste-demo" href="../demo/petshop/">demonstração no navegador</a>.</p>
+          <p class="nota-pequena">Quer testar antes de assinar? <a id="res-teste-baixar" href="../baixar/" data-download-petshop>Baixe grátis e use 3 dias completos</a> ou abra a <a id="res-teste-demo" href="../demo/petshop/">demonstração no navegador</a>.</p>
         </aside>
       </div>
       <div class="recipiente">

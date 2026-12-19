@@ -733,7 +733,7 @@
     var negrito = document.createElement("strong");
     negrito.textContent = "Pronto para usar na sua loja? ";
     texto.appendChild(negrito);
-    texto.appendChild(document.createTextNode("Teste 24h grátis sem cartão no celular ou computador."));
+    texto.appendChild(document.createTextNode("Teste 3 dias grátis sem cartão no celular ou computador."));
     barra.appendChild(texto);
 
     var acoes = document.createElement("div");
@@ -742,7 +742,7 @@
     var linkApp = document.createElement("a");
     linkApp.className = "btn btn-sm btn-success";
     linkApp.href = "../../app-banho-tosa/";
-    linkApp.textContent = "Abrir App Celular (24h grátis)";
+    linkApp.textContent = "Abrir App Celular (3 dias grátis)";
     acoes.appendChild(linkApp);
 
     var linkAssinar = document.createElement("a");

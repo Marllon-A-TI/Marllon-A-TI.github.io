@@ -7,20 +7,20 @@
 
   window.FLUXO_SITE_CONFIG = Object.freeze({
     /* Instalador Pet Shop + Banho & Tosa (Windows 10/11 64 bits). */
-    urlInstaladorPetShop: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.15.0-release-petshop/Instalador_Fluxo_PetShop_0.15.0.exe",
+    urlInstaladorPetShop: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.15.1-release-petshop/Instalador_Fluxo_PetShop_0.15.1.exe",
     /* Uso interno do Hub (botão de Release). NUNCA aparece para o visitante do site. */
-    caminhoLocalInstaladorPetShop: "entregas_instalacao\\Fluxo_PetShop\\Instalador_Fluxo_PetShop_0.15.0.exe",
-    versaoInstaladorPetShop: "0.15.0",
+    caminhoLocalInstaladorPetShop: "entregas_instalacao\\Fluxo_PetShop\\Instalador_Fluxo_PetShop_0.15.1.exe",
+    versaoInstaladorPetShop: "0.15.1",
     tamanhoInstaladorPetShop: "cerca de 86 MB",
     /* Instalador Hortifrúti & Mercearia (Windows 10/11 64 bits). */
-    urlInstaladorHortifruti: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.15.0-release-hortifruti/Instalador_Fluxo_Hortifruti_0.15.0.exe",
-    caminhoLocalInstaladorHortifruti: "entregas_instalacao\\Fluxo_Hortifruti\\Instalador_Fluxo_Hortifruti_0.15.0.exe",
-    versaoInstaladorHortifruti: "0.15.0",
+    urlInstaladorHortifruti: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.15.1-release-hortifruti/Instalador_Fluxo_Hortifruti_0.15.1.exe",
+    caminhoLocalInstaladorHortifruti: "entregas_instalacao\\Fluxo_Hortifruti\\Instalador_Fluxo_Hortifruti_0.15.1.exe",
+    versaoInstaladorHortifruti: "0.15.1",
     tamanhoInstaladorHortifruti: "cerca de 86 MB",
     /* Instalador Perfumaria & Cosméticos (Windows 10/11 64 bits — release unificada v0.15.0). */
-    urlInstaladorPerfumaria: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.15.0-release-perfumaria/Instalador_Fluxo_Perfumaria_0.15.0.exe",
-    caminhoLocalInstaladorPerfumaria: "entregas_instalacao\\Fluxo_Perfumaria\\Instalador_Fluxo_Perfumaria_0.15.0.exe",
-    versaoInstaladorPerfumaria: "0.15.0",
+    urlInstaladorPerfumaria: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.15.1-release-perfumaria/Instalador_Fluxo_Perfumaria_0.15.1.exe",
+    caminhoLocalInstaladorPerfumaria: "entregas_instalacao\\Fluxo_Perfumaria\\Instalador_Fluxo_Perfumaria_0.15.1.exe",
+    versaoInstaladorPerfumaria: "0.15.1",
     tamanhoInstaladorPerfumaria: "cerca de 86 MB",
     /* Rota pública já existente na fluxo-api-cliente (POST /public/v1/avaliacoes, CORS travado na origem do site). */
     urlApiAvaliacoes: "https://fluxo-api-cliente-45065395815.southamerica-east1.run.app/public/v1/avaliacoes",
