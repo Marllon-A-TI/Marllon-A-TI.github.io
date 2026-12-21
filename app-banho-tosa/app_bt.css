@@ -38,7 +38,7 @@
   --bt-primaria: #1684a8;
   --bt-primaria-esc: #9bd8ec;
   --bt-verde-bg: #12301f;
-  --bt-verde: #2f9e68;
+  --bt-verde: #5fd69b;
   --bt-alerta-bg: #3a1a17;
   --bt-alerta: #ff9a8f;
   --bt-aviso-bg: #35280c;
@@ -1403,3 +1403,18 @@ a[data-sem-numero] {
 .pill-ag-pronto { background: var(--bt-verde-bg); color: var(--bt-verde); }
 :root[data-tema="escuro"] .pill-ag-em_atendimento { background: var(--bt-taxi-bg); color: var(--bt-taxi); }
 :root[data-tema="escuro"] .pill-ag-pronto { background: var(--bt-verde-bg); color: var(--bt-verde); }
+
+/* Temas Neutro (Balcão) e Escuro: selos e barras com fundo fixo também respeitam o tema (contraste >= 4,5:1). */
+:root[data-tema="escuro"] .selo-prioridade { background: #4a3b0a; color: #fde68a; }
+:root[data-tema="escuro"] .selo-pacote { background: #2e2160; color: #ddd6fe; }
+:root[data-tema="escuro"] .selo-checklist { background: var(--bt-leve); color: var(--bt-suave); }
+:root[data-tema="escuro"] .btn-chip-repetir:hover { background: var(--bt-borda); }
+:root[data-tema="escuro"] .meta-progresso,
+:root[data-tema="escuro"] .meta-progresso::-webkit-progress-bar { background: var(--bt-leve); }
+:root[data-tema="neutro"] .banner-calmo:not(.banner-renovacao),
+:root[data-tema="neutro"] .aviso-info,
+:root[data-tema="neutro"] .caixa-aviso-rede,
+:root[data-tema="neutro"] .caixa-card-saldo,
+:root[data-tema="neutro"] .btn-chip-repetir,
+:root[data-tema="neutro"] .chip-horario,
+:root[data-tema="neutro"] .contador-pill { background: var(--bt-leve); color: var(--bt-primaria-esc); border-color: var(--bt-borda); }

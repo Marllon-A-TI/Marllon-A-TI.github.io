@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../" data-vertente="geral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fluxo — Portal do Contador Parceiro</title>
+  <meta name="description" content="Portal do Contador Parceiro: baixe, somente para leitura, o pacote fiscal mensal das lojas que autorizaram o seu acesso. Funciona com internet.">
+  <link rel="canonical" href="https://erpfluxo.com.br/contador/">
+  <meta name="theme-color" content="#0b1930">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../parceiro/parceiro.css">
+  <link rel="stylesheet" href="./contador.css">
+  <script src="../assets/js/config_site.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="./contador.js" defer></script>
+</head>
+<body class="parc-corpo">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="parc-topo">
+    <div class="recipiente parc-topo-linha">
+      <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+      <span class="parc-selo-internet">Funciona com internet</span>
+    </div>
+  </header>
+
+  <main id="conteudo" class="parc-principal">
+    <div class="recipiente parc-recipiente">
+      <h1 class="parc-titulo">Portal do Contador Parceiro</h1>
+      <p class="parc-lead">Os pacotes fiscais mensais das lojas que autorizaram o seu acesso. Somente leitura.</p>
+
+      <div class="parc-aviso" id="ct-aviso" role="status" aria-live="polite" hidden></div>
+
+      <!-- ENTRAR -->
+      <section class="parc-cartao" id="ct-entrar" aria-labelledby="t-ct-entrar">
+        <h2 id="t-ct-entrar">Entrar</h2>
+        <p class="parc-sub">Use o mesmo código de parceiro (exemplo: PARC-AB12) ou e-mail e senha do App do Parceiro.</p>
+        <form class="parc-form" id="ct-form" novalidate>
+          <div class="parc-campo">
+            <label for="ct-login">Código ou e-mail</label>
+            <input class="parc-input" id="ct-login" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120" required placeholder="PARC-XXXX ou voce@email.com">
+          </div>
+          <div class="parc-campo">
+            <label for="ct-senha-campo">Senha</label>
+            <input class="parc-input" id="ct-senha-campo" type="password" autocomplete="current-password" maxlength="128" required placeholder="Sua senha">
+          </div>
+          <button type="submit" class="parc-botao parc-botao-primario" id="ct-btn-entrar">Entrar</button>
+        </form>
+      </section>
+
+      <!-- ACESSO RESTRITO (outro tipo de parceiro) -->
+      <section class="parc-cartao" id="ct-restrito" aria-labelledby="t-ct-restrito" hidden>
+        <h2 id="t-ct-restrito">Acesso restrito a contadores parceiros</h2>
+        <p class="parc-sub">Este portal é exclusivo de contadores parceiros. O seu cadastro tem outro tipo de acesso.</p>
+        <div class="parc-acoes-linha">
+          <a class="parc-botao parc-botao-primario ct-link-botao" href="../parceiro/">Ir para o App do Parceiro</a>
+          <button type="button" class="parc-botao parc-botao-secundario" id="ct-restrito-sair">Sair</button>
+        </div>
+      </section>
+
+      <!-- SENHA PENDENTE -->
+      <section class="parc-cartao" id="ct-senha" aria-labelledby="t-ct-senha" hidden>
+        <h2 id="t-ct-senha">Crie a sua senha pessoal primeiro</h2>
+        <p class="parc-sub">No primeiro acesso é preciso definir a senha pessoal no App do Parceiro. Depois volte aqui.</p>
+        <div class="parc-acoes-linha">
+          <a class="parc-botao parc-botao-primario ct-link-botao" href="../parceiro/">Abrir o App do Parceiro</a>
+        </div>
+      </section>
+
+      <!-- PAINEL -->
+      <div id="ct-painel" hidden>
+        <div class="parc-barra">
+          <div>
+            <strong class="parc-nome" id="ct-nome">Contador parceiro</strong>
+            <span class="parc-codigo-mini" id="ct-codigo"></span>
+          </div>
+          <div class="parc-barra-acoes">
+            <button type="button" class="parc-botao parc-botao-secundario parc-botao-pequeno" id="ct-atualizar">Atualizar</button>
+            <a class="parc-botao parc-botao-secundario parc-botao-pequeno ct-link-botao" href="../parceiro/">Voltar às comissões</a>
+            <button type="button" class="parc-botao parc-botao-perigo parc-botao-pequeno" id="ct-sair">Sair</button>
+          </div>
+        </div>
+
+        <section class="parc-cartao" aria-labelledby="t-ct-lojas">
+          <h2 id="t-ct-lojas">Lojas que autorizaram o seu acesso</h2>
+          <p class="parc-sub">Escolha a loja e o mês e baixe o pacote fiscal (XMLs e resumo). A loja pode retirar a autorização a qualquer momento.</p>
+          <div id="ct-lojas" class="ct-lojas"></div>
+          <p class="parc-vazio" id="ct-vazio" hidden>Nenhuma loja autorizou o seu acesso ainda. Peça ao lojista para liberar o seu código de parceiro no sistema dele.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="parc-rodape">
+    <div class="recipiente">
+      <div class="rodape-legal">
+        <a href="../privacidade/">Política de Privacidade</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../termos/">Termos de Uso</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../status/">Status do sistema</a>
+      </div>
+      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
+    </div>
+  </footer>
+</body>
+</html>

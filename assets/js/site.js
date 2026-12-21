@@ -364,7 +364,24 @@
       if (f.atendimento) {
         alvos[i].appendChild(document.createTextNode(" · " + String(f.atendimento)));
       }
+      ligarAvisoAntigolpe(alvos[i]);
     }
+  }
+
+  /* v0.15.3: aviso anti-golpe no rodapé de todas as páginas — o número oficial vem só do config_site.js. */
+  function ligarAvisoAntigolpe(rodapeFornecedor) {
+    if (rodapeFornecedor.hasAttribute("data-sem-antigolpe") || !rodapeFornecedor.parentNode) {
+      return;
+    }
+    var exib = formatarTelefoneComercial(cfg.whatsappComercial);
+    if (!exib) {
+      return;
+    }
+    var p = document.createElement("p");
+    p.className = "rodape-antigolpe";
+    p.setAttribute("data-antigolpe", "1");
+    p.textContent = "Cuidado com golpes: nosso único WhatsApp oficial é " + exib + ".";
+    rodapeFornecedor.parentNode.insertBefore(p, rodapeFornecedor.nextSibling);
   }
 
   function estrelas(n) {

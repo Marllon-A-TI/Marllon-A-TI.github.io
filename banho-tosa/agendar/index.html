@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../" data-vertente="banho_tosa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pedir horário de banho e tosa</title>
+  <meta name="description" content="Peça um horário de banho e tosa para o seu pet. O pedido segue pelo WhatsApp da loja e só vale depois da confirmação.">
+  <link rel="canonical" href="https://erpfluxo.com.br/banho-tosa/agendar/">
+  <meta name="theme-color" content="#0b1930">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="./agendar.css">
+  <script src="../../assets/js/config_site.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="./agendar.js" defer></script>
+</head>
+<body class="agd-corpo">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="agd-topo">
+    <div class="recipiente">
+      <p class="agd-sobre">Pedido de horário</p>
+      <h1 class="agd-loja" id="agd-loja">Banho e tosa</h1>
+    </div>
+  </header>
+
+  <main id="conteudo" class="agd-principal">
+    <div class="recipiente agd-recipiente">
+      <p class="agd-aviso" role="note"><strong>Isto é um pedido, não uma reserva.</strong> A loja confere a agenda e confirma o horário com você pelo WhatsApp.</p>
+
+      <form class="agd-form" id="agd-form" novalidate autocomplete="off">
+        <div class="agd-campo">
+          <label for="agd-tutor">Seu nome</label>
+          <input type="text" id="agd-tutor" maxlength="120" autocomplete="name" placeholder="Maria Souza">
+        </div>
+        <div class="agd-campo">
+          <label for="agd-telefone">Seu WhatsApp (com DDD)</label>
+          <input type="tel" id="agd-telefone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="DDD + número do WhatsApp">
+        </div>
+        <div class="agd-campo">
+          <label for="agd-pet">Nome do pet</label>
+          <input type="text" id="agd-pet" maxlength="60" placeholder="Thor">
+        </div>
+
+        <fieldset class="agd-campo agd-servicos" id="agd-servicos-lista" hidden>
+          <legend>O que você precisa?</legend>
+          <div id="agd-servicos-opcoes"></div>
+        </fieldset>
+        <div class="agd-campo" id="agd-servico-livre-bloco">
+          <label for="agd-servico-livre">Serviço desejado</label>
+          <input type="text" id="agd-servico-livre" maxlength="160" placeholder="Ex.: Banho e tosa higiênica">
+        </div>
+
+        <div class="agd-dupla">
+          <div class="agd-campo">
+            <label for="agd-data">Data desejada</label>
+            <input type="date" id="agd-data">
+          </div>
+          <div class="agd-campo">
+            <label for="agd-turno">Período preferido</label>
+            <select id="agd-turno">
+              <option value="">Tanto faz</option>
+              <option value="Manhã">Manhã</option>
+              <option value="Tarde">Tarde</option>
+              <option value="Noite">Noite</option>
+            </select>
+          </div>
+        </div>
+        <div class="agd-campo">
+          <label for="agd-hora">Horário que prefere (opcional)</label>
+          <input type="time" id="agd-hora">
+        </div>
+
+        <label class="agd-check" for="agd-taxi">
+          <input type="checkbox" id="agd-taxi">
+          <span>Quero Táxi Dog (a loja busca e leva o pet, se oferecer)</span>
+        </label>
+
+        <div class="agd-campo">
+          <label for="agd-obs">Recado para a loja (opcional)</label>
+          <textarea id="agd-obs" rows="3" maxlength="300" placeholder="Ex.: tem alergia a shampoo comum, é nervoso com secador."></textarea>
+        </div>
+
+        <p class="agd-erro" id="agd-erro" role="alert" hidden></p>
+
+        <div class="agd-acoes">
+          <button type="submit" class="agd-botao agd-botao-primario" id="agd-enviar" hidden>Enviar pedido de horário no WhatsApp</button>
+          <button type="button" class="agd-botao agd-botao-secundario" id="agd-copiar">Copiar pedido pronto</button>
+        </div>
+        <p class="agd-nota" id="agd-nota-sem-zap" hidden>Esta loja não informou um WhatsApp no link. Copie o pedido e envie para a loja pela conversa que você já tem com ela.</p>
+        <p class="agd-ok" id="agd-ok" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <section class="agd-previa" aria-labelledby="agd-previa-titulo" id="agd-previa-bloco" hidden>
+        <h2 id="agd-previa-titulo">Pedido pronto para enviar</h2>
+        <textarea id="agd-previa" rows="9" readonly aria-label="Texto do pedido"></textarea>
+      </section>
+
+      <p class="agd-privacidade">Seus dados não ficam guardados neste site: o pedido segue direto para o WhatsApp da loja.</p>
+    </div>
+  </main>
+
+  <footer class="rodape agd-rodape">
+    <div class="recipiente">
+      <p class="agd-rodape-texto">Página de pedido de horário da loja, feita com o sistema Fluxo.</p>
+      <div class="rodape-legal">
+        <a href="../../privacidade/">Política de Privacidade</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../../termos/">Termos de Uso</a>
+      </div>
+      <p class="rodape-fornecedor" data-fornecedor data-sem-antigolpe>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br</p>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
+    </div>
+  </footer>
+</body>
+</html>

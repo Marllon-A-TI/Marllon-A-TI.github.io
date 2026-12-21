@@ -1,4 +1,4 @@
-/* App do Dono PWA (/dono/) — v0.14.4
+/* App do Dono PWA (/dono/) — v0.15.3 (envio em lote Multi-Lojas + Novo/Editar produto)
  * CSP estrita: zero inline, apenas textContent e createElement,
  * zero exibição de URL técnica (.run.app) na interface.
  */
@@ -19,7 +19,15 @@
     comandos: [],
     timerAprovacao: 0,
     eventoInstalar: null,
+    destinoModo: "uma",
+    destinoRefs: [],
+    edicao: null,
+    resolverConfirmacao: null,
   };
+
+  var UNIDADES = ["UN", "KG", "MÇ", "BD", "DZ", "CX"];
+  var RE_CODIGO_BARRAS = /^[0-9]{8,14}$/;
+  var RE_CODIGO_INTERNO = /^[A-Za-z0-9._-]{1,20}$/;
 
   function $(id) {
     return document.getElementById(id);
@@ -235,23 +243,506 @@
     });
   }
 
-  function enviarComando(payload, msgOk) {
-    var cid = "cmd_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
-    var corpo = Object.assign({ comando_id: cid, loja_ref: estado.lojaRef }, payload);
+  function novoId(prefixo) {
+    return prefixo + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+  }
+
+  function apelidoDaLoja(ref) {
+    for (var i = 0; i < estado.lojas.length; i += 1) {
+      if (estado.lojas[i].loja_ref === ref) {
+        return estado.lojas[i].apelido || "Loja";
+      }
+    }
+    return "Loja";
+  }
+
+  /* Destino do envio de produto/preço: só existe escolha quando o dono tem 2 ou mais lojas aprovadas. */
+  function destinoAtual() {
+    if (estado.lojas.length < 2 || estado.destinoModo === "uma") {
+      return { modo: "uma", refs: [estado.lojaRef] };
+    }
+    if (estado.destinoModo === "todas") {
+      return {
+        modo: "todas",
+        refs: estado.lojas.map(function (lj) {
+          return lj.loja_ref;
+        }),
+      };
+    }
+    return { modo: "escolher", refs: estado.destinoRefs.slice() };
+  }
+
+  function tratarErroEnvio(err) {
+    if (err && err.status === 401) {
+      encerrarSessaoLocal("Sessão encerrada pelo PC da loja. Faça login novamente.");
+      return false;
+    }
+    definirStatus((err && err.message) || "Não foi possível enviar o comando.", "erro");
+    return false;
+  }
+
+  function confirmarEnvioMultiplo(texto, rotuloBotao) {
+    var caixa = $("dono-confirma");
+    if (!caixa) {
+      return Promise.resolve(true);
+    }
+    var txt = $("dono-confirma-texto");
+    var ok = $("btn-dono-confirma-ok");
+    if (txt) {
+      txt.textContent = texto;
+    }
+    if (ok) {
+      ok.textContent = rotuloBotao;
+    }
+    caixa.hidden = false;
+    if (ok && typeof ok.focus === "function") {
+      ok.focus();
+    }
+    return new Promise(function (resolver) {
+      estado.resolverConfirmacao = resolver;
+    });
+  }
+
+  function responderConfirmacao(valor) {
+    var caixa = $("dono-confirma");
+    if (caixa) {
+      caixa.hidden = true;
+    }
+    var r = estado.resolverConfirmacao;
+    estado.resolverConfirmacao = null;
+    if (r) {
+      r(valor);
+    }
+  }
+
+  function mostrarResumoLote(resp) {
+    var box = $("dono-resumo-lote");
+    if (!box) {
+      return;
+    }
+    limparNo(box);
+    var itens = (resp && resp.enfileirados) || [];
+    var total = (resp && resp.total_lojas) || itens.length;
+    box.appendChild(criarEl("h4", "dono-resumo-titulo", "Comando enviado para " + total + (total === 1 ? " loja" : " lojas")));
+    var lista = criarEl("ul", "dono-resumo-itens");
+    itens.forEach(function (it) {
+      var li = criarEl("li", "dono-resumo-item");
+      li.appendChild(criarEl("span", "dono-resumo-loja", apelidoDaLoja(it.loja_ref)));
+      li.appendChild(
+        criarEl(
+          "span",
+          "dono-badge " + (it.idempotente ? "dono-badge-neutro" : "dono-badge-aviso"),
+          it.idempotente ? "Já estava na fila" : "Na fila da loja"
+        )
+      );
+      lista.appendChild(li);
+    });
+    box.appendChild(lista);
+    box.appendChild(criarEl("p", "dono-nota-seguranca", "Cada loja aplica o comando quando sincronizar. Acompanhe o resultado pela fila de comandos (loja por loja)."));
+    box.hidden = false;
+  }
+
+  /* opcoes.produto = true: o comando vale para as lojas escolhidas no seletor de destino (envio em lote). */
+  function enviarComando(payload, msgOk, opcoes) {
+    var opts = opcoes || {};
+    var destino = opts.produto ? destinoAtual() : { modo: "uma", refs: [estado.lojaRef] };
+    if (destino.modo !== "uma") {
+      if (!destino.refs.length) {
+        definirStatus("Marque pelo menos uma loja da sua rede para enviar.", "erro");
+        return Promise.resolve(false);
+      }
+      var qtd = destino.refs.length;
+      var nomes = destino.refs.map(apelidoDaLoja).join(", ");
+      var aviso = "Este comando será enviado para " + qtd + (qtd === 1 ? " loja" : " lojas") + ": " + nomes + ".";
+      return confirmarEnvioMultiplo(aviso, "Enviar para " + qtd + (qtd === 1 ? " loja" : " lojas")).then(function (aceitou) {
+        if (!aceitou) {
+          definirStatus("Envio cancelado. Nada foi enviado.", "");
+          return false;
+        }
+        var corpoLote = Object.assign({ lote_id: novoId("lote") }, payload);
+        if (destino.modo === "todas") {
+          corpoLote.todas_as_lojas = true;
+        } else {
+          corpoLote.instalacoes_alvo = destino.refs;
+        }
+        definirStatus("Enviando comando seguro para a fila das lojas...", "");
+        return requisitar("POST", "/public/v1/dono/comandos/lote", corpoLote)
+          .then(function (resp) {
+            mostrarResumoLote(resp);
+            definirStatus(msgOk || "Comando enviado para a fila das lojas (aguardando sincronização).", "ok");
+            return carregarComandos().then(function () {
+              return true;
+            });
+          })
+          .catch(tratarErroEnvio);
+      });
+    }
+    var corpo = Object.assign({ comando_id: novoId("cmd"), loja_ref: estado.lojaRef }, payload);
     var q = estado.lojaRef ? "?loja=" + encodeURIComponent(estado.lojaRef) : "";
     definirStatus("Enviando comando seguro para a fila da loja...", "");
     return requisitar("POST", "/public/v1/dono/comandos" + q, corpo)
       .then(function () {
-        definirStatus(msgOk || "Comando enviado para a fila da loja (aguardando sincronização).", "ok");
-        return carregarComandos();
-      })
-      .catch(function (err) {
-        if (err.status === 401) {
-          encerrarSessaoLocal("Sessão encerrada pelo PC da loja. Faça login novamente.");
-          return;
+        var resumo = $("dono-resumo-lote");
+        if (resumo) {
+          resumo.hidden = true;
         }
-        definirStatus(err.message || "Não foi possível enviar o comando.", "erro");
+        definirStatus(msgOk || "Comando enviado para a fila da loja (aguardando sincronização).", "ok");
+        return carregarComandos().then(function () {
+          return true;
+        });
+      })
+      .catch(tratarErroEnvio);
+  }
+
+  /* ---- Valores em texto decimal (nunca float): "12,5" -> "12.50"; "1.234,50" -> "1234.50"; inválido -> null ---- */
+  function textoParaDecimal(bruto, casas) {
+    var t = String(bruto === undefined || bruto === null ? "" : bruto).replace(/R\$/gi, "").replace(/\s+/g, "");
+    if (!t) {
+      return "";
+    }
+    if (t.indexOf(",") >= 0) {
+      t = t.replace(/\./g, "").replace(",", ".");
+    } else if (/^\d{1,3}(\.\d{3})+$/.test(t)) {
+      t = t.replace(/\./g, "");
+    }
+    if (!/^\d{1,6}(\.\d+)?$/.test(t)) {
+      return null;
+    }
+    var partes = t.split(".");
+    var dec = partes[1] || "";
+    if (dec.length > casas) {
+      return null;
+    }
+    while (dec.length < casas) {
+      dec += "0";
+    }
+    return partes[0].replace(/^0+(?=\d)/, "") + "." + dec;
+  }
+
+  function decimalEhZero(txt) {
+    return /^0+(\.0+)?$/.test(txt);
+  }
+
+  function centavosParaTexto(c) {
+    var n = Math.max(0, Math.round(Number(c || 0)));
+    var cent = n % 100;
+    return String(Math.floor(n / 100)) + "," + (cent < 10 ? "0" + cent : String(cent));
+  }
+
+  function decimalParaCampo(txt, casasMin) {
+    if (txt === undefined || txt === null || txt === "") {
+      return "";
+    }
+    var s = String(txt).replace(".", ",");
+    if (s.indexOf(",") >= 0) {
+      s = s.replace(/0+$/, "");
+      var dec = s.split(",")[1] || "";
+      while (dec.length < casasMin) {
+        s += "0";
+        dec += "0";
+      }
+      if (s.charAt(s.length - 1) === ",") {
+        s = s.slice(0, -1);
+      }
+    }
+    return s;
+  }
+
+  function renderizarDestino() {
+    var cartao = $("dono-destino");
+    if (!cartao) {
+      return;
+    }
+    var multi = estado.lojas.length >= 2;
+    cartao.hidden = !multi;
+    if (!multi) {
+      estado.destinoModo = "uma";
+      estado.destinoRefs = [];
+      return;
+    }
+    var existentes = estado.lojas.map(function (lj) {
+      return lj.loja_ref;
+    });
+    estado.destinoRefs = estado.destinoRefs.filter(function (r) {
+      return existentes.indexOf(r) >= 0;
+    });
+    var opcoes = $("dono-destino-opcoes");
+    limparNo(opcoes);
+    var modos = [
+      ["uma", "Apenas esta loja (" + apelidoDaLoja(estado.lojaRef) + ")"],
+      ["escolher", "Escolher lojas da minha rede"],
+      ["todas", "Todas as minhas lojas (" + estado.lojas.length + ")"],
+    ];
+    modos.forEach(function (par) {
+      var rot = criarEl("label", "dono-radio-linha");
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = "dono-destino-modo";
+      inp.value = par[0];
+      inp.checked = estado.destinoModo === par[0];
+      inp.addEventListener("change", function () {
+        estado.destinoModo = par[0];
+        renderizarDestino();
       });
+      rot.appendChild(inp);
+      rot.appendChild(criarEl("span", "", par[1]));
+      opcoes.appendChild(rot);
+    });
+    var lista = $("dono-destino-lojas");
+    limparNo(lista);
+    lista.hidden = estado.destinoModo !== "escolher";
+    if (estado.destinoModo === "escolher") {
+      estado.lojas.forEach(function (lj) {
+        var rot = criarEl("label", "dono-radio-linha");
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = lj.loja_ref;
+        cb.checked = estado.destinoRefs.indexOf(lj.loja_ref) >= 0;
+        cb.addEventListener("change", function () {
+          var i = estado.destinoRefs.indexOf(lj.loja_ref);
+          if (cb.checked && i < 0) {
+            estado.destinoRefs.push(lj.loja_ref);
+          } else if (!cb.checked && i >= 0) {
+            estado.destinoRefs.splice(i, 1);
+          }
+          atualizarAvisoDestino();
+        });
+        rot.appendChild(cb);
+        rot.appendChild(criarEl("span", "", lj.apelido || "Loja"));
+        lista.appendChild(rot);
+      });
+    }
+    atualizarAvisoDestino();
+  }
+
+  function atualizarAvisoDestino() {
+    var aviso = $("dono-destino-aviso");
+    if (!aviso) {
+      return;
+    }
+    var d = destinoAtual();
+    if (d.modo === "uma") {
+      aviso.textContent = "Os comandos de produto e preço vão só para a loja selecionada.";
+    } else if (!d.refs.length) {
+      aviso.textContent = "Marque pelo menos uma loja. Antes de enviar, você confirma o destino.";
+    } else {
+      aviso.textContent = "Produto e preço vão para " + d.refs.length + (d.refs.length === 1 ? " loja" : " lojas") + ". O produto é localizado pelo mesmo código em cada loja e você confirma antes de enviar.";
+    }
+  }
+
+  /* ---- Formulário Novo produto / Editar produto ---- */
+  function campo(id) {
+    return $(id);
+  }
+
+  function valorCampo(id) {
+    var c = campo(id);
+    return c ? String(c.value || "").trim() : "";
+  }
+
+  function definirCampo(id, valor) {
+    var c = campo(id);
+    if (c) {
+      c.value = valor === undefined || valor === null ? "" : String(valor);
+    }
+  }
+
+  function erroForm(msg) {
+    var box = $("dono-prod-erro");
+    if (!box) {
+      return;
+    }
+    box.textContent = msg || "";
+    box.hidden = !msg;
+  }
+
+  function fecharFormProduto() {
+    var cartao = $("dono-form-produto-cartao");
+    if (cartao) {
+      cartao.hidden = true;
+    }
+    estado.edicao = null;
+    erroForm("");
+  }
+
+  function abrirFormProduto(prod) {
+    var cartao = $("dono-form-produto-cartao");
+    if (!cartao) {
+      return;
+    }
+    var editando = !!prod;
+    estado.edicao = editando ? prod : null;
+    erroForm("");
+    $("dono-form-produto-titulo").textContent = editando ? "Editar produto" : "Novo produto";
+    $("btn-dono-prod-salvar").textContent = editando ? "Enviar alteração" : "Enviar novo produto";
+    definirCampo("dono-prod-nome", editando ? prod.nome : "");
+    definirCampo("dono-prod-preco", editando ? centavosParaTexto(prod.preco_centavos) : "");
+    definirCampo("dono-prod-atacado", editando && prod.preco_atacado_centavos ? centavosParaTexto(prod.preco_atacado_centavos) : "");
+    definirCampo("dono-prod-qtd-atacado", editando ? decimalParaCampo(prod.qtd_atacado, 0) : "");
+    definirCampo("dono-prod-categoria", editando ? prod.categoria : "");
+    definirCampo("dono-prod-estoque-min", editando ? decimalParaCampo(prod.estoque_minimo, 0) : "");
+    definirCampo("dono-prod-unidade", editando ? prod.unidade || "UN" : "UN");
+    definirCampo("dono-prod-barras", "");
+    definirCampo("dono-prod-sku", "");
+    var ativo = $("dono-prod-ativo");
+    if (ativo) {
+      ativo.checked = editando ? prod.ativo !== false : true;
+    }
+    var blocoNovo = $("dono-prod-bloco-codigos");
+    var blocoEdit = $("dono-prod-bloco-codigo-fixo");
+    var blocoUnidade = $("dono-prod-bloco-unidade");
+    if (blocoNovo) {
+      blocoNovo.hidden = editando;
+    }
+    if (blocoEdit) {
+      blocoEdit.hidden = !editando;
+      $("dono-prod-codigo-fixo").textContent = editando ? "Código do produto: " + prod.codigo : "";
+    }
+    if (blocoUnidade) {
+      blocoUnidade.hidden = editando;
+    }
+    var dica = $("dono-prod-dica-multi");
+    if (dica) {
+      dica.hidden = estado.lojas.length < 2;
+    }
+    cartao.hidden = false;
+    var nome = $("dono-prod-nome");
+    if (nome && typeof nome.focus === "function") {
+      nome.focus();
+    }
+    if (typeof cartao.scrollIntoView === "function") {
+      cartao.scrollIntoView({ block: "start" });
+    }
+  }
+
+  /* Edição: só vai o que mudou (em várias lojas, nunca sobrescreve campos que o dono não tocou). */
+  function montarComandoProduto() {
+    var editando = !!estado.edicao;
+    var nome = valorCampo("dono-prod-nome");
+    var preco = textoParaDecimal(valorCampo("dono-prod-preco"), 2);
+    var atacado = textoParaDecimal(valorCampo("dono-prod-atacado"), 2);
+    var qtdAtacado = textoParaDecimal(valorCampo("dono-prod-qtd-atacado"), 3);
+    var estoqueMin = textoParaDecimal(valorCampo("dono-prod-estoque-min"), 3);
+    var categoria = valorCampo("dono-prod-categoria");
+    var ativoEl = $("dono-prod-ativo");
+    var ativo = ativoEl ? !!ativoEl.checked : true;
+
+    if (preco === null || (preco !== "" && decimalEhZero(preco))) {
+      return { erro: "Informe o preço de venda maior que zero (ex.: 12,50)." };
+    }
+    if (atacado === null || (atacado !== "" && decimalEhZero(atacado))) {
+      return { erro: "Preço de atacado inválido. Use valores como 9,90 ou deixe em branco." };
+    }
+    if (qtdAtacado === null || (qtdAtacado !== "" && decimalEhZero(qtdAtacado))) {
+      return { erro: "Quantidade de atacado inválida. Use um número maior que zero ou deixe em branco." };
+    }
+    if (estoqueMin === null) {
+      return { erro: "Estoque mínimo inválido. Use um número como 5 ou 2,5." };
+    }
+
+    if (!editando) {
+      var barras = valorCampo("dono-prod-barras");
+      var sku = valorCampo("dono-prod-sku");
+      var unidade = valorCampo("dono-prod-unidade") || "UN";
+      if (!nome) {
+        return { erro: "Informe o nome do produto." };
+      }
+      if (nome.length > 160) {
+        return { erro: "O nome pode ter no máximo 160 caracteres." };
+      }
+      if (!preco) {
+        return { erro: "Informe o preço de venda maior que zero (ex.: 12,50)." };
+      }
+      if (barras && !RE_CODIGO_BARRAS.test(barras)) {
+        return { erro: "O código de barras precisa ter de 8 a 14 números." };
+      }
+      if (sku && !RE_CODIGO_INTERNO.test(sku)) {
+        return { erro: "O código interno aceita letras, números, ponto, hífen e sublinhado (até 20 caracteres)." };
+      }
+      if (UNIDADES.indexOf(unidade) < 0) {
+        return { erro: "Escolha uma unidade válida." };
+      }
+      if (destinoAtual().modo !== "uma" && !barras && !sku) {
+        return { erro: "Para criar em várias lojas, informe o código de barras ou o código interno: assim o produto fica com o mesmo código em todas." };
+      }
+      var novo = { tipo: "criar_produto", nome: nome, preco_venda: preco, unidade: unidade, ativo: ativo };
+      if (barras) {
+        novo.codigo_barras = barras;
+      }
+      if (sku) {
+        novo.sku = sku;
+      }
+      if (categoria) {
+        novo.categoria = categoria;
+      }
+      if (atacado) {
+        novo.preco_atacado = atacado;
+      }
+      if (qtdAtacado) {
+        novo.quantidade_atacado = qtdAtacado;
+      }
+      if (estoqueMin) {
+        novo.estoque_minimo = estoqueMin;
+      }
+      return { comando: novo, rotulo: "Novo produto " + nome };
+    }
+
+    var orig = estado.edicao;
+    var cmd = { tipo: "editar_produto", sku: orig.codigo };
+    var mudou = 0;
+    if (nome && nome !== String(orig.nome || "")) {
+      cmd.nome = nome;
+      mudou += 1;
+    }
+    if (preco && preco !== textoParaDecimal(centavosParaTexto(orig.preco_centavos), 2)) {
+      cmd.preco_venda = preco;
+      mudou += 1;
+    }
+    if (atacado && atacado !== textoParaDecimal(centavosParaTexto(orig.preco_atacado_centavos || 0), 2)) {
+      cmd.preco_atacado = atacado;
+      mudou += 1;
+    }
+    if (qtdAtacado && qtdAtacado !== textoParaDecimal(decimalParaCampo(orig.qtd_atacado, 0), 3)) {
+      cmd.quantidade_atacado = qtdAtacado;
+      mudou += 1;
+    }
+    if (categoria && categoria !== String(orig.categoria || "")) {
+      cmd.categoria = categoria;
+      mudou += 1;
+    }
+    if (estoqueMin && estoqueMin !== textoParaDecimal(decimalParaCampo(orig.estoque_minimo, 0), 3)) {
+      cmd.estoque_minimo = estoqueMin;
+      mudou += 1;
+    }
+    if (ativo !== (orig.ativo !== false)) {
+      cmd.ativo = ativo;
+      mudou += 1;
+    }
+    if (!mudou) {
+      return { erro: "Nada foi alterado. Mude pelo menos um campo para enviar." };
+    }
+    return { comando: cmd, rotulo: "Alteração de " + (orig.nome || orig.codigo) };
+  }
+
+  function enviarFormProduto() {
+    var r = montarComandoProduto();
+    if (r.erro) {
+      erroForm(r.erro);
+      return;
+    }
+    erroForm("");
+    var btn = $("btn-dono-prod-salvar");
+    if (btn) {
+      btn.disabled = true;
+    }
+    enviarComando(r.comando, r.rotulo + " enviado para a fila.", { produto: true }).then(function (ok) {
+      if (btn) {
+        btn.disabled = false;
+      }
+      if (ok) {
+        fecharFormProduto();
+      }
+    });
   }
 
   function renderizarSeletorLojas(lojas, selecionadaRef) {
@@ -426,16 +917,23 @@
       inp.className = "dono-input dono-input-mini";
       inp.placeholder = "Novo R$";
       inp.setAttribute("aria-label", "Novo preço para " + prod.nome);
-      inp.value = (Number(prod.preco_centavos || 0) / 100).toFixed(2).replace(".", ",");
+      inp.value = centavosParaTexto(prod.preco_centavos);
       acoes.appendChild(inp);
 
       var btnSalvar = criarEl("button", "botao botao-primario dono-btn-sm", "Salvar preço");
       btnSalvar.type = "button";
       btnSalvar.addEventListener("click", function () {
-        enviarComando(
-          { tipo: "alterar_preco", codigo: prod.codigo, preco_venda: inp.value },
-          "Alteração de preço de " + prod.nome + " enviada para a fila da loja."
-        );
+        var preco = textoParaDecimal(inp.value, 2);
+        if (preco === null || preco === "" || decimalEhZero(preco)) {
+          definirStatus("Informe um preço maior que zero (ex.: 12,50).", "erro");
+          return;
+        }
+        var msgPreco = "Alteração de preço de " + prod.nome + " enviada para a fila.";
+        if (destinoAtual().modo === "uma") {
+          enviarComando({ tipo: "alterar_preco", codigo: prod.codigo, preco_venda: preco }, msgPreco);
+        } else {
+          enviarComando({ tipo: "editar_produto", sku: prod.codigo, preco_venda: preco }, msgPreco, { produto: true });
+        }
       });
       acoes.appendChild(btnSalvar);
 
@@ -443,12 +941,22 @@
       var btnToggle = criarEl("button", "botao botao-secundario dono-btn-sm", proximoAtivo ? "Ativar" : "Pausar");
       btnToggle.type = "button";
       btnToggle.addEventListener("click", function () {
-        enviarComando(
-          { tipo: "alterar_status_produto", codigo: prod.codigo, ativo: proximoAtivo },
-          "Comando para " + (proximoAtivo ? "ativar" : "pausar") + " " + prod.nome + " enviado à loja."
-        );
+        var msgStatus = "Comando para " + (proximoAtivo ? "ativar" : "pausar") + " " + prod.nome + " enviado.";
+        if (destinoAtual().modo === "uma") {
+          enviarComando({ tipo: "alterar_status_produto", codigo: prod.codigo, ativo: proximoAtivo }, msgStatus);
+        } else {
+          enviarComando({ tipo: "editar_produto", sku: prod.codigo, ativo: proximoAtivo }, msgStatus, { produto: true });
+        }
       });
       acoes.appendChild(btnToggle);
+
+      var btnEditar = criarEl("button", "botao botao-secundario dono-btn-sm", "Editar");
+      btnEditar.type = "button";
+      btnEditar.setAttribute("aria-label", "Editar o produto " + prod.nome);
+      btnEditar.addEventListener("click", function () {
+        abrirFormProduto(prod);
+      });
+      acoes.appendChild(btnEditar);
       it.appendChild(acoes);
       lista.appendChild(it);
     });
@@ -629,6 +1137,7 @@
         }
         atualizarSeloLoja(dados);
         renderizarSeletorLojas(dados.lojas || [], estado.lojaRef);
+        renderizarDestino();
         renderizarResumo(dados);
         renderizarCatalogo(($("dono-busca-produto") && $("dono-busca-produto").value) || "");
         renderizarAlertas(dados);
@@ -804,6 +1313,36 @@
           /* ignore */
         }
         carregarDadosLoja();
+      });
+    }
+
+    var btnNovoProduto = $("btn-dono-novo-produto");
+    if (btnNovoProduto) {
+      btnNovoProduto.addEventListener("click", function () {
+        abrirFormProduto(null);
+      });
+    }
+    var formProduto = $("form-dono-produto");
+    if (formProduto) {
+      formProduto.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        enviarFormProduto();
+      });
+    }
+    var btnCancelarProduto = $("btn-dono-prod-cancelar");
+    if (btnCancelarProduto) {
+      btnCancelarProduto.addEventListener("click", fecharFormProduto);
+    }
+    var btnConfirmaOk = $("btn-dono-confirma-ok");
+    if (btnConfirmaOk) {
+      btnConfirmaOk.addEventListener("click", function () {
+        responderConfirmacao(true);
+      });
+    }
+    var btnConfirmaNao = $("btn-dono-confirma-cancelar");
+    if (btnConfirmaNao) {
+      btnConfirmaNao.addEventListener("click", function () {
+        responderConfirmacao(false);
       });
     }
 

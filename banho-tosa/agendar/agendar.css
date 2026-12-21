@@ -1,0 +1,224 @@
+/* Pedido de horário do Banho & Tosa (/banho-tosa/agendar/) — celular primeiro, CSP estrita (zero estilo inline). */
+.agd-corpo {
+  background: var(--superficie);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.agd-topo {
+  background: var(--marinho);
+  color: #ffffff;
+  padding: 18px 0 16px;
+}
+
+.agd-sobre {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-claro);
+}
+
+.agd-loja {
+  margin: 4px 0 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.agd-principal {
+  flex: 1 0 auto;
+  padding: 18px 0 32px;
+}
+
+.agd-recipiente {
+  max-width: 560px;
+}
+
+.agd-aviso {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #fcd34d;
+  border-radius: var(--raio);
+  background: var(--ambar-fundo);
+  color: #78350f;
+}
+
+.agd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  box-shadow: var(--sombra-1);
+}
+
+.agd-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.agd-campo[hidden],
+.agd-erro[hidden],
+.agd-ok[hidden],
+.agd-nota[hidden],
+.agd-previa[hidden],
+.agd-botao[hidden] {
+  display: none;
+}
+
+.agd-campo label,
+.agd-campo legend {
+  font-weight: 600;
+  color: var(--texto);
+  padding: 0;
+}
+
+.agd-campo input[type="text"],
+.agd-campo input[type="tel"],
+.agd-campo input[type="date"],
+.agd-campo input[type="time"],
+.agd-campo select,
+.agd-campo textarea,
+.agd-previa textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-p);
+  background: #ffffff;
+  color: var(--texto);
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.agd-campo textarea,
+.agd-previa textarea {
+  resize: vertical;
+}
+
+.agd-campo input:focus-visible,
+.agd-campo select:focus-visible,
+.agd-campo textarea:focus-visible,
+.agd-check input:focus-visible,
+.agd-botao:focus-visible {
+  outline: 3px solid var(--royal-claro);
+  outline-offset: 2px;
+  border-color: var(--royal);
+}
+
+.agd-dupla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.agd-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  cursor: pointer;
+}
+
+.agd-check input,
+.agd-servico-opcao input {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+.agd-servico-opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.agd-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.agd-botao {
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--raio-p);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.agd-botao-primario {
+  background: var(--esmeralda);
+  color: #ffffff;
+}
+
+.agd-botao-secundario {
+  background: #ffffff;
+  border-color: var(--borda-forte);
+  color: var(--marinho);
+}
+
+.agd-erro {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--raio-p);
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+.agd-ok {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--raio-p);
+  background: var(--esmeralda-fundo);
+  color: #065f46;
+  font-weight: 600;
+}
+
+.agd-nota,
+.agd-privacidade {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--texto-2);
+}
+
+.agd-previa {
+  margin-top: 18px;
+}
+
+.agd-previa h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.agd-privacidade {
+  margin-top: 16px;
+}
+
+.agd-rodape-texto {
+  margin: 0 0 8px;
+  color: var(--texto-claro);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 420px) {
+  .agd-dupla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

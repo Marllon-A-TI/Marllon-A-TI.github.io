@@ -193,13 +193,104 @@
 
           <!-- ABA 2: PRODUTOS & PREÇOS -->
           <section class="dono-painel-aba" id="aba-produtos" data-painel-aba="produtos" hidden>
+            <!-- Destino do envio: só aparece com 2 ou mais lojas aprovadas -->
+            <div class="dono-cartao" id="dono-destino" hidden>
+              <h3>Para onde enviar produtos e preços?</h3>
+              <div class="dono-destino-opcoes" id="dono-destino-opcoes" role="radiogroup" aria-label="Destino do envio"></div>
+              <div class="dono-destino-lojas" id="dono-destino-lojas" hidden></div>
+              <p class="dono-sub" id="dono-destino-aviso" aria-live="polite"></p>
+            </div>
+
+            <div class="dono-confirma" id="dono-confirma" role="alertdialog" aria-labelledby="dono-confirma-texto" hidden>
+              <p id="dono-confirma-texto"></p>
+              <div class="dono-acoes-linha">
+                <button type="button" class="botao botao-primario dono-btn-sm" id="btn-dono-confirma-ok">Enviar</button>
+                <button type="button" class="botao botao-secundario dono-btn-sm" id="btn-dono-confirma-cancelar">Cancelar</button>
+              </div>
+            </div>
+
+            <div class="dono-cartao dono-resumo-lote" id="dono-resumo-lote" aria-live="polite" hidden></div>
+
+            <!-- Novo produto / Editar produto -->
+            <div class="dono-cartao" id="dono-form-produto-cartao" hidden>
+              <h3 id="dono-form-produto-titulo">Novo produto</h3>
+              <form class="dono-form dono-form-limpo" id="form-dono-produto" novalidate autocomplete="off">
+                <div>
+                  <label for="dono-prod-nome">Nome do produto</label>
+                  <input type="text" class="dono-input" id="dono-prod-nome" maxlength="160" placeholder="Ex.: Ração Premium Cães 15kg">
+                </div>
+                <div class="dono-form-dupla">
+                  <div>
+                    <label for="dono-prod-preco">Preço de venda (R$)</label>
+                    <input type="text" class="dono-input" id="dono-prod-preco" inputmode="decimal" maxlength="12" placeholder="12,50">
+                  </div>
+                  <div id="dono-prod-bloco-unidade">
+                    <label for="dono-prod-unidade">Unidade</label>
+                    <select class="dono-select" id="dono-prod-unidade">
+                      <option value="UN">UN (unidade)</option>
+                      <option value="KG">KG (quilo)</option>
+                      <option value="MÇ">MÇ (maço)</option>
+                      <option value="BD">BD (bandeja)</option>
+                      <option value="DZ">DZ (dúzia)</option>
+                      <option value="CX">CX (caixa)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="dono-form-dupla" id="dono-prod-bloco-codigos">
+                  <div>
+                    <label for="dono-prod-barras">Código de barras (opcional)</label>
+                    <input type="text" class="dono-input" id="dono-prod-barras" inputmode="numeric" maxlength="14" placeholder="7891234567895">
+                  </div>
+                  <div>
+                    <label for="dono-prod-sku">Código interno (opcional)</label>
+                    <input type="text" class="dono-input" id="dono-prod-sku" maxlength="20" placeholder="RACAO15">
+                  </div>
+                </div>
+                <p class="dono-sub" id="dono-prod-bloco-codigo-fixo" hidden><span id="dono-prod-codigo-fixo"></span></p>
+                <div class="dono-form-dupla">
+                  <div>
+                    <label for="dono-prod-categoria">Categoria (opcional)</label>
+                    <input type="text" class="dono-input" id="dono-prod-categoria" maxlength="60" placeholder="Rações">
+                  </div>
+                  <div>
+                    <label for="dono-prod-estoque-min">Estoque mínimo (opcional)</label>
+                    <input type="text" class="dono-input" id="dono-prod-estoque-min" inputmode="decimal" maxlength="10" placeholder="5">
+                  </div>
+                </div>
+                <div class="dono-form-dupla">
+                  <div>
+                    <label for="dono-prod-atacado">Preço de atacado (opcional)</label>
+                    <input type="text" class="dono-input" id="dono-prod-atacado" inputmode="decimal" maxlength="12" placeholder="10,90">
+                  </div>
+                  <div>
+                    <label for="dono-prod-qtd-atacado">A partir de quantas unidades</label>
+                    <input type="text" class="dono-input" id="dono-prod-qtd-atacado" inputmode="decimal" maxlength="10" placeholder="6">
+                  </div>
+                </div>
+                <label class="dono-radio-linha" for="dono-prod-ativo">
+                  <input type="checkbox" id="dono-prod-ativo" checked>
+                  <span>Produto ativo (aparece no balcão)</span>
+                </label>
+                <p class="dono-sub" id="dono-prod-dica-multi" hidden>Dica: para criar em várias lojas, informe o código de barras ou o código interno, assim o produto fica com o mesmo código em todas.</p>
+                <p class="dono-nota-seguranca">O saldo do estoque não pode ser alterado por aqui. Ele continua sendo ajustado só pela loja.</p>
+                <p class="dono-form-erro" id="dono-prod-erro" role="alert" hidden></p>
+                <div class="dono-acoes-linha">
+                  <button type="submit" class="botao botao-primario" id="btn-dono-prod-salvar">Enviar novo produto</button>
+                  <button type="button" class="botao botao-secundario" id="btn-dono-prod-cancelar">Cancelar</button>
+                </div>
+              </form>
+            </div>
+
             <div class="dono-cartao">
               <div class="dono-cab-catalogo">
                 <div>
                   <h3>Produtos &amp; Preços</h3>
                   <p class="dono-sub" id="dono-contagem-catalogo">0 produtos carregados</p>
                 </div>
-                <input type="search" class="dono-input dono-busca" id="dono-busca-produto" placeholder="Buscar por nome, código ou categoria..." aria-label="Buscar produto">
+                <div class="dono-cab-acoes">
+                  <button type="button" class="botao botao-primario dono-btn-sm" id="btn-dono-novo-produto">+ Novo produto</button>
+                  <input type="search" class="dono-input dono-busca" id="dono-busca-produto" placeholder="Buscar por nome, código ou categoria..." aria-label="Buscar produto">
+                </div>
               </div>
               <div id="dono-lista-produtos" class="dono-lista"></div>
             </div>
@@ -300,6 +391,8 @@
         <a href="../privacidade/">Política de Privacidade</a>
         <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="../termos/">Termos de Uso</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../status/">Status do sistema</a>
       </div>
       <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
       <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>

@@ -92,7 +92,69 @@
           </div>
         </div>
 
+        <div class="parc-perfil-linha">
+          <span class="parc-perfil-selo" id="parc-perfil-selo">Vendedor Parceiro</span>
+        </div>
+
         <section class="parc-cartao parc-alerta" id="parc-alerta-inatividade" hidden role="alert"></section>
+
+        <section class="parc-cartao" id="parc-contador" aria-labelledby="t-contador" hidden>
+          <h2 id="t-contador">Portal do Contador</h2>
+          <p class="parc-sub">Baixe os pacotes fiscais mensais das lojas que autorizaram o seu acesso (somente leitura).</p>
+          <div class="parc-acoes-linha">
+            <a class="parc-botao parc-botao-primario parc-link-botao" href="../contador/">Abrir Portal do Contador (XMLs das Lojas)</a>
+          </div>
+        </section>
+
+        <section class="parc-cartao parc-credencial" id="parc-tecnico" aria-labelledby="t-tecnico" hidden>
+          <h2 id="t-tecnico">Credencial de Técnico Parceiro</h2>
+          <dl class="parc-credencial-dados">
+            <div><dt>Nome</dt><dd id="tec-nome"></dd></div>
+            <div><dt>Código de parceiro</dt><dd id="tec-codigo"></dd></div>
+            <div><dt>Região de atuação</dt><dd id="tec-regiao">Não informada</dd></div>
+            <div><dt>Serviços de instalação</dt><dd id="tec-servicos">Não informados</dd></div>
+          </dl>
+          <h3 class="parc-credencial-sub">Guia de instalação no balcão</h3>
+          <ol class="parc-credencial-lista">
+            <li>Confira se o computador tem Windows 10 ou 11 (64 bits) e pelo menos 4 GB de memória.</li>
+            <li>Baixe o instalador pelo site do Fluxo e explique ao dono o aviso do Windows: toque em “Mais informações” e depois em “Executar assim mesmo”.</li>
+            <li>Crie o usuário do dono da loja junto com ele e entregue a ele o Código de Recuperação.</li>
+            <li>Cadastre os dados da loja, teste a impressora e o leitor de código de barras.</li>
+            <li>Mostre o teste grátis de 24 horas e as telas de caixa, estoque e vendas.</li>
+          </ol>
+          <h3 class="parc-credencial-sub">Regras do parceiro</h3>
+          <ul class="parc-credencial-lista">
+            <li>Diga sempre a verdade sobre o sistema e não prometa o que ele não faz.</li>
+            <li>Nunca receba nem repasse a mensalidade do cliente: o dono paga sozinho, dentro do sistema.</li>
+            <li>Nunca peça nem guarde senhas, certificado ou chaves da loja.</li>
+          </ul>
+          <div class="parc-acoes-linha parc-sem-impressao">
+            <button type="button" class="parc-botao parc-botao-secundario" id="btn-imprimir-credencial">Imprimir Credencial / Guia de Instalação Parceiro</button>
+          </div>
+        </section>
+
+        <section class="parc-cartao" id="parc-equipe" aria-labelledby="t-equipe" hidden>
+          <h2 id="t-equipe">Minha Equipe (Liderança)</h2>
+          <p class="parc-sub">Liderança de um nível: você ganha uma pequena parte das vendas de quem você indicou como parceiro. Aqui aparecem só os números, nunca dados de pessoas ou lojas.</p>
+          <div class="parc-saldos">
+            <div class="parc-saldo">
+              <span class="parc-saldo-rotulo">Parceiros na equipe</span>
+              <strong class="parc-saldo-valor" id="equipe-ativos">0</strong>
+            </div>
+            <div class="parc-saldo parc-saldo-carencia">
+              <span class="parc-saldo-rotulo">Liderança em carência</span>
+              <strong class="parc-saldo-valor" id="equipe-carencia">R$ 0,00</strong>
+            </div>
+            <div class="parc-saldo parc-saldo-liberado">
+              <span class="parc-saldo-rotulo">Liderança liberada</span>
+              <strong class="parc-saldo-valor" id="equipe-liberada">R$ 0,00</strong>
+            </div>
+            <div class="parc-saldo parc-saldo-pago">
+              <span class="parc-saldo-rotulo">Liderança já paga</span>
+              <strong class="parc-saldo-valor" id="equipe-paga">R$ 0,00</strong>
+            </div>
+          </div>
+        </section>
 
         <section class="parc-cartao" aria-labelledby="t-divulgar">
           <h2 id="t-divulgar">Divulgação rápida</h2>
@@ -157,6 +219,8 @@
         <a href="../privacidade/">Política de Privacidade</a>
         <span class="rodape-sep" aria-hidden="true">·</span>
         <a href="../termos/">Termos de Uso</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../status/">Status do sistema</a>
       </div>
       <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
       <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>

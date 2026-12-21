@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../" data-vertente="geral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; manifest-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Catálogo da loja — pedido pelo WhatsApp</title>
+  <meta name="description" content="Escolha os produtos, monte o seu pedido e envie para a loja pelo WhatsApp. A loja confirma o pedido e os preços finais no atendimento.">
+  <link rel="canonical" href="https://erpfluxo.com.br/loja/">
+  <meta name="theme-color" content="#0b1930">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="./loja.css">
+  <script src="../assets/js/config_site.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="./loja.js" defer></script>
+</head>
+<body class="lj-corpo">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="lj-topo">
+    <div class="recipiente lj-topo-linha">
+      <div class="lj-topo-textos">
+        <h1 class="lj-nome" id="lj-nome">Catálogo da loja</h1>
+        <p class="lj-local" id="lj-local" hidden></p>
+      </div>
+      <a class="lj-ir-pedido" id="lj-ir-pedido" href="#pedido" hidden>Ver meu pedido <span id="lj-ir-qtd">0</span></a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="lj-principal">
+    <div class="recipiente">
+      <p class="lj-boas-vindas" id="lj-boas-vindas" hidden></p>
+
+      <div class="lj-estado" id="lj-estado" role="status" aria-live="polite">Carregando o catálogo...</div>
+
+      <div id="lj-vitrine" hidden>
+        <section class="lj-filtros" aria-label="Buscar produtos">
+          <div class="lj-campo lj-campo-busca">
+            <label for="lj-busca">Buscar produto</label>
+            <input class="lj-input" id="lj-busca" type="search" maxlength="60" autocomplete="off" placeholder="Nome ou código">
+          </div>
+          <div class="lj-campo lj-campo-categoria">
+            <label for="lj-categoria">Categoria</label>
+            <select class="lj-input" id="lj-categoria"></select>
+          </div>
+        </section>
+        <p class="lj-contagem" id="lj-contagem" aria-live="polite"></p>
+        <ul class="lj-grade" id="lj-grade"></ul>
+        <div class="lj-mais" id="lj-mais" hidden>
+          <button type="button" class="lj-botao lj-botao-secundario" id="lj-mais-botao">Mostrar mais produtos</button>
+        </div>
+
+        <section class="lj-pedido" id="pedido" aria-labelledby="t-pedido">
+          <h2 id="t-pedido">Meu pedido</h2>
+          <p class="lj-vazio" id="lj-pedido-vazio">Seu pedido está vazio. Toque em “+ Adicionar” nos produtos que quiser.</p>
+          <div id="lj-pedido-corpo" hidden>
+            <ul class="lj-itens" id="lj-itens"></ul>
+
+            <fieldset class="lj-grupo">
+              <legend>Como você quer receber?</legend>
+              <label class="lj-opcao"><input type="radio" name="lj-entrega" value="retirada" checked> Retirada na loja</label>
+              <label class="lj-opcao" id="lj-opcao-entrega" hidden><input type="radio" name="lj-entrega" value="entrega"> Entrega</label>
+            </fieldset>
+
+            <div id="lj-bloco-entrega" hidden>
+              <p class="lj-taxa" id="lj-taxa"></p>
+              <div class="lj-campo">
+                <label for="lj-endereco">Endereço de entrega</label>
+                <input class="lj-input" id="lj-endereco" type="text" maxlength="160" autocomplete="street-address" placeholder="Rua, número e bairro">
+              </div>
+              <div class="lj-campo">
+                <label for="lj-referencia">Ponto de referência (opcional)</label>
+                <input class="lj-input" id="lj-referencia" type="text" maxlength="60" placeholder="Ex.: portão azul">
+              </div>
+            </div>
+
+            <div class="lj-campo">
+              <label for="lj-forma">Forma de pagamento preferida</label>
+              <select class="lj-input" id="lj-forma">
+                <option value="Pix">Pix</option>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Cartão">Cartão</option>
+              </select>
+            </div>
+            <div class="lj-campo">
+              <label for="lj-obs">Observação (opcional)</label>
+              <input class="lj-input" id="lj-obs" type="text" maxlength="120" placeholder="Ex.: tocar a campainha">
+            </div>
+
+            <dl class="lj-totais">
+              <div><dt>Produtos</dt><dd id="lj-subtotal">R$ 0,00</dd></div>
+              <div id="lj-linha-taxa" hidden><dt>Taxa de entrega</dt><dd id="lj-taxa-valor">R$ 0,00</dd></div>
+              <div class="lj-total"><dt>Total estimado</dt><dd id="lj-total">R$ 0,00</dd></div>
+            </dl>
+            <p class="lj-aviso" id="lj-aviso-consulta" hidden>Há itens “sob consulta”: a loja informa o valor deles no atendimento.</p>
+            <p class="lj-aviso lj-aviso-forte">O pedido e os preços finais são confirmados pela loja no atendimento. Este catálogo não cobra nada.</p>
+
+            <div class="lj-erro" id="lj-erro" role="alert" hidden></div>
+            <div class="lj-acoes">
+              <button type="button" class="lj-botao lj-botao-whats" id="lj-enviar">Enviar pedido no WhatsApp</button>
+              <button type="button" class="lj-botao lj-botao-secundario" id="lj-copiar">Copiar pedido pronto</button>
+              <button type="button" class="lj-botao lj-botao-link" id="lj-limpar">Limpar pedido</button>
+            </div>
+            <p class="lj-ok" id="lj-ok" role="status" hidden></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="lj-rodape">
+    <div class="recipiente">
+      <div class="rodape-legal">
+        <a href="../privacidade/">Política de Privacidade</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../termos/">Termos de Uso</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../status/">Status do sistema</a>
+      </div>
+      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
+      <div class="rodape-base">Catálogo online feito com Fluxo. © <span data-ano>2026</span> Fluxo.</div>
+    </div>
+  </footer>
+</body>
+</html>

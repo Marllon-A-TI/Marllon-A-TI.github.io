@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../" data-vertente="geral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Status do sistema e novidades — Fluxo</title>
+  <meta name="description" content="Veja se os serviços do Fluxo estão respondendo agora e acompanhe, em português simples, as principais novidades de cada versão. O caixa da sua loja segue vendendo mesmo sem internet.">
+  <link rel="canonical" href="https://erpfluxo.com.br/status/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/status/">
+  <meta property="og:title" content="Status do sistema e novidades — Fluxo">
+  <meta property="og:description" content="Estado dos serviços do Fluxo ao vivo e histórico de novidades por versão.">
+  <meta name="theme-color" content="#0b1930">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="./status.css">
+  <script src="../assets/js/config_site.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/promocoes_estado.js" defer></script>
+  <script src="./status.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="recipiente topo-linha">
+      <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+      <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
+      <ul class="menu" id="menu-principal">
+        <li><a href="../">Início</a></li>
+        <li><a href="../hortifruti/">Hortifrúti</a></li>
+        <li><a href="../perfumaria/">Perfumaria</a></li>
+        <li><a href="../petshop/">Pet Shop</a></li>
+        <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+        <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../por-dentro/">Por dentro</a></li>
+        <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
+        <li><a href="../ajuda/">Ajuda</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="secao" id="conteudo">
+    <div class="recipiente">
+      <div class="secao-cabeca">
+        <span class="sobretitulo">Transparência</span>
+        <h1>Status do sistema e novidades</h1>
+        <p>Veja agora se os serviços do Fluxo na internet estão respondendo e acompanhe o que mudou em cada versão, sem termos técnicos.</p>
+      </div>
+
+      <section class="st-cartao" aria-labelledby="t-estado">
+        <div class="st-cabeca">
+          <h2 id="t-estado">Estado dos serviços agora</h2>
+          <button type="button" class="botao botao-secundario" id="st-atualizar">Verificar de novo</button>
+        </div>
+        <ul class="st-lista" id="st-lista" aria-live="polite">
+          <li class="st-item st-item-verificando"><span class="st-nome">Serviços do Fluxo na internet</span><span class="st-selo">Verificando...</span></li>
+        </ul>
+        <p class="st-hora" id="st-hora" hidden></p>
+        <p class="st-lembrete"><strong>O caixa da sua loja não depende disto.</strong> Vendas, caixa e estoque continuam funcionando no computador da loja mesmo sem internet. Estes serviços cuidam de assinatura, pagamento dentro do sistema, cópia de segurança na nuvem e App do Dono.</p>
+      </section>
+
+      <section aria-labelledby="t-novidades">
+        <h2 id="t-novidades">Novidades por versão</h2>
+        <p class="st-intro">As versões mais recentes primeiro. Cada item descreve o que você passa a ver na tela.</p>
+        <ol class="timeline-lista">
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.15.3</span><span>Em preparação (ainda não liberada para instalar)</span></div>
+            <h3>Mais ajuda no balcão e no dia a dia</h3>
+            <p>Cobrança de fiado pelo WhatsApp com o valor exato, cartaz &quot;Internet caiu? Veja o que muda&quot;, leitura de código de barras pela câmera do celular, ponto de pedido e pedido de compra ao fornecedor, relatórios de gestão (curva ABC e produtos parados), Modo Treinamento com dados fictícios, atualização automática e QR Code de Pix no balcão. No Banho &amp; Tosa, o tutor pode pedir horário por um link e a loja confirma com um clique. No App do Dono, agora dá para criar e editar produtos e enviar preços para várias lojas de uma vez.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.15.2</span><span>Cópia de segurança também na nuvem</span></div>
+            <h3>Seus dados protegidos fora do computador</h3>
+            <p>A cópia de segurança diária da loja agora também pode ser guardada na nuvem, com status claro de cada envio. O sistema abre no navegador que você já usa, e ao desinstalar ele lembra de exportar planilha e arquivos de notas para o contador.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.15.1</span><span>Parcerias e acabamento</span></div>
+            <h3>App do Parceiro e teste grátis de 3 dias</h3>
+            <p>Indicadores parceiros acompanham seus ganhos pelo celular. O teste grátis passou a ter 3 dias de uso completo (7 dias com código de parceiro). Cada sistema ficou mais limpo: só aparece o que serve para o seu tipo de comércio.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.15.0</span><span>Quatro sistemas, um padrão</span></div>
+            <h3>Pet Shop, Banho &amp; Tosa, Hortifrúti e Perfumaria lado a lado</h3>
+            <p>Os sistemas passaram a seguir o mesmo padrão de qualidade e de atualização, com instaladores revisados e conferidos antes de chegar até você.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.14.6</span><span>Perfumaria &amp; Cosméticos</span></div>
+            <h3>Um sistema novo para perfumaria e cosméticos</h3>
+            <p>Grade de produtos por tamanho e fragrância, kits de presente, pontos de fidelidade, comissão por vendedora, vale-presente, vale-troca sem preço e encomendas de revista.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.14.5</span><span>Caixa que continua vendendo</span></div>
+            <h3>Outro caixa segue vendendo mesmo se o computador principal ficar fora do ar</h3>
+            <p>Um segundo caixa na loja passa a vender sozinho se o computador principal cair e, quando ele volta, as vendas se juntam sem duplicar nada.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.14.4</span><span>App do Dono com senha e aprovação</span></div>
+            <h3>Acompanhe a loja de longe com segurança</h3>
+            <p>Login com senha forte, aprovação do aparelho uma vez no computador da loja e botão de pânico para desconectar tudo na hora. Caixas ao vivo, boletos, perdas e entregas no celular.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.14.2</span><span>Balanças e caixa rápido</span></div>
+            <h3>Hortifrúti com balança, tara e compra direto do produtor</h3>
+            <p>Funciona com as balanças mais comuns, tem caixa rápido com atalhos, troco rápido, preços do dia, perdas e quebras e entrada de mercadoria sem nota.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.14.0</span><span>Hortifrúti &amp; Mercearia</span></div>
+            <h3>Sistema para sacolão, feira e mercearia</h3>
+            <p>Atacarejo por quantidade, controle de validade, etiquetas de gôndola e cartazete de oferta do dia.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.13.57</span><span>Plano Único Completo</span></div>
+            <h3>Tudo incluso em um só plano</h3>
+            <p>Assistente lateral que responde sobre vendas e contas sem internet, leitor de nota por PDF ou foto no próprio computador e preparo da nota fiscal para a Reforma Tributária de 2027.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.13.56</span><span>Outros aparelhos e catálogo de vendas</span></div>
+            <h3>Celular e segundo computador no Wi-Fi da loja</h3>
+            <p>Conexão de outros aparelhos sem internet, controle remoto do dono para ver a loja de fora e catálogo de ofertas em imagem, PDF ou texto para WhatsApp.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.13.32</span><span>Banho &amp; Tosa no celular</span></div>
+            <h3>App instalado pelo site, com teste grátis</h3>
+            <p>Sala de espera, agenda, caixa, pets, serviços e avisos no celular, funcionando mesmo sem internet.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.13.22</span><span>Notas no seu CNPJ</span></div>
+            <h3>Notas de compra chegam sozinhas e o CEP preenche o endereço</h3>
+            <p>O sistema busca as notas emitidas contra o seu CNPJ, avisa quando o certificado digital está perto de vencer e preenche endereço e dados da empresa a partir do CEP e do CNPJ.</p>
+          </li>
+        </ol>
+        <p class="st-fim">Quer ver a comparação com caderno, planilha e outros sistemas? Veja <a href="../changelog/">Novidades e comparativo honesto</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="recipiente">
+      <div class="rodape-grade rodape-grade-4">
+        <div>
+          <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+          <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
+        </div>
+        <div>
+          <h4>Sistemas</h4>
+          <ul>
+            <li><a href="../petshop/">Pet Shop</a></li>
+            <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+            <li><a href="../app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../promocoes/">Promoções</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Recursos</h4>
+          <ul>
+            <li><a href="../ferramentas/">Ferramentas</a></li>
+            <li><a href="../diagnostico/">Diagnóstico</a></li>
+            <li><a href="../guias/">Guias Práticos</a></li>
+            <li><a href="../rj/">Cidades do RJ</a></li>
+            <li><a href="./">Novidades</a></li>
+            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="../ajuda/">Ajuda</a></li>
+            <li><a href="../assinar/">Assinar</a></li>
+            <li><a href="../seguranca/">Segurança e seus dados</a></li>
+            <li><a href="../baixar/">Baixar</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape-legal">
+        <a href="../privacidade/">Política de Privacidade</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../termos/">Termos de Uso</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../status/">Status do sistema</a>
+      </div>
+      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
+    </div>
+  </footer>
+</body>
+</html>

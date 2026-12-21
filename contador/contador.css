@@ -1,0 +1,50 @@
+/* Portal do Contador Parceiro (/contador/) — reaproveita o visual do App do Parceiro. CSP estrita: zero estilo inline. */
+.ct-link-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.ct-lojas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ct-loja {
+  padding: 14px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.ct-loja-nome {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.ct-loja-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.ct-loja-linha .parc-campo {
+  flex: 1 1 200px;
+  margin: 0;
+}
+
+.ct-resumo {
+  margin: 8px 0 0;
+  color: var(--texto-2);
+  font-size: 0.9rem;
+}
+
+.ct-sem-pacote {
+  margin: 0;
+  color: var(--texto-2);
+}

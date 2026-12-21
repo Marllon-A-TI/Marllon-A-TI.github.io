@@ -33,7 +33,23 @@
     contrato_b: "Contrato à vista",
     recorrencia_c: "Mensalidade",
     bonus_12m: "Bônus do 12.º mês",
-    ajuste_chargeback: "Ajuste por estorno"
+    ajuste_chargeback: "Ajuste por estorno",
+    lideranca: "Liderança de equipe"
+  };
+  var PERFIS = {
+    vendedor: "Vendedor Parceiro",
+    contador: "Contador Parceiro",
+    tecnico_ti: "Técnico de TI / Instalador Parceiro"
+  };
+  var SERVICOS_INSTALACAO = {
+    instalacao_balcao: "Instalação no balcão",
+    instalacao_remota: "Instalação remota",
+    impressora: "Impressora e leitor",
+    balanca: "Balança",
+    rede_local: "Outros aparelhos da loja",
+    migracao_dados: "Migração de dados",
+    treinamento: "Treinamento da equipe",
+    suporte_pos_instalacao: "Acompanhamento pós-instalação"
   };
   var SISTEMAS = {
     petshop: "Pet Shop",
@@ -500,11 +516,58 @@
     }
   }
 
+  function rotuloServico(slug) {
+    var s = String(slug || "");
+    return SERVICOS_INSTALACAO[s] || (s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, " "));
+  }
+
+  function desenharPerfil(d) {
+    var p = d.perfil;
+    var tipo = PERFIS[p.perfil] ? p.perfil : "vendedor";
+    $("parc-perfil-selo").textContent = PERFIS[tipo];
+    $("parc-contador").hidden = tipo !== "contador";
+    $("parc-tecnico").hidden = tipo !== "tecnico_ti";
+    if (tipo === "tecnico_ti") {
+      var meta = p.metadados || {};
+      $("tec-nome").textContent = p.nome || "Parceiro";
+      $("tec-codigo").textContent = p.codigo || "";
+      $("tec-regiao").textContent = String(meta.regiao_atuacao || "") || "Não informada";
+      var servicos = Array.isArray(meta.servicos_instalacao) ? meta.servicos_instalacao : [];
+      $("tec-servicos").textContent = servicos.length ? servicos.map(rotuloServico).join(", ") : "Não informados";
+    }
+  }
+
+  function desenharEquipe(d) {
+    var e = d.equipe;
+    var caixa = $("parc-equipe");
+    if (!e || typeof e !== "object") {
+      caixa.hidden = true;
+      return;
+    }
+    caixa.hidden = false;
+    $("equipe-ativos").textContent = String(Math.max(0, Math.floor(Number(e.liderados_ativos) || 0)));
+    $("equipe-carencia").textContent = moeda(e.lideranca_em_carencia_centavos);
+    $("equipe-liberada").textContent = moeda(e.lideranca_liberada_centavos);
+    $("equipe-paga").textContent = moeda(e.lideranca_paga_centavos);
+  }
+
+  function imprimirCredencial() {
+    document.body.classList.add("parc-imprimindo");
+    var fim = function () {
+      document.body.classList.remove("parc-imprimindo");
+      window.removeEventListener("afterprint", fim);
+    };
+    window.addEventListener("afterprint", fim);
+    window.print();
+  }
+
   function desenharPainel(d) {
     var p = d.perfil;
     $("parc-nome").textContent = p.nome || "Parceiro";
     $("parc-codigo-mini").textContent = p.codigo || "";
     $("parc-codigo-grande").textContent = p.codigo || "";
+    desenharPerfil(d);
+    desenharEquipe(d);
     desenharLinks(p.codigo || "");
     $("parc-modelo-texto").textContent = textoModelo(p.abordagem_mensal);
     desenharEscada(d);
@@ -579,6 +642,7 @@
     for (var i = 0; i < abas.length; i += 1) {
       abas[i].addEventListener("click", aoTrocarAba);
     }
+    $("btn-imprimir-credencial").addEventListener("click", imprimirCredencial);
     prepararInstalacao();
     var guardado = lerToken();
     if (guardado) {

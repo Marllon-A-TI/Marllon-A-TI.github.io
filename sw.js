@@ -17,11 +17,18 @@
  *   precache (primeiro download offline enxuto): ficam no cache sob demanda (responde do cache e atualiza por trás).
  * v0.15.1: App do Parceiro (/parceiro/): só arquivos estáticos entram no cache; as chamadas /public/v1/parceiro* vão SEMPRE direto
  *   para a rede (nunca guardamos saldo, extrato ou sessão no aparelho). Rastreio ?parc= guardado só no localStorage da página.
+ * v0.15.3: App do Dono v2 (/dono/: lote Multi-Lojas e Novo/Editar produto), pedido de horário do Banho & Tosa
+ *   (/banho-tosa/agendar/, noindex) e /status/. As chamadas /public/v1/dono* e o /health consultado pelo /status/ vão
+ *   SEMPRE direto para a rede (nunca guardamos sessão, catálogo, comandos nem o estado dos serviços no aparelho).
+ *   O cache "fluxo-bt-espelho-v1" do app do Banho & Tosa segue intacto.
+ * v0.15.4: Catálogo Online da loja (/loja/), Portal do Contador Parceiro (/contador/) e App do Parceiro v2 (perfis e equipe).
+ *   As chamadas /public/v1/loja/* e /public/v1/contador* vão SEMPRE direto para a rede (nunca guardamos catálogo,
+ *   lista de lojas autorizadas nem pacotes fiscais no aparelho); só a casca estática das duas páginas entra no cache.
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-19-dlb1df79";
+var VERSAO = "fluxo-site-v2026-12-21-dl216370";
 /* Caches que não são do modo offline do site e nunca podem ser apagados (ver app-banho-tosa/app_bt.js). */
 var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1"];
 var ARQUIVOS = [
@@ -123,8 +130,14 @@ var ARQUIVOS = [
   "./ativos/ferramentas.js",
   "./avaliar/index.html",
   "./baixar/index.html",
+  "./banho-tosa/agendar/agendar.css",
+  "./banho-tosa/agendar/agendar.js",
+  "./banho-tosa/agendar/index.html",
   "./banho-tosa/index.html",
   "./changelog/index.html",
+  "./contador/contador.css",
+  "./contador/contador.js",
+  "./contador/index.html",
   "./demo/banho-tosa/index.html",
   "./demo/hortifruti/index.html",
   "./demo/petshop/index.html",
@@ -139,6 +152,9 @@ var ARQUIVOS = [
   "./guias/sistema-offline-pet-shop-nfce-rj/index.html",
   "./hortifruti/index.html",
   "./index.html",
+  "./loja/index.html",
+  "./loja/loja.css",
+  "./loja/loja.js",
   "./manifest.webmanifest",
   "./parceiro/icone-parceiro-maskable.svg",
   "./parceiro/icone-parceiro.svg",
@@ -181,6 +197,9 @@ var ARQUIVOS = [
   "./rj/serrana/index.html",
   "./rj/sul-fluminense/index.html",
   "./seguranca/index.html",
+  "./status/index.html",
+  "./status/status.css",
+  "./status/status.js",
   "./assets/img/perfumaria/base_liquida.svg",
   "./assets/img/perfumaria/batom_matte.svg",
   "./assets/img/perfumaria/body_splash.svg",
@@ -306,6 +325,12 @@ self.addEventListener("fetch", function (ev) {
   var url = new URL(req.url);
   if (url.pathname.indexOf("/public/v1/parceiro") >= 0) {
     return; /* App do Parceiro: dados financeiros e sessão NUNCA passam pelo cache (rede direta) */
+  }
+  if (url.pathname.indexOf("/public/v1/contador") >= 0 || url.pathname.indexOf("/public/v1/loja/") >= 0) {
+    return; /* Catálogo online da loja e Portal do Contador (sessão, lojas autorizadas, pacotes fiscais): só rede, nunca cache */
+  }
+  if (url.pathname.indexOf("/public/v1/dono") >= 0 || url.pathname === "/health") {
+    return; /* App do Dono (sessão, catálogo, comandos) e estado dos serviços do /status/: só rede, nunca cache */
   }
   if (url.origin !== self.location.origin || url.pathname.indexOf("/dados/") >= 0) {
     return; /* fora do site ou dado vivo: vai direto para a rede */

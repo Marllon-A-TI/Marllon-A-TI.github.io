@@ -27,3 +27,7 @@
   .ajuda-busca-linha { flex-wrap: wrap; }
   .ajuda-busca-linha .botao { flex: 1 1 100%; }
 }
+
+/* v0.15.3 — prints reais por tema (abrem no visualizador do site). */
+.ajuda-prova { margin: .75rem 0 0; }
+.ajuda-conteudo > .aviso-antigolpe { margin: 0 0 1rem; }

@@ -510,3 +510,102 @@
     padding: 12px 16px;
   }
 }
+
+/* v0.15.3: destino Multi-Lojas, confirmação, resumo do lote e formulário de produto */
+.dono-destino-opcoes,
+.dono-destino-lojas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.dono-destino-lojas {
+  padding: 10px 12px;
+  border: 1px solid var(--borda, #d9e1ee);
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.dono-radio-linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.dono-radio-linha input {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.dono-confirma {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 2px solid #f59e0b;
+  border-radius: 12px;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.dono-confirma[hidden],
+.dono-cartao[hidden],
+.dono-form-erro[hidden] {
+  display: none;
+}
+
+.dono-resumo-titulo {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.dono-resumo-itens {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.dono-resumo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dono-form-dupla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dono-form-erro {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+.dono-cab-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .dono-form-dupla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dono-cab-acoes,
+  .dono-busca {
+    width: 100%;
+    max-width: none;
+  }
+}

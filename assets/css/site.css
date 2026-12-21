@@ -2164,8 +2164,18 @@ kbd {
   overflow-wrap: anywhere;
 }
 
-.rodape-legal + .rodape-fornecedor + .rodape-base {
+.rodape-legal + .rodape-fornecedor + .rodape-base,
+.rodape-legal + .rodape-fornecedor + .rodape-antigolpe + .rodape-base {
   margin-top: 18px;
+}
+
+/* v0.15.3 — aviso anti-golpe (o número oficial vem do config_site.js). */
+.rodape-antigolpe {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #fde68a;
+  overflow-wrap: anywhere;
 }
 
 /* v0.13.3 — Política de Privacidade e Termos de Uso (leitura confortável, mesmo visual editorial). */
@@ -3255,4 +3265,26 @@ html.provas-lb-aberto { overflow: hidden; }
 .whats-flutuante.whats-recuado {
   opacity: 0;
   pointer-events: none;
+}
+
+/* v0.15.3 — selos de confiança (notas ilimitadas) e aviso anti-golpe fixo. */
+.selo-confianca {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 8px 14px;
+  border-radius: var(--raio);
+  background: var(--esmeralda-fundo);
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  color: #064e3b;
+  font-size: 0.95rem;
+}
+
+.aviso-antigolpe {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-left: 4px solid #d97706;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
 }
