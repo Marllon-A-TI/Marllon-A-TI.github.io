@@ -24,7 +24,7 @@
   <script src="../assets/js/promocoes_estado.js" defer></script>
   <script src="../assets/js/dono.js" defer></script>
 </head>
-<body>
+<body class="pagina-dono">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topo">
@@ -51,10 +51,11 @@
         <div class="dono-selos-linha">
           <span class="dono-selo-internet" data-selo-somente-internet="1">Funciona somente com internet</span>
           <span class="dono-selo-loja dono-selo-loja-neutro" id="dono-selo-loja" hidden>Verificando status da loja...</span>
-          <button type="button" class="dono-btn-instalar" id="btn-instalar-pwa" hidden>Instalar App no aparelho</button>
+          <button type="button" class="dono-btn-instalar" id="btn-instalar-pwa">Instalar no celular</button>
         </div>
-        <h1>App do Dono — Controle Remoto Seguro</h1>
-        <p class="lead">Acompanhe caixas ao vivo, lucro real, boletos, perdas, entregas e ajuste preços de onde estiver — protegido por login, senha forte e aprovação obrigatória 1× no PC da loja.</p>
+        <h1>App do Dono</h1>
+        <p class="lead">Veja as vendas, os caixas e as contas da loja e mude preços de onde estiver.</p>
+        <p class="dono-como-instalar" id="dono-como-instalar" role="status" hidden></p>
       </div>
     </section>
 
@@ -63,85 +64,60 @@
         <div class="dono-status" id="dono-status" role="status" hidden></div>
 
         <!-- TELA 1: LOGIN + SENHA -->
-        <div class="dono-grade" id="tela-dono-login">
-          <div class="dono-cartao">
-            <h2>Entrar na sua conta do App do Dono</h2>
-            <p class="dono-sub">Use o e-mail/usuário e a senha forte configurados no PC Principal da sua loja.</p>
-
-            <form class="dono-form dono-form-limpo" id="form-dono-login" novalidate>
-              <div>
-                <label for="dono-usuario">E-mail ou usuário</label>
-                <input type="text" class="dono-input" id="dono-usuario" autocomplete="username" spellcheck="false" maxlength="120" required placeholder="dono@sualoja.com.br">
+        <div class="dono-cartao dono-entrada" id="tela-dono-login">
+          <h2>Entrar</h2>
+          <form class="dono-form dono-form-limpo" id="form-dono-login" novalidate>
+            <div>
+              <label for="dono-usuario">Usuário</label>
+              <input type="text" class="dono-input" id="dono-usuario" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" required placeholder="O que você criou no computador da loja">
+            </div>
+            <div>
+              <label for="dono-senha">Senha</label>
+              <div class="dono-linha-input">
+                <input type="password" class="dono-input" id="dono-senha" autocomplete="current-password" minlength="10" maxlength="128" required placeholder="10 letras e números ou mais">
+                <button type="button" class="botao botao-secundario dono-btn-sm" id="btn-dono-ver-senha" aria-pressed="false" aria-controls="dono-senha">Mostrar</button>
               </div>
-              <div>
-                <label for="dono-senha">Senha</label>
-                <input type="password" class="dono-input" id="dono-senha" autocomplete="current-password" minlength="10" maxlength="128" required placeholder="Sua senha forte (mín. 10 caracteres)">
-              </div>
-              <div class="dono-acoes-form">
-                <button type="submit" class="botao botao-primario" id="btn-dono-entrar">Entrar com segurança</button>
-              </div>
-            </form>
+            </div>
+            <label class="dono-radio-linha" for="dono-continuar">
+              <input type="checkbox" id="dono-continuar">
+              <span>Continuar conectado neste aparelho (até 12 horas sem usar)</span>
+            </label>
+            <button type="submit" class="botao botao-primario dono-btn-largo" id="btn-dono-entrar">Entrar</button>
+          </form>
 
-            <p class="dono-nota-seguranca">
-              <strong>Dupla proteção física:</strong> mesmo com sua senha, qualquer celular ou notebook novo só libera os dados após você clicar em <strong>Aprovar aparelho</strong> no PC Principal da loja. Perdeu o aparelho? Use o <strong>Botão de Pânico</strong> no PC para desconectar tudo na hora.
-            </p>
-          </div>
-
-          <aside class="dono-cartao" aria-labelledby="t-dono-passos">
-            <h2 id="t-dono-passos">Primeiro acesso em 3 passos</h2>
-            <ol class="dono-passos">
-              <li>
-                <span class="dono-num">1</span>
-                <div>
-                  <strong>Configure seu login no PC Principal da loja</strong>
-                  <span>No Fluxo, abra <em>Financeiro → Controle Remoto do Dono</em> e defina seu e-mail e senha forte (mín. 10 caracteres).</span>
-                </div>
-              </li>
-              <li>
-                <span class="dono-num">2</span>
-                <div>
-                  <strong>Faça login aqui neste celular ou notebook</strong>
-                  <span>Você receberá um código de 6 dígitos na tela enquanto o aparelho aguarda liberação.</span>
-                </div>
-              </li>
-              <li>
-                <span class="dono-num">3</span>
-                <div>
-                  <strong>Aprove 1× no PC da loja</strong>
-                  <span>Confira o código de 6 dígitos no PC e clique em <em>Aprovar aparelho</em>. Este painel desbloqueia sozinho.</span>
-                </div>
-              </li>
+          <details class="dono-ajuda" id="dono-ajuda-entrar">
+            <summary>Primeiro acesso? Como entrar</summary>
+            <ol>
+              <li>No computador da loja, abra <strong>Financeiro → Controle Remoto do Dono</strong> e crie seu usuário e senha.</li>
+              <li>Aponte a câmera do celular para o QR Code que aparece lá e digite a senha.</li>
+              <li>No computador, confira o número e clique em <strong>Aprovar agora</strong>. É só na primeira vez.</li>
             </ol>
-            <p class="nota-pequena">Precisa conectar outro aparelho <strong>dentro do Wi-Fi da loja</strong> (sem depender de internet)? Use <strong>Outros Aparelhos na Loja</strong> no sistema.</p>
-            <p><a href="../ajuda/">Central de Ajuda</a> · <a href="../baixar/">Baixar o Fluxo</a></p>
-          </aside>
+          </details>
+          <p class="dono-nota-seguranca">Mesmo com a sua senha, um aparelho novo só abre depois da sua aprovação no computador da loja. Perdeu o celular? No computador, clique em <strong>Desconectar todos os aparelhos</strong>.</p>
+        </div>
+
+        <!-- ABRINDO: com sessão guardada, nunca mostra o login à toa nem fica parado sem explicação -->
+        <div class="dono-cartao dono-aprovacao-caixa" id="tela-dono-abrindo" hidden>
+          <h2 id="dono-abrindo-titulo">Abrindo seu painel…</h2>
+          <p class="dono-sub" id="dono-abrindo-texto" role="status">Só um instante.</p>
+          <div class="dono-acoes-linha" id="dono-abrindo-acoes" hidden>
+            <button type="button" class="botao botao-primario" id="btn-dono-tentar">Tentar de novo</button>
+            <button type="button" class="botao botao-secundario" id="btn-dono-outro-login">Entrar com outro usuário</button>
+          </div>
         </div>
 
         <!-- TELA 2: AGUARDANDO APROVAÇÃO NO PC DA LOJA -->
         <div class="dono-cartao dono-aprovacao-caixa" id="tela-dono-aprovacao" hidden>
-          <span class="dono-tag-pendente">Segunda barreira de segurança</span>
-          <h2>Aguardando aprovação na loja</h2>
-          <p class="dono-sub">Para proteger sua loja, este aparelho precisa ser aprovado uma única vez no computador principal.</p>
+          <h2>Falta só aprovar no computador da loja</h2>
           <div class="dono-codigo-6" id="dono-codigo-aprovacao" aria-live="polite">--- ---</div>
           <ol class="dono-passos dono-passos-compacto">
-            <li>
-              <span class="dono-num">1</span>
-              <div>
-                <strong>Abra o Fluxo no PC da loja → Controle Remoto do Dono</strong>
-                <span>Vá na seção <em>2. Aparelhos Pendentes &amp; Aprovados</em>.</span>
-              </div>
-            </li>
-            <li>
-              <span class="dono-num">2</span>
-              <div>
-                <strong>Confira o código acima e clique em "Aprovar aparelho"</strong>
-                <span>Esta tela verifica automaticamente e abre o painel assim que você aprovar.</span>
-              </div>
-            </li>
+            <li><span class="dono-num">1</span><div><strong>No computador, abra Financeiro → Controle Remoto do Dono</strong></div></li>
+            <li><span class="dono-num">2</span><div><strong>Confira se o número é este e clique em Aprovar agora</strong></div></li>
           </ol>
+          <p class="dono-sub" id="dono-aprovacao-situacao" role="status">Esta tela abre sozinha assim que você aprovar.</p>
           <div class="dono-acoes-linha">
-            <button type="button" class="botao botao-primario" id="btn-verificar-aprovacao">Verificar aprovação agora</button>
-            <button type="button" class="botao botao-secundario" id="btn-cancelar-aprovacao">Voltar ao login</button>
+            <button type="button" class="botao botao-primario" id="btn-verificar-aprovacao">Já aprovei</button>
+            <button type="button" class="botao botao-secundario" id="btn-cancelar-aprovacao">Cancelar</button>
           </div>
         </div>
 
@@ -159,11 +135,19 @@
             </div>
           </div>
 
+          <div class="dono-confirma" id="dono-confirma" role="alertdialog" aria-labelledby="dono-confirma-texto" hidden>
+            <p id="dono-confirma-texto"></p>
+            <div class="dono-acoes-linha">
+              <button type="button" class="botao botao-primario dono-btn-sm" id="btn-dono-confirma-ok">Enviar</button>
+              <button type="button" class="botao botao-secundario dono-btn-sm" id="btn-dono-confirma-cancelar">Cancelar</button>
+            </div>
+          </div>
+
           <nav class="dono-abas" role="tablist" aria-label="Seções do App do Dono">
-            <button type="button" class="dono-aba dono-aba-ativa" role="tab" aria-selected="true" data-aba="resumo">Resumo &amp; Caixas</button>
-            <button type="button" class="dono-aba" role="tab" aria-selected="false" data-aba="produtos">Produtos &amp; Preços</button>
-            <button type="button" class="dono-aba" role="tab" aria-selected="false" data-aba="alertas">Alertas &amp; Operação</button>
-            <button type="button" class="dono-aba" role="tab" aria-selected="false" data-aba="seguranca">Aprovações &amp; Segurança</button>
+            <button type="button" class="dono-aba dono-aba-ativa" role="tab" aria-selected="true" data-aba="resumo">Vendas e caixas</button>
+            <button type="button" class="dono-aba" role="tab" aria-selected="false" data-aba="produtos">Produtos e preços</button>
+            <button type="button" class="dono-aba" role="tab" aria-selected="false" data-aba="alertas">Avisos</button>
+            <button type="button" class="dono-aba" role="tab" aria-selected="false" data-aba="seguranca">Aprovações</button>
           </nav>
 
           <!-- ABA 1: RESUMO & CAIXAS AO VIVO -->
@@ -185,7 +169,7 @@
                 <div id="dono-lista-movimentos" class="dono-lista"></div>
               </div>
               <div class="dono-cartao">
-                <h3>Últimas vendas (anonimizadas)</h3>
+                <h3>Últimas vendas</h3>
                 <div id="dono-lista-vendas" class="dono-lista"></div>
               </div>
             </div>
@@ -199,14 +183,6 @@
               <div class="dono-destino-opcoes" id="dono-destino-opcoes" role="radiogroup" aria-label="Destino do envio"></div>
               <div class="dono-destino-lojas" id="dono-destino-lojas" hidden></div>
               <p class="dono-sub" id="dono-destino-aviso" aria-live="polite"></p>
-            </div>
-
-            <div class="dono-confirma" id="dono-confirma" role="alertdialog" aria-labelledby="dono-confirma-texto" hidden>
-              <p id="dono-confirma-texto"></p>
-              <div class="dono-acoes-linha">
-                <button type="button" class="botao botao-primario dono-btn-sm" id="btn-dono-confirma-ok">Enviar</button>
-                <button type="button" class="botao botao-secundario dono-btn-sm" id="btn-dono-confirma-cancelar">Cancelar</button>
-              </div>
             </div>
 
             <div class="dono-cartao dono-resumo-lote" id="dono-resumo-lote" aria-live="polite" hidden></div>
@@ -295,13 +271,17 @@
               <div id="dono-lista-produtos" class="dono-lista"></div>
             </div>
             <div class="dono-cartao">
-              <h3>Fila de comandos enviados à loja</h3>
+              <h3>Mudanças enviadas à loja</h3>
               <div id="dono-lista-comandos" class="dono-lista"></div>
             </div>
           </section>
 
           <!-- ABA 3: ALERTAS & OPERAÇÃO -->
           <section class="dono-painel-aba" id="aba-alertas" data-painel-aba="alertas" hidden>
+            <div class="dono-cartao" id="dono-cartao-pereciveis" hidden>
+              <h3>Perto de estragar</h3>
+              <div id="dono-lista-pereciveis" class="dono-lista"></div>
+            </div>
             <div class="dono-grade-2">
               <div class="dono-cartao">
                 <h3>Boletos vencendo (7 dias)</h3>
@@ -332,7 +312,7 @@
                 <div id="dono-lista-aprovacoes" class="dono-lista"></div>
               </div>
               <div class="dono-cartao">
-                <h3>Parâmetros de gestão</h3>
+                <h3>Limite de desconto</h3>
                 <form class="dono-form dono-form-limpo" id="form-desconto-maximo">
                   <label for="dono-input-desconto">Desconto máximo do vendedor (%)</label>
                   <div class="dono-linha-input">

@@ -7,16 +7,16 @@
 
   window.FLUXO_SITE_CONFIG = Object.freeze({
     /* Instalador Pet Shop + Banho & Tosa (Windows 10/11 64 bits). */
-    urlInstaladorPetShop: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.15.5-release-petshop/Instalador_Fluxo_PetShop_0.15.5.exe",
-    versaoInstaladorPetShop: "0.15.5",
+    urlInstaladorPetShop: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.15.6-release-petshop/Instalador_Fluxo_PetShop_0.15.6.exe",
+    versaoInstaladorPetShop: "0.15.6",
     tamanhoInstaladorPetShop: "cerca de 86 MB",
     /* Instalador Hortifrúti & Mercearia (Windows 10/11 64 bits). */
-    urlInstaladorHortifruti: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.15.5-release-hortifruti/Instalador_Fluxo_Hortifruti_0.15.5.exe",
-    versaoInstaladorHortifruti: "0.15.5",
+    urlInstaladorHortifruti: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.15.6-release-hortifruti/Instalador_Fluxo_Hortifruti_0.15.6.exe",
+    versaoInstaladorHortifruti: "0.15.6",
     tamanhoInstaladorHortifruti: "cerca de 86 MB",
     /* Instalador Perfumaria & Cosméticos (Windows 10/11 64 bits — release unificada v0.15.0). */
-    urlInstaladorPerfumaria: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.15.5-release-perfumaria/Instalador_Fluxo_Perfumaria_0.15.5.exe",
-    versaoInstaladorPerfumaria: "0.15.5",
+    urlInstaladorPerfumaria: "https://github.com/Marllon-A-TI/Marllon-A-TI.github.io/releases/download/v0.15.6-release-perfumaria/Instalador_Fluxo_Perfumaria_0.15.6.exe",
+    versaoInstaladorPerfumaria: "0.15.6",
     tamanhoInstaladorPerfumaria: "cerca de 86 MB",
     /* Rota pública já existente na fluxo-api-cliente (POST /public/v1/avaliacoes, CORS travado na origem do site). */
     urlApiAvaliacoes: "https://fluxo-api-cliente-45065395815.southamerica-east1.run.app/public/v1/avaliacoes",

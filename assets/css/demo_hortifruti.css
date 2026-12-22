@@ -1,4 +1,4 @@
-/* Demonstração interativa do Fluxo Hortifrúti & Mercearia (v0.14.2) — Modo Caixa Rápido Express + Grade.
+/* Demonstração interativa do Fluxo Hortifrúti & Mercearia (v0.15.6) — Grade com fotos + Caixa Rápido.
  * Identidade verde-folha e âmbar, local no navegador / CSP estrita, zero estilo inline.
  */
 :root {
@@ -7,9 +7,6 @@
   --hf-verde-claro: #dcfce7;
   --hf-ambar: #d97706;
   --hf-ambar-claro: #fef3c7;
-  --hf-visor-bg: #071f13;
-  --hf-visor-texto: #ecfdf5;
-  --hf-visor-destaque: #fbbf24;
   --z-navbar: 1030;
   --z-dialogo: 1060;
   --z-toast: 1080;
@@ -57,88 +54,77 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Visores gigantes de alto contraste do Modo Caixa Rápido Express */
-.hf-visores-grade {
+/* v0.15.6: topo limpo, só Total da Compra e Itens do Cupom */
+.hf-resumo {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 0.75rem;
 }
 
-@media (max-width: 991.98px) {
-  .hf-visores-grade {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.hf-visor {
-  background: var(--hf-visor-bg);
-  color: var(--hf-visor-texto);
-  border-radius: 0.65rem;
-  padding: 0.75rem 0.95rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+.hf-resumo > div {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
+  gap: 0 0.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.65rem;
+  background: #ffffff;
+  color: #1f2937;
 }
 
-.hf-visor-total {
-  background: linear-gradient(135deg, #0b4f2b 0%, #14532d 100%);
-  border-color: #22c55e;
+.hf-resumo > .hf-resumo-total {
+  background: #ecfdf3;
+  border-color: #86d5a3;
+  color: #14532d;
 }
 
-.hf-visor-rotulo {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #a7f3d0;
+.hf-resumo-rotulo {
   font-weight: 600;
 }
 
-.hf-visor-valor {
-  font-size: 1.65rem;
-  font-weight: 800;
-  line-height: 1.15;
-  color: #ffffff;
-  font-variant-numeric: tabular-nums;
+.hf-resumo strong {
+  font-size: 1.5rem;
+  line-height: 1.2;
 }
 
-.hf-visor-total .hf-visor-valor {
-  color: var(--hf-visor-destaque);
-  font-size: 1.9rem;
+.hf-resumo-total strong {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
 }
 
-.hf-visor-sub {
-  font-size: 0.78rem;
-  color: #d1fae5;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.hf-verde-texto {
+  color: #146c43;
 }
 
-/* Painel da Balança e Tara */
+/* Balança e tara: recolhida até um produto por quilo entrar */
 .hf-balanca-box {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
   border-radius: 0.65rem;
-  padding: 0.85rem;
+}
+
+.hf-balanca-box summary {
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+.hf-balanca-box summary > span {
+  margin-right: 0.5rem;
+}
+
+.hf-balanca-corpo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  padding: 0.25rem 0.9rem 0.8rem;
 }
 
 .hf-tara-grupo .btn.ativo {
   background-color: var(--hf-verde);
   border-color: var(--hf-verde);
   color: #ffffff;
-}
-
-.hf-selo-estavel {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #166534;
-  background: #bbf7d0;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
 }
 
 /* Lista estilo cupom à esquerda */
@@ -171,7 +157,7 @@
 /* Modo Grade de Produtos */
 .hf-grade-produtos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 0.65rem;
 }
 
@@ -237,8 +223,8 @@ html body .hf-grade-produtos button.hf-prod-card:not(.btn):not(.btn-close):not(.
 }
 
 .hf-prod-img {
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
   flex-shrink: 0;
 }

@@ -1,4 +1,5 @@
-/* App do Dono PWA (/dono/) — v0.15.3 (envio em lote Multi-Lojas + Novo/Editar produto)
+/* App do Dono PWA (/dono/) — v0.15.6 (entrada simples: ?u= do QR Code, aprovação que abre sozinha, sem tela travada)
+ * A senha e a chave de acesso NUNCA vão para o endereço da página; do QR Code vem só o usuário.
  * CSP estrita: zero inline, apenas textContent e createElement,
  * zero exibição de URL técnica (.run.app) na interface.
  */
@@ -23,6 +24,25 @@
     destinoRefs: [],
     edicao: null,
     resolverConfirmacao: null,
+    tela: "login",
+    timerPainel: 0,
+    aguardandoLoja: false,
+  };
+
+  var INTERVALO_APROVACAO_MS = 5000;
+  var INTERVALO_PAINEL_MS = 60000;
+  var INTERVALO_ENVIADOS_MS = 15000;
+  var TEMPO_MAXIMO_MS = 25000;
+  var RE_USUARIO = /^[a-z0-9._+-]{3,64}(@[a-z0-9.-]{2,64})?$/;
+  var NOMES_COMANDO = {
+    alterar_preco: "Novo preço",
+    alterar_status_produto: "Ativar ou pausar produto",
+    criar_produto: "Novo produto",
+    editar_produto: "Produto editado",
+    decidir_aprovacao_gerente: "Resposta ao gerente",
+    ajustar_estoque_minimo: "Estoque mínimo",
+    ajustar_desconto_maximo: "Limite de desconto",
+    desconectar_aparelho_lan: "Desconectar aparelho da loja",
   };
 
   var UNIDADES = ["UN", "KG", "MÇ", "BD", "DZ", "CX"];
@@ -110,13 +130,21 @@
     return nav + " no " + sis;
   }
 
+  function aleatorio(bytes) {
+    var arr = new Uint8Array(bytes);
+    window.crypto.getRandomValues(arr);
+    return Array.prototype.map.call(arr, function (b) {
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  }
+
   function obterAparelhoId() {
     try {
       var salvo = window.localStorage.getItem(STORAGE_DEV_ID) || "";
       if (/^[A-Za-z0-9_-]{8,64}$/.test(salvo)) {
         return salvo;
       }
-      var novo = "dev_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      var novo = "dev_" + aleatorio(12);
       window.localStorage.setItem(STORAGE_DEV_ID, novo);
       return novo;
     } catch (_err) {
@@ -124,13 +152,19 @@
     }
   }
 
+  /* "Continuar conectado" guarda a chave de acesso no aparelho; sem ele, ela some ao fechar o navegador. */
+  function continuarConectado() {
+    var cx = $("dono-continuar");
+    return !!(cx && cx.checked);
+  }
+
   function salvarToken(tok) {
     estado.token = tok || "";
     try {
+      window.sessionStorage.removeItem(STORAGE_TOKEN);
+      window.localStorage.removeItem(STORAGE_TOKEN);
       if (estado.token) {
-        window.sessionStorage.setItem(STORAGE_TOKEN, estado.token);
-      } else {
-        window.sessionStorage.removeItem(STORAGE_TOKEN);
+        (continuarConectado() ? window.localStorage : window.sessionStorage).setItem(STORAGE_TOKEN, estado.token);
       }
     } catch (_err) {
       /* segue em memória */
@@ -139,7 +173,13 @@
 
   function lerTokenSalvo() {
     try {
-      return window.sessionStorage.getItem(STORAGE_TOKEN) || "";
+      var fixo = window.localStorage.getItem(STORAGE_TOKEN) || "";
+      var cx = $("dono-continuar");
+      var daSessao = window.sessionStorage.getItem(STORAGE_TOKEN) || "";
+      if (cx && (fixo || daSessao)) {
+        cx.checked = !!fixo;
+      }
+      return fixo || daSessao;
     } catch (_err) {
       return "";
     }
@@ -170,25 +210,26 @@
       return;
     }
     selo.hidden = false;
-    if (dados.online) {
-      selo.className = "dono-selo-loja dono-selo-loja-online";
-      selo.textContent = "Loja online · atualizado agora";
-      return;
-    }
-    selo.className = "dono-selo-loja dono-selo-loja-offline";
     var horaTxt = "";
     if (dados.atualizado_em_utc) {
       var dt = new Date(dados.atualizado_em_utc);
       if (!isNaN(dt.getTime())) {
         var hh = String(dt.getHours()).padStart(2, "0");
         var mm = String(dt.getMinutes()).padStart(2, "0");
-        horaTxt = " · último envio às " + hh + ":" + mm;
+        horaTxt = " · dados das " + hh + ":" + mm;
       }
     }
-    selo.textContent = "Loja offline" + horaTxt;
+    selo.className = "dono-selo-loja " + (dados.online ? "dono-selo-loja-online" : "dono-selo-loja-offline");
+    selo.textContent = (dados.online ? "Loja conectada" : "Computador da loja sem internet ou desligado") + horaTxt;
   }
 
   function mostrarTela(qual) {
+    estado.tela = qual;
+    var tAbrindo = $("tela-dono-abrindo");
+    if (tAbrindo) {
+      tAbrindo.hidden = qual !== "abrindo";
+    }
+    document.body.classList.toggle("dono-no-painel", qual === "painel");
     var tLogin = $("tela-dono-login");
     var tAprov = $("tela-dono-aprovacao");
     var tPainel = $("tela-dono-painel");
@@ -223,11 +264,25 @@
       headers.Authorization = "Bearer " + estado.token;
     }
     var opts = { method: metodo, headers: headers, mode: "cors", cache: "no-store" };
+    var limite = 0;
+    if (window.AbortController) {
+      var controle = new window.AbortController();
+      opts.signal = controle.signal;
+      limite = window.setTimeout(function () {
+        controle.abort();
+      }, TEMPO_MAXIMO_MS);
+    }
     if (corpo !== undefined && corpo !== null) {
       headers["Content-Type"] = "application/json";
       opts.body = JSON.stringify(corpo);
     }
     return window.fetch(base + caminho, opts).then(function (resp) {
+      window.clearTimeout(limite);
+      return resp;
+    }, function () {
+      window.clearTimeout(limite);
+      throw new Error("Não consegui falar com o Fluxo agora. Confira a internet do aparelho e tente de novo.");
+    }).then(function (resp) {
       return resp.json().catch(function () {
         return {};
       }).then(function (json) {
@@ -244,7 +299,7 @@
   }
 
   function novoId(prefixo) {
-    return prefixo + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    return prefixo + "_" + Date.now().toString(36) + "_" + aleatorio(4);
   }
 
   function apelidoDaLoja(ref) {
@@ -274,10 +329,10 @@
 
   function tratarErroEnvio(err) {
     if (err && err.status === 401) {
-      encerrarSessaoLocal("Sessão encerrada pelo PC da loja. Faça login novamente.");
+      encerrarSessaoLocal("O acesso deste aparelho foi encerrado no computador da loja. Entre de novo.");
       return false;
     }
-    definirStatus((err && err.message) || "Não foi possível enviar o comando.", "erro");
+    definirStatus((err && err.message) || "Não foi possível enviar agora. Tente de novo.", "erro");
     return false;
   }
 
@@ -295,6 +350,7 @@
       ok.textContent = rotuloBotao;
     }
     caixa.hidden = false;
+    caixa.scrollIntoView({ block: "center" });
     if (ok && typeof ok.focus === "function") {
       ok.focus();
     }
@@ -323,7 +379,7 @@
     limparNo(box);
     var itens = (resp && resp.enfileirados) || [];
     var total = (resp && resp.total_lojas) || itens.length;
-    box.appendChild(criarEl("h4", "dono-resumo-titulo", "Comando enviado para " + total + (total === 1 ? " loja" : " lojas")));
+    box.appendChild(criarEl("h4", "dono-resumo-titulo", "Enviado para " + total + (total === 1 ? " loja" : " lojas")));
     var lista = criarEl("ul", "dono-resumo-itens");
     itens.forEach(function (it) {
       var li = criarEl("li", "dono-resumo-item");
@@ -338,7 +394,7 @@
       lista.appendChild(li);
     });
     box.appendChild(lista);
-    box.appendChild(criarEl("p", "dono-nota-seguranca", "Cada loja aplica o comando quando sincronizar. Acompanhe o resultado pela fila de comandos (loja por loja)."));
+    box.appendChild(criarEl("p", "dono-nota-seguranca", "Cada loja aplica a mudança sozinha em até 3 minutos, se o computador estiver ligado e com internet."));
     box.hidden = false;
   }
 
@@ -353,7 +409,7 @@
       }
       var qtd = destino.refs.length;
       var nomes = destino.refs.map(apelidoDaLoja).join(", ");
-      var aviso = "Este comando será enviado para " + qtd + (qtd === 1 ? " loja" : " lojas") + ": " + nomes + ".";
+      var aviso = "Esta mudança será enviada para " + qtd + (qtd === 1 ? " loja" : " lojas") + ": " + nomes + ".";
       return confirmarEnvioMultiplo(aviso, "Enviar para " + qtd + (qtd === 1 ? " loja" : " lojas")).then(function (aceitou) {
         if (!aceitou) {
           definirStatus("Envio cancelado. Nada foi enviado.", "");
@@ -365,11 +421,11 @@
         } else {
           corpoLote.instalacoes_alvo = destino.refs;
         }
-        definirStatus("Enviando comando seguro para a fila das lojas...", "");
+        definirStatus("Enviando para as lojas…", "");
         return requisitar("POST", "/public/v1/dono/comandos/lote", corpoLote)
           .then(function (resp) {
             mostrarResumoLote(resp);
-            definirStatus(msgOk || "Comando enviado para a fila das lojas (aguardando sincronização).", "ok");
+            definirStatus(msgOk || "Enviado. As lojas aplicam em até 3 minutos.", "ok");
             return carregarComandos().then(function () {
               return true;
             });
@@ -379,14 +435,14 @@
     }
     var corpo = Object.assign({ comando_id: novoId("cmd"), loja_ref: estado.lojaRef }, payload);
     var q = estado.lojaRef ? "?loja=" + encodeURIComponent(estado.lojaRef) : "";
-    definirStatus("Enviando comando seguro para a fila da loja...", "");
+    definirStatus("Enviando para a loja…", "");
     return requisitar("POST", "/public/v1/dono/comandos" + q, corpo)
       .then(function () {
         var resumo = $("dono-resumo-lote");
         if (resumo) {
           resumo.hidden = true;
         }
-        definirStatus(msgOk || "Comando enviado para a fila da loja (aguardando sincronização).", "ok");
+        definirStatus(msgOk || "Enviado. A loja aplica em até 3 minutos.", "ok");
         return carregarComandos().then(function () {
           return true;
         });
@@ -735,7 +791,7 @@
     if (btn) {
       btn.disabled = true;
     }
-    enviarComando(r.comando, r.rotulo + " enviado para a fila.", { produto: true }).then(function (ok) {
+    enviarComando(r.comando, r.rotulo + " enviado. A loja aplica em até 3 minutos.", { produto: true }).then(function (ok) {
       if (btn) {
         btn.disabled = false;
       }
@@ -917,7 +973,7 @@
       inp.className = "dono-input dono-input-mini";
       inp.placeholder = "Novo R$";
       inp.setAttribute("aria-label", "Novo preço para " + prod.nome);
-      inp.value = centavosParaTexto(prod.preco_centavos);
+      inp.defaultValue = centavosParaTexto(prod.preco_centavos);
       acoes.appendChild(inp);
 
       var btnSalvar = criarEl("button", "botao botao-primario dono-btn-sm", "Salvar preço");
@@ -928,7 +984,8 @@
           definirStatus("Informe um preço maior que zero (ex.: 12,50).", "erro");
           return;
         }
-        var msgPreco = "Alteração de preço de " + prod.nome + " enviada para a fila.";
+        inp.defaultValue = inp.value; // já enviado: libera a atualização automática da tela
+        var msgPreco = "Alteração de preço de " + prod.nome + " enviada. A loja aplica em até 3 minutos.";
         if (destinoAtual().modo === "uma") {
           enviarComando({ tipo: "alterar_preco", codigo: prod.codigo, preco_venda: preco }, msgPreco);
         } else {
@@ -941,7 +998,7 @@
       var btnToggle = criarEl("button", "botao botao-secundario dono-btn-sm", proximoAtivo ? "Ativar" : "Pausar");
       btnToggle.type = "button";
       btnToggle.addEventListener("click", function () {
-        var msgStatus = "Comando para " + (proximoAtivo ? "ativar" : "pausar") + " " + prod.nome + " enviado.";
+        var msgStatus = "Pedido para " + (proximoAtivo ? "ativar" : "pausar") + " " + prod.nome + " enviado.";
         if (destinoAtual().modo === "uma") {
           enviarComando({ tipo: "alterar_status_produto", codigo: prod.codigo, ativo: proximoAtivo }, msgStatus);
         } else {
@@ -962,21 +1019,69 @@
     });
   }
 
+  function nomeDoProduto(codigo) {
+    if (!codigo) {
+      return "";
+    }
+    var cat = (estado.dados && estado.dados.resumo && estado.dados.resumo.catalogo) || [];
+    for (var i = 0; i < cat.length; i += 1) {
+      if (cat[i].codigo === codigo) {
+        return " · " + cat[i].nome;
+      }
+    }
+    return " · código " + codigo;
+  }
+
+  /* "estraga em 2 dias, 14h e 20min" | "estraga em 3h 15min" | "vencido há 2h" */
+  function tempoRestante(venceIso) {
+    var min = Math.round((new Date(venceIso).getTime() - Date.now()) / 60000);
+    if (!isFinite(min)) {
+      return "";
+    }
+    var abs = Math.abs(min);
+    var d = Math.floor(abs / 1440);
+    var h = Math.floor((abs % 1440) / 60);
+    var m = abs % 60;
+    var txt = d ? d + (d === 1 ? " dia" : " dias") + ", " + h + "h e " + m + "min" : (h ? h + "h" + (m ? " " + m + "min" : "") : m + "min");
+    return (min < 0 ? "vencido há " : "estraga em ") + txt;
+  }
+
+  function renderizarPereciveis(lista) {
+    var cartao = $("dono-cartao-pereciveis");
+    var el = $("dono-lista-pereciveis");
+    if (!cartao || !el) {
+      return;
+    }
+    limparNo(el);
+    cartao.hidden = !lista.length;
+    var rotulos = { fresco: "Fresco", atencao: "Atenção", urgente: "Urgente", vencido: "Vencido" };
+    lista.forEach(function (p) {
+      var it = criarEl("div", "dono-item");
+      var info = criarEl("div", "dono-item-info");
+      info.appendChild(criarEl("div", "dono-item-titulo", p.produto));
+      info.appendChild(criarEl("div", "dono-item-meta", String(p.qtd).replace(".", ",") + " " + (p.unidade || "") + " · " + tempoRestante(p.vence_em_utc)));
+      it.appendChild(info);
+      var cls = p.situacao === "fresco" ? "dono-badge-ok" : (p.situacao === "atencao" ? "dono-badge-aviso" : "dono-badge-erro");
+      it.appendChild(criarEl("span", "dono-badge " + cls, rotulos[p.situacao] || ""));
+      el.appendChild(it);
+    });
+  }
+
   function renderizarComandos() {
     var lista = $("dono-lista-comandos");
     limparNo(lista);
     if (!estado.comandos.length) {
-      lista.appendChild(criarEl("p", "dono-vazio", "Nenhum comando enviado recentemente."));
+      lista.appendChild(criarEl("p", "dono-vazio", "Nenhuma mudança enviada recentemente."));
       return;
     }
     estado.comandos.slice(0, 20).forEach(function (c) {
       var it = criarEl("div", "dono-item");
       var info = criarEl("div", "dono-item-info");
-      info.appendChild(criarEl("div", "dono-item-titulo", c.tipo + (c.codigo ? " · " + c.codigo : "")));
-      info.appendChild(criarEl("div", "dono-item-meta", c.motivo || "Aguardando a loja sincronizar"));
+      info.appendChild(criarEl("div", "dono-item-titulo", (NOMES_COMANDO[c.tipo] || "Mudança") + nomeDoProduto(c.codigo)));
+      info.appendChild(criarEl("div", "dono-item-meta", c.motivo || (c.status === "PENDENTE" ? "O computador da loja aplica em até 3 minutos" : "")));
       it.appendChild(info);
       var cls = c.status === "APLICADO" ? "dono-badge-ok" : (c.status === "REJEITADO" ? "dono-badge-erro" : "dono-badge-aviso");
-      var rot = c.status === "APLICADO" ? "Aplicado na loja" : (c.status === "REJEITADO" ? "Rejeitado" : "Na fila");
+      var rot = c.status === "APLICADO" ? "Aplicado na loja" : (c.status === "REJEITADO" ? "Não aplicado" : "Aguardando a loja");
       it.appendChild(criarEl("span", "dono-badge " + cls, rot));
       lista.appendChild(it);
     });
@@ -984,6 +1089,8 @@
 
   function renderizarAlertas(dados) {
     var r = (dados && dados.resumo) || {};
+
+    renderizarPereciveis(r.pereciveis || []);
 
     var bolEl = $("dono-lista-boletos");
     limparNo(bolEl);
@@ -995,7 +1102,7 @@
         var it = criarEl("div", "dono-item");
         var info = criarEl("div", "dono-item-info");
         info.appendChild(criarEl("div", "dono-item-titulo", b.fornecedor || b.titulo));
-        info.appendChild(criarEl("div", "dono-item-meta", "Vence em " + (b.vencimento || "-") + (b.atrasado ? " (ATRASADO)" : "")));
+        info.appendChild(criarEl("div", "dono-item-meta", (b.atrasado ? "Atrasado desde " : "Vence em ") + String(b.vencimento || "-").split("-").reverse().join("/")));
         it.appendChild(info);
         it.appendChild(criarEl("span", "dono-item-valor", moeda(b.valor_centavos || 0)));
         bolEl.appendChild(it);
@@ -1012,7 +1119,7 @@
         var it = criarEl("div", "dono-item");
         var info = criarEl("div", "dono-item-info");
         info.appendChild(criarEl("div", "dono-item-titulo", c.produto));
-        info.appendChild(criarEl("div", "dono-item-meta", "Atual: " + c.qtd + " " + (c.unidade || "") + (c.minimo ? " · Mín.: " + c.minimo : "")));
+        info.appendChild(criarEl("div", "dono-item-meta", "Tem: " + c.qtd + " " + (c.unidade || "") + (c.minimo ? " · Mín.: " + c.minimo : "")));
         it.appendChild(info);
         estEl.appendChild(it);
       });
@@ -1107,7 +1214,7 @@
         var btn = criarEl("button", "botao dono-btn-sair dono-btn-sm", "Desconectar");
         btn.type = "button";
         btn.addEventListener("click", function () {
-          enviarComando({ tipo: "desconectar_aparelho_lan", dispositivo_lan_id: d.id }, "Comando para desconectar " + d.nome + " enviado à loja.");
+          enviarComando({ tipo: "desconectar_aparelho_lan", dispositivo_lan_id: d.id }, "Pedido para desconectar " + d.nome + " enviado à loja.");
         });
         it.appendChild(btn);
         lanEl.appendChild(it);
@@ -1120,14 +1227,30 @@
     return requisitar("GET", "/public/v1/dono/comandos" + q)
       .then(function (resp) {
         estado.comandos = resp.comandos || [];
+        var esperando = estado.comandos.some(function (c) {
+          return c.status === "PENDENTE";
+        });
+        var acabou = estado.aguardandoLoja && !esperando;
+        estado.aguardandoLoja = esperando;
         renderizarComandos();
+        agendarPainel(); // com mudança esperando, confere a cada 15 s
+        if (acabou) {
+          var ultimo = estado.comandos[0] || {};
+          if (ultimo.status === "APLICADO") {
+            definirStatus("Pronto! A loja já aplicou: " + (NOMES_COMANDO[ultimo.tipo] || "mudança") + nomeDoProduto(ultimo.codigo) + ".", "ok");
+          } else {
+            definirStatus("A loja não aplicou a mudança. " + (ultimo.motivo || ""), "erro");
+          }
+        }
+        return acabou;
       })
       .catch(function () {
-        /* silencioso */
+        return false; // a próxima conferência tenta de novo
       });
   }
 
-  function carregarDadosLoja() {
+  /* Devolve true só quando os dados realmente chegaram. */
+  function carregarDadosLoja(silencioso) {
     var q = estado.lojaRef ? "?loja=" + encodeURIComponent(estado.lojaRef) : "";
     return requisitar("GET", "/public/v1/dono/dados" + q)
       .then(function (dados) {
@@ -1135,7 +1258,6 @@
         if (dados.loja_selecionada && dados.loja_selecionada.loja_ref) {
           estado.lojaRef = dados.loja_selecionada.loja_ref;
         }
-        atualizarSeloLoja(dados);
         renderizarSeletorLojas(dados.lojas || [], estado.lojaRef);
         renderizarDestino();
         renderizarResumo(dados);
@@ -1143,50 +1265,198 @@
         renderizarAlertas(dados);
         renderizarSeguranca(dados);
         mostrarTela("painel");
-        return carregarComandos();
+        atualizarSeloLoja(dados);
+        agendarPainel();
+        return carregarComandos().then(function () {
+          return true;
+        });
       })
       .catch(function (err) {
         if (err.status === 401) {
-          encerrarSessaoLocal(err.message || "Sessão encerrada. Entre novamente.");
-          return;
+          encerrarSessaoLocal(err.message || "Seu acesso terminou. Entre de novo.");
+          return false;
         }
-        definirStatus(err.message || "Não foi possível carregar os dados da loja.", "erro");
+        if (estado.tela !== "painel") {
+          mostrarFalhaAoAbrir(err);
+        } else if (!silencioso) {
+          definirStatus(err.message || "Não foi possível carregar os dados da loja.", "erro");
+        }
+        return false;
       });
+  }
+
+  /* Nunca redesenha enquanto o dono digita um preço, um produto ou confirma um envio. */
+  function donoEditando() {
+    var ativo = document.activeElement;
+    var painel = $("tela-dono-painel");
+    var form = $("dono-form-produto-cartao");
+    if ((form && !form.hidden) || estado.resolverConfirmacao) {
+      return true;
+    }
+    if (ativo && painel && painel.contains(ativo) && /^(INPUT|SELECT|TEXTAREA)$/.test(ativo.tagName)) {
+      return true;
+    }
+    return Array.prototype.some.call(document.querySelectorAll("#dono-lista-produtos .dono-input-mini"), function (inp) {
+      return inp.value !== inp.defaultValue;
+    });
+  }
+
+  function agendarPainel() {
+    window.clearTimeout(estado.timerPainel);
+    if (estado.tela !== "painel") {
+      return;
+    }
+    estado.timerPainel = window.setTimeout(rodadaPainel, estado.aguardandoLoja ? INTERVALO_ENVIADOS_MS : INTERVALO_PAINEL_MS);
+  }
+
+  function rodadaPainel() {
+    if (estado.tela !== "painel" || document.hidden) {
+      agendarPainel();
+      return;
+    }
+    if (estado.aguardandoLoja) {
+      carregarComandos().then(function (acabou) {
+        if (acabou && !donoEditando()) {
+          carregarDadosLoja(true).then(agendarPainel);
+        } else {
+          agendarPainel();
+        }
+      });
+      return;
+    }
+    if (donoEditando()) {
+      agendarPainel();
+      return;
+    }
+    carregarDadosLoja(true).then(agendarPainel);
+  }
+
+  function mostrarAbrindo() {
+    mostrarTela("abrindo");
+    $("dono-abrindo-titulo").textContent = "Abrindo seu painel…";
+    $("dono-abrindo-texto").textContent = "Só um instante.";
+    $("dono-abrindo-acoes").hidden = true;
+  }
+
+  function mostrarFalhaAoAbrir(err) {
+    definirStatus("", "");
+    mostrarTela("abrindo");
+    $("dono-abrindo-titulo").textContent = "Não deu para abrir agora";
+    $("dono-abrindo-texto").textContent = (err && err.message) || "Tente de novo em instantes.";
+    $("dono-abrindo-acoes").hidden = false;
   }
 
   function encerrarSessaoLocal(mensagem) {
     salvarToken("");
     estado.dados = null;
+    estado.comandos = [];
+    estado.aguardandoLoja = false;
+    window.clearTimeout(estado.timerPainel);
+    responderConfirmacao(false);
     mostrarTela("login");
-    if (mensagem) {
-      definirStatus(mensagem, "erro");
-    }
+    definirStatus(mensagem || "", mensagem ? "erro" : "");
   }
 
-  function verificarAprovacao() {
-    if (!estado.token) {
+  function esperarAprovacao(codigo) {
+    $("dono-codigo-aprovacao").textContent = codigo || "--- ---";
+    $("dono-aprovacao-situacao").textContent = "Esta tela abre sozinha assim que você aprovar.";
+    definirStatus("", "");
+    mostrarTela("aprovacao");
+    window.clearInterval(estado.timerAprovacao);
+    estado.timerAprovacao = window.setInterval(verificarAprovacao, INTERVALO_APROVACAO_MS);
+  }
+
+  function verificarAprovacao(porClique) {
+    if (!estado.token || estado.tela !== "aprovacao") {
       return;
+    }
+    var situacao = $("dono-aprovacao-situacao");
+    if (porClique === true) {
+      situacao.textContent = "Conferindo…";
     }
     requisitar("GET", "/public/v1/dono/sessao")
       .then(function (resp) {
+        if (estado.tela !== "aprovacao") {
+          return;
+        }
         if (resp.status === "APROVADO" && resp.token) {
           salvarToken(resp.token);
-          definirStatus("Aparelho aprovado! Carregando dados da loja...", "ok");
-          carregarDadosLoja();
+          mostrarAbrindo();
+          carregarDadosLoja().then(function (ok) {
+            if (ok) {
+              definirStatus("Aparelho aprovado. Tudo pronto!", "ok");
+            }
+          });
           return;
         }
         if (resp.codigo_aprovacao) {
-          var codEl = $("dono-codigo-aprovacao");
-          if (codEl) {
-            codEl.textContent = resp.codigo_aprovacao;
-          }
+          $("dono-codigo-aprovacao").textContent = resp.codigo_aprovacao;
         }
+        situacao.textContent = porClique === true
+          ? "Ainda não foi aprovado no computador da loja. Esta tela abre sozinha assim que você aprovar."
+          : "Esta tela abre sozinha assim que você aprovar.";
       })
       .catch(function (err) {
         if (err.status === 401) {
-          encerrarSessaoLocal(err.message || "Pedido recusado ou expirado. Entre novamente.");
+          encerrarSessaoLocal(err.message || "Pedido recusado ou vencido. Entre de novo.");
+          return;
         }
+        situacao.textContent = "Sem conexão agora. Continuo tentando sozinho.";
       });
+  }
+
+  /* Abre com a chave guardada. Falha de internet nunca desconecta: mostra o motivo e um botão para tentar de novo. */
+  function abrirComSessaoSalva() {
+    mostrarAbrindo();
+    requisitar("GET", "/public/v1/dono/sessao")
+      .then(function (resp) {
+        if (resp.status === "APROVADO") {
+          if (resp.token) {
+            salvarToken(resp.token);
+          }
+          return carregarDadosLoja();
+        }
+        if (resp.status === "AGUARDANDO_APROVACAO") {
+          esperarAprovacao(resp.codigo_aprovacao);
+          return false;
+        }
+        encerrarSessaoLocal("");
+        return false;
+      })
+      .catch(function (err) {
+        if (err.status === 401) {
+          encerrarSessaoLocal("Seu acesso terminou. Entre de novo.");
+          return;
+        }
+        mostrarFalhaAoAbrir(err);
+      });
+  }
+
+  /* O QR Code do computador traz só o usuário (?u=). Ele é preenchido e some do endereço na hora. */
+  function lerUsuarioDoEndereco() {
+    if (!window.URLSearchParams || !window.location.search) {
+      return "";
+    }
+    var usu = String(new window.URLSearchParams(window.location.search).get("u") || "").trim().toLowerCase();
+    if (window.history && window.history.replaceState && window.location.protocol !== "file:") {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+    return RE_USUARIO.test(usu) ? usu : "";
+  }
+
+  function instrucaoInstalar() {
+    var ua = String(navigator.userAgent || "");
+    if (/iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1)) {
+      return "No iPhone: toque em Compartilhar (o quadrado com a seta) e depois em \"Adicionar à Tela de Início\".";
+    }
+    if (/Android/.test(ua)) {
+      return "No Android: toque nos três pontinhos do navegador e depois em \"Instalar app\" ou \"Adicionar à tela inicial\".";
+    }
+    return "No computador: clique no ícone de instalar, no fim da barra de endereço do Chrome ou do Edge.";
+  }
+
+  function jaInstalado() {
+    return !!(window.navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
   }
 
   function ativarAba(nomeAba) {
@@ -1204,26 +1474,45 @@
 
   function iniciar() {
     estado.aparelhoId = obterAparelhoId();
+    var caixaContinuar = $("dono-continuar");
+    if (caixaContinuar) {
+      caixaContinuar.checked = /Android|iPhone|iPad|iPod/.test(String(navigator.userAgent || "")); // no computador, só se pedir
+    }
     estado.token = lerTokenSalvo();
 
+    var btnInst = $("btn-instalar-pwa");
     window.addEventListener("beforeinstallprompt", function (ev) {
       ev.preventDefault();
       estado.eventoInstalar = ev;
-      var btnInst = $("btn-instalar-pwa");
-      if (btnInst) {
-        btnInst.hidden = false;
-      }
     });
-
-    var btnInst = $("btn-instalar-pwa");
+    window.addEventListener("appinstalled", function () {
+      if (btnInst) {
+        btnInst.hidden = true;
+      }
+      $("dono-como-instalar").hidden = true;
+    });
     if (btnInst) {
+      btnInst.hidden = jaInstalado();
       btnInst.addEventListener("click", function () {
-        if (!estado.eventoInstalar) {
+        if (estado.eventoInstalar) {
+          estado.eventoInstalar.prompt();
+          estado.eventoInstalar = null;
           return;
         }
-        estado.eventoInstalar.prompt();
-        estado.eventoInstalar = null;
-        btnInst.hidden = true;
+        var como = $("dono-como-instalar");
+        como.textContent = instrucaoInstalar();
+        como.hidden = false;
+      });
+    }
+
+    var campoSenha = $("dono-senha");
+    var btnVer = $("btn-dono-ver-senha");
+    if (btnVer && campoSenha) {
+      btnVer.addEventListener("click", function () {
+        var mostrar = campoSenha.type === "password";
+        campoSenha.type = mostrar ? "text" : "password";
+        btnVer.textContent = mostrar ? "Esconder" : "Mostrar";
+        btnVer.setAttribute("aria-pressed", mostrar ? "true" : "false");
       });
     }
 
@@ -1231,13 +1520,25 @@
     if (formLogin) {
       formLogin.addEventListener("submit", function (ev) {
         ev.preventDefault();
+        var btnEntrar = $("btn-dono-entrar");
         var usu = String(($("dono-usuario") && $("dono-usuario").value) || "").trim();
-        var sen = String(($("dono-senha") && $("dono-senha").value) || "");
-        if (!usu || sen.length < 10) {
-          definirStatus("Informe seu usuário/e-mail e a senha forte (mínimo 10 caracteres).", "erro");
+        var sen = String((campoSenha && campoSenha.value) || "");
+        if (!usu) {
+          definirStatus("Digite o usuário que você criou no computador da loja.", "erro");
+          $("dono-usuario").focus();
           return;
         }
-        definirStatus("Verificando credenciais com segurança...", "");
+        if (sen.length < 10) {
+          definirStatus("Digite a senha completa. Ela tem 10 letras e números ou mais.", "erro");
+          campoSenha.focus();
+          return;
+        }
+        if (btnEntrar.disabled) {
+          return;
+        }
+        btnEntrar.disabled = true;
+        btnEntrar.textContent = "Entrando…";
+        definirStatus("", "");
         requisitar("POST", "/public/v1/dono/entrar", {
           usuario: usu,
           senha: sen,
@@ -1249,45 +1550,66 @@
               estado.aparelhoId = resp.aparelho_id;
             }
             salvarToken(resp.token || "");
+            campoSenha.value = "";
             if (resp.status === "AGUARDANDO_APROVACAO") {
-              var codEl = $("dono-codigo-aprovacao");
-              if (codEl) {
-                codEl.textContent = resp.codigo_aprovacao || "--- ---";
-              }
-              definirStatus("", "");
-              mostrarTela("aprovacao");
-              if (estado.timerAprovacao) {
-                window.clearInterval(estado.timerAprovacao);
-              }
-              estado.timerAprovacao = window.setInterval(verificarAprovacao, 4000);
-              return;
+              esperarAprovacao(resp.codigo_aprovacao);
+              return true;
             }
-            definirStatus("", "");
-            carregarDadosLoja();
+            mostrarAbrindo();
+            return carregarDadosLoja();
           })
           .catch(function (err) {
-            definirStatus(err.message || "Usuário ou senha inválidos.", "erro");
+            if (err.codigo === "CREDENCIAIS_INVALIDAS") {
+              definirStatus("Usuário ou senha não conferem. Use os que você criou no computador da loja. Se ainda não criou, veja \"Primeiro acesso\" logo abaixo.", "erro");
+              $("dono-ajuda-entrar").open = true;
+              return;
+            }
+            definirStatus(err.message || "Não foi possível entrar agora. Tente de novo.", "erro");
+          })
+          .then(function () {
+            btnEntrar.disabled = false;
+            btnEntrar.textContent = "Entrar";
           });
       });
     }
 
-    var btnVerif = $("btn-verificar-aprovacao");
-    if (btnVerif) {
-      btnVerif.addEventListener("click", verificarAprovacao);
+    $("btn-verificar-aprovacao").addEventListener("click", function () {
+      verificarAprovacao(true);
+    });
+    $("btn-cancelar-aprovacao").addEventListener("click", function () {
+      encerrarSessaoLocal("");
+    });
+    $("btn-dono-tentar").addEventListener("click", abrirComSessaoSalva);
+    $("btn-dono-outro-login").addEventListener("click", function () {
+      encerrarSessaoLocal("");
+    });
+
+    /* Voltou para o app ou a internet voltou: confere na hora, sem esperar o próximo ciclo. */
+    function retomar() {
+      if (document.hidden) {
+        return;
+      }
+      if (estado.tela === "aprovacao") {
+        verificarAprovacao();
+      } else if (estado.tela === "painel") {
+        rodadaPainel();
+      } else if (estado.tela === "abrindo" && !$("dono-abrindo-acoes").hidden) {
+        abrirComSessaoSalva();
+      }
     }
-    var btnCanc = $("btn-cancelar-aprovacao");
-    if (btnCanc) {
-      btnCanc.addEventListener("click", function () {
-        encerrarSessaoLocal("");
-      });
-    }
+    document.addEventListener("visibilitychange", retomar);
+    window.addEventListener("online", retomar);
 
     var btnAtualizar = $("btn-dono-atualizar");
     if (btnAtualizar) {
       btnAtualizar.addEventListener("click", function () {
-        definirStatus("Atualizando dados da loja...", "");
-        carregarDadosLoja().then(function () {
-          definirStatus("Dados atualizados.", "ok");
+        definirStatus("Atualizando…", "");
+        btnAtualizar.disabled = true;
+        carregarDadosLoja().then(function (ok) {
+          btnAtualizar.disabled = false;
+          if (ok) {
+            definirStatus("Tela atualizada.", "ok");
+          }
         });
       });
     }
@@ -1295,10 +1617,16 @@
     var btnSair = $("btn-dono-sair");
     if (btnSair) {
       btnSair.addEventListener("click", function () {
-        requisitar("POST", "/public/v1/dono/sair", {}).catch(function () {
-          /* encerra local sempre */
-        }).then(function () {
-          encerrarSessaoLocal("Você saiu do App do Dono neste aparelho.");
+        confirmarEnvioMultiplo("Sair deste aparelho? Para entrar de novo, será preciso aprovar outra vez no computador da loja.", "Sair").then(function (aceitou) {
+          if (!aceitou) {
+            return;
+          }
+          requisitar("POST", "/public/v1/dono/sair", {}).catch(function () {
+            /* encerra local sempre */
+          }).then(function () {
+            encerrarSessaoLocal("");
+            definirStatus("Você saiu do App do Dono neste aparelho.", "ok");
+          });
         });
       });
     }
@@ -1368,33 +1696,17 @@
       });
     });
 
-    if (typeof navigator !== "undefined" && navigator.onLine === false) {
-      definirStatus("Você está sem internet agora. O App do Dono funciona somente com internet.", "erro");
+    var usuarioDoQr = lerUsuarioDoEndereco();
+    if (estado.token) {
+      abrirComSessaoSalva();
       return;
     }
-
-    if (estado.token) {
-      requisitar("GET", "/public/v1/dono/sessao")
-        .then(function (resp) {
-          if (resp.status === "APROVADO") {
-            if (resp.token) {
-              salvarToken(resp.token);
-            }
-            carregarDadosLoja();
-          } else if (resp.status === "AGUARDANDO_APROVACAO") {
-            var codEl = $("dono-codigo-aprovacao");
-            if (codEl) {
-              codEl.textContent = resp.codigo_aprovacao || "--- ---";
-            }
-            mostrarTela("aprovacao");
-            estado.timerAprovacao = window.setInterval(verificarAprovacao, 4000);
-          } else {
-            encerrarSessaoLocal("");
-          }
-        })
-        .catch(function () {
-          encerrarSessaoLocal("");
-        });
+    if (usuarioDoQr) {
+      $("dono-usuario").value = usuarioDoQr;
+      campoSenha.focus();
+    }
+    if (navigator.onLine === false) {
+      definirStatus("Você está sem internet agora. O App do Dono funciona somente com internet.", "erro");
     }
   }
 

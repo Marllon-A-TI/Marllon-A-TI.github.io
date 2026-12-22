@@ -609,3 +609,137 @@
     max-width: none;
   }
 }
+
+/* v0.15.6: entrada simples no celular */
+.pagina-dono .whats-flutuante {
+  display: none; /* cobria "Entrar" e as abas; o contato segue no rodapé */
+}
+
+.dono-heroi {
+  padding: 22px 0 20px;
+}
+
+.pagina-dono .dono-heroi + .secao {
+  padding-top: 20px;
+}
+
+.dono-no-painel .dono-heroi .lead,
+.dono-no-painel .dono-heroi h1 {
+  display: none;
+}
+
+.dono-no-painel .dono-selos-linha {
+  margin-bottom: 0;
+}
+
+.dono-como-instalar {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--raio-p);
+  background: #fff;
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.dono-btn-instalar,
+.pagina-dono .dono-btn-sm,
+.dono-aba,
+.dono-input,
+.dono-select {
+  min-height: 44px;
+}
+
+.dono-entrada {
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+.dono-btn-largo {
+  width: 100%;
+  min-height: 52px;
+  font-size: 1.08rem;
+}
+
+.dono-ajuda {
+  margin-top: 16px;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-p);
+  padding: 0 14px;
+}
+
+.dono-ajuda summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: var(--royal-escuro);
+  cursor: pointer;
+}
+
+.dono-ajuda ol {
+  margin: 0 0 14px;
+  padding-left: 1.3rem;
+}
+
+.dono-ajuda li {
+  margin-bottom: 8px;
+}
+
+.dono-num {
+  color: var(--royal-escuro);
+}
+
+.dono-passos .dono-num {
+  display: inline-flex;
+  color: var(--royal-escuro);
+  font-size: 0.92rem;
+}
+
+.dono-status,
+.dono-confirma {
+  position: sticky; /* o retorno de "Salvar preço" fica à vista mesmo no fim da lista */
+  top: 8px;
+  z-index: 5;
+}
+
+@media (max-width: 480px) {
+  .dono-abas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dono-aba {
+    border-radius: var(--raio-p);
+    padding: 8px 6px;
+  }
+
+  .dono-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dono-kpi {
+    padding: 12px;
+  }
+
+  .dono-kpi-valor {
+    font-size: 1.15rem;
+  }
+
+  .dono-cartao {
+    padding: 16px;
+  }
+}
+
+.dono-form .dono-radio-linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.dono-form .dono-radio-linha input {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+}

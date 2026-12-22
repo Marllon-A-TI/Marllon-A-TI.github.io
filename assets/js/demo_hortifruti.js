@@ -1,10 +1,10 @@
-/* Demonstração interativa do Fluxo Hortifrúti & Mercearia (v0.14.2) — local no navegador / CSP estrita.
+/* Demonstração interativa do Fluxo Hortifrúti & Mercearia (v0.15.6) — local no navegador / CSP estrita.
  * Cálculos em centavos inteiros e gramas inteiras (milésimos). Zero estilo inline, zero CDN.
  */
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "fluxo_demo_hortifruti_v0142";
+  var STORAGE_KEY = "fluxo_demo_hortifruti_v0156";
   var TOUR_VISTO_KEY = "fluxo_demo_hortifruti_tour_visto";
 
   var PRODUTOS_BASE = [
@@ -34,20 +34,20 @@
   var PESOS_SIMULADOS = [850, 1250, 1480, 2150, 620, 1730, 3120];
   var TOUR_PASSOS = [
     {
-      titulo: "1. Pesagem na balança + Tara em 1 clique",
-      texto: "Clique em 'Colocar na balança / Pesar', escolha uma tara (ex.: Bandeja 15g) e veja o peso líquido e os visores gigantes atualizarem centavo por centavo.",
-      alvo: "painel-balanca",
-      tela: "pdv"
-    },
-    {
-      titulo: "2. Multiplicador 3*101 + Atacarejo automático",
-      texto: "Digite 3*101 (ou clique no atalho 3*101) para lançar 3 kg de Banana Prata. Ao atingir a quantidade mínima, o selo 'Atacado aplicado' entra automaticamente!",
+      titulo: "1. Escolha o produto",
+      texto: "Toque na foto ou digite o nome ou o código. Levou 3 KG ou mais de Banana Prata? O preço de atacado entra sozinho.",
       alvo: "form-pdv-express",
       tela: "pdv"
     },
     {
-      titulo: "3. Troco Rápido (F7) + Cupom 80mm",
-      texto: "Clique em 'Finalizar / Troco Rápido (F7)', use os botões +R$ 10 / +R$ 20 / Valor Exato, marque Entrega se quiser e confira a prévia do cupom térmico.",
+      titulo: "2. Pese e desconte a embalagem",
+      texto: "O peso da balança entra sozinho nos produtos por quilo. Escolha Bandeja, Saco ou Caixa e a embalagem não é cobrada do cliente.",
+      alvo: "painel-balanca",
+      tela: "pdv"
+    },
+    {
+      titulo: "3. Receba com o troco certo",
+      texto: "Clique em Receber (F7), toque nas notas que o cliente entregou e veja o troco e a prévia do cupom.",
       alvo: "btn-abrir-troco",
       tela: "pdv"
     },
@@ -72,7 +72,8 @@
   function estadoInicial() {
     return {
       tela: "pdv",
-      modoPdv: "express",
+      modoPdv: "grade",
+      busca: "",
       catFiltro: "Todas",
       balancaBrutoG: 1250,
       taraG: 0,
@@ -98,7 +99,7 @@
       if (!bruto) { return; }
       var salvo = JSON.parse(bruto);
       if (salvo && Array.isArray(salvo.produtos) && salvo.produtos.length === PRODUTOS_BASE.length) {
-        estado = Object.assign(estadoInicial(), salvo);
+        estado = Object.assign(estadoInicial(), salvo, { busca: "" });
       }
     } catch (_e) { /* ignora erro de storage */ }
   }
@@ -146,6 +147,18 @@
       if (estado.produtos[i].plu === alvo) { return estado.produtos[i]; }
     }
     return null;
+  }
+
+  function semAcento(t) {
+    return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  /* Nome (sem ligar para acento) ou começo do código. */
+  function buscarPorTexto(texto) {
+    var q = semAcento(texto).trim();
+    return estado.produtos.filter(function (p) {
+      return !q || p.plu.indexOf(q) === 0 || semAcento(p.nome).indexOf(q) !== -1;
+    });
   }
 
   function mostrarToast(msg) {
@@ -202,6 +215,7 @@
       subtotalCentavos: calcularSubtotalCentavos(unit, mil),
       atacado: atacado
     };
+    $("painel-balanca").open = prod.pesavel; // a balança só aparece aberta para produto por quilo
     salvarEstado();
     renderTudo();
     mostrarToast((atacado ? "Atacado aplicado! " : "") + prod.nome + " (" + formatarQtd(mil, prod.unidade) + ")");
@@ -242,29 +256,24 @@
       return;
     }
 
-    mostrarToast("Código não encontrado. Tente 101, 3*101, 0,5*102 ou abra F10.");
+    var achados = buscarPorTexto(raw);
+    if (achados.length === 1 || (achados.length && estado.modoPdv === "express")) {
+      var a = achados[0];
+      adicionarAoCupom(a, a.pesavel && pesoLiquidoG() > 0 ? pesoLiquidoG() : 1000);
+      return;
+    }
+    mostrarToast(achados.length ? "Toque no produto certo na lista." : "Produto não encontrado. Confira o nome ou o código.");
+    return achados.length > 0;
   }
 
   function renderVisores() {
     var liq = pesoLiquidoG();
     $("visor-peso").textContent = formatarQtd(liq, "KG");
-    $("visor-tara-info").textContent = "Tara: " + estado.taraG + " g (" + (TARA_ROTULOS[estado.taraG] || "Personalizada") + ")";
-
-    if (estado.ultimoItem) {
-      $("visor-unitario").textContent = formatarReais(estado.ultimoItem.unitCentavos) + "/" + estado.ultimoItem.unidade;
-      $("visor-item-nome").textContent = estado.ultimoItem.nome + (estado.ultimoItem.atacado ? " · Atacado aplicado" : "");
-      $("visor-subtotal").textContent = formatarReais(estado.ultimoItem.subtotalCentavos);
-      $("visor-subtotal-info").textContent = formatarQtd(estado.ultimoItem.mil, estado.ultimoItem.unidade);
-    } else {
-      $("visor-unitario").textContent = "R$ 0,00";
-      $("visor-item-nome").textContent = "Aguardando item (PLU ou balança)";
-      $("visor-subtotal").textContent = "R$ 0,00";
-      $("visor-subtotal-info").textContent = "Pronto para lançar";
-    }
+    $("visor-tara-info").textContent = estado.taraG ? "Tara: " + TARA_ROTULOS[estado.taraG] : "Sem tara";
 
     var totais = calcularTotaisCupom();
     $("visor-total-compra").textContent = formatarReais(totais.total);
-    $("visor-itens-contagem").textContent = totais.qtdItens + (totais.qtdItens === 1 ? " item no cupom" : " itens no cupom");
+    $("visor-itens-contagem").textContent = String(totais.qtdItens);
     $("cupom-economia").textContent = formatarReais(totais.economia);
     $("cupom-total-rodape").textContent = formatarReais(totais.total);
   }
@@ -275,7 +284,7 @@
     if (estado.cupom.length === 0) {
       var p = document.createElement("p");
       p.className = "text-muted text-center py-4 mb-0";
-      p.textContent = "Cupom vazio. Digite um PLU (ex.: 101 ou 3*101) ou pese na balança.";
+      p.textContent = "Nenhum item ainda. Toque em um produto para começar.";
       lista.appendChild(p);
       return;
     }
@@ -293,7 +302,7 @@
       var esq = document.createElement("div");
       var titulo = document.createElement("div");
       titulo.className = "fw-bold";
-      titulo.textContent = prod.plu + " · " + prod.nome + " ";
+      titulo.textContent = prod.nome + " ";
       if (atacado) {
         var badge = document.createElement("span");
         badge.className = "hf-selo-atacado";
@@ -333,7 +342,7 @@
   function renderGradeProdutos() {
     var grade = $("grade-produtos");
     grade.textContent = "";
-    estado.produtos.forEach(function (prod) {
+    buscarPorTexto(estado.busca.indexOf("*") === -1 ? estado.busca : "").forEach(function (prod) {
       if (estado.catFiltro !== "Todas" && prod.categoria !== estado.catFiltro) { return; }
       var btn = document.createElement("button");
       btn.type = "button";
@@ -347,20 +356,20 @@
       img.className = "hf-prod-img";
       img.src = "../../assets/img/hortifruti/" + prod.img;
       img.alt = prod.nome;
-      img.width = 44;
-      img.height = 44;
+      img.width = 56;
+      img.height = 56;
 
       var info = document.createElement("div");
       info.className = "hf-prod-info";
       var nome = document.createElement("div");
       nome.className = "small fw-bold hf-prod-nome";
-      nome.textContent = prod.plu + " · " + prod.nome;
+      nome.textContent = prod.nome;
       var preco = document.createElement("div");
       preco.className = "small fw-bold hf-tabular hf-prod-preco";
       preco.textContent = formatarReais(prod.precoCentavos) + "/" + prod.unidade;
       var atac = document.createElement("div");
       atac.className = "small text-muted";
-      atac.textContent = "Atac. " + formatarReais(prod.atacadoCentavos);
+      atac.textContent = "Atacado " + formatarReais(prod.atacadoCentavos);
       info.appendChild(nome);
       info.appendChild(preco);
       info.appendChild(atac);
@@ -499,7 +508,7 @@
     }
     var prod = buscarProdutoPorPlu(sel.value || "101") || estado.produtos[0];
     $("cartazete-nome").textContent = prod.nome;
-    $("cartazete-sub").textContent = "PLU " + prod.plu + " · Oferta válida hoje";
+    $("cartazete-sub").textContent = "Oferta válida hoje";
     $("cartazete-preco").textContent = formatarReais(prod.precoCentavos);
     $("cartazete-unid").textContent = "o " + prod.unidade;
     $("cartazete-atacado").textContent = "Atacarejo a partir de " + formatarQtd(prod.atacadoQtdMin, prod.unidade) + ": " + formatarReais(prod.atacadoCentavos) + "/" + prod.unidade;
@@ -601,14 +610,19 @@
     $("tour-proximo").hidden = estado.tourPasso === TOUR_PASSOS.length - 1;
     $("tour-cta-assinar").hidden = estado.tourPasso !== TOUR_PASSOS.length - 1;
     var alvo = $(p.alvo);
-    if (alvo) { alvo.classList.add("hf-destaque-tour"); }
+    if (alvo) {
+      if (alvo.tagName === "DETAILS") { alvo.open = true; }
+      alvo.classList.add("hf-destaque-tour");
+    }
   }
 
   function renderTudo() {
     trocarTela(estado.tela);
     $("painel-modo-grade").hidden = estado.modoPdv !== "grade";
-    $("btn-modo-express").classList.toggle("active", estado.modoPdv === "express");
-    $("btn-modo-grade").classList.toggle("active", estado.modoPdv === "grade");
+    ["express", "grade"].forEach(function (m) {
+      $("btn-modo-" + m).classList.toggle("active", estado.modoPdv === m);
+      $("btn-modo-" + m).setAttribute("aria-pressed", estado.modoPdv === m ? "true" : "false");
+    });
     document.querySelectorAll("[data-tara-g]").forEach(function (btn) {
       btn.classList.toggle("ativo", parseInt(btn.getAttribute("data-tara-g"), 10) === estado.taraG);
     });
@@ -661,15 +675,17 @@
     $("form-pdv-express").addEventListener("submit", function (ev) {
       ev.preventDefault();
       var inp = $("input-pdv-comando");
-      processarComandoPdv(inp.value);
-      inp.value = "";
+      if (!processarComandoPdv(inp.value)) {
+        inp.value = "";
+        estado.busca = "";
+        renderGradeProdutos();
+      }
       inp.focus();
     });
 
-    document.querySelectorAll("[data-atalho-cmd]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        processarComandoPdv(this.getAttribute("data-atalho-cmd"));
-      });
+    $("input-pdv-comando").addEventListener("input", function () {
+      estado.busca = this.value;
+      renderGradeProdutos();
     });
 
     $("btn-pesar-balanca").addEventListener("click", function () {
@@ -678,15 +694,6 @@
       salvarEstado();
       renderVisores();
       mostrarToast("Balança estabilizada: " + formatarQtd(pesoLiquidoG(), "KG"));
-    });
-
-    $("btn-lancar-peso-balanca").addEventListener("click", function () {
-      var liq = pesoLiquidoG();
-      if (liq <= 0) {
-        mostrarToast("Peso líquido zerado após tara.");
-        return;
-      }
-      adicionarAoCupom(buscarProdutoPorPlu("101"), liq);
     });
 
     document.querySelectorAll("[data-tara-g]").forEach(function (btn) {
