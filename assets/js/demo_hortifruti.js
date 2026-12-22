@@ -351,12 +351,12 @@
       img.height = 44;
 
       var info = document.createElement("div");
-      info.className = "min-w-0";
+      info.className = "hf-prod-info";
       var nome = document.createElement("div");
-      nome.className = "small fw-bold text-truncate";
+      nome.className = "small fw-bold hf-prod-nome";
       nome.textContent = prod.plu + " · " + prod.nome;
       var preco = document.createElement("div");
-      preco.className = "small text-success fw-bold hf-tabular";
+      preco.className = "small fw-bold hf-tabular hf-prod-preco";
       preco.textContent = formatarReais(prod.precoCentavos) + "/" + prod.unidade;
       var atac = document.createElement("div");
       atac.className = "small text-muted";

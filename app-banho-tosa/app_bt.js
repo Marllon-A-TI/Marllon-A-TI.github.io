@@ -42,7 +42,7 @@
   var petsFiltro = "todos";
   var lembreteBackupDispensado = false;
 
-  var VERSAO_APP = "0.13.57";
+  var VERSAO_APP = "0.15.5";
   var TERMOS_VERSAO = "2026-12";
   var CACHE_ESPELHO = "fluxo-bt-espelho-v1";
   var URL_ESPELHO = "./__espelho_teste";

@@ -13,9 +13,10 @@
 .ajuda-secao { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.1rem 1.25rem; margin-bottom: 1rem; box-shadow: var(--sombra-1); }
 .ajuda-secao h2 { font-size: 1.2rem; margin: 0 0 .25rem; }
 .ajuda-resumo { color: var(--texto-2); margin: 0 0 .75rem; }
-.ajuda-artigo { border: 1px solid var(--borda); border-radius: var(--raio-p); padding: .6rem .85rem; margin-top: .5rem; background: var(--superficie); }
-.ajuda-artigo > summary { cursor: pointer; font-weight: 600; color: var(--texto); }
-.ajuda-artigo[open] { background: var(--cartao); }
+.ajuda-artigo { border: 1px solid var(--borda); border-radius: var(--raio-p); padding: .1rem .85rem; margin-top: .5rem; background: var(--superficie); }
+/* Final-B3 — o título que abre o artigo tem área de toque de pelo menos 44px. */
+.ajuda-artigo > summary { cursor: pointer; font-weight: 600; color: var(--texto); box-sizing: border-box; min-height: 44px; padding: 10px 0; }
+.ajuda-artigo[open] { background: var(--cartao); padding-bottom: .6rem; }
 .ajuda-artigo ol { padding-left: 1.3rem; }
 .ajuda-artigo li { margin-bottom: .3rem; line-height: 1.5; }
 .ajuda-dica { background: var(--esmeralda-fundo); border-left: 3px solid var(--esmeralda); padding: .45rem .7rem; border-radius: 6px; font-size: .93rem; }
@@ -31,3 +32,17 @@
 /* v0.15.3 — prints reais por tema (abrem no visualizador do site). */
 .ajuda-prova { margin: .75rem 0 0; }
 .ajuda-conteudo > .aviso-antigolpe { margin: 0 0 1rem; }
+
+/* Final-B1b (A1-13): links de tema da Central de Ajuda com área de toque confortável. */
+.ajuda-indice li a {
+  display: inline-block;
+  min-height: 28px;
+  padding: 4px 0;
+}
+
+@media (max-width: 767px) {
+  .ajuda-indice li a {
+    min-height: 44px;
+    padding: 12px 0;
+  }
+}

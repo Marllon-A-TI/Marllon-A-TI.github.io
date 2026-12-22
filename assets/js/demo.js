@@ -3773,24 +3773,19 @@
     $("k-nfce-qtd").textContent = String(vendas.length);
     limpar(tbody);
     if (!vendas.length) {
-      var trVazio = el("tr");
-      var tdVazio = el("td", "text-muted small py-3", "Finalize uma venda no Balcão de Vendas para ver a NFC-e aparecer aqui na hora.");
-      tdVazio.setAttribute("colspan", "5");
-      trVazio.appendChild(tdVazio);
-      tbody.appendChild(trVazio);
+      var tdVazio = h("td", { class: "text-muted small py-3", colspan: "5", text: "Finalize uma venda no Balcão de Vendas para ver a NFC-e aparecer aqui na hora." });
+      tbody.appendChild(h("tr", {}, [tdVazio]));
       return;
     }
     for (var i = 0; i < vendas.length; i += 1) {
       var v = vendas[i];
-      var tr = el("tr");
-      tr.appendChild(el("td", "text-money fw-semibold", "NFC-e #" + String(1000 + (v.id || i + 1))));
-      tr.appendChild(el("td", "small text-muted", v.hora || "hoje"));
-      tr.appendChild(el("td", "", v.cliente || "Consumidor final"));
-      tr.appendChild(el("td", "text-end text-money", moeda(v.total || 0)));
-      var tdSit = el("td");
-      tdSit.appendChild(el("span", "badge text-bg-success", "Autorizada (demo)"));
-      tr.appendChild(tdSit);
-      tbody.appendChild(tr);
+      tbody.appendChild(h("tr", {}, [
+        td("NFC-e #" + String(1000 + (v.id || i + 1)), "text-money fw-semibold"),
+        td(v.hora || "hoje", "small text-muted"),
+        td(v.cliente || "Consumidor final", ""),
+        td(moeda(v.total || 0), "text-end text-money"),
+        h("td", {}, [h("span", { class: "badge text-bg-success", text: "Autorizada (demo)" })])
+      ]));
     }
   }
 

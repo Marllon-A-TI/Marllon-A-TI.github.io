@@ -905,3 +905,51 @@ body.perfil-vendedor [data-oculto-vendedor] {
   padding-top: 0.35rem;
   padding-bottom: 0.35rem;
 }
+
+
+/* Final-B1b (A1-12): contraste mínimo 4,5:1 nos botões de contorno, textos secundários e links simples da demo
+   (os valores padrão do Bootstrap ficam entre 3,5:1 e 4,5:1 sobre as faixas claras). */
+.btn-outline-secondary {
+  --bs-btn-color: #495057;
+  --bs-btn-border-color: #6c757d;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #0a58ca;
+  --bs-btn-border-color: #0a58ca;
+}
+
+.btn-outline-success {
+  --bs-btn-color: #146c43;
+  --bs-btn-border-color: #146c43;
+}
+
+.text-secondary {
+  color: #495057 !important;
+}
+
+a:not([class]) {
+  color: #0842a0;
+}
+
+/* Final-B3 — contraste >= 4,5:1 nas demos (o azul, o verde e o vermelho padrão somem nos fundos claros). */
+.text-primary { color: #0a58ca !important; }
+.simulador-taxa .text-danger { color: #a02834 !important; }
+.simulador-taxa .text-success { color: #146c43 !important; }
+.table-warning .text-danger { color: #842029 !important; }
+.nav-tabs .nav-link:not(.active),
+.nav-pills .nav-link:not(.active) { color: #0a58ca; }
+.list-group-item.active { background-color: #0a58ca; border-color: #0a58ca; }
+.list-group-item.active .text-muted { color: #fff !important; }
+.pcard.esgotado { opacity: 1; background: #f1f3f5; border-style: dashed; }
+.pcard.esgotado .text-muted { color: #495057 !important; }
+/* A regra do ERP ".card button:not(.btn)" pintava de azul a lista de tutores e apagava o texto cinza. */
+.card button.list-group-item.list-group-item-action:not(.btn):not(.nav-link) {
+  background: #fff;
+  color: #212529;
+  border-color: var(--bs-list-group-border-color);
+}
+.card button.list-group-item.list-group-item-action:not(.btn):not(.nav-link):hover,
+.card button.list-group-item.list-group-item-action:not(.btn):not(.nav-link):focus-visible {
+  background: #f1f5f9;
+}

@@ -24,11 +24,13 @@
  * v0.15.4: Catálogo Online da loja (/loja/), Portal do Contador Parceiro (/contador/) e App do Parceiro v2 (perfis e equipe).
  *   As chamadas /public/v1/loja/* e /public/v1/contador* vão SEMPRE direto para a rede (nunca guardamos catálogo,
  *   lista de lojas autorizadas nem pacotes fiscais no aparelho); só a casca estática das duas páginas entra no cache.
+ * Final-B1b: 404.html própria, demos com connect-src da api-cliente e App do Banho & Tosa na versão 0.15.4.
+ * Final-B3: contraste >= 4,5:1 nas demos, no app, na loja e nos portais; títulos da Ajuda com 44px de toque.
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-21-dl216370";
+var VERSAO = "fluxo-site-v2026-12-22-dl8dde00";
 /* Caches que não são do modo offline do site e nunca podem ser apagados (ver app-banho-tosa/app_bt.js). */
 var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1"];
 var ARQUIVOS = [

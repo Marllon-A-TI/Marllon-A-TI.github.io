@@ -468,6 +468,11 @@
   color: #fff;
 }
 
+/* Final-B3 — o rodapé daqui é escuro: o aviso anti-golpe usa o mesmo amarelo claro do rodapé do site. */
+.parc-rodape .rodape-antigolpe {
+  color: #fde68a;
+}
+
 @media (min-width: 640px) {
   .parc-saldos {
     grid-template-columns: repeat(3, 1fr);

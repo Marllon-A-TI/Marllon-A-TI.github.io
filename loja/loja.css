@@ -47,7 +47,7 @@
   min-height: 44px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: #16a34a;
+  background: #15803d;
   color: #fff;
   font-weight: 700;
   font-size: 0.9rem;
@@ -56,7 +56,7 @@
 
 .lj-ir-pedido:hover,
 .lj-ir-pedido:focus-visible {
-  background: #15803d;
+  background: #166534;
 }
 
 .lj-principal {
@@ -151,8 +151,13 @@
   border-radius: var(--raio);
 }
 
+/* Final-B3 — só a foto esmaece; nome, preço e "Indisponível" seguem legíveis. */
 .lj-produto-indisponivel {
-  opacity: 0.65;
+  border-style: dashed;
+}
+
+.lj-produto-indisponivel .lj-foto img {
+  opacity: 0.55;
 }
 
 .lj-foto {
@@ -278,12 +283,12 @@
 }
 
 .lj-botao-whats {
-  background: #16a34a;
+  background: #15803d;
   color: #fff;
 }
 
 .lj-botao-whats:hover {
-  background: #15803d;
+  background: #166534;
 }
 
 .lj-botao-link {
@@ -370,8 +375,17 @@
 .lj-opcao {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-height: 44px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.lj-opcao input[type="radio"],
+.lj-opcao input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
 }
 
 .lj-taxa {

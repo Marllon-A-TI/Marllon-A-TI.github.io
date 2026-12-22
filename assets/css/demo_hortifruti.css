@@ -191,6 +191,51 @@
   box-shadow: 0 4px 12px rgba(21, 128, 61, 0.12);
 }
 
+/* O ERP pinta todo `.card button:not(.btn)` de azul com texto branco; o cartão de produto da grade precisa vencer isso
+   (senão o preço verde some sobre azul sólido) em qualquer tema, ordem de carga ou especificidade. */
+html body .hf-grade-produtos button.hf-prod-card:not(.btn):not(.btn-close):not(.foto-opcao-btn):not(.nav-link),
+html body[data-bs-theme] .hf-grade-produtos button.hf-prod-card:not(.btn):not(.btn-close):not(.foto-opcao-btn):not(.nav-link),
+html[data-bs-theme="dark"] body .card .hf-grade-produtos button.hf-prod-card:not(.btn):not(.btn-close):not(.foto-opcao-btn):not(.nav-link) {
+  background: #ffffff;
+  background-image: none;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+  box-shadow: none;
+  min-width: 0;
+  min-height: 56px;
+  width: 100%;
+}
+
+html body .hf-grade-produtos button.hf-prod-card:not(.btn):not(.btn-close):not(.foto-opcao-btn):not(.nav-link):hover,
+html body .hf-grade-produtos button.hf-prod-card:not(.btn):not(.btn-close):not(.foto-opcao-btn):not(.nav-link):focus-visible {
+  background: #ffffff;
+  border-color: var(--hf-verde);
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.12);
+}
+
+.hf-grade-produtos {
+  max-width: 100%;
+}
+
+.hf-prod-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.hf-prod-nome {
+  color: #1f2937;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.hf-prod-preco {
+  color: #14532d;
+}
+
+.hf-prod-card .text-muted {
+  color: #4b5563 !important;
+}
+
 .hf-prod-img {
   width: 44px;
   height: 44px;
@@ -293,3 +338,32 @@
   font-size: 0.9rem;
   font-weight: 600;
 }
+
+
+/* Final-B1b (A1-12): contraste mínimo 4,5:1 nos botões de contorno, textos secundários e links simples da demo
+   (os valores padrão do Bootstrap ficam entre 3,5:1 e 4,5:1 sobre as faixas claras). */
+.btn-outline-secondary {
+  --bs-btn-color: #495057;
+  --bs-btn-border-color: #6c757d;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #0a58ca;
+  --bs-btn-border-color: #0a58ca;
+}
+
+.btn-outline-success {
+  --bs-btn-color: #146c43;
+  --bs-btn-border-color: #146c43;
+}
+
+.text-secondary {
+  color: #495057 !important;
+}
+
+a:not([class]) {
+  color: #0842a0;
+}
+
+/* Final-B3 — verde sobre fundo claro >= 4,5:1. */
+.bg-light .text-success { color: #146c43 !important; }

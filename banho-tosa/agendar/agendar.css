@@ -46,6 +46,32 @@
   color: #78350f;
 }
 
+.agd-destino {
+  padding: 12px 14px;
+  border: 1px solid #fcd34d;
+  border-radius: var(--raio);
+  background: var(--ambar-fundo);
+  color: #78350f;
+}
+
+.agd-destino[hidden] {
+  display: none;
+}
+
+.agd-destino p {
+  margin: 0;
+}
+
+.agd-destino-numero {
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.agd-destino .agd-destino-dica {
+  margin-top: 4px;
+  font-size: 0.92rem;
+}
+
 .agd-form {
   display: flex;
   flex-direction: column;

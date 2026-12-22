@@ -1559,7 +1559,7 @@ kbd {
   border: 1px solid var(--borda-forte);
   background: #fff;
   font-size: 1.3rem;
-  color: #94a3b8;
+  color: #64748b;
   cursor: pointer;
 }
 
@@ -2174,8 +2174,13 @@ kbd {
   margin: 8px 0 0;
   font-size: 0.86rem;
   font-weight: 700;
-  color: #fde68a;
+  color: #78350f;
   overflow-wrap: anywhere;
+}
+
+/* No rodapé escuro o aviso fica claro; em páginas de fundo claro (Privacidade, Termos, /loja/) fica marrom escuro (>= 7:1). */
+.rodape .rodape-antigolpe {
+  color: #fde68a;
 }
 
 /* v0.13.3 — Política de Privacidade e Termos de Uso (leitura confortável, mesmo visual editorial). */
@@ -3287,4 +3292,69 @@ html.provas-lb-aberto { overflow: hidden; }
   color: #78350f;
   font-size: 0.92rem;
   overflow-wrap: anywhere;
+}
+
+/* Final-B1b — página 404 própria (GitHub Pages): texto escuro sobre fundo claro, botões com área de toque grande. */
+.pagina-404 {
+  padding: 72px 0 88px;
+  text-align: center;
+  background: #f8fafc;
+}
+
+.pagina-404-codigo {
+  margin: 0;
+  font-size: clamp(4rem, 14vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #1e3a8a;
+}
+
+.pagina-404 h1 {
+  margin: 8px 0 12px;
+  color: #0f172a;
+}
+
+.pagina-404 .lead {
+  max-width: 560px;
+  margin: 0 auto 24px;
+  color: #334155;
+}
+
+.pagina-404-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pagina-404-botoes .botao {
+  min-height: 44px;
+}
+
+.rodape-simples {
+  padding-top: 28px;
+}
+
+
+/* Final-B1b (A1-13): áreas de toque de pelo menos 24 px (ideal 44 px no celular) em links de lista e de rodapé. */
+.rodape a,
+.rodape-legal a,
+.lj-rodape a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 2px 0;
+  line-height: 20px;
+}
+
+.janela-legenda a {
+  display: inline-block;
+  min-height: 28px;
+  padding: 2px 0;
+}
+
+@media (max-width: 767px) {
+  .rodape li a {
+    min-height: 32px;
+    padding: 6px 0;
+  }
 }

@@ -303,3 +303,32 @@ html body .card .small.text-secondary,
 html body .card .text-secondary {
   color: #565e66;
 }
+
+
+/* Final-B1b (A1-12): contraste mínimo 4,5:1 nos botões de contorno, textos secundários e links simples da demo
+   (os valores padrão do Bootstrap ficam entre 3,5:1 e 4,5:1 sobre as faixas claras). */
+.btn-outline-secondary {
+  --bs-btn-color: #495057;
+  --bs-btn-border-color: #6c757d;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #0a58ca;
+  --bs-btn-border-color: #0a58ca;
+}
+
+.btn-outline-success {
+  --bs-btn-color: #146c43;
+  --bs-btn-border-color: #146c43;
+}
+
+.text-secondary {
+  color: #495057 !important;
+}
+
+a:not([class]) {
+  color: #0842a0;
+}
+
+/* Final-B3 — título do encarte >= 4,5:1. */
+.pf-encarte-previa .text-danger { color: #a02834 !important; }

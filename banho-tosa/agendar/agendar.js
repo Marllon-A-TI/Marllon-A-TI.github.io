@@ -57,6 +57,12 @@
     return zap.length >= 12 && zap.indexOf("55") === 0 ? zap : "55" + zap;
   }
 
+  /* SEC-27: mostra exatamente o número que o botão vai abrir (qualquer pessoa pode montar um link com outro número). */
+  function formatarWhatsApp(numero) {
+    var m = /^55(\d{2})(\d{4,5})(\d{4})$/.exec(numero);
+    return m ? "(" + m[1] + ") " + m[2] + "-" + m[3] : "+" + numero;
+  }
+
   function hojeIso() {
     var d = new Date();
     var m = String(d.getMonth() + 1).padStart(2, "0");
@@ -207,6 +213,8 @@
     var temZap = !!ctx.zap;
     $("agd-enviar").hidden = !temZap;
     $("agd-nota-sem-zap").hidden = temZap;
+    $("agd-destino").hidden = !temZap;
+    $("agd-destino-numero").textContent = temZap ? formatarWhatsApp(numeroWhatsApp(ctx.zap)) : "";
 
     function preparar() {
       mostrarOk("");
