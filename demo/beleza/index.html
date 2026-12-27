@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../" data-vertente="servicos_salao" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Demonstração — Fluxo Beleza, Barbearia &amp; Estética</title>
+  <meta name="description" content="Demonstração interativa do Fluxo Beleza, Barbearia &amp; Estética: alterne entre Barbearia, Salão e Estética, teste Agenda com Salas/Cabines, Comanda Multiprofissional com Clube/Pacote, Comissões Salão Parceiro e Retorno Programado.">
+  <link rel="canonical" href="https://erpfluxo.com.br/demo/beleza/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/demo/beleza/">
+  <meta property="og:title" content="Demonstração — Fluxo Beleza, Barbearia &amp; Estética">
+  <meta property="og:description" content="Teste no navegador os perfis Barbearia, Salão e Estética, Agenda anti-conflito, Clube/Pacotes e Comanda Multiprofissional com comissões Salão Parceiro.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/beleza.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo Beleza, Barbearia &amp; Estética">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Demonstração — Fluxo Beleza, Barbearia &amp; Estética">
+  <meta name="twitter:description" content="Teste no navegador os perfis Barbearia, Salão e Estética, Agenda anti-conflito, Clube/Pacotes e Comanda Multiprofissional com comissões Salão Parceiro.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/beleza.png">
+  <meta name="theme-color" content="#1f2937">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/fluxo-erp/app.css">
+  <link rel="stylesheet" href="../../assets/css/demo_beleza.css">
+  <script src="../../assets/js/config_site.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/demo_beleza.js" defer></script>
+</head>
+<body class="bg-body-tertiary">
+  <nav class="navbar navbar-expand-xl navbar-dark sticky-top shadow-sm bl-navbar" aria-label="Navegação principal">
+    <div class="container-fluid px-2 px-lg-4 gap-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold me-0" href="./">
+        <img src="../../assets/img/marcas/beleza.svg" alt="" width="28" height="28">
+        <span id="marca-espaco">Fluxo Beleza</span>
+      </a>
+      <button type="button" class="navbar-toggler" id="navbar-toggler" aria-controls="navbar-linha" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-linha">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
+          <li class="nav-item"><button type="button" class="nav-link fw-semibold active" data-tela="agenda">Agenda &amp; Salas</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="comanda">Comanda &amp; Comissões</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="clube">Clube &amp; Pacotes</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="ficha">Ficha &amp; Retorno</button></li>
+        </ul>
+        <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-light fw-semibold" id="btn-ver-tour">Tour de 5 passos</button>
+          <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar">Reiniciar demo</button>
+          <a class="btn btn-sm btn-nav-app" href="../../beleza/">Sair da demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="bl-faixa" role="note">
+    <div class="bl-perfil-barra" role="group" aria-label="Trocar perfil de negócio">
+      <strong>Perfil em 1 clique:</strong>
+      <button type="button" class="btn btn-sm btn-dark active" data-perfil="barbearia" aria-pressed="true">Barbearia</button>
+      <button type="button" class="btn btn-sm btn-outline-dark" data-perfil="salao" aria-pressed="false">Salão &amp; Esmalteria</button>
+      <button type="button" class="btn btn-sm btn-outline-dark" data-perfil="estetica" aria-pressed="false">Clínica de Estética</button>
+    </div>
+    <span class="bl-faixa-acoes">
+      <a class="btn btn-sm btn-primary fw-semibold" href="../../assinar/?oferta=servicos_salao&amp;isolado=1">Assinar R$ 49,99/mês</a>
+      <a class="btn btn-sm btn-outline-dark" href="../../beleza/#download">Testar 3 dias grátis</a>
+    </span>
+  </div>
+
+  <main class="container-fluid px-2 px-lg-4 py-3">
+    <aside class="bl-tour" id="tour-convite" aria-labelledby="tour-convite-titulo" hidden>
+      <div>
+        <h2 class="h6 fw-bold mb-0" id="tour-convite-titulo">Veja o Fluxo Beleza funcionando em 1 minuto</h2>
+        <p class="small mb-0">5 passos: perfil adaptável, agenda com bloqueio de conflito, comanda multiprofissional com Clube/Pacote, comissão Salão Parceiro e ficha técnica com retorno programado.</p>
+      </div>
+      <div class="bl-tour-acoes">
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-iniciar">Iniciar tour</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-pular">Explorar livre</button>
+      </div>
+    </aside>
+
+    <aside class="bl-tour" id="tour-ativo" aria-live="polite" hidden>
+      <div>
+        <span class="badge text-bg-dark" id="tour-passo">Passo 1 de 5</span>
+        <strong id="tour-titulo"></strong>
+        <p class="small mb-0 mt-1" id="tour-texto"></p>
+      </div>
+      <div class="bl-tour-acoes">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="tour-anterior">Anterior</button>
+        <button type="button" class="btn btn-sm btn-primary fw-semibold" id="tour-proximo">Próximo</button>
+        <a class="btn btn-sm btn-primary fw-semibold" id="tour-assinar" href="../../assinar/?oferta=servicos_salao&amp;isolado=1" hidden>Assinar por R$ 49,99/mês</a>
+        <button type="button" class="btn btn-sm btn-outline-dark" id="tour-fechar">Fechar tour</button>
+      </div>
+    </aside>
+
+    <!-- TELA 1: AGENDA & SALAS -->
+    <section data-painel="agenda" aria-labelledby="titulo-agenda">
+      <div class="bl-cabeca">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-agenda">Agenda do Dia — Profissionais &amp; Cabines</h1>
+          <p class="mb-0" id="subtitulo-agenda">Bloqueio automático de conflito de profissional e sala/cabine, encaixe e lembrete no WhatsApp.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-warning fw-semibold" id="btn-encaixe-rapido">+ Encaixe (Ordem de chegada)</button>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-4">
+          <div class="bl-card">
+            <h2 class="h6 fw-bold mb-2">Novo agendamento (com trava anti-conflito)</h2>
+            <form id="form-agenda" class="d-grid gap-2">
+              <label class="small fw-semibold">Cliente
+                <input type="text" class="form-control form-control-sm" id="ag-cliente" value="Lucas Ferreira" maxlength="80" required>
+              </label>
+              <label class="small fw-semibold"><span id="lbl-prof-agenda">Profissional</span>
+                <select class="form-select form-select-sm" id="ag-prof"></select>
+              </label>
+              <label class="small fw-semibold">Serviço
+                <select class="form-select form-select-sm" id="ag-servico"></select>
+              </label>
+              <label class="small fw-semibold" id="wrap-ag-sala">Sala / Cabine / Aparelho
+                <select class="form-select form-select-sm" id="ag-sala">
+                  <option value="">Sem sala exclusiva</option>
+                  <option value="Cabine Estética 01">Cabine Estética 01</option>
+                  <option value="Cabine Cílios &amp; Maca 02">Cabine Cílios &amp; Maca 02</option>
+                  <option value="Aparelho Laser 01">Aparelho Laser 01</option>
+                </select>
+              </label>
+              <label class="small fw-semibold">Horário
+                <select class="form-select form-select-sm" id="ag-hora">
+                  <option value="09:00">09:00</option>
+                  <option value="10:00">10:00</option>
+                  <option value="11:00">11:00</option>
+                  <option value="14:00">14:00</option>
+                  <option value="15:00" selected>15:00</option>
+                  <option value="16:00">16:00</option>
+                  <option value="17:00">17:00</option>
+                </select>
+              </label>
+              <p class="bl-erro mb-0" id="ag-erro" role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary btn-sm fw-semibold">Confirmar horário</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="bl-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h2 class="h6 fw-bold mb-0">Grade do dia (dados de exemplo)</h2>
+              <span class="badge text-bg-light border text-dark" id="ag-contagem">0 horários</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Hora</th>
+                    <th>Cliente</th>
+                    <th>Serviço</th>
+                    <th id="col-prof">Profissional</th>
+                    <th id="col-sala">Sala / Cabine</th>
+                    <th class="text-end">Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="tabela-agenda"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 2: COMANDA MULTIPROFISSIONAL & COMISSÕES -->
+    <section data-painel="comanda" aria-labelledby="titulo-comanda" hidden>
+      <div class="bl-cabeca">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-comanda">Comanda Multiprofissional &amp; Comissões (Lei do Salão Parceiro)</h1>
+          <p class="mb-0">Misture serviços de vários profissionais, produtos de revenda e baixa de Clube/Pacote na mesma conta.</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="bl-card mb-3">
+            <h2 class="h6 fw-bold mb-2">Adicionar à comanda de <span id="cmd-cliente-nome">Camila Duarte</span></h2>
+            <div class="bl-grade-itens" id="grade-servicos-cmd"></div>
+            <div class="mt-2 d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-sm btn-warning fw-semibold" id="btn-usar-clube-cmd">Lançar via Clube/Pacote (R$ 0,00)</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" id="btn-add-revenda-cmd">+ Revenda (Pomada / Óleo)</button>
+            </div>
+          </div>
+
+          <div class="bl-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h2 class="h6 fw-bold mb-0">Extrato de Comissões (Salão Parceiro / MEI)</h2>
+              <div class="d-flex flex-wrap gap-3 small">
+                <label class="form-check-label">
+                  <input type="checkbox" class="form-check-input me-1" id="chk-desc-taxa" checked>
+                  Descontar taxa maquininha (3,49%)
+                </label>
+                <label class="form-check-label">
+                  <input type="checkbox" class="form-check-input me-1" id="chk-desc-insumo" checked>
+                  Descontar custo de insumo fixo
+                </label>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Profissional</th>
+                    <th>Serviços + Revenda</th>
+                    <th class="text-end">Base líquida</th>
+                    <th class="text-end">Comissão</th>
+                  </tr>
+                </thead>
+                <tbody id="tabela-comissoes"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <section class="bl-comanda" aria-labelledby="titulo-conta">
+            <div class="bl-visor">
+              <div><span>Total a cobrar no caixa</span><strong class="bl-num" id="cmd-total" aria-live="polite">R$ 0,00</strong></div>
+              <div><span>Itens</span><strong class="bl-num" id="cmd-qtd">0</strong></div>
+            </div>
+            <div class="bl-comanda-topo">
+              <h2 class="h6 mb-0" id="titulo-conta">Comanda aberta #0042</h2>
+              <button type="button" class="btn btn-sm btn-outline-danger" id="btn-limpar-cmd">Limpar</button>
+            </div>
+            <ul class="bl-itens" id="lista-comanda"></ul>
+            <div class="bl-aviso-fiscal" id="aviso-fiscal-cmd">
+              <strong>Transparência fiscal:</strong> serviços saem no recibo/comanda da loja (eventual NFS-e no portal nacional gratuito) e revenda de produtos fica separada automaticamente.
+            </div>
+            <div class="bl-comanda-pe">
+              <span id="resumo-cmd-separacao">Adicione serviços ou produtos de revenda.</span>
+              <button type="button" class="btn btn-primary btn-lg fw-semibold" id="btn-fechar-cmd">Fechar comanda e emitir recibo</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 3: CLUBE & PACOTES -->
+    <section data-painel="clube" aria-labelledby="titulo-clube" hidden>
+      <div class="bl-cabeca">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-clube">Clube de Assinatura Mensal &amp; Pacotes de Sessões</h1>
+          <p class="mb-0">Baixa automática de créditos sem cobrar novamente no caixa e valor-base de rateio de comissão para o profissional.</p>
+        </div>
+      </div>
+      <div class="row g-3" id="grade-clubes"></div>
+    </section>
+
+    <!-- TELA 4: FICHA TÉCNICA, ANAMNESE & RETORNO -->
+    <section data-painel="ficha" aria-labelledby="titulo-ficha" hidden>
+      <div class="bl-cabeca">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-ficha">Ficha Técnica, Anamnese &amp; Retorno Programado</h1>
+          <p class="mb-0">Histórico técnico por cliente, aviso de uso estético (não médico) e lista de clientes no prazo de manutenção.</p>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="bl-card">
+            <h2 class="h6 fw-bold mb-2">Ficha Técnica — Camila Duarte (Exemplo)</h2>
+            <dl class="bl-dl mb-2">
+              <dt>Preferência de corte / estilo</dt>
+              <dd id="ficha-corte">Repicado leve nas pontas com escova modelada</dd>
+              <dt>Fórmula de tintura / química</dt>
+              <dd id="ficha-formula">7.1 (45g) + 8.0 (15g) + OX 20 vol (60ml) — pausa 35 min</dd>
+              <dt id="dt-anamnese">Anamnese estética &amp; Mapa de cílios</dt>
+              <dd id="dd-anamnese">Volume Brasileiro · Curvatura D · 0.07 · Pele mista, sem uso recente de ácidos</dd>
+            </dl>
+            <div class="bl-aviso-estetica small">
+              <strong>Transparência Estética:</strong> Ficha de Anamnese, Termo de Consentimento em PDF e Fotos Antes/Depois locais atendem estética facial/corporal e beleza — não substituem prontuário médico/odontológico (CFM/CFO).
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="bl-card mb-3">
+            <h2 class="h6 fw-bold mb-2">Retorno Programado (15–21d / 30d)</h2>
+            <ul class="list-group list-group-flush small" id="lista-retornos"></ul>
+          </div>
+          <div class="bl-card">
+            <h2 class="h6 fw-bold mb-2">Radar de Cadeira Vazia (horários livres hoje)</h2>
+            <p class="small text-secondary mb-2" id="radar-horarios">Horários livres calculados automaticamente conforme sua agenda.</p>
+            <span class="badge text-bg-warning text-dark">Convite pronto para WhatsApp (R$ 0,00 · respeita opt-out LGPD)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bl-modal" id="modal-recibo" role="dialog" aria-modal="true" aria-labelledby="titulo-recibo" hidden>
+    <div class="bl-modal-janela">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h5 mb-0" id="titulo-recibo">Recibo da Comanda (80 mm)</h2>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-fechar-recibo">Fechar (Esc)</button>
+      </div>
+      <pre class="bl-recibo" id="texto-recibo"></pre>
+    </div>
+  </div>
+
+  <div class="bl-toast" id="bl-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Central de Ajuda — Fluxo</title>
   <meta name="description" content="Central de Ajuda do Fluxo: tutoriais passo a passo para ligar impressora, leitor, balança, gaveta e celular, vender, fechar o caixa, emitir NFC-e (RJ) e muito mais.">
@@ -13,6 +13,16 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://erpfluxo.com.br/ajuda/">
   <meta property="og:title" content="Central de Ajuda — Fluxo">
+  <meta property="og:description" content="Central de Ajuda do Fluxo: tutoriais passo a passo para ligar impressora, leitor, balança, gaveta e celular, vender, fechar o caixa, emitir NFC-e (RJ) e muito mais.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo: sistemas de gestão para o comércio de bairro">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Central de Ajuda — Fluxo">
+  <meta name="twitter:description" content="Central de Ajuda do Fluxo: tutoriais passo a passo para ligar impressora, leitor, balança, gaveta e celular, vender, fechar o caixa, emitir NFC-e (RJ) e muito mais.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -33,14 +43,11 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
-        <li><a href="../hortifruti/">Hortifrúti</a></li>
-        <li><a href="../perfumaria/">Perfumaria</a></li>
-        <li><a href="../petshop/">Pet Shop</a></li>
-        <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
-        <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../#ofertas">Sistemas</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
+        <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
-        <li><a href="./" aria-current="page">Ajuda</a></li>
+        <li><a href="../ajuda/" aria-current="page">Ajuda</a></li>
       </ul>
     </div>
   </header>
@@ -49,7 +56,7 @@
       <div class="secao-cabeca">
         <span class="sobretitulo">Central de Ajuda</span>
         <h1>Como podemos ajudar?</h1>
-        <p>17 temas e 63 tutoriais passo a passo, em português simples. Começa pela instalação dos equipamentos do balcão. O mesmo conteúdo está dentro do sistema, em Ajuda, e funciona sem internet.</p>
+        <p>26 temas e 102 tutoriais passo a passo, em português simples. Começa pela instalação dos equipamentos do balcão. O mesmo conteúdo está dentro do sistema, em Ajuda, e funciona sem internet.</p>
       </div>
       <form class="ajuda-busca" role="search" action="./" method="get">
         <label for="ajuda-busca">O que você precisa fazer?</label>
@@ -66,6 +73,8 @@
             <li data-ajuda-indice="secao-equipamentos"><a href="#secao-equipamentos">Instalação e Conexão de Equipamentos</a> <span class="ajuda-selo">Comece por aqui</span></li>
             <li data-ajuda-indice="secao-primeiros-passos"><a href="#secao-primeiros-passos">Primeiros Passos e Instalação no Windows</a></li>
             <li data-ajuda-indice="secao-vendas-pdv"><a href="#secao-vendas-pdv">Vendas e Balcão</a></li>
+            <li data-ajuda-indice="secao-mercado"><a href="#secao-mercado">Mercado &amp; Mercearia: promoções, consulta de preço e fardos</a></li>
+            <li data-ajuda-indice="secao-papelaria"><a href="#secao-papelaria">Papelaria &amp; Armarinho: listas escolares, xerox, metro e etiquetas</a></li>
             <li data-ajuda-indice="secao-granel-lotes"><a href="#secao-granel-lotes">Abrir Saco para Granel e Lotes/Validade</a></li>
             <li data-ajuda-indice="secao-caixa"><a href="#secao-caixa">Caixa e Fechamento</a></li>
             <li data-ajuda-indice="secao-produtos"><a href="#secao-produtos">Produtos, Fotos e Importação de Planilha Excel</a></li>
@@ -80,6 +89,13 @@
             <li data-ajuda-indice="secao-backup-seguranca"><a href="#secao-backup-seguranca">Backup, Segurança e Troca de Computador</a></li>
             <li data-ajuda-indice="secao-recursos-inclusos"><a href="#secao-recursos-inclusos">Assistente Lateral, Leitor PDF/Foto, Catálogo e Controle Remoto</a></li>
             <li data-ajuda-indice="secao-assinatura-suporte"><a href="#secao-assinatura-suporte">Assinatura, Planos e Suporte</a></li>
+            <li data-ajuda-indice="secao-servicos_salao"><a href="#secao-servicos_salao">Beleza, Barbearia &amp; Estética: agenda, clube, comandas e ficha técnica</a></li>
+            <li data-ajuda-indice="secao-acaiteria"><a href="#secao-acaiteria">Açaíteria &amp; Sorveteria: montador, self-service, bancada, ficha técnica e mesas</a></li>
+            <li data-ajuda-indice="secao-moda"><a href="#secao-moda">Moda, Roupas &amp; Calçados: grade, malinha, trocas e etiquetas</a></li>
+            <li data-ajuda-indice="secao-construcao"><a href="#secao-construcao">Material de Construção &amp; Ferragens: calculadora, obra e venda fracionada</a></li>
+            <li data-ajuda-indice="secao-assistencia"><a href="#secao-assistencia">Assistência Técnica &amp; Oficina: Ordem de Serviço, peças e garantia</a></li>
+            <li data-ajuda-indice="secao-adega"><a href="#secao-adega">Distribuidora de Bebidas &amp; Adega: cascos, gelada e combos</a></li>
+            <li data-ajuda-indice="secao-lanchonete"><a href="#secao-lanchonete">Hamburgueria &amp; Lanchonete: lanches, cozinha e taxa por bairro</a></li>
           </ol>
         </nav>
         <div class="ajuda-conteudo">
@@ -168,6 +184,18 @@
                 <li>Comece em homologação (ambiente de teste da Sefaz), faça uma venda de teste e, com tudo certo, mude para produção.</li>
               </ol>
               <p class="ajuda-dica"><strong>Dica:</strong> O certificado e a senha ficam guardados protegidos só neste computador. O Banho &amp; Tosa não emite NFC-e: serviço tem nota de serviço (NFS-e) na prefeitura.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-equipamentos-recomendados" data-ajuda-artigo data-palavras="equipamentos recomendados compatível onde comprar comprar etiquetadora pistola etiquetadora">
+              <summary>Equipamentos recomendados para o balcão</summary>
+              <p>Veja o que funciona no balcão antes de comprar. A lista traz impressora de cupom de 58 ou 80 mm, leitor 2D USB, balança e etiquetadora manual de preços.</p>
+              <ol>
+                <li>Impressora de cupom: 58 mm (compacta) ou 80 mm (com corte automático). O Fluxo imprime nas impressoras instaladas no Windows.</li>
+                <li>Leitor 2D USB: lê o código do produto, o boleto e a tela do celular, sem instalar nada.</li>
+                <li>Etiquetadora manual de preços: marca o preço rápido na mercadoria da prateleira.</li>
+                <li>Abra a lista no endereço erpfluxo.com.br/equipamentos (precisa de internet).</li>
+              </ol>
+              <p><a class="botao botao-secundario botao-pequeno" href="../equipamentos/">Ver equipamentos recomendados</a></p>
+              <p class="ajuda-dica"><strong>Dica:</strong> Antes de comprar, confira na descrição do anúncio se o aparelho liga por USB e funciona no Windows.</p>
             </details>
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/outros_aparelhos.webp" data-prova-largura="1366" data-prova-altura="840" data-prova-titulo="Outros Aparelhos na Loja (sem internet)" data-prova-legenda="Conecte outros computadores e celulares no Wi-Fi da loja sem taxa por terminal — funciona sem internet." data-prova-alt="Tela de Outros Aparelhos na Loja do Fluxo com selo de funcionamento sem internet, status da rede e pareamento"><img src="../assets/img/provas/outros_aparelhos.webp" alt="Tela de Outros Aparelhos na Loja do Fluxo com selo de funcionamento sem internet, status da rede e pareamento" width="1366" height="840" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Outros Aparelhos na Loja (sem internet)</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Conecte outros computadores e celulares no Wi-Fi da loja sem taxa por terminal — funciona sem internet.</figcaption></figure>
           </section>
@@ -286,8 +314,97 @@
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao prova-mini-retrato" data-prova-src="../assets/img/provas/impresso_comanda_entrega.webp" data-prova-largura="684" data-prova-altura="1220" data-prova-titulo="Comanda de separação e entrega" data-prova-legenda="Checklist dos itens, destinatário, COBRAR NA ENTREGA e o troco que o entregador deve levar." data-prova-alt="Comanda de entrega impressa com checklist, endereço de exemplo e aviso de cobrar na entrega"><img src="../assets/img/provas/impresso_comanda_entrega.webp" alt="Comanda de entrega impressa com checklist, endereço de exemplo e aviso de cobrar na entrega" width="684" height="1220" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Comanda de separação e entrega</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Checklist dos itens, destinatário, COBRAR NA ENTREGA e o troco que o entregador deve levar.</figcaption></figure>
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao prova-mini-retrato" data-prova-src="../assets/img/provas/impresso_orcamento.webp" data-prova-largura="704" data-prova-altura="1226" data-prova-titulo="Orçamento (não é cupom fiscal)" data-prova-legenda="Orçamento para o cliente levar ou receber, convertível em venda em 1 clique." data-prova-alt="Orçamento impresso com itens e total e a frase Orçamento, não é cupom fiscal"><img src="../assets/img/provas/impresso_orcamento.webp" alt="Orçamento impresso com itens e total e a frase Orçamento, não é cupom fiscal" width="704" height="1226" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Orçamento (não é cupom fiscal)</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Orçamento para o cliente levar ou receber, convertível em venda em 1 clique.</figcaption></figure>
           </section>
+          <section class="ajuda-secao" id="secao-mercado" data-ajuda-secao>
+            <h2>4. Mercado &amp; Mercearia: promoções, consulta de preço e fardos</h2>
+            <p class="ajuda-resumo">Leve 3 Pague 2 automático, tela de preço para o cliente e fardo aberto em unidades.</p>
+            <details class="ajuda-artigo" id="artigo-promocao-leve-pague" data-ajuda-artigo data-palavras="promoção leve 3 pague 2 leve pague pack desconto oferta">
+              <summary>Fazer Leve 3 Pague 2 ou pack com preço fechado</summary>
+              <p>O desconto entra sozinho no carrinho, mesmo com sabores misturados.</p>
+              <ol>
+                <li>Abra Produtos &gt; Promoções do Caixa.</li>
+                <li>Dê um nome e escolha Leve X, Pague Y ou Pack Composto (preço fechado).</li>
+                <li>Diga quantos o cliente leva e quantos paga, ou o preço do pack.</li>
+                <li>Marque os produtos que participam. Pode misturar sabores do mesmo preço ou de preços diferentes.</li>
+                <li>Escolha as datas, se quiser, e salve. No Balcão de Vendas a promoção aparece no total.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Com preços diferentes no mesmo grupo, o desconto sai dos itens mais baratos. O que passar do grupo é cobrado pelo preço normal.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-busca-preco" data-ajuda-artigo data-palavras="busca preço consulta terminal preço leitor corredor">
+              <summary>Deixar uma tela de Busca-Preço para o cliente</summary>
+              <p>Um computador, tablet ou celular da loja vira terminal de consulta.</p>
+              <ol>
+                <li>No aparelho do corredor, entre no sistema e abra Produtos &gt; Busca-Preço.</li>
+                <li>Ligue um leitor de código de barras no aparelho ou deixe o cliente digitar o número.</li>
+                <li>A tela mostra nome, preço e promoção. Depois de alguns segundos ela limpa sozinha.</li>
+                <li>Para sair, aperte Esc no teclado.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> A tela só consulta: não mostra custo, lucro, fornecedor nem vendas.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-abrir-fardo" data-ajuda-artigo data-palavras="fardo engradado caixa fechada unidade abrir gôndola">
+              <summary>Abrir fardo, engradado ou caixa em unidades</summary>
+              <p>Sai 1 fardo do estoque e entram as unidades soltas, com o custo certo.</p>
+              <ol>
+                <li>Cadastre os dois produtos: o fardo fechado e a unidade solta, cada um com seu preço.</li>
+                <li>Abra Estoque &gt; Abrir Fardo em Unidades.</li>
+                <li>Escolha o fardo, a unidade e quantas unidades vêm em cada um. Confirme.</li>
+                <li>Da próxima vez o fardo aparece no topo da tela: é só clicar em Abrir 1 fardo.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Cada abertura fica registrada com data e quem abriu.</p>
+            </details>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/mercado_pdv_promocao.webp" data-prova-largura="1366" data-prova-altura="1180" data-prova-titulo="Leve 3, pague 2 aplicado no caixa" data-prova-legenda="Três refrigerantes de sabores diferentes: a promoção entra sozinha e o cliente vê quanto economizou." data-prova-alt="Balcão de vendas do Fluxo Mercado com três refrigerantes e a promoção leve 3 pague 2 descontada no total"><img src="../assets/img/provas/mercado_pdv_promocao.webp" alt="Balcão de vendas do Fluxo Mercado com três refrigerantes e a promoção leve 3 pague 2 descontada no total" width="1366" height="1180" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Leve 3, pague 2 aplicado no caixa</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Três refrigerantes de sabores diferentes: a promoção entra sozinha e o cliente vê quanto economizou.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/mercado_busca_preco.webp" data-prova-largura="1366" data-prova-altura="768" data-prova-titulo="Busca-Preço para o cliente" data-prova-legenda="O cliente passa o produto no leitor e vê o preço e a promoção em letra grande, sem chamar ninguém." data-prova-alt="Tela de consulta de preço do Fluxo Mercado com o nome do produto, o preço grande e a promoção do dia"><img src="../assets/img/provas/mercado_busca_preco.webp" alt="Tela de consulta de preço do Fluxo Mercado com o nome do produto, o preço grande e a promoção do dia" width="1366" height="768" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Busca-Preço para o cliente</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>O cliente passa o produto no leitor e vê o preço e a promoção em letra grande, sem chamar ninguém.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/mercado_abrir_fardo.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Abrir Fardo → Unidade" data-prova-legenda="Abriu o fardo na gôndola? O estoque baixa 1 fechado e soma as unidades, com o custo de cada uma." data-prova-alt="Tela Abrir Fardo do Fluxo Mercado com o fardo, as unidades soltas e o histórico de aberturas"><img src="../assets/img/provas/mercado_abrir_fardo.webp" alt="Tela Abrir Fardo do Fluxo Mercado com o fardo, as unidades soltas e o histórico de aberturas" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Abrir Fardo → Unidade</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Abriu o fardo na gôndola? O estoque baixa 1 fechado e soma as unidades, com o custo de cada uma.</figcaption></figure>
+          </section>
+          <section class="ajuda-secao" id="secao-papelaria" data-ajuda-secao>
+            <h2>5. Papelaria &amp; Armarinho: listas escolares, xerox, metro e etiquetas</h2>
+            <p class="ajuda-resumo">Monte orçamentos de lista escolar em 1 clique, cobre xerox e encadernação com segurança fiscal, venda por metro (MT) e reajuste preços em lote.</p>
+            <details class="ajuda-artigo" id="artigo-listas-escolares" data-ajuda-artigo data-palavras="lista escolar escola série orcamento orçamento material escolar">
+              <summary>Cadastrar Lista Escolar e montar orçamento em 1 clique</summary>
+              <p>Salve os modelos de cada escola e série e gere o orçamento do cliente desmarcando o que ele já tem em casa.</p>
+              <ol>
+                <li>Abra Produtos &gt; Listas Escolares e cadastre escola, série, ano letivo e os itens com a quantidade padrão.</li>
+                <li>No atendimento do balcão, clique em Montar Orçamento na lista pedida.</li>
+                <li>Desmarque os itens que o cliente já tem em casa e ajuste quantidades se precisar; o sistema destaca na hora o que está com estoque baixo.</li>
+                <li>Salve para gerar um orçamento pronto para imprimir, enviar no WhatsApp ou levar ao Balcão de Vendas.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Em Orçamentos e Pré-Vendas você acompanha a taxa de conversão de orçamentos do mês.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-servicos-balcao-papelaria" data-ajuda-artigo data-palavras="xerox cópia impressão encadernação plastificação serviço nfse nfc-e">
+              <summary>Cobrar xerox, impressão, encadernação e plastificação no mesmo balcão</summary>
+              <p>Serviços rápidos entram na mesma venda dos produtos, mas saem no recibo separados da NFC-e de mercadorias.</p>
+              <ol>
+                <li>Em Produtos &gt; Novo produto, marque a opção Serviço rápido de balcão (sem controle de estoque).</li>
+                <li>Cadastre seus serviços (ex.: Cópia P&amp;B A4, Cópia Colorida A4, Encadernação Espiral, Plastificação A4).</li>
+                <li>No Balcão de Vendas, lance os serviços junto com cadernos e materiais normalmente.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> A NFC-e leva somente os produtos. Os serviços saem no recibo da loja; se precisar emitir NFS-e, use o portal nacional ou da prefeitura conforme orientação do seu contador.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-armarinho-metro-etiquetas" data-ajuda-artigo data-palavras="metro mt fita armarinho miudezas botão código interno etiqueta">
+              <summary>Vender armarinho por metro (MT) e gerar etiquetas de código interno</summary>
+              <p>Venda fitas, tecidos e elásticos com medida quebrada (0,50 ou 1,25) e crie códigos internos sequenciais para miudezas.</p>
+              <ol>
+                <li>No cadastro do item de armarinho, escolha a unidade MT (Metro fracionado).</li>
+                <li>No Balcão de Vendas, informe a medida (ex.: 0,50 ou 1,25) sem precisar de nenhum equipamento extra.</li>
+                <li>Para miudezas sem código de barras de fábrica (botões, lápis avulso, fitas), clique em Gerar código interno no cadastro ou em Produtos &gt; Etiquetas e imprima em folha A4 ou térmica.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Os códigos internos (INT-00001 em diante) são únicos e nunca conflitam com códigos de barras comerciais.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-reajuste-preco-lote" data-ajuda-artigo data-palavras="reajuste aumento lote categoria marca preço arredondamento">
+              <summary>Reajustar preços em lote por categoria ou marca</summary>
+              <p>Atualize a tabela da volta às aulas em 2 passos: confira a prévia linha a linha antes de gravar.</p>
+              <ol>
+                <li>Abra Produtos &gt; Reajuste de Preço em Lote (restrito ao Administrador ou Gerente autorizado).</li>
+                <li>Filtre por Categoria, Marca ou Fornecedor, informe o percentual ou valor fixo e escolha o arredondamento (,90, ,99 ou exato).</li>
+                <li>Revise a prévia com preço atual, preço novo e nova margem estimada e confirme sua senha para aplicar.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Tudo é aplicado de uma vez e fica registrado no histórico de auditoria.</p>
+            </details>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/papelaria_lista_escolar.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Lista Escolar → Orçamento em 1 clique" data-prova-legenda="Desmarque o que o cliente já tem em casa, veja itens com estoque baixo na hora e gere o orçamento pronto." data-prova-alt="Tela de Montar Orçamento a partir da Lista Escolar do Fluxo Papelaria com itens marcados, aviso de estoque baixo e botão Gerar Orçamento"><img src="../assets/img/provas/papelaria_lista_escolar.webp" alt="Tela de Montar Orçamento a partir da Lista Escolar do Fluxo Papelaria com itens marcados, aviso de estoque baixo e botão Gerar Orçamento" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Lista Escolar → Orçamento em 1 clique</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Desmarque o que o cliente já tem em casa, veja itens com estoque baixo na hora e gere o orçamento pronto.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/papelaria_pdv_balcao.webp" data-prova-largura="1366" data-prova-altura="1080" data-prova-titulo="Caderno, Fita por Metro e Xerox na mesma venda" data-prova-legenda="Misture mercadorias, armarinho por metro (MT) e serviços rápidos de balcão sem erro fiscal." data-prova-alt="Balcão de vendas do Fluxo Papelaria misturando caderno universitário, fita de cetim por metro e serviços de cópia e encadernação"><img src="../assets/img/provas/papelaria_pdv_balcao.webp" alt="Balcão de vendas do Fluxo Papelaria misturando caderno universitário, fita de cetim por metro e serviços de cópia e encadernação" width="1366" height="1080" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Caderno, Fita por Metro e Xerox na mesma venda</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Misture mercadorias, armarinho por metro (MT) e serviços rápidos de balcão sem erro fiscal.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/papelaria_reajuste_lote.webp" data-prova-largura="1366" data-prova-altura="920" data-prova-titulo="Reajuste de Preço em Lote com prévia" data-prova-legenda="Filtre por categoria ou marca, simule o percentual com arredondamento e confira a nova margem antes de aplicar." data-prova-alt="Tela de Reajuste de Preço em Lote do Fluxo Papelaria mostrando a prévia linha a linha de preço atual, preço novo e nova margem"><img src="../assets/img/provas/papelaria_reajuste_lote.webp" alt="Tela de Reajuste de Preço em Lote do Fluxo Papelaria mostrando a prévia linha a linha de preço atual, preço novo e nova margem" width="1366" height="920" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Reajuste de Preço em Lote com prévia</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Filtre por categoria ou marca, simule o percentual com arredondamento e confira a nova margem antes de aplicar.</figcaption></figure>
+          </section>
           <section class="ajuda-secao" id="secao-granel-lotes" data-ajuda-secao>
-            <h2>4. Abrir Saco para Granel e Lotes/Validade</h2>
+            <h2>6. Abrir Saco para Granel e Lotes/Validade</h2>
             <p class="ajuda-resumo">Transformar ração fechada em granel com 1 clique e receber aviso de vencimento.</p>
             <details class="ajuda-artigo" id="artigo-abrir-saco" data-ajuda-artigo data-palavras="abrir saco granel saco fechado ração alt+s fracionar converter 15kg">
               <summary>Abrir saco: de ração fechada para granel</summary>
@@ -310,7 +427,7 @@
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/granel_estoque.webp" data-prova-largura="1280" data-prova-altura="800" data-prova-titulo="Ração a granel e estoque" data-prova-legenda="Abrir saco: o saco fechado vira quilos a granel com custo proporcional e lote." data-prova-alt="Tela de ração a granel do Fluxo com abertura de saco, lotes e estoque em quilos"><img src="../assets/img/provas/granel_estoque.webp" alt="Tela de ração a granel do Fluxo com abertura de saco, lotes e estoque em quilos" width="1280" height="800" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Ração a granel e estoque</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Abrir saco: o saco fechado vira quilos a granel com custo proporcional e lote.</figcaption></figure>
           </section>
           <section class="ajuda-secao" id="secao-caixa" data-ajuda-secao>
-            <h2>5. Caixa e Fechamento</h2>
+            <h2>7. Caixa e Fechamento</h2>
             <p class="ajuda-resumo">Abrir o caixa, sangria, suprimento, conferência por forma de pagamento e fechamento.</p>
             <details class="ajuda-artigo" id="artigo-abrir-caixa" data-ajuda-artigo data-palavras="abrir caixa caixa fechado fundo de troco f3 sessão iniciar dia">
               <summary>Abrir o caixa</summary>
@@ -341,7 +458,7 @@
             </details>
           </section>
           <section class="ajuda-secao" id="secao-produtos" data-ajuda-secao>
-            <h2>6. Produtos, Fotos e Importação de Planilha Excel</h2>
+            <h2>8. Produtos, Fotos e Importação de Planilha Excel</h2>
             <p class="ajuda-resumo">Cadastro, fotos automáticas ou coladas e importação em 3 passos.</p>
             <details class="ajuda-artigo" id="artigo-cadastrar-produto" data-ajuda-artigo data-palavras="cadastrar cadastro produto novo produto preço custo código estoque mínimo tecla n">
               <summary>Cadastrar um produto</summary>
@@ -383,7 +500,7 @@
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/catalogo_vendas.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Catálogo de Vendas / Encarte do Dia" data-prova-legenda="Gere encarte PNG para Stories/Feed, PDF com fotos e lista pronta para WhatsApp a R$ 0,00." data-prova-alt="Tela de Catálogo de Vendas do Fluxo com seleção de produtos, preço promocional e exportação para WhatsApp e PDF"><img src="../assets/img/provas/catalogo_vendas.webp" alt="Tela de Catálogo de Vendas do Fluxo com seleção de produtos, preço promocional e exportação para WhatsApp e PDF" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Catálogo de Vendas / Encarte do Dia</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Gere encarte PNG para Stories/Feed, PDF com fotos e lista pronta para WhatsApp a R$ 0,00.</figcaption></figure>
           </section>
           <section class="ajuda-secao" id="secao-estoque" data-ajuda-secao>
-            <h2>7. Estoque e Entrada de Mercadorias</h2>
+            <h2>9. Estoque e Entrada de Mercadorias</h2>
             <p class="ajuda-resumo">Entrada pela nota, por foto/PDF ou manual, com conferência e boletos.</p>
             <details class="ajuda-artigo" id="artigo-entrada-xml" data-ajuda-artigo data-palavras="entrada mercadoria xml nota do fornecedor compra receber mercadoria estoque">
               <summary>Entrada pela nota do fornecedor (arquivo XML)</summary>
@@ -416,7 +533,7 @@
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/entrada_pdf_foto.webp" data-prova-largura="1366" data-prova-altura="840" data-prova-titulo="Entrada de notas por arquivo da nota, PDF e foto local" data-prova-legenda="Leia o arquivo da nota do fornecedor (XML), PDF ou foto da nota no próprio computador (R$ 0,00), com conferência editável antes do estoque." data-prova-alt="Tela de Entrada de Mercadorias do Fluxo com abas de arquivo da nota, PDF e foto da nota para conferência antes do estoque"><img src="../assets/img/provas/entrada_pdf_foto.webp" alt="Tela de Entrada de Mercadorias do Fluxo com abas de arquivo da nota, PDF e foto da nota para conferência antes do estoque" width="1366" height="840" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Entrada de notas por arquivo da nota, PDF e foto local</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Leia o arquivo da nota do fornecedor (XML), PDF ou foto da nota no próprio computador (R$ 0,00), com conferência editável antes do estoque.</figcaption></figure>
           </section>
           <section class="ajuda-secao" id="secao-financeiro" data-ajuda-secao>
-            <h2>8. Financeiro, Boletos e Lucro Real</h2>
+            <h2>10. Financeiro, Boletos e Lucro Real</h2>
             <p class="ajuda-resumo">Boletos por código de barras, taxas da maquininha, calculadora de preço e Relatório de Lucro Real.</p>
             <details class="ajuda-artigo" id="artigo-boletos-codigo" data-ajuda-artigo data-palavras="boleto boletos código de barras linha digitável contas a pagar dívidas importar boletos">
               <summary>Lançar boletos pelo código de barras</summary>
@@ -449,7 +566,7 @@
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/dashboard_svg.webp" data-prova-largura="1280" data-prova-altura="800" data-prova-titulo="Painel do dia (Dashboard)" data-prova-legenda="4 indicadores no topo, vendas de segunda a domingo com trilha de meta e as formas de pagamento." data-prova-alt="Painel do Fluxo com vendas pagas hoje, saldo do dia, compromissos de 7 dias, fiados, barras da semana e anel das formas de pagamento"><img src="../assets/img/provas/dashboard_svg.webp" alt="Painel do Fluxo com vendas pagas hoje, saldo do dia, compromissos de 7 dias, fiados, barras da semana e anel das formas de pagamento" width="1280" height="800" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Painel do dia (Dashboard)</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>4 indicadores no topo, vendas de segunda a domingo com trilha de meta e as formas de pagamento.</figcaption></figure>
           </section>
           <section class="ajuda-secao" id="secao-clientes-fiados" data-ajuda-secao>
-            <h2>9. Clientes e Fiados</h2>
+            <h2>11. Clientes e Fiados</h2>
             <p class="ajuda-resumo">Cadastro de clientes, venda fiada, recebimento e atrasos.</p>
             <details class="ajuda-artigo" id="artigo-cadastro-cliente" data-ajuda-artigo data-palavras="cliente clientes cadastro telefone aniversário lgpd">
               <summary>Cadastrar cliente</summary>
@@ -472,7 +589,7 @@
             </details>
           </section>
           <section class="ajuda-secao" id="secao-banho-tosa" data-ajuda-secao>
-            <h2>10. Banho e Tosa</h2>
+            <h2>12. Banho e Tosa</h2>
             <p class="ajuda-resumo">Tutores, pets, alergias, agenda, fila do dia e envio para o caixa.</p>
             <details class="ajuda-artigo" id="artigo-tutores-pets" data-ajuda-artigo data-palavras="tutor pet cachorro gato animal alergia alergias restrição ficha">
               <summary>Cadastrar tutor e pet (com alergias)</summary>
@@ -533,7 +650,7 @@
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao prova-mini-retrato" data-prova-src="../assets/img/provas/impresso_ficha_banho.webp" data-prova-largura="644" data-prova-altura="1103" data-prova-titulo="Ficha do pet (Táxi Dog)" data-prova-legenda="Ficha para a mesa de banho com os alertas AGRESSIVO e ALERGIA em destaque." data-prova-alt="Ficha de banho impressa com selos de pet agressivo e alergia e dados de busca e entrega"><img src="../assets/img/provas/impresso_ficha_banho.webp" alt="Ficha de banho impressa com selos de pet agressivo e alergia e dados de busca e entrega" width="644" height="1103" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Ficha do pet (Táxi Dog)</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Ficha para a mesa de banho com os alertas AGRESSIVO e ALERGIA em destaque.</figcaption></figure>
           </section>
           <section class="ajuda-secao" id="secao-app-celular-banho-tosa" data-ajuda-secao>
-            <h2>11. App Celular Banho &amp; Tosa</h2>
+            <h2>13. App Celular Banho &amp; Tosa</h2>
             <p class="ajuda-resumo">O aplicativo instalado pelo site, para quem atende banho e tosa. Funciona no aparelho, mesmo sem internet.</p>
             <details class="ajuda-artigo" id="artigo-app-instalar" data-ajuda-artigo data-palavras="app aplicativo instalar celular pwa iphone android">
               <summary>Instalar o app no celular</summary>
@@ -568,7 +685,7 @@
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao prova-mini-retrato" data-prova-src="../assets/img/provas/app_celular_semana.webp" data-prova-largura="780" data-prova-altura="1520" data-prova-titulo="App no celular (Banho &amp; Tosa)" data-prova-legenda="Agenda da semana no celular com mini-anel de progresso e alertas AGRESSIVO e ALERGIA sem corte." data-prova-alt="App de celular do Fluxo Banho e Tosa mostrando a agenda da semana com mini-anel e botões visíveis"><img src="../assets/img/provas/app_celular_semana.webp" alt="App de celular do Fluxo Banho e Tosa mostrando a agenda da semana com mini-anel e botões visíveis" width="780" height="1520" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>App no celular (Banho &amp; Tosa)</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Agenda da semana no celular com mini-anel de progresso e alertas AGRESSIVO e ALERGIA sem corte.</figcaption></figure>
           </section>
           <section class="ajuda-secao" id="secao-hortifruti-mercearia" data-ajuda-secao>
-            <h2>12. Hortifrúti &amp; Mercearia</h2>
+            <h2>14. Hortifrúti &amp; Mercearia</h2>
             <p class="ajuda-resumo">Recursos dedicados para sacolão, feira e mercearia de bairro no Plano Único Completo (R$ 49,99/mês).</p>
             <details class="ajuda-artigo" id="artigo-hortifruti-pdv-plu" data-ajuda-artigo data-palavras="hortifruti plu balança tara atacarejo ean-13">
               <summary>Balcão rápido com PLU, balança com código de barras, tara e atacarejo</summary>
@@ -597,12 +714,12 @@
                 <li>Imprima direto no balcão sem precisar montar arte em outro programa.</li>
               </ol>
             </details>
-            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/hortifruti_pdv_rapido.webp" data-prova-largura="1366" data-prova-altura="840" data-prova-titulo="Balcão rápido com PLU, balança, tara e atacarejo" data-prova-legenda="Código PLU curto, etiqueta de balança, desconto de tara em 1 clique e preço de atacarejo/caixa automático." data-prova-alt="Balcão de Vendas do Fluxo Hortifrúti e Mercearia com busca PLU, balança, tara rápida e tabela de produtos frescos"><img src="../assets/img/provas/hortifruti_pdv_rapido.webp" alt="Balcão de Vendas do Fluxo Hortifrúti e Mercearia com busca PLU, balança, tara rápida e tabela de produtos frescos" width="1366" height="840" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Balcão rápido com PLU, balança, tara e atacarejo</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Código PLU curto, etiqueta de balança, desconto de tara em 1 clique e preço de atacarejo/caixa automático.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/hortifruti_pdv_rapido.webp" data-prova-largura="1366" data-prova-altura="1300" data-prova-titulo="Balcão limpo do Hortifrúti" data-prova-legenda="Um campo de busca para nome, código ou etiqueta da balança, balança e tara recolhidas e destaque para o total." data-prova-alt="Balcão de vendas do Fluxo Hortifrúti com um campo de busca, produtos em cartões, itens do cupom e total da compra"><img src="../assets/img/provas/hortifruti_pdv_rapido.webp" alt="Balcão de vendas do Fluxo Hortifrúti com um campo de busca, produtos em cartões, itens do cupom e total da compra" width="1366" height="1300" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Balcão limpo do Hortifrúti</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Um campo de busca para nome, código ou etiqueta da balança, balança e tara recolhidas e destaque para o total.</figcaption></figure>
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/hortifruti_perdas_quebras.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Perdas e quebras de perecíveis" data-prova-legenda="Registre avarias, murcha e descarte em 2 cliques com baixa automática e dedução exata no Lucro Real." data-prova-alt="Tela de Perdas e Quebras do Fluxo Hortifrúti e Mercearia com registro rápido de descarte e impacto no lucro"><img src="../assets/img/provas/hortifruti_perdas_quebras.webp" alt="Tela de Perdas e Quebras do Fluxo Hortifrúti e Mercearia com registro rápido de descarte e impacto no lucro" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Perdas e quebras de perecíveis</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Registre avarias, murcha e descarte em 2 cliques com baixa automática e dedução exata no Lucro Real.</figcaption></figure>
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/hortifruti_etiquetas_gondola.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Etiquetas de gôndola e cartazete Oferta do Dia" data-prova-legenda="Imprima etiquetas de preço em folha A4, bobina térmica 58/80mm ou cartazete de oferta direto do estoque." data-prova-alt="Tela de Etiquetas de Gôndola do Fluxo Hortifrúti e Mercearia com opções A4, térmica e cartazete Oferta do Dia"><img src="../assets/img/provas/hortifruti_etiquetas_gondola.webp" alt="Tela de Etiquetas de Gôndola do Fluxo Hortifrúti e Mercearia com opções A4, térmica e cartazete Oferta do Dia" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Etiquetas de gôndola e cartazete Oferta do Dia</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Imprima etiquetas de preço em folha A4, bobina térmica 58/80mm ou cartazete de oferta direto do estoque.</figcaption></figure>
           </section>
           <section class="ajuda-secao" id="secao-radio-avisos" data-ajuda-secao>
-            <h2>13. Rádio da Loja e Avisos no Celular</h2>
+            <h2>15. Rádio da Loja e Avisos no Celular</h2>
             <p class="ajuda-resumo">Som ambiente, anúncios em voz, caixa Bluetooth e alertas no Telegram.</p>
             <details class="ajuda-artigo" id="artigo-som-ambiente" data-ajuda-artigo data-palavras="rádio som música anúncio voz propaganda caixa de som bluetooth volume">
               <summary>Som ambiente e anúncios em voz</summary>
@@ -625,7 +742,7 @@
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/equipe_radio_rede.webp" data-prova-largura="1280" data-prova-altura="640" data-prova-titulo="Rádio da Loja" data-prova-legenda="Anúncios falados pela voz do computador, intercalados com a música ambiente." data-prova-alt="Tela do Rádio da Loja do Fluxo com anúncio de oferta agendado por intervalo"><img src="../assets/img/provas/equipe_radio_rede.webp" alt="Tela do Rádio da Loja do Fluxo com anúncio de oferta agendado por intervalo" width="1280" height="640" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Rádio da Loja</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Anúncios falados pela voz do computador, intercalados com a música ambiente.</figcaption></figure>
           </section>
           <section class="ajuda-secao" id="secao-nfce-contador" data-ajuda-secao>
-            <h2>14. Pacote do Contador e NFC-e (2027)</h2>
+            <h2>16. Pacote do Contador e NFC-e (2027)</h2>
             <p class="ajuda-resumo">Emissão no Pet Shop e Combo (RJ), funcionamento sem internet e pacote mensal do contador.</p>
             <details class="ajuda-artigo" id="artigo-emitir-nfce" data-ajuda-artigo data-palavras="nfc-e nfce nota fiscal cupom fiscal emitir nota sefaz rj imposto">
               <summary>Emitir NFC-e (Pet Shop e Combo, RJ)</summary>
@@ -669,7 +786,7 @@
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao prova-mini-retrato" data-prova-src="../assets/img/provas/impresso_nfce_amostra.webp" data-prova-largura="684" data-prova-altura="1702" data-prova-titulo="NFC-e (AMOSTRA)" data-prova-legenda="Prévia do cupom fiscal em ambiente de homologação, marcada como AMOSTRA e sem valor fiscal." data-prova-alt="Prévia de NFC-e marcada como amostra, emitida em homologação e sem valor fiscal"><img src="../assets/img/provas/impresso_nfce_amostra.webp" alt="Prévia de NFC-e marcada como amostra, emitida em homologação e sem valor fiscal" width="684" height="1702" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>NFC-e (AMOSTRA)</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Prévia do cupom fiscal em ambiente de homologação, marcada como AMOSTRA e sem valor fiscal.</figcaption></figure>
           </section>
           <section class="ajuda-secao" id="secao-backup-seguranca" data-ajuda-secao>
-            <h2>15. Backup, Segurança e Troca de Computador</h2>
+            <h2>17. Backup, Segurança e Troca de Computador</h2>
             <p class="ajuda-resumo">Cópia automática protegida, Código de Recuperação e restauração.</p>
             <details class="ajuda-artigo" id="artigo-copia-seguranca" data-ajuda-artigo data-palavras="backup cópia de segurança copia salvar dados perder dados nuvem">
               <summary>Cópia de segurança automática</summary>
@@ -701,7 +818,7 @@
             </details>
           </section>
           <section class="ajuda-secao" id="secao-recursos-inclusos" data-ajuda-secao>
-            <h2>16. Assistente Lateral, Leitor PDF/Foto, Catálogo e Controle Remoto</h2>
+            <h2>18. Assistente Lateral, Leitor PDF/Foto, Catálogo e Controle Remoto</h2>
             <p class="ajuda-resumo">Tudo incluído no Plano Único Completo, sem limite mensal e sem taxa extra.</p>
             <details class="ajuda-artigo" id="artigo-assistente-lateral" data-ajuda-artigo data-palavras="assistente copiloto lateral perguntas local">
               <summary>Assistente Lateral local (R$ 0,00)</summary>
@@ -746,7 +863,7 @@
             <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/controle_remoto_dono.webp" data-prova-largura="1366" data-prova-altura="840" data-prova-titulo="Controle Remoto do Dono (com internet)" data-prova-legenda="Acompanhe faturamento, caixas e catálogo de fora da loja pelo celular — funciona somente com internet." data-prova-alt="Tela de Controle Remoto do Dono do Fluxo com selo funciona somente com internet, link amigável e QR Code"><img src="../assets/img/provas/controle_remoto_dono.webp" alt="Tela de Controle Remoto do Dono do Fluxo com selo funciona somente com internet, link amigável e QR Code" width="1366" height="840" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Controle Remoto do Dono (com internet)</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Acompanhe faturamento, caixas e catálogo de fora da loja pelo celular — funciona somente com internet.</figcaption></figure>
           </section>
           <section class="ajuda-secao" id="secao-assinatura-suporte" data-ajuda-secao>
-            <h2>17. Assinatura, Planos e Suporte</h2>
+            <h2>19. Assinatura, Planos e Suporte</h2>
             <p class="ajuda-resumo">Diferença entre as ofertas, pagamento e como falar com o suporte.</p>
             <details class="ajuda-artigo" id="artigo-ofertas" data-ajuda-artigo data-palavras="plano planos oferta preço banho e tosa pet shop combo básico pro diferença">
               <summary>Banho &amp; Tosa, Pet Shop ou Combo?</summary>
@@ -789,6 +906,359 @@
               </ol>
             </details>
           </section>
+          <section class="ajuda-secao" id="secao-servicos_salao" data-ajuda-secao>
+            <h2>20. Beleza, Barbearia &amp; Estética: agenda, clube, comandas e ficha técnica</h2>
+            <p class="ajuda-resumo">Perfil adaptável em 1 clique, agenda anti-conflito por profissional e sala/cabine, clube mensal e pacotes, comissões Salão Parceiro e ficha técnica com fotos Antes/Depois locais.</p>
+            <details class="ajuda-artigo" id="artigo-salao-perfil-agenda" data-ajuda-artigo data-palavras="agenda barbearia salão estética cabine sala encaixe sinal pix repetir">
+              <summary>Agenda por profissional, salas/cabines, encaixe e sinal Pix</summary>
+              <p>Escolha o perfil do seu espaço em 1 clique e agende sem choque de horário de profissional ou sala/aparelho.</p>
+              <ol>
+                <li>Em Perfil do Espaço, selecione Barbearia, Salão &amp; Esmalteria, Estúdio de Cílios/Sobrancelhas, Clínica de Estética ou Espaço Completo.</li>
+                <li>Na Agenda, cadastre o horário escolhendo cliente, serviço, profissional e sala/cabine (quando usada): o sistema bloqueia conflitos automaticamente.</li>
+                <li>Para clientes sem hora marcada, marque Encaixe / Ordem de chegada; para clientes recorrentes, clique em Repetir último atendimento.</li>
+                <li>Use o botão WhatsApp para enviar lembrete anti-falta (R$ 0,00) e gere opcionalmente o QR Pix local do sinal.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-salao-clube-pacotes" data-ajuda-artigo data-palavras="clube assinatura pacote sessões corte ilimitado drenagem rateio comissão">
+              <summary>Clube de Assinatura Mensal e Pacotes de Sessões</summary>
+              <p>Controle clubes mensais (ex.: Corte 4x/mês ou Ilimitado) e pacotes (ex.: 10 sessões), com baixa automática na comanda.</p>
+              <ol>
+                <li>Em Clube &amp; Pacotes, cadastre os planos definindo validade, número de sessões (ou ilimitado) e o valor-base de rateio de comissão.</li>
+                <li>Ative o plano para o cliente e acompanhe a situação (Em dia, Vencendo ou Atrasado) e o saldo realizado.</li>
+                <li>Ao lançar o serviço na comanda usando o clube/pacote do cliente, o sistema baixa 1 crédito, cobra R$ 0,00 do cliente no caixa e calcula a comissão do profissional pelo valor-base.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-salao-comanda-comissoes" data-ajuda-artigo data-palavras="comanda comissão comissões salão parceiro mei maquininha insumo recibo nfs-e">
+              <summary>Comanda multiprofissional, recibo de serviço e Comissões (Salão Parceiro)</summary>
+              <p>Lance vários profissionais na mesma comanda, separe serviços de revenda e feche comissões exatas em centavos.</p>
+              <ol>
+                <li>Em Comandas, abra a comanda do cliente e adicione serviços de diferentes profissionais e produtos de revenda na mesma conta.</li>
+                <li>Configure por profissional se a comissão desconta taxa da maquininha e/ou custo fixo de insumo antes do percentual.</li>
+                <li>Ao fechar a comanda, serviços saem no recibo da loja (eventual NFS-e é emitida no portal nacional gratuito) separados da revenda de produtos.</li>
+                <li>Em Comissões, filtre o período e gere o fechamento auditado de repasse (Salão Parceiro / MEI).</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-salao-ficha-anamnese-estoque" data-ajuda-artigo data-palavras="ficha técnica anamnese termo antes e depois foto lgpd lavatório uso interno revenda retorno">
+              <summary>Ficha Técnica, Anamnese Estética, Fotos Antes/Depois (LGPD) e Uso Interno</summary>
+              <p>Guarde fórmulas, mapa de cílios, anamnese estética e fotos locais no computador, além do estoque separado de lavatório e revenda.</p>
+              <ol>
+                <li>Em Clientes, clique em Ficha Técnica para registrar preferências de corte, fórmula de tintura, mapa de cílios, alergias e anamnese estética (uso em beleza/estética, não substitui prontuário médico/odontológico CFM/CFO).</li>
+                <li>Imprima o Termo de Consentimento em PDF local e, somente com consentimento marcado pelo cliente, salve fotos Antes/Depois (processadas localmente sem metadados EXIF e com exclusão imediata).</li>
+                <li>Em Estoque: Uso Interno × Revenda, registre baixas do lavatório e cabine no custo operacional sem misturar com vendas de prateleira.</li>
+              </ol>
+            </details>
+          </section>
+          <section class="ajuda-secao" id="secao-acaiteria" data-ajuda-secao>
+            <h2>21. Açaíteria &amp; Sorveteria: montador, self-service, bancada, ficha técnica e mesas</h2>
+            <p class="ajuda-resumo">Montador rápido de copos/tigelas/barcas com limite de adicionais grátis, modo híbrido self-service com tara e Happy Hour do Quilo, Via da Bancada com senha e selo JÁ PAGO, ficha técnica de insumos e comandas/mesas.</p>
+            <details class="ajuda-artigo" id="artigo-acaiteria-montador-copos" data-ajuda-artigo data-palavras="montador copo tigela barca adicionais grátis premium meio a meio açaí cupuaçu nutella">
+              <summary>Montador rápido de copos, tigelas e barcas (3 toques)</summary>
+              <p>Monte copos, tigelas e barcas em 3 toques no balcão com contagem automática de adicionais grátis, extras excedentes e itens premium.</p>
+              <ol>
+                <li>No Balcão de Vendas, clique em Montar Copo/Barca (ou abra Produtos &gt; Montador de Copos, Tigelas &amp; Barcas).</li>
+                <li>Escolha o tamanho/recipiente (300 ml, 500 ml, 700 ml, 1 L, Tigela ou Barca), a base (1 ou 2 sabores para Meio a Meio) e os acompanhamentos.</li>
+                <li>O sistema conta automaticamente os adicionais inclusos até o limite grátis do recipiente, cobra os excedentes e soma os itens premium, enviando tudo detalhado para o carrinho do balcão.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-acaiteria-hibrido-tara-happy-hour" data-ajuda-artigo data-palavras="self-service peso quilo tara pote balança happy hour horário desconto">
+              <summary>Modo híbrido: self-service por peso com tara 1 clique e Happy Hour do Quilo</summary>
+              <p>Misture no mesmo cupom potes pesados na balança (com desconto de tara em 1 clique), copos montados e bebidas/picolés, com preço de Happy Hour automático por horário.</p>
+              <ol>
+                <li>Abra Produtos &gt; Self-Service: Taras &amp; Happy Hour do Quilo para cadastrar as taras dos potes (ex.: Pote 300 ml = 15 g, Tigela = 40 g) e as faixas de horário promocionais do quilo.</li>
+                <li>No Balcão de Vendas, selecione a tara em 1 clique na barra Balança / Tara antes de pesar o pote: o sistema impede peso líquido zero ou negativo.</li>
+                <li>Durante a janela configurada, o preço do Happy Hour do Quilo é aplicado automaticamente no servidor, sem acumular indevidamente com outros descontos incompatíveis.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-acaiteria-bancada-senhas-ja-pago" data-ajuda-artigo data-palavras="bancada preparo senha via fila já pago delivery ifood 99food aiqfome whatsapp loja">
+              <summary>Via da Bancada com senha, fila de preparo e pedidos de fora (JÁ PAGO)</summary>
+              <p>Imprima a Via da Bancada (58/80 mm) com senha sequencial do dia e controle pedidos já pagos sem cobrar em dobro no caixa.</p>
+              <ol>
+                <li>Ao concluir vendas com copos montados ou entregas, o sistema gera automaticamente a senha sequencial do dia (#001, #002...) na Fila de Preparo.</li>
+                <li>Imprima a Via da Bancada em fonte grande (separada do recibo do cliente) e avance o status de Preparando para Pronto e Entregue.</li>
+                <li>Transparência sobre apps de delivery: não há integração automática com iFood, 99Food ou Aiqfome nesta fase. Você pode lançar pedidos recebidos de fora manualmente com o selo JÁ PAGO (Pix/Online/App) para nunca cobrar em dobro no fechamento do caixa, e usar o seu canal próprio sem comissão pelo Catálogo Online (/loja/) + WhatsApp.</li>
+              </ol>
+            </details>
+            <details class="ajuda-artigo" id="artigo-acaiteria-ficha-tecnica-mesas" data-ajuda-artigo data-palavras="ficha técnica insumo balde cmv lucro real ponto de pedido mesa comanda conferência">
+              <summary>Ficha técnica de insumos (CMV) e Comandas / Mesas leves</summary>
+              <p>Baixe automaticamente baldes de açaí, frutas, copos e tampas em cada venda e controle mesas com rodadas e conferência parcial.</p>
+              <ol>
+                <li>Em Produtos &gt; Ficha Técnica &amp; CMV de Insumos, vincule cada copo/item aos insumos do estoque (ex.: 0,350 kg de Balde Açaí 10 L + 1 Copo + 1 Tampa + 1 Colher).</li>
+                <li>Cada venda faz a baixa atômica dos insumos (com estorno proporcional em cancelamentos/devoluções), apura o CMV/Lucro Real por copo e alimenta automaticamente o Ponto de Pedido em Reposição.</li>
+                <li>Em Comandas &amp; Mesas Leves, abra uma mesa por número ou nome, lance rodadas, imprima a conferência parcial e feche no caixa com pagamento misto ou Pix EMV sem risco de fechamento duplo.</li>
+              </ol>
+            </details>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/acaiteria_montador_copos.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Montador Rápido de Copos, Tigelas &amp; Barcas (3 toques)" data-prova-legenda="Escolha o tamanho, meio a meio e acompanhamentos: até o limite é grátis e o excedente + premium somam automaticamente no servidor." data-prova-alt="Tela do Montador de Copos e Barcas do Fluxo Açaíteria com limite de adicionais grátis, adicional extra, premium e resumo ao vivo"><img src="../assets/img/provas/acaiteria_montador_copos.webp" alt="Tela do Montador de Copos e Barcas do Fluxo Açaíteria com limite de adicionais grátis, adicional extra, premium e resumo ao vivo" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Montador Rápido de Copos, Tigelas &amp; Barcas (3 toques)</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Escolha o tamanho, meio a meio e acompanhamentos: até o limite é grátis e o excedente + premium somam automaticamente no servidor.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/acaiteria_bancada_senhas.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Fila de Preparo com Senha (#042) + Selo JÁ PAGO" data-prova-legenda="Organize a bancada em Preparando, Pronto e Entregue, imprima a Via da Bancada 58/80mm e destaque pedidos JÁ PAGO sem cobrar em dobro." data-prova-alt="Tela da Fila de Preparo e Senhas do Fluxo Açaíteria exibindo senha 042 preparando, senha 041 pronta com selo já pago e botão Via da Bancada"><img src="../assets/img/provas/acaiteria_bancada_senhas.webp" alt="Tela da Fila de Preparo e Senhas do Fluxo Açaíteria exibindo senha 042 preparando, senha 041 pronta com selo já pago e botão Via da Bancada" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Fila de Preparo com Senha (#042) + Selo JÁ PAGO</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Organize a bancada em Preparando, Pronto e Entregue, imprima a Via da Bancada 58/80mm e destaque pedidos JÁ PAGO sem cobrar em dobro.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/acaiteria_ficha_tecnica_cmv.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Ficha Técnica de Insumos, Baixa Automática e CMV" data-prova-legenda="Vincule Copo 500 ml e Barca 1 L ao Balde de Açaí 10 L, copo, tampa e colher: cada venda baixa insumos e mostra o CMV e Lucro Real." data-prova-alt="Tela de Ficha Técnica de Insumos do Fluxo Açaíteria com receitas de Copo 500 ml e Barca 1 L, CMV e margem real calculada"><img src="../assets/img/provas/acaiteria_ficha_tecnica_cmv.webp" alt="Tela de Ficha Técnica de Insumos do Fluxo Açaíteria com receitas de Copo 500 ml e Barca 1 L, CMV e margem real calculada" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Ficha Técnica de Insumos, Baixa Automática e CMV</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Vincule Copo 500 ml e Barca 1 L ao Balde de Açaí 10 L, copo, tampa e colher: cada venda baixa insumos e mostra o CMV e Lucro Real.</figcaption></figure>
+          </section>
+          <section class="ajuda-secao" id="secao-moda" data-ajuda-secao>
+            <h2>22. Moda, Roupas &amp; Calçados: grade, malinha, trocas e etiquetas</h2>
+            <p class="ajuda-resumo">Estoque por tamanho e cor, malinha para provar em casa, troca com Vale-Crédito, etiquetas de tag e coleções.</p>
+            <details class="ajuda-artigo" id="artigo-moda-grade-tamanho-cor" data-ajuda-artigo data-palavras="grade tamanho cor variação numeração p m g calçado roupa">
+              <summary>Cadastrar tamanhos e cores (grade)</summary>
+              <p>Cada tamanho e cor tem estoque próprio e, se você quiser, preço próprio.</p>
+              <ol>
+                <li>Abra Produtos &gt; Novo produto, preencha nome, preço e a coleção (por exemplo, Verão) e salve.</li>
+                <li>Edite o produto e abra Variações / Grade. Cadastre um tamanho e uma cor por vez, com a quantidade em estoque.</li>
+                <li>Em Estoque &gt; Grade em Matriz você vê todos os tamanhos e cores na mesma tela e repõe em 1 clique.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> No Balcão de Vendas, clicar no produto abre a escolha de tamanho e cor. Bipar a etiqueta da peça já adiciona a certa.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-moda-malinha-condicional" data-ajuda-artigo data-palavras="malinha condicional provar em casa sacola devolução prazo">
+              <summary>Malinha em casa (condicional)</summary>
+              <p>O cliente leva as peças para provar, e você acompanha o que está fora da loja e até quando.</p>
+              <ol>
+                <li>Abra Estoque &gt; Malinha em Casa, escolha o cliente, busque as peças e informe o prazo (o padrão é 2 dias).</li>
+                <li>Ao registrar, as peças saem do estoque e o comprovante de 58 mm ou 80 mm fica pronto para imprimir.</li>
+                <li>Na volta, clique em Fechar e marque cada peça: voltou ou o cliente ficou. O que voltou entra no estoque e o que ficou vira venda no caixa.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Passou do prazo? O Administrador ou Gerente abre o lembrete pronto no WhatsApp. Nada é enviado sozinho.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-moda-troca-vale-credito" data-ajuda-artigo data-palavras="troca vale-crédito tamanho errado diferença crédito defeito">
+              <summary>Trocar tamanho ou cor e gerar Vale-Crédito</summary>
+              <p>O sistema calcula a diferença certa e guarda o crédito do cliente em um código.</p>
+              <ol>
+                <li>Abra Vendas &amp; Caixa &gt; Troca Fácil e busque a compra pelo número, pelo código do Vale-Troca ou pelo nome do cliente.</li>
+                <li>Marque a peça devolvida e busque a nova. A tela mostra se o cliente paga a diferença, se fica igual ou se sobra crédito.</li>
+                <li>Se sobrar valor, sai um Vale-Crédito (VC-XXXX-XXXX). No Balcão de Vendas, digite o código para usar o saldo, de uma vez ou aos poucos.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Vale o que o cliente pagou na peça, já com o desconto da compra. Troca que deixa crédito ou passou do prazo pede a autorização do Administrador ou Gerente.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-moda-etiquetas-colecao" data-ajuda-artigo data-palavras="etiqueta tag código de barras coleção liquidação estação verão inverno">
+              <summary>Etiquetas de tag e liquidação por coleção</summary>
+              <p>Imprima as tags com tamanho, cor, preço e código de barras e descubra qual coleção está parada.</p>
+              <ol>
+                <li>Abra Produtos &gt; Etiquetas de Tag &amp; Coleções e filtre por nome ou coleção.</li>
+                <li>Se aparecer o aviso de peças sem código, clique em Gerar códigos que faltam. Assim o leitor do caixa acha o tamanho certo.</li>
+                <li>Informe quantas etiquetas quer de cada peça, escolha 58 mm, 80 mm ou A4 e imprima.</li>
+                <li>Em Automações &gt; Dinheiro parado, filtre por coleção para ver o que ficou sem vender e fazer a oferta.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O custo nunca aparece na etiqueta. No Catálogo Online você também pode mostrar só uma coleção.</p>
+            </details>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/moda_malinha_condicional.webp" data-prova-largura="1366" data-prova-altura="900" data-prova-titulo="Malinha em Casa: peças com o cliente e prazo de volta" data-prova-legenda="As peças saem do estoque na hora. Na volta, o que ficou vira venda no caixa e o resto retorna à arara." data-prova-alt="Tela da Malinha em Casa do Fluxo Moda com as peças escolhidas para a cliente provar em casa, o prazo de volta e as malinhas em aberto"><img src="../assets/img/provas/moda_malinha_condicional.webp" alt="Tela da Malinha em Casa do Fluxo Moda com as peças escolhidas para a cliente provar em casa, o prazo de volta e as malinhas em aberto" width="1366" height="900" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Malinha em Casa: peças com o cliente e prazo de volta</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>As peças saem do estoque na hora. Na volta, o que ficou vira venda no caixa e o resto retorna à arara.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/moda_troca_vale_credito.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Troca Fácil: tamanho, cor e diferença calculada" data-prova-legenda="Marque a peça devolvida e a nova: o sistema mostra a diferença a pagar ou gera um Vale-Crédito com código único." data-prova-alt="Tela da Troca Fácil do Fluxo Moda com um vestido devolvido, uma camiseta escolhida e a diferença que vira Vale-Crédito"><img src="../assets/img/provas/moda_troca_vale_credito.webp" alt="Tela da Troca Fácil do Fluxo Moda com um vestido devolvido, uma camiseta escolhida e a diferença que vira Vale-Crédito" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Troca Fácil: tamanho, cor e diferença calculada</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Marque a peça devolvida e a nova: o sistema mostra a diferença a pagar ou gera um Vale-Crédito com código único.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/moda_etiquetas_tag.webp" data-prova-largura="1366" data-prova-altura="1180" data-prova-titulo="Etiquetas de Tag com tamanho, cor, preço e código de barras" data-prova-legenda="Impressão em 58 mm, 80 mm ou A4, filtrada por coleção. O custo nunca aparece na etiqueta." data-prova-alt="Etiquetas de tag do Fluxo Moda prontas para imprimir com nome da peça, tamanho, cor, preço e código de barras"><img src="../assets/img/provas/moda_etiquetas_tag.webp" alt="Etiquetas de tag do Fluxo Moda prontas para imprimir com nome da peça, tamanho, cor, preço e código de barras" width="1366" height="1180" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Etiquetas de Tag com tamanho, cor, preço e código de barras</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Impressão em 58 mm, 80 mm ou A4, filtrada por coleção. O custo nunca aparece na etiqueta.</figcaption></figure>
+          </section>
+          <section class="ajuda-secao" id="secao-construcao" data-ajuda-secao>
+            <h2>23. Material de Construção &amp; Ferragens: calculadora, obra e venda fracionada</h2>
+            <p class="ajuda-resumo">Calculadora de m² com margem de quebra, entrega em obra por viagens, romaneio e venda por metro, m², quilo e litro.</p>
+            <details class="ajuda-artigo" id="artigo-construcao-calculadora-m2" data-ajuda-artigo data-palavras="calculadora m2 metro quadrado piso caixa quebra argamassa tinta rendimento área">
+              <summary>Calcular caixas de piso, argamassa e tinta por m²</summary>
+              <p>Digite as medidas e o sistema diz quantas embalagens fechadas levar, já com a sobra para recortes.</p>
+              <ol>
+                <li>No cadastro do produto, preencha quantos m² cobre uma embalagem. O número está na caixa, no saco ou na lata.</li>
+                <li>Abra Calculadora de m², escolha o material e digite a largura e o comprimento, ou a área pronta.</li>
+                <li>Confira a margem de quebra. O padrão é 10% e você pode mudar.</li>
+                <li>Clique em Levar ao Balcão de Vendas ou em Fazer orçamento. Para somar piso, argamassa e rejunte, use Somar outro material.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Material fora do cadastro? Digite os m² por embalagem na hora. Na tinta, informe o rendimento já contando as demãos.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-construcao-entrega-obra" data-ajuda-artigo data-palavras="entrega obra saldo viagem romaneio caminhão cimento parcial recebeu">
+              <summary>Entregar o material em viagens e controlar o saldo da obra</summary>
+              <p>O cliente paga tudo e recebe aos poucos. O sistema guarda o que já foi e o que ainda falta.</p>
+              <ol>
+                <li>Depois da venda paga, clique em Programar entrega na obra e confira o endereço e as quantidades.</li>
+                <li>A cada viagem, informe quanto de cada material o caminhão levou e clique em Registrar viagem.</li>
+                <li>Imprima o romaneio em 58 mm ou 80 mm. Ele mostra o que vai nesta viagem e o que ainda falta, sem preço.</li>
+                <li>Quando o caminhão voltar, escreva quem recebeu e clique em Confirmar recebimento.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O sistema não deixa entregar mais do que falta. Se ninguém estava na obra, use O material voltou para o depósito e o saldo é refeito.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-construcao-venda-fracionada" data-ajuda-artigo data-palavras="metro fio mangueira prego quilo litro fracionado corte balança">
+              <summary>Vender por metro, m², quilo e litro</summary>
+              <p>Fio, mangueira, prego, areia e piso podem ser vendidos em pedaços, com a conta exata.</p>
+              <ol>
+                <li>No cadastro do produto, escolha a unidade de venda: MT, M2, KG ou LT.</li>
+                <li>No Balcão de Vendas, lance o produto e digite a quantidade com vírgula: 2,50 ou 0,750.</li>
+                <li>Prego, parafuso e arame vendidos a quilo podem vir direto do peso da balança.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O estoque também baixa em pedaços. Produto por unidade, caixa ou saco só aceita número inteiro.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-construcao-orcamento-obra" data-ajuda-artigo data-palavras="orçamento obra pedreiro converter aprovado reforma">
+              <summary>Orçamento de obra que vira venda e entrega</summary>
+              <p>Monte o orçamento pela calculadora, mande no WhatsApp e, quando o cliente aprovar, converta sem digitar de novo.</p>
+              <ol>
+                <li>Em Calculadora de m², some os materiais e clique em Fazer orçamento da lista.</li>
+                <li>Abra o orçamento para baixar o PDF, imprimir ou enviar no WhatsApp.</li>
+                <li>Quando o cliente aprovar, clique em Converter em venda agora. Se for para entregar, abra Entregar na obra, preencha o endereço e clique em Converter e programar entrega.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O orçamento não mexe no estoque. O preço e o estoque são conferidos de novo na hora da venda.</p>
+            </details>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/construcao_calculadora_m2.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Calculadora de m²: das medidas às caixas de piso" data-prova-legenda="Largura × comprimento com a margem de quebra. O sistema arredonda para a caixa fechada e leva para a venda ou o orçamento." data-prova-alt="Calculadora de m² do Fluxo Construção com porcelanato, 4 por 5 metros, 10% de quebra e o resultado de 11 caixas"><img src="../assets/img/provas/construcao_calculadora_m2.webp" alt="Calculadora de m² do Fluxo Construção com porcelanato, 4 por 5 metros, 10% de quebra e o resultado de 11 caixas" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Calculadora de m²: das medidas às caixas de piso</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Largura × comprimento com a margem de quebra. O sistema arredonda para a caixa fechada e leva para a venda ou o orçamento.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/construcao_pdv_fracionado.webp" data-prova-largura="1366" data-prova-altura="1180" data-prova-titulo="Balcão com venda por metro, m² e quilo" data-prova-legenda="Fio por metro, piso por m² e prego a quilo na mesma venda, com a conta exata e o peso vindo da balança." data-prova-alt="Balcão de vendas do Fluxo Construção com 12,50 metros de fio, 14,40 m² de piso e 0,750 kg de prego no mesmo pedido"><img src="../assets/img/provas/construcao_pdv_fracionado.webp" alt="Balcão de vendas do Fluxo Construção com 12,50 metros de fio, 14,40 m² de piso e 0,750 kg de prego no mesmo pedido" width="1366" height="1180" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Balcão com venda por metro, m² e quilo</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Fio por metro, piso por m² e prego a quilo na mesma venda, com a conta exata e o peso vindo da balança.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/construcao_entrega_obra.webp" data-prova-largura="1366" data-prova-altura="1080" data-prova-titulo="Entrega em obra por viagens, com o saldo certo" data-prova-legenda="O cliente pagou tudo e recebe aos poucos: veja o que já foi, quem recebeu e o que ainda falta entregar." data-prova-alt="Entrega em obra do Fluxo Construção com 50 sacos de cimento comprados, 35 entregues em duas viagens com romaneio e 15 a entregar"><img src="../assets/img/provas/construcao_entrega_obra.webp" alt="Entrega em obra do Fluxo Construção com 50 sacos de cimento comprados, 35 entregues em duas viagens com romaneio e 15 a entregar" width="1366" height="1080" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Entrega em obra por viagens, com o saldo certo</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>O cliente pagou tudo e recebe aos poucos: veja o que já foi, quem recebeu e o que ainda falta entregar.</figcaption></figure>
+          </section>
+          <section class="ajuda-secao" id="secao-assistencia" data-ajuda-secao>
+            <h2>24. Assistência Técnica &amp; Oficina: Ordem de Serviço, peças e garantia</h2>
+            <p class="ajuda-resumo">Entrada do equipamento com protocolo, orçamento com peças e mão de obra, entrega no caixa e garantia.</p>
+            <details class="ajuda-artigo" id="artigo-assistencia-abrir-os" data-ajuda-artigo data-palavras="ordem de serviço os protocolo entrada aparelho acessórios defeito imei">
+              <summary>Abrir uma Ordem de Serviço e imprimir o protocolo</summary>
+              <p>Cada equipamento que entra ganha um número, e o cliente leva a via dele.</p>
+              <ol>
+                <li>Abra Ordens de Serviço &gt; Nova Ordem de Serviço e escolha o cliente (cadastre antes, se for novo).</li>
+                <li>Informe o equipamento, a marca e o modelo, o número de série ou IMEI (opcional), os acessórios que ficaram e o defeito que o cliente contou.</li>
+                <li>Clique em Abrir OS e imprimir. Saem duas vias em 58 mm ou 80 mm: a do cliente e a da loja.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Não escreva a senha do aparelho na OS. Prefira testar com o cliente ao lado.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-assistencia-pecas-mao-de-obra" data-ajuda-artigo data-palavras="peça mão de obra orçamento aprovação estoque reserva serviço">
+              <summary>Montar o orçamento com peças e mão de obra</summary>
+              <p>O total é calculado pelo sistema, e a peça fica separada só para aquele conserto.</p>
+              <ol>
+                <li>Dentro da OS, busque a peça pelo nome ou código e informe a quantidade. Ela sai do estoque na hora.</li>
+                <li>Em Mão de obra, escreva o serviço e o valor.</li>
+                <li>Mude a situação para Aguardando aprovação. O Administrador ou Gerente abre a mensagem pronta no WhatsApp, e nada é enviado sozinho.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Tirou a peça ou cancelou a OS? Ela volta para o estoque sozinha. O cliente nunca vê o seu custo nem a sua margem.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-assistencia-fechar-entregar" data-ajuda-artigo data-palavras="fechar entregar pagamento caixa fiado pix venda">
+              <summary>Fechar a OS, receber e entregar</summary>
+              <p>A entrega registra a venda no seu caixa uma única vez.</p>
+              <ol>
+                <li>Abra o caixa, marque a OS como Pronta para retirada e confira o total.</li>
+                <li>Escolha Pix, dinheiro, débito, crédito ou fiado e clique em Fechar e entregar.</li>
+                <li>Imprima o comprovante de entrega e garantia para o cliente.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> As peças podem sair na NFC-e. A mão de obra sai no recibo, e a nota de serviço (NFS-e) é emitida na prefeitura ou no portal nacional.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-assistencia-garantia-retorno" data-ajuda-artigo data-palavras="garantia retorno 90 dias série imei defeito voltou">
+              <summary>Consultar a garantia e abrir um retorno</summary>
+              <p>Saiba na hora se o conserto ainda está na garantia.</p>
+              <ol>
+                <li>Abra Garantias e busque pelo cliente, pelo número da OS ou pela série/IMEI.</li>
+                <li>O selo mostra quantos dias faltam ou se a garantia venceu. O prazo conta da entrega e cada OS aceita de 0 a 365 dias (o padrão é 90).</li>
+                <li>Se o defeito voltou, clique em Abrir retorno. A nova OS fica ligada à original e começa em R$ 0,00.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Peça trocada pela garantia não é cobrada do cliente, mas o custo dela entra nas perdas para o Lucro Real sair certo.</p>
+            </details>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/assistencia_fila_os.webp" data-prova-largura="1366" data-prova-altura="1000" data-prova-titulo="Fila de Ordens de Serviço" data-prova-legenda="Quem está em diagnóstico, esperando aprovação, em reparo ou pronto para retirada, com técnico e valor." data-prova-alt="Fila de Ordens de Serviço do Fluxo Assistência com cinco aparelhos na bancada, situação, técnico e total de cada um"><img src="../assets/img/provas/assistencia_fila_os.webp" alt="Fila de Ordens de Serviço do Fluxo Assistência com cinco aparelhos na bancada, situação, técnico e total de cada um" width="1366" height="1000" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Fila de Ordens de Serviço</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Quem está em diagnóstico, esperando aprovação, em reparo ou pronto para retirada, com técnico e valor.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/assistencia_orcamento_os.webp" data-prova-largura="1366" data-prova-altura="1240" data-prova-titulo="Peças e mão de obra na mesma OS" data-prova-legenda="A peça sai do estoque na hora, a mão de obra entra ao lado e o total é refeito a cada item." data-prova-alt="Ordem de Serviço do Fluxo Assistência com tela, conector de carga e mão de obra somando R$ 409,80, aguardando aprovação do cliente"><img src="../assets/img/provas/assistencia_orcamento_os.webp" alt="Ordem de Serviço do Fluxo Assistência com tela, conector de carga e mão de obra somando R$ 409,80, aguardando aprovação do cliente" width="1366" height="1240" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Peças e mão de obra na mesma OS</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>A peça sai do estoque na hora, a mão de obra entra ao lado e o total é refeito a cada item.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/assistencia_garantia_90_dias.webp" data-prova-largura="1366" data-prova-altura="700" data-prova-titulo="Controle de garantia de 90 dias" data-prova-legenda="Busque por cliente, número da OS ou série/IMEI e veja quantos dias faltam. O retorno nasce ligado à OS original." data-prova-alt="Painel de garantias do Fluxo Assistência com duas OS na garantia, uma vencida e o botão Abrir retorno"><img src="../assets/img/provas/assistencia_garantia_90_dias.webp" alt="Painel de garantias do Fluxo Assistência com duas OS na garantia, uma vencida e o botão Abrir retorno" width="1366" height="700" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Controle de garantia de 90 dias</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Busque por cliente, número da OS ou série/IMEI e veja quantos dias faltam. O retorno nasce ligado à OS original.</figcaption></figure>
+          </section>
+          <section class="ajuda-secao" id="secao-adega" data-ajuda-secao>
+            <h2>25. Distribuidora de Bebidas &amp; Adega: cascos, gelada e combos</h2>
+            <p class="ajuda-resumo">Casco retornável com caução, preço gelada × natural, abertura de fardo e combos com preço fechado.</p>
+            <details class="ajuda-artigo" id="artigo-adega-casco-na-venda" data-ajuda-artigo data-palavras="casco vasilhame garrafa retornável caução engradado pendente">
+              <summary>Vender bebida em casco retornável</summary>
+              <p>O caixa pergunta do casco em cada venda e o sistema soma a caução.</p>
+              <ol>
+                <li>Em Cascos Retornáveis, o Administrador cadastra o casco e o valor da caução. Depois, escolha esse casco no cadastro da bebida.</li>
+                <li>Na venda, marque Trouxe o casco (paga só a bebida), Sem casco (soma a caução) ou Deixar pendente (escolha o cliente antes).</li>
+                <li>Se o cliente trouxe só uma parte, informe quantos cascos ele trouxe. O restante é cobrado ou fica no saldo dele.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> A caução não recebe desconto nem pontos e fica fora da NFC-e, porque o valor volta para o cliente.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-adega-devolver-casco" data-ajuda-artigo data-palavras="devolver casco receber casco caução saldo comprovante lembrete">
+              <summary>Receber casco de volta e devolver a caução</summary>
+              <p>O saldo de cada cliente fica em uma tela só.</p>
+              <ol>
+                <li>Abra Cascos Retornáveis, ache o cliente e clique em Receber casco com a quantidade que voltou.</li>
+                <li>Se ele pagou caução, digite o número da venda em Devolver caução paga na venda. O Administrador ou Gerente confirma e o valor sai do caixa.</li>
+                <li>Imprima o comprovante em 58 mm ou 80 mm. Para lembrar quem está devendo, use Lembrar no WhatsApp: a mensagem abre pronta e quem envia é você.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O sistema não aceita devolver mais cascos do que o cliente deve.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-adega-gelada-natural" data-ajuda-artigo data-palavras="gelada natural preço temperatura quente">
+              <summary>Cobrar preço diferente na bebida gelada</summary>
+              <p>Dois preços para o mesmo produto, com um estoque só.</p>
+              <ol>
+                <li>No cadastro da bebida, preencha Preço gelada.</li>
+                <li>No Balcão de Vendas, toque em + Gelada no cartão ou troque entre Natural e Gelada na linha do pedido.</li>
+                <li>O comprovante mostra (gelada) no nome do item e o estoque baixa do mesmo produto.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O preço de atacado vale para a natural. A gelada usa sempre o preço dela.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-adega-abrir-fardo" data-ajuda-artigo data-palavras="fardo caixa engradado unidade abrir">
+              <summary>Abrir fardo ou caixa em unidades</summary>
+              <p>Compre fechado e venda avulso sem errar o estoque.</p>
+              <ol>
+                <li>Cadastre o fardo fechado e a unidade como dois produtos.</li>
+                <li>Em Abrir Fardo em Unidades, escolha o fardo, a unidade e quantas vêm dentro.</li>
+                <li>O sistema tira 1 fardo e soma as unidades na mesma hora, com o custo por unidade calculado.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Para dar desconto na caixa fechada, use o preço de atacado no cadastro da unidade.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-adega-combos" data-ajuda-artigo data-palavras="combo kit festa promoção whisky energético churrasco">
+              <summary>Montar combos e Kit Festa</summary>
+              <p>Vários produtos em um preço fechado, com a baixa certa de cada um.</p>
+              <ol>
+                <li>Em Combos &amp; Kit Festa, dê um nome, escolha os produtos e as quantidades e informe o preço do combo.</li>
+                <li>No Balcão de Vendas, use o filtro Combos. A venda só fecha se todos os itens tiverem estoque.</li>
+                <li>Se a venda for cancelada ou devolvida, cada item volta para o estoque.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Bebida em casco retornável não entra em combo: venda separada para controlar o casco.</p>
+            </details>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/adega_pdv_gelada_natural.webp" data-prova-largura="1366" data-prova-altura="1000" data-prova-titulo="Balcão com gelada, natural e fardo" data-prova-legenda="A mesma bebida em dois preços, com um estoque só, e o casco resolvido na linha do pedido. O fardo fechado e o combo ficam ao lado." data-prova-alt="Balcão de vendas do Fluxo Adega com cerveja gelada e natural no mesmo pedido, fardo fechado e a escolha do casco retornável"><img src="../assets/img/provas/adega_pdv_gelada_natural.webp" alt="Balcão de vendas do Fluxo Adega com cerveja gelada e natural no mesmo pedido, fardo fechado e a escolha do casco retornável" width="1366" height="1000" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Balcão com gelada, natural e fardo</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>A mesma bebida em dois preços, com um estoque só, e o casco resolvido na linha do pedido. O fardo fechado e o combo ficam ao lado.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/adega_controle_cascos.webp" data-prova-largura="1366" data-prova-altura="1000" data-prova-titulo="Controle de cascos retornáveis" data-prova-legenda="Quem está devendo garrafa, quanto vale e quantos vazios há na loja. Receba o casco em 1 clique e devolva a caução." data-prova-alt="Tela Cascos Retornáveis do Fluxo Adega com vazios na loja, cascos com clientes e o botão Receber casco"><img src="../assets/img/provas/adega_controle_cascos.webp" alt="Tela Cascos Retornáveis do Fluxo Adega com vazios na loja, cascos com clientes e o botão Receber casco" width="1366" height="1000" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Controle de cascos retornáveis</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Quem está devendo garrafa, quanto vale e quantos vazios há na loja. Receba o casco em 1 clique e devolva a caução.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/adega_combos_festa.webp" data-prova-largura="1366" data-prova-altura="640" data-prova-titulo="Combos e Kit Festa com baixa de cada item" data-prova-legenda="Preço fechado, itens de dentro e quantos dá para montar com o estoque de agora. A venda baixa todos os itens ou nenhum." data-prova-alt="Tela Combos e Kit Festa do Fluxo Adega com três combos, os itens de cada um e quantos dá para montar"><img src="../assets/img/provas/adega_combos_festa.webp" alt="Tela Combos e Kit Festa do Fluxo Adega com três combos, os itens de cada um e quantos dá para montar" width="1366" height="640" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Combos e Kit Festa com baixa de cada item</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Preço fechado, itens de dentro e quantos dá para montar com o estoque de agora. A venda baixa todos os itens ou nenhum.</figcaption></figure>
+          </section>
+          <section class="ajuda-secao" id="secao-lanchonete" data-ajuda-secao>
+            <h2>26. Hamburgueria &amp; Lanchonete: lanches, cozinha e taxa por bairro</h2>
+            <p class="ajuda-resumo">Lanche do jeito do cliente, combos, Tela de Cozinha, mesas e taxa de entrega por bairro.</p>
+            <details class="ajuda-artigo" id="artigo-lanchonete-cardapio" data-ajuda-artigo data-palavras="cardápio ingrediente extra bacon combo cadastro">
+              <summary>Montar o cardápio da cozinha</summary>
+              <p>Diga o que passa pela cozinha, o que pode ser retirado, os extras e os combos.</p>
+              <ol>
+                <li>Cadastre os lanches, as porções e as bebidas em Novo produto. Depois abra Cardápio &amp; Combos.</li>
+                <li>Coloque no cardápio cada lanche que passa pela chapa e marque se ele pergunta o ponto da carne e se aceita combo.</li>
+                <li>Escreva os ingredientes que o cliente pode retirar, cadastre os extras com preço e crie os combos com o acompanhamento e as bebidas.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Bebida que sai direto da geladeira não precisa entrar no cardápio da cozinha.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-lanchonete-montar-lanche" data-ajuda-artigo data-palavras="ponto da carne sem cebola extra combo personalizar observação">
+              <summary>Montar o lanche do jeito do cliente</summary>
+              <p>Ponto, retirar, extras e combo em uma tela, com o preço somado pelo sistema.</p>
+              <ol>
+                <li>No Balcão de Vendas, clique em Montar Lanche ou em Personalizar no cartão do lanche.</li>
+                <li>Escolha o ponto, o que retirar, os extras e o combo com a bebida. O total muda na hora.</li>
+                <li>Clique em Levar para o caixa. Se faltar outro lanche, use Adicionar e montar outro.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Retirar ingrediente não muda o preço. Lanche personalizado é vendido no caixa ou na mesa, não no fiado nem em orçamento.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-lanchonete-tela-cozinha" data-ajuda-artigo data-palavras="cozinha chapa tablet senha pronto fila comanda">
+              <summary>Usar a Tela de Cozinha em um tablet ou celular</summary>
+              <p>Cada pedido aparece com senha, observações e tempo de espera.</p>
+              <ol>
+                <li>Em Sistema, abra Outros Aparelhos na Loja e conecte o tablet pelo QR Code. Ele precisa estar no Wi-Fi da loja.</li>
+                <li>No tablet, entre com um usuário Vendedor e abra Tela de Cozinha.</li>
+                <li>Toque em Colocar na chapa, depois em Está pronto e, na retirada, em Entregue. Se tocar errado, use Voltar.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O cartão fica amarelo depois de 15 minutos e vermelho depois de 25. A cozinha não vê preço nem dados de pagamento.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-lanchonete-comanda-chapa" data-ajuda-artigo data-palavras="comanda impressora senha 58 mm 80 mm chapa">
+              <summary>Imprimir a Comanda da Chapa</summary>
+              <p>Papel com a senha grande e as observações em destaque, sem preço.</p>
+              <ol>
+                <li>Ao receber a venda, a comanda abre pronta para imprimir no PC Principal.</li>
+                <li>Para imprimir de novo, abra Tela de Cozinha e clique em Comanda no pedido.</li>
+                <li>Se você usa só o tablet, o Administrador ou Gerente desliga a Impressão automática na própria Tela de Cozinha.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> Venda só com bebida ou item de balcão não gera senha.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-lanchonete-mesas" data-ajuda-artigo data-palavras="mesa conta rodada garçom fechar">
+              <summary>Atender mesas e fechar a conta</summary>
+              <p>Lance as rodadas, mande para a cozinha e receba tudo no fim.</p>
+              <ol>
+                <li>Em Mesas &amp; Comandas, abra a mesa pelo número ou pelo nome.</li>
+                <li>Lance bebidas e porções ali mesmo ou use Montar Lanche. Depois clique em Enviar para a cozinha.</li>
+                <li>Para fechar, confira a conta, escolha a forma de pagamento e clique em Fechar mesa e receber.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O que já foi para a cozinha só sai da mesa com o Administrador ou o Gerente.</p>
+            </details>
+            <details class="ajuda-artigo" id="artigo-lanchonete-taxa-bairro" data-ajuda-artigo data-palavras="entrega bairro taxa motoboy tempo delivery">
+              <summary>Cobrar taxa de entrega por bairro</summary>
+              <p>A taxa e o tempo de cada bairro ficam em uma tabela só.</p>
+              <ol>
+                <li>Em Taxas por Bairro, informe o bairro, a taxa e o tempo estimado.</li>
+                <li>Na venda, marque Entrega e escolha o bairro. A taxa entra sozinha. Para um bairro fora da tabela, escolha Outro bairro e digite a taxa.</li>
+                <li>Publique o Cardápio Digital de novo para o cliente ver as taxas no pedido pelo celular.</li>
+              </ol>
+              <p class="ajuda-dica"><strong>Dica:</strong> O tempo é uma estimativa. Combine com o cliente quando a cozinha estiver cheia.</p>
+            </details>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/lanchonete_montar_lanche.webp" data-prova-largura="1366" data-prova-altura="1000" data-prova-titulo="Lanche do jeito do cliente" data-prova-legenda="Ponto da carne, ingredientes para retirar, extras pagos e combo com bebida. O sistema soma o preço na hora." data-prova-alt="Tela de pedidos do Fluxo Lanchonete com ponto da carne, retirada de cebola, extras e combo com batata e bebida"><img src="../assets/img/provas/lanchonete_montar_lanche.webp" alt="Tela de pedidos do Fluxo Lanchonete com ponto da carne, retirada de cebola, extras e combo com batata e bebida" width="1366" height="1000" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Lanche do jeito do cliente</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Ponto da carne, ingredientes para retirar, extras pagos e combo com bebida. O sistema soma o preço na hora.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/lanchonete_tela_cozinha.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Tela de Cozinha" data-prova-legenda="Cada senha com as observações em destaque e o tempo de espera: amarelo depois de 15 minutos, vermelho depois de 25." data-prova-alt="Tela de Cozinha do Fluxo Lanchonete com as colunas Na fila, Na chapa e Pronto e o tempo de cada senha"><img src="../assets/img/provas/lanchonete_tela_cozinha.webp" alt="Tela de Cozinha do Fluxo Lanchonete com as colunas Na fila, Na chapa e Pronto e o tempo de cada senha" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Tela de Cozinha</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Cada senha com as observações em destaque e o tempo de espera: amarelo depois de 15 minutos, vermelho depois de 25.</figcaption></figure>
+            <figure class="prova-mini ajuda-prova"><button type="button" class="prova-mini-botao" data-prova-src="../assets/img/provas/lanchonete_taxas_bairro.webp" data-prova-largura="1366" data-prova-altura="1140" data-prova-titulo="Taxa por bairro no cardápio online" data-prova-legenda="O cliente escolhe o bairro, vê a taxa e o tempo e envia o pedido pelo WhatsApp da loja, sem comissão." data-prova-alt="Cardápio online da Hamburgueria Modelo com o bairro escolhido, a taxa de entrega e o total do pedido"><img src="../assets/img/provas/lanchonete_taxas_bairro.webp" alt="Cardápio online da Hamburgueria Modelo com o bairro escolhido, a taxa de entrega e o total do pedido" width="1366" height="1140" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Taxa por bairro no cardápio online</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>O cliente escolhe o bairro, vê a taxa e o tempo e envia o pedido pelo WhatsApp da loja, sem comissão.</figcaption></figure>
+          </section>
           <p class="aviso-antigolpe"><strong>Cuidado com golpes:</strong> nosso único WhatsApp oficial é <span data-whatsapp-exibicao>o que aparece no rodapé desta página</span>. Desconfie de qualquer outro número ou link.</p>
           <section class="ajuda-secao ajuda-suporte">
             <h2>Ainda precisa de ajuda?</h2>
@@ -810,6 +1280,16 @@
         <div>
           <h4>Sistemas</h4>
           <ul>
+            <li><a href="../acaiteria/">Açaíteria &amp; Sorveteria</a></li>
+            <li><a href="../construcao/">Material de Construção &amp; Ferragens</a></li>
+            <li><a href="../assistencia/">Assistência Técnica &amp; Oficina</a></li>
+            <li><a href="../adega/">Distribuidora de Bebidas &amp; Adega</a></li>
+            <li><a href="../lanchonete/">Hamburgueria &amp; Lanchonete</a></li>
+            <li><a href="../moda/">Moda, Roupas &amp; Calçados</a></li>
+            <li><a href="../camelo/">Camelô &amp; Ambulante</a></li>
+            <li><a href="../beleza/">Beleza, Barbearia &amp; Estética</a></li>
+            <li><a href="../papelaria/">Papelaria &amp; Armarinho</a></li>
+            <li><a href="../mercado/">Mercado &amp; Mercearia</a></li>
             <li><a href="../hortifruti/">Hortifrúti &amp; Mercearia</a></li>
             <li><a href="../petshop/">Pet Shop &amp; Casa de Ração</a></li>
             <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
@@ -827,6 +1307,9 @@
             <li><a href="../guias/">Guias Práticos</a></li>
             <li><a href="../rj/">Cidades do RJ</a></li>
             <li><a href="../changelog/">Novidades</a></li>
+            <li><a href="../equipamentos/">Equipamentos</a></li>
+            <li><a href="../comparativo/">Comparação</a></li>
+            <li><a href="../migrar/">Traga sua planilha</a></li>
           </ul>
         </div>
         <div>

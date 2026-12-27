@@ -1,0 +1,19 @@
+{
+  "id": "/app-camelo/",
+  "name": "Fluxo Camelô & Ambulante",
+  "short_name": "Camelô",
+  "description": "Venda em 2 toques, troco, fiado, compras no atacado e lucro do dia no celular, mesmo sem internet na rua.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "icone-camelo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-camelo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-camelo-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icone-camelo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

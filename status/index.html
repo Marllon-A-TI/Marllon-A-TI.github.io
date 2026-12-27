@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Status do sistema e novidades — Fluxo</title>
   <meta name="description" content="Veja se os serviços do Fluxo estão respondendo agora e acompanhe, em português simples, as principais novidades de cada versão. O caixa da sua loja segue vendendo mesmo sem internet.">
@@ -14,6 +14,15 @@
   <meta property="og:url" content="https://erpfluxo.com.br/status/">
   <meta property="og:title" content="Status do sistema e novidades — Fluxo">
   <meta property="og:description" content="Estado dos serviços do Fluxo ao vivo e histórico de novidades por versão.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo: sistemas de gestão para o comércio de bairro">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Status do sistema e novidades — Fluxo">
+  <meta name="twitter:description" content="Estado dos serviços do Fluxo ao vivo e histórico de novidades por versão.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -31,12 +40,9 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
-        <li><a href="../hortifruti/">Hortifrúti</a></li>
-        <li><a href="../perfumaria/">Perfumaria</a></li>
-        <li><a href="../petshop/">Pet Shop</a></li>
-        <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
-        <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../#ofertas">Sistemas</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
+        <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
@@ -67,7 +73,37 @@
         <p class="st-intro">As versões mais recentes primeiro. Cada item descreve o que você passa a ver na tela.</p>
         <ol class="timeline-lista">
           <li class="timeline-item">
-            <div class="timeline-meta"><span class="timeline-versao">v0.15.3</span><span>Em preparação (ainda não liberada para instalar)</span></div>
+            <div class="timeline-meta"><span class="timeline-versao">v0.17.0</span><span>Doze instaladores e 15 opções para o comércio de bairro</span></div>
+            <h3>Cinco sistemas novos: roupas e calçados, material de construção, assistência técnica, adega e lanchonete</h3>
+            <p>Malinha em Casa com prazo e fechamento em 1 clique, Troca Fácil com Vale-Crédito, etiquetas de tag com código de barras e liquidação por coleção. Para depósitos e ferragens: calculadora de m², venda por metro, m² e quilo e entrega em obra com saldo e romaneio. Para assistências e oficinas: Ordem de Serviço com protocolo em duas vias, peças e mão de obra na mesma conta e garantia de 90 dias. Para adegas e distribuidoras: preço natural e gelada, casco retornável com caução e combos que baixam cada item. Para hamburguerias e lanchonetes: lanche com ponto da carne e extras, tela de cozinha com senha e taxa de entrega por bairro. Os cinco já podem ser baixados e testados por 3 dias grátis.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.16.0</span><span>Sete instaladores e 10 opções para o comércio de bairro</span></div>
+            <h3>Todos os sistemas na mesma versão, e o App Camelô no celular</h3>
+            <p>Os sete instaladores para Windows saem juntos e conferidos. Quem vende na rua tem o Fluxo Camelô &amp; Ambulante, só no celular. A loja também pode publicar um catálogo digital para o cliente montar o pedido e enviar pelo WhatsApp.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.16.0</span><span>Açaíteria &amp; Sorveteria</span></div>
+            <h3>Um sistema novo para açaíteria e sorveteria</h3>
+            <p>Montador Rápido de Copos, Tigelas e Barcas com limite de adicionais grátis e Meio a Meio, Modo Híbrido no mesmo cupom (Tara 1 clique + Happy Hour do Quilo), Via da Bancada 58/80 mm com senha e selo JÁ PAGO, Ficha Técnica de Insumos (Balde 10 L) com CMV real e Comandas/Mesas leves.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.16.0</span><span>Beleza, Barbearia &amp; Estética</span></div>
+            <h3>Um sistema novo para beleza, barbearia e estética</h3>
+            <p>Perfil adaptável em 1 clique (Barbearia, Salão, Cílios, Estética ou Espaço Completo), profissionais ilimitados, agenda com bloqueio de salas/cabines e sinal Pix local, Clube de Assinatura e Pacotes, Comanda Multiprofissional com comissões Salão Parceiro, Ficha Técnica/Anamnese local e Retorno Programado.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.16.0</span><span>Papelaria &amp; Armarinho</span></div>
+            <h3>Um sistema novo para papelaria, bazar e armarinho</h3>
+            <p>Modelos de Lista Escolar que viram orçamento em 1 clique com alerta de estoque, serviços rápidos de balcão (xerox e encadernação) na mesma venda separados da NFC-e, venda por metro (MT), etiquetas de miudezas e reajuste de preço em lote.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.16.0</span><span>Mercado &amp; Mercearia</span></div>
+            <h3>Um sistema novo para mercado de bairro e mercearia</h3>
+            <p>Leve 3 Pague 2 e pack com preço fechado calculados no caixa, tela de Busca-Preço para o cliente e Abrir Fardo, que transforma a embalagem fechada em unidades soltas com o custo certo.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta"><span class="timeline-versao">v0.15.3</span><span>Balcão e dia a dia</span></div>
             <h3>Mais ajuda no balcão e no dia a dia</h3>
             <p>Cobrança de fiado pelo WhatsApp com o valor exato, cartaz &quot;Internet caiu? Veja o que muda&quot;, leitura de código de barras pela câmera do celular, ponto de pedido e pedido de compra ao fornecedor, relatórios de gestão (curva ABC e produtos parados), Modo Treinamento com dados fictícios, atualização automática e QR Code de Pix no balcão. No Banho &amp; Tosa, o tutor pode pedir horário por um link e a loja confirma com um clique. No App do Dono, agora dá para criar e editar produtos e enviar preços para várias lojas de uma vez.</p>
           </li>
@@ -162,6 +198,9 @@
             <li><a href="../rj/">Cidades do RJ</a></li>
             <li><a href="./">Novidades</a></li>
             <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
+            <li><a href="../equipamentos/">Equipamentos</a></li>
+            <li><a href="../comparativo/">Comparação</a></li>
+            <li><a href="../migrar/">Traga sua planilha</a></li>
           </ul>
         </div>
         <div>

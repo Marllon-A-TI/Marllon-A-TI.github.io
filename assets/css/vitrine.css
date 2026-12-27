@@ -1,0 +1,517 @@
+/* /equipamentos/, /comparativo/ e /migrar/ (complementa site.css). */
+.vit-grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 8px 0 0;
+}
+
+.vit-grade .vit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.vit-item[hidden] {
+  display: none;
+}
+
+.vit-grade .vit-item[hidden] {
+  display: none;
+}
+
+.vit-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vit-icone {
+  width: 48px;
+  height: 48px;
+}
+
+.vit-categoria {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  color: var(--texto-2);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.vit-nome {
+  font-size: 1.14rem;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.vit-resumo {
+  color: var(--texto);
+  font-weight: 600;
+  margin: 0;
+}
+
+.vit-porque {
+  color: var(--texto-2);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.vit-selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vit-selos li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--royal-claro);
+  color: var(--marinho);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.vit-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.vit-acoes .botao {
+  flex: 1 1 140px;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.vit-em-breve {
+  flex: 1 1 140px;
+  align-self: center;
+  color: var(--texto-2);
+  font-size: 0.9rem;
+}
+
+.vit-estado {
+  color: var(--texto-2);
+  margin: 0;
+}
+
+.vit-barra-estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin: 8px 0 16px;
+}
+
+.vit-estado-extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vit-btn-destaques {
+  padding: 8px 14px;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--royal);
+  background: var(--cartao);
+  color: var(--royal);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vit-btn-destaques-ativo,
+.vit-btn-destaques[aria-pressed="true"] {
+  background: var(--royal);
+  color: #ffffff;
+}
+
+.vit-selo-verificado {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #047857;
+  color: #065f46;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.vit-kit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin: 0 0 24px;
+  padding: 20px 22px;
+  border-left: 4px solid var(--royal);
+  background: var(--superficie);
+}
+
+.vit-kit[hidden] {
+  display: none;
+}
+
+.vit-kit-texto {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.vit-kit-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--marinho);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.vit-kit h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  color: var(--texto);
+}
+
+.vit-kit p {
+  margin: 0;
+  color: var(--texto-2);
+}
+
+.vit-kit-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vit-secao {
+  margin: 0 0 28px;
+}
+
+.vit-secao[hidden] {
+  display: none;
+}
+
+.vit-secao-topo {
+  margin: 0 0 12px;
+}
+
+.vit-secao-topo h2 {
+  margin: 0 0 4px;
+  font-size: 1.24rem;
+}
+
+.vit-secao-sub {
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 0.94rem;
+}
+
+.vit-topo-esq {
+  display: flex;
+  align-items: center;
+}
+
+.vit-topo-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.vit-selo-destaque {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--marinho);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.vit-card-lista {
+  padding-top: 8px;
+  border-top: 1px solid var(--borda);
+}
+
+.vit-lista-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--borda-forte);
+  background: var(--superficie);
+  color: var(--marinho);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vit-lista-btn-ativo,
+.vit-lista-btn[aria-pressed="true"] {
+  background: var(--marinho);
+  border-color: var(--marinho);
+  color: #ffffff;
+}
+
+body.vit-com-barra {
+  padding-bottom: 120px;
+}
+
+.vit-barra-lista {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: var(--marinho);
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 -8px 24px rgba(11, 25, 48, 0.25);
+  padding: 12px 0;
+}
+
+.vit-barra-lista[hidden] {
+  display: none;
+}
+
+.vit-barra-lista-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.vit-barra-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+}
+
+.vit-barra-feedback {
+  font-size: 0.86rem;
+  color: #dbeafe;
+}
+
+.vit-barra-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vit-barra-acoes .botao-secundario {
+  background: #ffffff;
+  color: var(--marinho);
+  border-color: #ffffff;
+}
+
+.vit-barra-limpar {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  body.vit-com-barra {
+    padding-bottom: 180px;
+  }
+  .vit-barra-acoes {
+    width: 100%;
+  }
+  .vit-barra-acoes .botao {
+    flex: 1 1 130px;
+    justify-content: center;
+  }
+}
+
+.vit-dica {
+  margin: 36px 0 0;
+}
+
+.vit-dica h2 {
+  font-size: 1.3rem;
+}
+
+.vit-dica ul,
+.vit-lista-simples {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--texto-2);
+}
+
+.vit-dica li,
+.vit-lista-simples li {
+  margin-bottom: 8px;
+}
+
+.vit-indicacao {
+  margin: 28px 0 0;
+  padding: 16px 18px;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.vit-comparacao {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  font-size: 0.95rem;
+}
+
+.vit-comparacao caption {
+  text-align: left;
+  color: var(--texto-2);
+  padding: 0 0 10px;
+}
+
+.vit-comparacao th,
+.vit-comparacao td {
+  border: 1px solid var(--borda);
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  color: var(--texto);
+}
+
+.vit-comparacao thead th {
+  background: var(--marinho);
+  color: #ffffff;
+}
+
+.vit-comparacao tbody th {
+  background: var(--superficie);
+  width: 17%;
+}
+
+.vit-comparacao td.vit-fluxo {
+  background: #eff6ff;
+  font-weight: 600;
+}
+
+.vit-blocos {
+  margin-top: 40px;
+}
+
+.vit-blocos h2 {
+  font-size: 1.3rem;
+}
+
+.vit-passos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vit-passos > li {
+  min-width: 0;
+}
+
+.vit-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--royal);
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.vit-chamada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 0;
+}
+
+@media (max-width: 1024px) {
+  .vit-grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .vit-passos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* No celular cada critério vira um cartão, com o nome da coluna antes do texto. */
+  .vit-comparacao,
+  .vit-comparacao tbody,
+  .vit-comparacao tr,
+  .vit-comparacao th,
+  .vit-comparacao td,
+  .vit-comparacao caption {
+    display: block;
+    width: auto;
+  }
+
+  .vit-comparacao {
+    border: 0;
+    background: transparent;
+  }
+
+  .vit-comparacao thead {
+    display: none;
+  }
+
+  .vit-comparacao tr {
+    margin-bottom: 16px;
+    background: var(--cartao);
+  }
+
+  .vit-comparacao tbody th {
+    width: auto;
+    background: var(--marinho);
+    color: #ffffff;
+  }
+
+  .vit-comparacao td::before {
+    content: attr(data-rotulo);
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--texto-2);
+    margin-bottom: 2px;
+  }
+}
+
+@media (max-width: 640px) {
+  .vit-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

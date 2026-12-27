@@ -162,7 +162,7 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
   min-height: 68px;
 }
 
@@ -206,12 +206,12 @@ kbd {
 .menu a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
+  gap: 4px;
+  padding: 7px 5px;
   border-radius: var(--raio-p);
   color: #e2e8f0;
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   font-weight: 500;
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -2440,10 +2440,102 @@ kbd {
   color: var(--esmeralda);
 }
 
-.ferr-cta {
-  margin-top: 18px;
-  padding-top: 16px;
+.ferr-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--texto-2);
+  line-height: 1.35;
+}
+
+.ferr-campo-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-p);
+  background: var(--superficie);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--texto);
+}
+
+.ferr-campo-check input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ferr-alerta {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: var(--raio-p);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ferr-alerta-perigo {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.ferr-alerta-aviso {
+  background: var(--ambar-fundo);
+  border: 1px solid #fde68a;
+  color: #78350f;
+}
+
+.ferr-alerta-ok {
+  background: var(--esmeralda-fundo);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.ferr-acoes-zap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ferr-copia-ok {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--esmeralda);
+}
+
+.ferr-copia-falha {
+  color: inherit;
+}
+
+.ferr-copia-tmp {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+}
+
+.ferr-cta-bloco {
+  margin-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--borda);
+}
+
+.ferr-cta-texto {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--marinho);
+}
+
+.ferr-cta {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -3011,7 +3103,7 @@ html.provas-lb-aberto { overflow: hidden; }
 /* ===================== v0.14.1 — Multi-Comércios, Hortifrúti, Plano Único, NFC-e 2027 e Fix /por-dentro/ ===================== */
 .ofertas.ofertas-4 {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* v0.17.0: 15 ofertas em 5 linhas de 3 */
   gap: 18px;
 }
 
@@ -3076,6 +3168,305 @@ html.provas-lb-aberto { overflow: hidden; }
 
 .heroi-hortifruti .botao-primario:hover {
   background: #166534;
+}
+
+.oferta-mercado {
+  border-color: #93c5fd;
+}
+
+.oferta-mercado .etiqueta {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.heroi-mercado {
+  background: linear-gradient(155deg, #0b1f4d 0%, #1e3a8a 100%);
+}
+
+.heroi-mercado .selo {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(110, 231, 183, 0.5);
+  color: #d1fae5;
+}
+
+.heroi-mercado .botao-primario {
+  background: #047857;
+}
+
+.heroi-mercado .botao-primario:hover {
+  background: #065f46;
+}
+
+.oferta-papelaria {
+  border-color: #a5b4fc;
+}
+
+.oferta-papelaria .etiqueta {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.heroi-papelaria {
+  background: linear-gradient(155deg, #1e1b4b 0%, #3730a3 100%);
+}
+
+.heroi-papelaria .selo {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(252, 211, 77, 0.55);
+  color: #fef3c7;
+}
+
+.heroi-papelaria .botao-primario {
+  background: #b45309;
+}
+
+.heroi-papelaria .botao-primario:hover {
+  background: #92400e;
+}
+
+.oferta-beleza {
+  border-color: #f59e0b;
+}
+
+.oferta-beleza .etiqueta {
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.heroi-beleza {
+  background: linear-gradient(155deg, #111827 0%, #1f2937 100%);
+}
+
+.heroi-beleza .selo {
+  background: rgba(217, 119, 6, 0.24);
+  border-color: rgba(252, 211, 77, 0.55);
+  color: #fef3c7;
+}
+
+.heroi-beleza .botao-primario {
+  background: #b45309;
+}
+
+.heroi-beleza .botao-primario:hover {
+  background: #92400e;
+}
+
+.oferta-acaiteria {
+  border-color: #a855f7;
+}
+
+.oferta-acaiteria .etiqueta {
+  background: #f3e8ff;
+  color: #581c87;
+}
+
+.heroi-acaiteria {
+  background:
+    radial-gradient(900px 520px at 85% 10%, rgba(16, 185, 129, 0.28), rgba(16, 185, 129, 0) 70%),
+    linear-gradient(155deg, #3b0764 0%, #581c87 100%);
+}
+
+.heroi-acaiteria .selo {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(110, 231, 183, 0.55);
+  color: #d1fae5;
+}
+
+.heroi-acaiteria .botao-primario {
+  background: #047857;
+  color: #ffffff;
+}
+
+.heroi-acaiteria .botao-primario:hover {
+  background: #065f46;
+}
+
+/* v0.17.0: Fluxo Moda, Roupas & Calçados (terracota e grafite). */
+.oferta-moda {
+  border-color: #fb923c;
+}
+
+.oferta-moda .etiqueta {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.heroi-moda {
+  background:
+    radial-gradient(900px 520px at 85% 10%, rgba(251, 146, 60, 0.24), rgba(251, 146, 60, 0) 70%),
+    linear-gradient(155deg, #0f172a 0%, #7c2d12 100%);
+}
+
+.heroi-moda .selo {
+  background: rgba(251, 146, 60, 0.18);
+  border-color: rgba(253, 186, 116, 0.6);
+  color: #ffedd5;
+}
+
+.heroi-moda .botao-primario {
+  background: #9a3412;
+  color: #ffffff;
+}
+
+.heroi-moda .botao-primario:hover {
+  background: #7c2d12;
+}
+
+/* v0.17.0: Fluxo Material de Construção & Ferragens (laranja obra e ardósia). */
+.oferta-construcao {
+  border-color: #64748b;
+}
+
+.oferta-construcao .etiqueta {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.heroi-construcao {
+  background:
+    radial-gradient(900px 520px at 85% 10%, rgba(251, 146, 60, 0.24), rgba(251, 146, 60, 0) 70%),
+    linear-gradient(155deg, #1e293b 0%, #0f172a 62%, #7c2d12 100%);
+}
+
+.heroi-construcao .selo {
+  background: rgba(251, 146, 60, 0.18);
+  border-color: rgba(253, 186, 116, 0.6);
+  color: #ffedd5;
+}
+
+.heroi-construcao .botao-primario {
+  background: #c2410c;
+  color: #ffffff;
+}
+
+.heroi-construcao .botao-primario:hover {
+  background: #9a3412;
+}
+
+/* v0.17.0: Fluxo Assistência Técnica & Oficina (ciano técnico e grafite). */
+.oferta-assistencia {
+  border-color: #64748b;
+}
+
+.oferta-assistencia .etiqueta {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.heroi-assistencia {
+  background:
+    radial-gradient(900px 520px at 85% 10%, rgba(56, 189, 248, 0.24), rgba(56, 189, 248, 0) 70%),
+    linear-gradient(155deg, #0f172a 0%, #0b1220 62%, #0c4a6e 100%);
+}
+
+.heroi-assistencia .selo {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(125, 211, 252, 0.6);
+  color: #e0f2fe;
+}
+
+.heroi-assistencia .botao-primario {
+  background: #0369a1;
+  color: #ffffff;
+}
+
+.heroi-assistencia .botao-primario:hover {
+  background: #075985;
+}
+
+/* v0.17.0: Fluxo Distribuidora de Bebidas & Adega (âmbar malte e ônix). */
+.oferta-adega {
+  border-color: #d97706;
+}
+
+.oferta-adega .etiqueta {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.heroi-adega {
+  background:
+    radial-gradient(900px 520px at 85% 10%, rgba(245, 158, 11, 0.24), rgba(245, 158, 11, 0) 70%),
+    linear-gradient(155deg, #09090b 0%, #18181b 62%, #78350f 100%);
+}
+
+.heroi-adega .selo {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.6);
+  color: #fef3c7;
+}
+
+.heroi-adega .botao-primario {
+  background: #b45309;
+  color: #ffffff;
+}
+
+.heroi-adega .botao-primario:hover {
+  background: #92400e;
+}
+
+/* v0.17.0: Fluxo Hamburgueria & Lanchonete (vermelho brasa e carvão). */
+.oferta-lanchonete {
+  border-color: #ef4444;
+}
+
+.oferta-lanchonete .etiqueta {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.heroi-lanchonete {
+  background:
+    radial-gradient(900px 520px at 85% 10%, rgba(248, 113, 113, 0.26), rgba(248, 113, 113, 0) 70%),
+    linear-gradient(155deg, #18181b 0%, #27272a 58%, #7f1d1d 100%);
+}
+
+.heroi-lanchonete .selo {
+  background: rgba(248, 113, 113, 0.18);
+  border-color: rgba(252, 165, 165, 0.6);
+  color: #fee2e2;
+}
+
+.heroi-lanchonete .botao-primario {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.heroi-lanchonete .botao-primario:hover {
+  background: #991b1b;
+}
+
+/* Extra-4: Camelô & Ambulante, oferta só de celular. */
+.oferta-camelo {
+  border-color: #d97706;
+}
+
+.oferta-camelo .etiqueta {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* v0.17.0: 15 ofertas com o mesmo cartão, em 5 linhas de 3. No tablet são 7 linhas de 2 e o Camelô (só celular) fecha sozinho na largura toda. */
+.ofertas.ofertas-4 .oferta-combo {
+  grid-column: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.ofertas.ofertas-4 .oferta-combo > .lista-check,
+.ofertas.ofertas-4 .oferta-camelo > .lista-check {
+  margin: 14px 0 16px;
+}
+
+.ofertas.ofertas-4 .oferta-combo > .botoes {
+  align-self: stretch;
+  margin-top: auto;
+}
+
+@media (min-width: 681px) and (max-width: 1120px) {
+  .ofertas.ofertas-4 .oferta-camelo {
+    grid-column: 1 / -1;
+  }
 }
 
 .heroi-perfumaria {
@@ -3192,35 +3583,6 @@ html.provas-lb-aberto { overflow: hidden; }
 @media (max-width: 680px) {
   .ofertas.ofertas-4 {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ===================== v0.15.1 — Polimento: Home 4×1 + Combo largo, 1.ª dobra, WhatsApp sem cobrir conteúdo ===================== */
-.ofertas.ofertas-4 .oferta-combo {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(220px, 0.7fr);
-  column-gap: 28px;
-  align-items: start;
-}
-
-.ofertas.ofertas-4 .oferta-combo > .lista-check {
-  margin: 0;
-}
-
-.ofertas.ofertas-4 .oferta-combo > .botoes {
-  align-self: center;
-  margin-top: 0;
-}
-
-@media (max-width: 1120px) {
-  .ofertas.ofertas-4 .oferta-combo {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 12px;
-  }
-
-  .ofertas.ofertas-4 .oferta-combo > .botoes {
-    align-self: stretch;
   }
 }
 
@@ -3356,5 +3718,86 @@ html.provas-lb-aberto { overflow: hidden; }
   .rodape li a {
     min-height: 32px;
     padding: 6px 0;
+  }
+}
+
+/* v0.17.0 — Home enxuta: atalho do diagnóstico no topo, menu curto e WhatsApp dentro da barra no celular e no /assinar/. */
+.heroi-diagnostico {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 18px;
+  padding: 13px 20px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  border-radius: var(--raio);
+  background: rgba(251, 191, 36, 0.12);
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.heroi-diagnostico strong {
+  color: #fde68a;
+  font-size: 1.05rem;
+}
+
+.heroi-diagnostico span {
+  color: var(--texto-claro);
+  font-size: 0.92rem;
+}
+
+.heroi-diagnostico:hover,
+.heroi-diagnostico:focus-visible {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fff;
+}
+
+@media (min-width: 901px) {
+  .topo .menu {
+    gap: 6px;
+  }
+
+  .topo .menu a {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+  }
+
+  .topo-linha .whats-no-topo {
+    order: 2;
+  }
+}
+
+.whats-flutuante.whats-no-topo,
+.whats-flutuante.whats-no-fim {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.whats-no-topo {
+  margin-left: auto;
+}
+
+@media (max-width: 900px) {
+  .whats-no-topo .whats-numero {
+    display: none;
+  }
+}
+
+.whats-flutuante.whats-no-fim {
+  display: flex;
+  justify-content: center;
+  margin: 12px 24px 20px;
+}
+
+@media (max-width: 380px) {
+  .whats-flutuante.whats-no-topo {
+    padding: 6px 10px;
+    font-size: 0.78rem;
   }
 }

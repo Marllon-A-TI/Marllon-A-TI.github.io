@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../" data-vertente="construcao" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Demonstração — Fluxo Material de Construção &amp; Ferragens</title>
+  <meta name="description" content="Demonstração interativa do Fluxo Material de Construção &amp; Ferragens: calcule as caixas de piso com 10% de quebra, venda fio por metro e prego a quilo e registre a entrega do cimento na obra com o saldo certo.">
+  <link rel="canonical" href="https://erpfluxo.com.br/demo/construcao/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/demo/construcao/">
+  <meta property="og:title" content="Demonstração — Fluxo Material de Construção &amp; Ferragens">
+  <meta property="og:description" content="Teste no navegador a calculadora de m², a venda por metro, m² e quilo e a entrega em obra por viagens com romaneio.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/construcao.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo Material de Construção &amp; Ferragens">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Demonstração — Fluxo Material de Construção &amp; Ferragens">
+  <meta name="twitter:description" content="Teste no navegador a calculadora de m², a venda por metro, m² e quilo e a entrega em obra por viagens com romaneio.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/construcao.png">
+  <meta name="theme-color" content="#c2410c">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/fluxo-erp/app.css">
+  <link rel="stylesheet" href="../../assets/css/demo_construcao.css">
+  <script src="../../assets/js/config_site.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/demo_construcao.js" defer></script>
+</head>
+<body class="bg-body-tertiary">
+  <nav class="navbar navbar-expand-xl navbar-dark sticky-top shadow-sm ct-navbar" aria-label="Navegação principal">
+    <div class="container-fluid px-2 px-lg-4 gap-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold me-0" href="./">
+        <img src="../../assets/img/marcas/construcao.svg" alt="" width="28" height="28">
+        <span>Fluxo Construção</span>
+      </a>
+      <button type="button" class="navbar-toggler" id="navbar-toggler" aria-controls="navbar-linha" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-linha">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="calculadora">Calculadora de m²</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="balcao">Balcão de Vendas</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="obra">Entregas em Obra</button></li>
+        </ul>
+        <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-light fw-semibold" id="btn-ver-tour">Tour de 4 passos</button>
+          <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar">Reiniciar demo</button>
+          <a class="btn btn-sm btn-nav-app" href="../../construcao/">Sair da demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="ct-faixa" role="note">
+    <span><strong>Demonstração interativa no navegador</strong> · dados fictícios salvos só nesta aba</span>
+    <span class="ct-acoes">
+      <a class="btn btn-sm btn-primary fw-semibold" href="../../assinar/?oferta=construcao&amp;isolado=1">Assinar R$ 49,99/mês</a>
+      <a class="btn btn-sm btn-outline-dark" href="../../construcao/#download">Quando sai o instalador</a>
+    </span>
+  </div>
+
+  <main class="container-fluid px-2 px-lg-4 py-3">
+    <aside class="ct-tour" id="tour-convite" aria-labelledby="tour-convite-titulo" hidden>
+      <div>
+        <h2 class="h6 fw-bold mb-0" id="tour-convite-titulo">Veja o Fluxo Construção funcionando em 1 minuto</h2>
+        <p class="small mb-0">4 passos: calcular as caixas de piso com a quebra, vender fio por metro e prego a quilo, registrar a 1ª viagem do cimento e conferir o romaneio com o saldo.</p>
+      </div>
+      <div class="ct-acoes">
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-iniciar">Iniciar tour</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-pular">Explorar livre</button>
+      </div>
+    </aside>
+
+    <aside class="ct-tour" id="tour-ativo" aria-live="polite" hidden>
+      <div>
+        <span class="badge text-bg-dark" id="tour-passo">Passo 1 de 4</span>
+        <strong id="tour-titulo"></strong>
+        <p class="small mb-0 mt-1" id="tour-texto"></p>
+      </div>
+      <div class="ct-acoes">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="tour-anterior">Anterior</button>
+        <button type="button" class="btn btn-sm btn-primary fw-semibold" id="tour-proximo">Próximo</button>
+        <a class="btn btn-sm btn-primary fw-semibold" id="tour-assinar" href="../../assinar/?oferta=construcao&amp;isolado=1" hidden>Assinar por R$ 49,99/mês</a>
+        <button type="button" class="btn btn-sm btn-outline-dark" id="tour-fechar">Fechar tour</button>
+      </div>
+    </aside>
+
+    <section data-painel="calculadora" aria-labelledby="titulo-calculadora">
+      <div class="ct-cabeca">
+        <h1 class="h4 mb-0" id="titulo-calculadora">Calculadora de m²: pisos, argamassa e tinta</h1>
+        <p class="mb-0">Digite as medidas do cômodo. O sistema soma a quebra e arredonda para a embalagem fechada.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="ct-bloco">
+            <div class="ct-campos mb-3">
+              <label for="calc-material">Material
+                <select class="form-select" id="calc-material"></select>
+              </label>
+            </div>
+            <div class="ct-campos">
+              <label for="calc-largura">Largura (m)
+                <input class="form-control ct-num" type="text" inputmode="decimal" id="calc-largura" maxlength="7" autocomplete="off">
+              </label>
+              <label for="calc-comprimento">Comprimento (m)
+                <input class="form-control ct-num" type="text" inputmode="decimal" id="calc-comprimento" maxlength="7" autocomplete="off">
+              </label>
+              <label for="calc-quebra">Margem de quebra (%)
+                <input class="form-control ct-num" type="text" inputmode="numeric" id="calc-quebra" maxlength="3" autocomplete="off">
+              </label>
+            </div>
+            <p class="small mt-3 mb-0" id="calc-rendimento"></p>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="ct-bloco">
+            <div class="ct-visor"><span>Quantidade para levar</span><strong class="ct-num" id="calc-resultado" aria-live="polite">—</strong></div>
+            <dl class="ct-conta mt-3">
+              <dt>Área do cômodo</dt><dd class="ct-num" id="calc-area">—</dd>
+              <dt>Área com a quebra</dt><dd class="ct-num" id="calc-area-quebra">—</dd>
+              <dt>As embalagens cobrem</dt><dd class="ct-num" id="calc-coberta">—</dd>
+              <dt class="ct-conta-final">Total do material</dt><dd class="ct-num ct-conta-final" id="calc-total">—</dd>
+            </dl>
+            <p class="ct-aviso ct-aviso-erro mt-3 mb-0" id="calc-erro" role="status" hidden></p>
+            <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold mt-3" id="calc-levar">Levar para o balcão</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-painel="balcao" aria-labelledby="titulo-balcao" hidden>
+      <div class="ct-cabeca">
+        <h1 class="h4 mb-0" id="titulo-balcao">Balcão de Vendas</h1>
+        <p class="mb-0">Venda por metro, quilo, litro, saco ou caixa na mesma compra. Digite a quantidade e adicione.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="ct-bloco"><div class="ct-grade-pecas" id="balcao-vitrine"></div></div>
+        </div>
+        <div class="col-lg-5">
+          <div class="ct-bloco">
+            <div class="ct-visor"><span>Total da compra</span><strong class="ct-num" id="balcao-total" aria-live="polite">R$ 0,00</strong></div>
+            <ul class="ct-lista mt-2" id="balcao-lista"></ul>
+            <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold mt-3" id="balcao-finalizar">Finalizar venda</button>
+            <button type="button" class="btn btn-outline-secondary w-100 mt-2" id="balcao-orcamento">Gerar orçamento de obra</button>
+          </div>
+          <div class="ct-bloco">
+            <h2 class="h6 fw-bold">Últimas vendas no caixa</h2>
+            <ul class="ct-lista" id="balcao-vendas"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-painel="obra" aria-labelledby="titulo-obra" hidden>
+      <div class="ct-cabeca">
+        <h1 class="h4 mb-0" id="titulo-obra">Entrega em obra · Venda #212 · Marina Exemplo</h1>
+        <p class="mb-0">A cliente já pagou tudo e recebe aos poucos. Informe o que vai no caminhão agora: o saldo é calculado sozinho.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="ct-bloco">
+            <h2 class="h6 fw-bold">Materiais comprados e o que falta entregar</h2>
+            <div id="obra-itens"></div>
+            <p class="ct-aviso ct-aviso-erro mt-2 mb-0" id="obra-erro" role="status" hidden></p>
+            <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold mt-3" id="obra-registrar">Registrar viagem e imprimir romaneio</button>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="ct-bloco">
+            <div class="ct-visor"><span>Situação da entrega</span><strong id="obra-situacao" aria-live="polite">A entregar</strong></div>
+            <h2 class="h6 fw-bold mt-3">Viagens feitas</h2>
+            <ul class="ct-lista" id="obra-viagens"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="ct-modal" id="modal-recibo" role="dialog" aria-modal="true" aria-labelledby="titulo-recibo" hidden>
+    <div class="ct-modal-janela">
+      <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+        <h2 class="h5 mb-0" id="titulo-recibo">Comprovante</h2>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-fechar-recibo">Fechar (Esc)</button>
+      </div>
+      <pre class="ct-recibo" id="texto-recibo"></pre>
+    </div>
+  </div>
+
+  <div class="ct-toast" id="ct-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

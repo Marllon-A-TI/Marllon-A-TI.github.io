@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../" data-tema="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Demonstração — Fluxo Camelô &amp; Ambulante</title>
+  <meta name="description" content="Teste o Fluxo Camelô &amp; Ambulante no navegador: venda em 2 toques com troco, compra no atacado, cobrança do fiado e lucro livre do dia. Dados fictícios, sem cadastro.">
+  <link rel="canonical" href="https://erpfluxo.com.br/demo/camelo/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/demo/camelo/">
+  <meta property="og:title" content="Demonstração — Fluxo Camelô &amp; Ambulante">
+  <meta property="og:description" content="Faça uma venda em 2 toques, veja o troco e descubra quanto sobra para casa. Sem cadastro, com dados fictícios.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/camelo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo Camelô &amp; Ambulante">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Demonstração — Fluxo Camelô &amp; Ambulante">
+  <meta name="twitter:description" content="Faça uma venda em 2 toques, veja o troco e descubra quanto sobra para casa. Sem cadastro, com dados fictícios.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/camelo.png">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="../../app-camelo/icone-camelo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../app-camelo/app_camelo.css">
+  <link rel="stylesheet" href="../../assets/css/demo_camelo.css">
+  <script src="../../assets/js/config_site.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/qrcode_svg.js" defer></script>
+  <script src="../../app-camelo/nucleo_camelo.js" defer></script>
+  <script src="../../app-camelo/telas_camelo.js" defer></script>
+  <script src="../../assets/js/demo_camelo.js" defer></script>
+</head>
+<body data-sem-whats-fluxo>
+  <header class="topo">
+    <div class="topo-linha">
+      <a class="demo-marca" href="../../camelo/" aria-label="Sair da demonstração e voltar ao Fluxo Camelô"><img src="../../app-camelo/icone-camelo.svg" alt="" width="36" height="36"></a>
+      <h1>Fluxo Camelô</h1>
+      <button type="button" class="btn btn-topo" id="btn-reiniciar">Reiniciar</button>
+      <button type="button" class="btn btn-topo" id="btn-ajustes">Ajustes</button>
+    </div>
+    <div class="faixa-licenca" role="note">
+      <span><strong>Demonstração</strong> com dados fictícios, só nesta aba</span>
+      <a class="btn btn-destaque btn-peq" href="../../app-camelo/">Usar de verdade</a>
+    </div>
+  </header>
+
+  <main id="conteudo-demo">
+    <noscript><p class="cartao">Ative o JavaScript do navegador para usar a demonstração.</p></noscript>
+    <section class="passeio" id="passeio" aria-labelledby="passeio-titulo">
+      <div class="passeio-cab">
+        <strong id="passeio-passo">Passo 1 de 4</strong>
+        <progress id="passeio-progresso" max="4" value="1" aria-label="Andamento do passeio"></progress>
+        <button type="button" class="btn btn-claro btn-peq" id="btn-fechar-passeio">Fechar</button>
+      </div>
+      <div aria-live="polite">
+        <h2 id="passeio-titulo">Venda em 2 toques, com troco</h2>
+        <p id="passeio-texto">Carregando o passeio...</p>
+      </div>
+      <div class="botoes">
+        <button type="button" class="btn btn-claro" id="btn-passo-ajuda" hidden>Preencher para mim</button>
+        <button type="button" class="btn btn-claro" id="btn-passo-voltar">Voltar</button>
+        <button type="button" class="btn btn-primario" id="btn-passo-proximo">Próximo</button>
+      </div>
+    </section>
+    <button type="button" class="btn btn-claro btn-largo" id="btn-abrir-passeio" hidden>Refazer o passeio em 4 passos</button>
+
+    <div id="conteudo" class="conteudo"></div>
+
+    <footer class="rodape">
+      <p>É o mesmo aplicativo do celular, com uma banca inventada. O que você digita aqui não sai desta aba.</p>
+      <p><a href="../../camelo/">Sair da demonstração</a> · <a href="../../assinar/?oferta=camelo&amp;isolado=1">Assinar por R$ 29,99/mês</a> · <a href="../../termos/">Termos</a> · <a href="../../privacidade/">Privacidade</a></p>
+      <p data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
+    </footer>
+  </main>
+
+  <nav class="nav" id="nav" aria-label="Telas da demonstração"></nav>
+</body>
+</html>

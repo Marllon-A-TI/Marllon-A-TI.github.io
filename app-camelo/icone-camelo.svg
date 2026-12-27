@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Fluxo Camelô">
+  <rect width="128" height="128" rx="28" fill="#0f172a"/>
+  <path d="M30 60v42M98 60v42" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+  <rect x="24" y="76" width="80" height="14" rx="4" fill="#f8fafc"/>
+  <path d="M34 26h60l14 26H20z" fill="#d97706"/>
+  <path d="M46 26h12l-2 26H38zM70 26h12l8 26H72z" fill="#fef3c7"/>
+  <path d="M20 52h17.6a8.8 8.8 0 0 1-17.6 0zM37.6 52h17.6a8.8 8.8 0 0 1-17.6 0zM55.2 52h17.6a8.8 8.8 0 0 1-17.6 0zM72.8 52h17.6a8.8 8.8 0 0 1-17.6 0zM90.4 52H108a8.8 8.8 0 0 1-17.6 0z" fill="#f59e0b"/>
+  <circle cx="48" cy="69" r="7" fill="#34d399"/>
+  <rect x="60" y="62" width="14" height="14" rx="3" fill="#60a5fa"/>
+  <path d="M80 76l7-14 7 14z" fill="#f472b6"/>
+</svg>

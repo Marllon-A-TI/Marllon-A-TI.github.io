@@ -3,11 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Promoções e Condições Especiais — Fluxo</title>
   <meta name="description" content="Confira as promoções ativas e as condições fixas do Plano Único Completo do Fluxo: Semestral 10% OFF, Anual com 2 meses grátis e Multi-Lojas.">
   <link rel="canonical" href="https://erpfluxo.com.br/promocoes/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/promocoes/">
+  <meta property="og:title" content="Promoções e Condições Especiais — Fluxo">
+  <meta property="og:description" content="Confira as promoções ativas e as condições fixas do Plano Único Completo do Fluxo: Semestral 10% OFF, Anual com 2 meses grátis e Multi-Lojas.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo: sistemas de gestão para o comércio de bairro">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Promoções e Condições Especiais — Fluxo">
+  <meta name="twitter:description" content="Confira as promoções ativas e as condições fixas do Plano Único Completo do Fluxo: Semestral 10% OFF, Anual com 2 meses grátis e Multi-Lojas.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -26,12 +41,9 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
-        <li><a href="../hortifruti/">Hortifrúti</a></li>
-        <li><a href="../perfumaria/">Perfumaria</a></li>
-        <li><a href="../petshop/">Pet Shop</a></li>
-        <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
-        <li><a data-nav-promocoes href="../promocoes/" aria-current="page">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../#ofertas">Sistemas</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
+        <li><a href="../promocoes/" aria-current="page" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
@@ -48,6 +60,86 @@
         <div class="promo-grade" id="promocoes-lista" hidden></div>
 
         <div class="promo-grade" id="promocoes-fallback">
+          <article class="seo-card" data-vertente-bloco="camelo">
+            <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
+            <h2>Fluxo Camelô &amp; Ambulante</h2>
+            <p>Só no celular, por <strong>R$ 29,99/mês</strong> com tudo incluído. Venda em 2 toques com troco, Pix com o valor certo, fiado, compras no atacado e lucro livre do dia, mesmo sem sinal na rua.</p>
+            <a class="botao botao-primario" href="../assinar/?oferta=camelo&amp;isolado=1">Assinar Camelô</a>
+            <a class="botao botao-secundario" href="../camelo/">Ver detalhes</a>
+            <a class="botao botao-secundario" href="../demo/camelo/">Testar Demo</a>
+          </article>
+          <article class="seo-card" data-vertente-bloco="construcao">
+            <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
+            <h2>Fluxo Material de Construção &amp; Ferragens</h2>
+            <p>Plano Único Completo <strong>R$ 49,99/mês</strong>. Calculadora de m², entrega em obra com saldo e romaneio, venda por metro, m², quilo e litro, orçamento e NFC-e 2027 (RJ). Baixe e use 3 dias grátis, sem cartão.</p>
+            <a class="botao botao-primario" href="../assinar/?oferta=construcao&amp;isolado=1">Assinar Construção</a>
+            <a class="botao botao-secundario" href="../construcao/">Ver detalhes</a>
+            <a class="botao botao-secundario" href="../demo/construcao/">Testar Demo</a>
+          </article>
+          <article class="seo-card" data-vertente-bloco="assistencia">
+            <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
+            <h2>Fluxo Assistência Técnica &amp; Oficina</h2>
+            <p>Plano Único Completo <strong>R$ 49,99/mês</strong>. Ordem de Serviço com protocolo em duas vias, peças e mão de obra na mesma conta, garantia de 90 dias, orçamento e NFC-e 2027 das peças (RJ). Baixe e use 3 dias grátis, sem cartão.</p>
+            <a class="botao botao-primario" href="../assinar/?oferta=assistencia&amp;isolado=1">Assinar Assistência</a>
+            <a class="botao botao-secundario" href="../assistencia/">Ver detalhes</a>
+            <a class="botao botao-secundario" href="../demo/assistencia/">Testar Demo</a>
+          </article>
+          <article class="seo-card" data-vertente-bloco="adega">
+            <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
+            <h2>Fluxo Distribuidora de Bebidas &amp; Adega</h2>
+            <p>Plano Único Completo <strong>R$ 49,99/mês</strong>. Preço natural e gelada, casco retornável com caução, combos e Kit Festa que baixam cada item, fila de entregas e NFC-e 2027 (RJ). Baixe e use 3 dias grátis, sem cartão.</p>
+            <a class="botao botao-primario" href="../assinar/?oferta=adega&amp;isolado=1">Assinar Adega</a>
+            <a class="botao botao-secundario" href="../adega/">Ver detalhes</a>
+            <a class="botao botao-secundario" href="../demo/adega/">Testar Demo</a>
+          </article>
+          <article class="seo-card" data-vertente-bloco="lanchonete">
+            <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
+            <h2>Fluxo Hamburgueria &amp; Lanchonete</h2>
+            <p>Plano Único Completo <strong>R$ 49,99/mês</strong>. Lanche com ponto da carne, extras e combo, Tela de Cozinha com senha, Comanda da Chapa em 58 ou 80 mm, taxa de entrega por bairro e NFC-e 2027 (RJ). Baixe e use 3 dias grátis, sem cartão.</p>
+            <a class="botao botao-primario" href="../assinar/?oferta=lanchonete&amp;isolado=1">Assinar Lanchonete</a>
+            <a class="botao botao-secundario" href="../lanchonete/">Ver detalhes</a>
+            <a class="botao botao-secundario" href="../demo/lanchonete/">Testar Demo</a>
+          </article>
+          <article class="seo-card" data-vertente-bloco="moda">
+            <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
+            <h2>Fluxo Moda, Roupas &amp; Calçados</h2>
+            <p>Plano Único Completo <strong>R$ 49,99/mês</strong>. Malinha em Casa, Troca Fácil com Vale-Crédito, grade de tamanho e cor, etiquetas de tag, liquidação por coleção e NFC-e 2027 (RJ). Baixe e use 3 dias grátis, sem cartão.</p>
+            <a class="botao botao-primario" href="../assinar/?oferta=moda&amp;isolado=1">Assinar Moda</a>
+            <a class="botao botao-secundario" href="../moda/">Ver detalhes</a>
+            <a class="botao botao-secundario" href="../demo/moda/">Testar Demo</a>
+          </article>
+          <article class="seo-card" data-vertente-bloco="acaiteria">
+            <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
+            <h2>Fluxo Açaíteria &amp; Sorveteria</h2>
+            <p>Plano Único Completo <strong>R$ 49,99/mês</strong>. Montador de Copos e Barcas com limite de grátis, Self-Service com Tara + Happy Hour do Quilo no mesmo cupom, Via da Bancada com senha, Ficha Técnica de Balde 10 L e NFC-e 2027 (RJ).</p>
+            <a class="botao botao-primario" href="../assinar/?oferta=acaiteria&amp;isolado=1">Assinar Açaíteria</a>
+            <a class="botao botao-secundario" href="../acaiteria/">Ver detalhes</a>
+            <a class="botao botao-secundario" href="../demo/acaiteria/">Testar Demo</a>
+          </article>
+          <article class="seo-card" data-vertente-bloco="servicos_salao">
+            <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
+            <h2>Fluxo Beleza, Barbearia &amp; Estética</h2>
+            <p>Plano Único Completo <strong>R$ 49,99/mês</strong> com profissionais ilimitados. Perfil adaptável, agenda com salas/cabines, Clube &amp; Pacotes, comissões Salão Parceiro e Ficha Técnica/Anamnese local.</p>
+            <a class="botao botao-primario" href="../assinar/?oferta=servicos_salao&amp;isolado=1">Assinar Beleza &amp; Estética</a>
+            <a class="botao botao-secundario" href="../beleza/">Ver detalhes</a>
+            <a class="botao botao-secundario" href="../demo/beleza/">Testar Demo</a>
+          </article>
+          <article class="seo-card" data-vertente-bloco="papelaria">
+            <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
+            <h2>Fluxo Papelaria &amp; Armarinho</h2>
+            <p>Plano Único Completo <strong>R$ 49,99/mês</strong>. Listas Escolares em 1 clique, xerox e encadernação no mesmo balcão, armarinho por metro (MT), etiquetas de miudezas, reajuste em lote e NFC-e 2027 (RJ).</p>
+            <a class="botao botao-primario" href="../assinar/?oferta=papelaria&amp;isolado=1">Assinar Papelaria</a>
+            <a class="botao botao-secundario" href="../papelaria/">Ver detalhes</a>
+            <a class="botao botao-secundario" href="../demo/papelaria/">Testar Demo</a>
+          </article>
+          <article class="seo-card" data-vertente-bloco="mercado">
+            <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
+            <h2>Fluxo Mercado &amp; Mercearia</h2>
+            <p>Plano Único Completo <strong>R$ 49,99/mês</strong>. Leve X Pague Y no caixa, Busca-Preço, Abrir Fardo em unidades, balança, etiquetas, validade e NFC-e 2027 (RJ).</p>
+            <a class="botao botao-primario" href="../assinar/?oferta=mercado&amp;isolado=1">Assinar Mercado</a>
+            <a class="botao botao-secundario" href="../mercado/">Ver detalhes</a>
+            <a class="botao botao-secundario" href="../demo/mercado/">Testar Demo</a>
+          </article>
           <article class="seo-card" data-vertente-bloco="hortifruti">
             <span class="promo-selo">Semestral 10% OFF · Anual 2 meses grátis</span>
             <h2>Fluxo Hortifrúti &amp; Mercearia</h2>
@@ -99,6 +191,16 @@
         <div>
           <h4>Sistemas</h4>
           <ul>
+            <li><a href="../acaiteria/">Açaíteria &amp; Sorveteria</a></li>
+            <li><a href="../construcao/">Material de Construção &amp; Ferragens</a></li>
+            <li><a href="../assistencia/">Assistência Técnica &amp; Oficina</a></li>
+            <li><a href="../adega/">Distribuidora de Bebidas &amp; Adega</a></li>
+            <li><a href="../lanchonete/">Hamburgueria &amp; Lanchonete</a></li>
+            <li><a href="../moda/">Moda, Roupas &amp; Calçados</a></li>
+            <li><a href="../camelo/">Camelô &amp; Ambulante</a></li>
+            <li><a href="../beleza/">Beleza, Barbearia &amp; Estética</a></li>
+            <li><a href="../papelaria/">Papelaria &amp; Armarinho</a></li>
+            <li><a href="../mercado/">Mercado &amp; Mercearia</a></li>
             <li><a href="../hortifruti/">Hortifrúti &amp; Mercearia</a></li>
             <li><a href="../petshop/">Pet Shop &amp; Casa de Ração</a></li>
             <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
@@ -116,6 +218,9 @@
             <li><a href="../guias/">Guias Práticos</a></li>
             <li><a href="../rj/">Cidades do RJ</a></li>
             <li><a href="../changelog/">Novidades</a></li>
+            <li><a href="../equipamentos/">Equipamentos</a></li>
+            <li><a href="../comparativo/">Comparação</a></li>
+            <li><a href="../migrar/">Traga sua planilha</a></li>
           </ul>
         </div>
         <div>

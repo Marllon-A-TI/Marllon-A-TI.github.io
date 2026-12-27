@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Assinar Fluxo — Plano Único Completo com Pix ou Cartão</title>
-  <meta name="description" content="Assine o Fluxo no Plano Único Completo: Hortifrúti &amp; Mercearia (R$ 49,99/mês), Banho &amp; Tosa (R$ 49,99/mês), Pet Shop &amp; Casa de Ração (R$ 69,99/mês) ou Combo Pet Shop + Banho &amp; Tosa (R$ 79,99/mês), com Pix ou cartão e Código de Ativação na hora.">
+  <meta name="description" content="Assine o Fluxo no Plano Único Completo: Camelô &amp; Ambulante no celular (R$ 29,99/mês), Hamburgueria &amp; Lanchonete (R$ 49,99/mês), Distribuidora de Bebidas &amp; Adega (R$ 49,99/mês), Assistência Técnica &amp; Oficina (R$ 49,99/mês), Material de Construção &amp; Ferragens (R$ 49,99/mês), Moda, Roupas &amp; Calçados (R$ 49,99/mês), Açaíteria &amp; Sorveteria (R$ 49,99/mês), Beleza, Barbearia &amp; Estética (R$ 49,99/mês), Papelaria &amp; Armarinho (R$ 49,99/mês), Mercado &amp; Mercearia (R$ 49,99/mês), Hortifrúti &amp; Mercearia (R$ 49,99/mês), Perfumaria (R$ 49,99/mês), Banho &amp; Tosa (R$ 49,99/mês), Pet Shop &amp; Casa de Ração (R$ 69,99/mês) ou Combo Pet Shop + Banho &amp; Tosa (R$ 79,99/mês), com Pix ou cartão e Código de Ativação na hora.">
   <link rel="canonical" href="https://erpfluxo.com.br/assinar/">
   <meta property="og:site_name" content="Fluxo">
   <meta property="og:type" content="website">
@@ -14,6 +14,15 @@
   <meta property="og:url" content="https://erpfluxo.com.br/assinar/">
   <meta property="og:title" content="Assinar Fluxo — Plano Único Completo com Pix ou Cartão">
   <meta property="og:description" content="Escolha o sistema, o ciclo e a quantidade de lojas. Instalação R$ 0,00, tudo incluso no Plano Único Completo e ativação imediata.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo: sistemas de gestão para o comércio de bairro">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Assinar Fluxo — Plano Único Completo com Pix ou Cartão">
+  <meta name="twitter:description" content="Escolha o sistema, o ciclo e a quantidade de lojas. Instalação R$ 0,00, tudo incluso no Plano Único Completo e ativação imediata.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -36,13 +45,10 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
-        <li><a href="../hortifruti/">Hortifrúti</a></li>
-        <li><a href="../perfumaria/">Perfumaria</a></li>
-        <li><a href="../petshop/">Pet Shop</a></li>
-        <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
-        <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../#ofertas">Sistemas</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
-        <li><a class="menu-cta" href="./" aria-current="page">Assinar</a></li>
+        <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a class="menu-cta" href="../assinar/" aria-current="page">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
     </div>
@@ -53,7 +59,8 @@
       <div class="recipiente">
         <p class="selo-garantias">Plano Único Completo · 3 dias grátis sem cartão (7 dias com código de parceiro) · Arrependimento de 7 dias (CDC, art. 49) · Seus dados exportáveis sempre</p>
         <h1 id="assinar-hero-titulo">Assine o Fluxo direto pelo site</h1>
-        <p class="lead">Sem planos divididos nem recursos travados: escolha o sistema da sua loja, o ciclo e a quantidade de unidades. Após o pagamento por Pix ou cartão, o Código de Ativação aparece aqui na tela.</p>
+        <p class="lead" data-so-camelo hidden>Escolha de quanto em quanto tempo quer pagar. Quando o Pix ou o cartão for confirmado, o código para liberar o seu celular aparece aqui.</p>
+        <p class="lead" data-so-loja>Sem planos divididos nem recursos travados: escolha o sistema da sua loja, o ciclo e a quantidade de unidades. Após o pagamento por Pix ou cartão, o Código de Ativação aparece aqui na tela.</p>
       </div>
     </section>
 
@@ -62,19 +69,82 @@
         <div>
           <!-- ETAPA 1: FORMULÁRIO -->
           <div class="assinar-cartao" id="etapa-formulario">
-            <h2>1. Escolha o sistema, o ciclo e as lojas</h2>
+            <h2 data-so-loja>1. Escolha o sistema, o ciclo e as lojas</h2>
+            <h2 data-so-camelo hidden>1. Confira o aplicativo e escolha o ciclo</h2>
             <form id="form-checkout" novalidate>
               <div class="campo-grupo">
                 <span class="campo-rotulo" id="rotulo-escolha-sistema">Escolha o sistema (Plano Único Completo — tudo incluso)</span>
                 <div class="opcoes-grade-4" id="grupo-opcoes-sistema" role="group" aria-label="Sistema">
-                  <button type="button" class="opcao-card" data-edicao="hortifruti" data-vertente-bloco="hortifruti" aria-pressed="false">
+                  <button type="button" class="opcao-card ativo" data-edicao="petshop" data-vertente-bloco="petshop" aria-pressed="true">
+                    <strong>Fluxo Pet Shop &amp; Casa de Ração</strong>
+                    <small>Plano Único Completo · R$ 69,99/mês</small>
+                    <span data-promo-slot="petshop:completo" hidden></span>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="camelo" data-vertente-bloco="camelo" aria-pressed="false">
+                    <span class="opcao-selo">Só no celular</span>
+                    <strong>Fluxo Camelô &amp; Ambulante</strong>
+                    <small>Tudo incluído · R$ 29,99/mês</small>
+                    <span data-promo-slot="camelo:completo" hidden></span>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="construcao" data-vertente-bloco="construcao" aria-pressed="false">
                     <span class="opcao-selo">Novo</span>
+                    <strong>Fluxo Material de Construção &amp; Ferragens</strong>
+                    <small>Plano Único Completo · R$ 49,99/mês</small>
+                    <span data-promo-slot="construcao:completo" hidden></span>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="assistencia" data-vertente-bloco="assistencia" aria-pressed="false">
+                    <span class="opcao-selo">Novo</span>
+                    <strong>Fluxo Assistência Técnica &amp; Oficina</strong>
+                    <small>Plano Único Completo · R$ 49,99/mês</small>
+                    <span data-promo-slot="assistencia:completo" hidden></span>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="adega" data-vertente-bloco="adega" aria-pressed="false">
+                    <span class="opcao-selo">Novo</span>
+                    <strong>Fluxo Distribuidora de Bebidas &amp; Adega</strong>
+                    <small>Plano Único Completo · R$ 49,99/mês</small>
+                    <span data-promo-slot="adega:completo" hidden></span>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="lanchonete" data-vertente-bloco="lanchonete" aria-pressed="false">
+                    <span class="opcao-selo">Novo</span>
+                    <strong>Fluxo Hamburgueria &amp; Lanchonete</strong>
+                    <small>Plano Único Completo · R$ 49,99/mês</small>
+                    <span data-promo-slot="lanchonete:completo" hidden></span>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="moda" data-vertente-bloco="moda" aria-pressed="false">
+                    <span class="opcao-selo">Novo</span>
+                    <strong>Fluxo Moda, Roupas &amp; Calçados</strong>
+                    <small>Plano Único Completo · R$ 49,99/mês</small>
+                    <span data-promo-slot="moda:completo" hidden></span>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="acaiteria" data-vertente-bloco="acaiteria" aria-pressed="false">
+                    <span class="opcao-selo">Novo</span>
+                    <strong>Fluxo Açaíteria &amp; Sorveteria</strong>
+                    <small>Plano Único Completo · R$ 49,99/mês</small>
+                    <span data-promo-slot="acaiteria:completo" hidden></span>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="servicos_salao" data-vertente-bloco="servicos_salao" aria-pressed="false">
+                    <span class="opcao-selo">Novo</span>
+                    <strong>Fluxo Beleza, Barbearia &amp; Estética</strong>
+                    <small>Plano Único Completo · R$ 49,99/mês</small>
+                    <span data-promo-slot="servicos_salao:completo" hidden></span>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="papelaria" data-vertente-bloco="papelaria" aria-pressed="false">
+                    <span class="opcao-selo">Novo</span>
+                    <strong>Fluxo Papelaria &amp; Armarinho</strong>
+                    <small>Plano Único Completo · R$ 49,99/mês</small>
+                    <span data-promo-slot="papelaria:completo" hidden></span>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="mercado" data-vertente-bloco="mercado" aria-pressed="false">
+                    <strong>Fluxo Mercado &amp; Mercearia</strong>
+                    <small>Plano Único Completo · R$ 49,99/mês</small>
+                    <span data-promo-slot="mercado:completo" hidden></span>
+                  </button>
+                  <button type="button" class="opcao-card" data-edicao="hortifruti" data-vertente-bloco="hortifruti" aria-pressed="false">
                     <strong>Fluxo Hortifrúti &amp; Mercearia</strong>
                     <small>Plano Único Completo · R$ 49,99/mês</small>
                     <span data-promo-slot="hortifruti:completo" hidden></span>
                   </button>
                   <button type="button" class="opcao-card" data-edicao="perfumaria" data-vertente-bloco="perfumaria" aria-pressed="false">
-                    <span class="opcao-selo">Novo</span>
                     <strong>Fluxo Perfumaria &amp; Cosméticos</strong>
                     <small>Plano Único Completo · R$ 49,99/mês</small>
                     <span data-promo-slot="perfumaria:completo" hidden></span>
@@ -83,11 +153,6 @@
                     <strong>Fluxo Banho &amp; Tosa</strong>
                     <small>Plano Único Completo · R$ 49,99/mês</small>
                     <span data-promo-slot="banho_tosa:completo" hidden></span>
-                  </button>
-                  <button type="button" class="opcao-card ativo" data-edicao="petshop" data-vertente-bloco="petshop" aria-pressed="true">
-                    <strong>Fluxo Pet Shop &amp; Casa de Ração</strong>
-                    <small>Plano Único Completo · R$ 69,99/mês</small>
-                    <span data-promo-slot="petshop:completo" hidden></span>
                   </button>
                   <button type="button" class="opcao-card" data-edicao="petshop_completo" data-vertente-bloco="petshop_completo" aria-pressed="false">
                     <span class="opcao-selo">Mais barato junto</span>
@@ -129,7 +194,7 @@
                 </div>
               </div>
 
-              <div class="campo-grupo">
+              <div class="campo-grupo" data-so-loja>
                 <span class="campo-rotulo">3. Lojas (mesmo CPF ou mesma raiz de CNPJ)</span>
                 <div class="opcoes-grade-4" role="group" aria-label="Quantidade de lojas">
                   <button type="button" class="opcao-card ativo" data-qtd-lojas="1" aria-pressed="true">
@@ -211,12 +276,17 @@
                 <span>Li e aceito os <a href="../termos/" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
               </label>
 
+              <div class="alerta-info" id="aviso-sem-instalador" role="status" hidden>
+                <strong><span id="aviso-sem-instalador-nome">Este sistema</span> ainda não está disponível para baixar.</strong>
+                Por isso a assinatura está fechada e nada é cobrado. Enquanto isso, <a id="aviso-sem-instalador-demo" href="../demo/petshop/">use a demonstração no navegador</a>.
+              </div>
+
               <div class="alerta-erro" id="ck-erro" role="alert" hidden></div>
 
               <div class="assinar-acoes-full">
                 <button type="submit" class="botao botao-primario" id="btn-gerar-pagamento" disabled>Gerar pagamento</button>
               </div>
-              <p class="nota-pequena">Seus dados de cobrança vão direto para a empresa que processa o pagamento (Asaas). Preferindo testar antes, <a href="../baixar/">baixe e use 3 dias grátis</a>.</p>
+              <p class="nota-pequena">Seus dados de cobrança vão direto para a empresa que processa o pagamento (Asaas). <span id="form-teste-baixar">Preferindo testar antes, <a href="../baixar/">baixe e use 3 dias grátis</a>.</span><span data-so-camelo hidden>Preferindo testar antes, <a href="../app-camelo/">abra o aplicativo e use 3 dias grátis</a>.</span></p>
             </form>
             <p class="nota-pequena" id="link-outros-sistemas" hidden><a href="./">Ver outros sistemas do Ecossistema Fluxo</a></p>
           </div>
@@ -254,7 +324,7 @@
           <!-- ETAPA 3: PAGO (CÓDIGO DE ATIVAÇÃO) -->
           <div class="assinar-cartao" id="etapa-pago" hidden>
             <h2>Pagamento confirmado!</h2>
-            <div class="alerta-ok" role="status">Sua assinatura está ativa. Copie o Código de Ativação abaixo para liberar o sistema no computador da loja.</div>
+            <div class="alerta-ok" role="status">Sua assinatura está ativa. Copie o Código de Ativação abaixo para liberar <span data-so-loja>o sistema no computador da loja</span><span data-so-camelo hidden>o aplicativo no seu celular</span>.</div>
 
             <div class="codigo-ativacao-caixa" id="bloco-codigo-unico">
               <span class="codigo-ativacao-rotulo">Seu Código de Ativação</span>
@@ -271,7 +341,12 @@
             </div>
 
             <h3>Como ativar no Fluxo em 3 passos</h3>
-            <ol class="passos-ativacao">
+            <ol class="passos-ativacao" data-so-camelo hidden>
+              <li>No celular em que você vai vender, abra o aplicativo do Camelô. Se quiser, coloque na tela inicial antes.</li>
+              <li>Toque em <strong>Assinar</strong> e abra <strong>Já tenho um código FLX-</strong>.</li>
+              <li>Cole o código acima e toque em <strong>Ativar com código</strong>. Ele vale para um celular.</li>
+            </ol>
+            <ol class="passos-ativacao" data-so-loja>
               <li>Se ainda não instalou o programa, clique abaixo para baixar o instalador grátis (Windows 10 ou 11).</li>
               <li>Abra o Fluxo no computador principal da loja e acesse <strong>Backup, Licença &amp; Ajuda → Licença &amp; Status</strong> (ou clique em <strong>Ativar código</strong>).</li>
               <li>Cole o código acima e confirme: a licença é liberada em seguida.</li>
@@ -279,8 +354,9 @@
 
             <p class="nota-pequena" id="pago-app-celular" hidden>Usa o app do Banho &amp; Tosa no celular? Cole o mesmo código em <strong>Ativar código</strong>, dentro do <a href="../app-banho-tosa/">app</a>.</p>
             <div class="assinar-acoes">
-              <a class="botao botao-primario" id="btn-pago-baixar" href="../baixar/" data-download-petshop data-download-direto>Baixar instalador (.exe)</a>
-              <a class="botao botao-secundario" href="../petshop/guia-instalacao-petshop.html">Guia de instalação</a>
+              <a class="botao botao-primario" href="../app-camelo/" data-so-camelo hidden>Abrir o aplicativo</a>
+              <a class="botao botao-primario" data-so-loja id="btn-pago-baixar" href="../baixar/" data-download-petshop data-download-direto>Baixar instalador (.exe)</a>
+              <a class="botao botao-secundario" data-so-loja href="../petshop/guia-instalacao-petshop.html">Guia de instalação</a>
               <button type="button" class="botao botao-secundario" id="btn-fazer-outra">Fazer outra assinatura</button>
             </div>
           </div>
@@ -292,7 +368,7 @@
           <ul class="resumo-lista">
             <li><span>Sistema</span><strong id="res-edicao">Fluxo Pet Shop &amp; Casa de Ração</strong></li>
             <li><span>Plano</span><strong id="res-plano">Plano Único Completo</strong></li>
-            <li><span>Lojas</span><strong id="res-lojas">1 loja</strong></li>
+            <li data-so-loja><span>Lojas</span><strong id="res-lojas">1 loja</strong></li>
             <li><span>Ciclo</span><strong id="res-ciclo">Mensal (1 mês)</strong></li>
             <li><span>Forma</span><strong id="res-forma">Pix</strong></li>
             <li><span>Instalação</span><strong>R$ 0,00</strong></li>
@@ -308,17 +384,19 @@
           <div class="resumo-ilimitado">
             <strong>100% ilimitado no Plano Único Completo:</strong> <span id="res-ilimitado">vendas, caixa, produtos, estoque, clientes e relatórios.</span>
           </div>
-          <p class="selo-confianca selo-confianca-assinar"><strong>Notas ilimitadas (sem cobrança por nota emitida)</strong> nas ofertas com NFC-e: Pet Shop, Combo, Hortifrúti e Perfumaria.</p>
+          <p class="selo-confianca selo-confianca-assinar" data-so-loja><strong>Notas ilimitadas (sem cobrança por nota emitida)</strong> nas ofertas com NFC-e: Lanchonete, Bebidas &amp; Adega, Assistência Técnica (peças), Material de Construção, Moda, Açaíteria, Papelaria, Mercado, Hortifrúti, Perfumaria, Pet Shop e Combo.</p>
           <p class="aviso-antigolpe"><strong>Cuidado com golpes:</strong> nosso único WhatsApp oficial é <span data-whatsapp-exibicao>o que aparece no rodapé desta página</span>. Desconfie de qualquer outro número ou link.</p>
           <ul class="lista-check">
             <li>Instalação grátis (R$ 0,00) + 3 dias de teste sem cartão</li>
             <li id="res-nota-fiscal">NFC-e própria para produtos (lojas do RJ, com Certificado A1 + CSC e base pronta para 2027)</li>
-            <li>Assistente Lateral local, Leitor PDF/Foto local e Catálogo / Encarte do Dia (R$ 0,00)</li>
-            <li>Outros Aparelhos na Loja sem taxa por terminal (funciona sem internet)</li>
-            <li>Controle Remoto do Dono no celular (<em>funciona somente com internet</em>)</li>
+            <li data-so-camelo hidden>Só o celular, sem computador; funciona sem sinal na rua</li>
+            <li data-so-camelo hidden>Vendas e clientes guardados no seu aparelho, com cópia de segurança para o WhatsApp ou Drive</li>
+            <li data-so-loja>Assistente Lateral local, Leitor PDF/Foto local e Catálogo / Encarte do Dia (R$ 0,00)</li>
+            <li data-so-loja>Outros Aparelhos na Loja sem taxa por terminal (funciona sem internet)</li>
+            <li data-so-loja>Controle Remoto do Dono no celular (<em>funciona somente com internet</em>)</li>
             <li>Código de Ativação na tela após a confirmação do pagamento</li>
           </ul>
-          <p class="nota-pequena resumo-multilojas"><strong>Tem 2 ou 3 lojas?</strong> Escolha acima e receba 1 código por loja (20% OFF na 2.&ordf; loja e 30% OFF na 3.&ordf;, mesmo CPF ou mesma raiz de CNPJ). <a href="../#multilojas">Como funciona o Multi-Lojas</a>.</p>
+          <p class="nota-pequena resumo-multilojas" data-so-loja><strong>Tem 2 ou 3 lojas?</strong> Escolha acima e receba 1 código por loja (20% OFF na 2.&ordf; loja e 30% OFF na 3.&ordf;, mesmo CPF ou mesma raiz de CNPJ). <a href="../#multilojas">Como funciona o Multi-Lojas</a>.</p>
           <p class="nota-pequena" id="res-so-celular" hidden>Só o app no celular? Não precisa de computador. Para usar também no computador, veja os <a href="../baixar/">requisitos para baixar</a>.</p>
           <div class="win-req-caixa" data-requisito-windows>
             <p><strong>Requisito do PC:</strong> Funciona em qualquer PC com Windows 10 ou Windows 11 (64 bits) a partir de 4 GB de RAM. Não funciona em Windows 7 nem em versões 'Lite' modificadas.</p>
@@ -331,7 +409,7 @@
               </ol>
             </details>
           </div>
-          <p class="nota-pequena">Quer testar antes de assinar? <a id="res-teste-baixar" href="../baixar/" data-download-petshop>Baixe grátis e use 3 dias completos</a> ou abra a <a id="res-teste-demo" href="../demo/petshop/">demonstração no navegador</a>.</p>
+          <p class="nota-pequena">Quer testar antes de assinar? <a data-so-loja id="res-teste-baixar" href="../baixar/" data-download-petshop>Baixe grátis e use 3 dias completos</a><a data-so-camelo hidden href="../app-camelo/">Use 3 dias grátis no celular</a> ou abra a <a id="res-teste-demo" href="../demo/petshop/">demonstração no navegador</a>.</p>
         </aside>
       </div>
       <div class="recipiente">
@@ -358,11 +436,19 @@
           <h2>Dúvidas sobre a assinatura</h2>
         </div>
         <div class="faq">
-          <details>
+          <details data-so-camelo hidden>
+            <summary>Posso usar em mais de um celular?</summary>
+            <p>Cada assinatura vale para um celular, com os dados guardados nele. Se trocar de aparelho, leve a cópia de segurança e fale com a equipe de suporte para mudar a assinatura.</p>
+          </details>
+          <details data-so-camelo hidden>
+            <summary>E se eu parar de assinar o Camelô?</summary>
+            <p>Seus dados continuam no celular e você ainda pode guardar uma cópia deles. Só não dá para anotar vendas novas até renovar.</p>
+          </details>
+          <details data-so-loja>
             <summary>Tudo vem liberado mesmo sem plano mais caro?</summary>
             <p>Sim. Cada vertente tem Plano Único Completo: vendas/atendimentos ilimitados, Catálogo / Encarte do Dia, Assistente Lateral local, Leitor PDF/Foto local, Outros Aparelhos na Loja sem taxa por terminal e Controle Remoto do Dono (somente com internet).</p>
           </details>
-          <details>
+          <details data-so-loja>
             <summary>Trocou ou perdeu o computador?</summary>
             <p>Use o seu Código de Recuperação ou fale com o suporte para transferir a licença. Para abrir outra instalação independente, fora da rede com desconto, sempre é possível assinar uma licença avulsa a preço cheio.</p>
           </details>
@@ -374,7 +460,7 @@
             <summary>Posso desistir depois de pagar?</summary>
             <p>Sim. Em até 7 dias depois do pagamento você recebe o valor de volta, integral, pelo mesmo meio de pagamento (Art. 49 do Código de Defesa do Consumidor).</p>
           </details>
-          <details>
+          <details data-so-loja>
             <summary>E se eu parar de assinar?</summary>
             <p>Seus dados continuam no seu computador e a exportação segue sempre liberada: planilhas, XMLs das notas e cópia de segurança.</p>
           </details>
@@ -393,6 +479,16 @@
         <div>
           <h4>Sistemas</h4>
           <ul>
+            <li><a href="../acaiteria/">Açaíteria &amp; Sorveteria</a></li>
+            <li><a href="../construcao/">Material de Construção &amp; Ferragens</a></li>
+            <li><a href="../assistencia/">Assistência Técnica &amp; Oficina</a></li>
+            <li><a href="../adega/">Distribuidora de Bebidas &amp; Adega</a></li>
+            <li><a href="../lanchonete/">Hamburgueria &amp; Lanchonete</a></li>
+            <li><a href="../moda/">Moda, Roupas &amp; Calçados</a></li>
+            <li><a href="../camelo/">Camelô &amp; Ambulante</a></li>
+            <li><a href="../beleza/">Beleza, Barbearia &amp; Estética</a></li>
+            <li><a href="../papelaria/">Papelaria &amp; Armarinho</a></li>
+            <li><a href="../mercado/">Mercado &amp; Mercearia</a></li>
             <li><a href="../hortifruti/">Hortifrúti &amp; Mercearia</a></li>
             <li><a href="../perfumaria/">Perfumaria &amp; Cosméticos</a></li>
             <li><a href="../petshop/">Pet Shop &amp; Casa de Ração</a></li>
@@ -409,6 +505,9 @@
             <li><a href="../diagnostico/">Diagnóstico</a></li>
             <li><a href="../promocoes/">Promoções</a></li>
             <li><a href="../guias/">Guias Práticos</a></li>
+            <li><a href="../equipamentos/">Equipamentos</a></li>
+            <li><a href="../comparativo/">Comparação</a></li>
+            <li><a href="../migrar/">Traga sua planilha</a></li>
           </ul>
         </div>
         <div>

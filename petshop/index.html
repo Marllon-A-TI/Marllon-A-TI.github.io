@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' https://media.erpfluxo.com.br; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Fluxo Pet Shop &amp; Casa de Ração — Sistema completo em Plano Único</title>
   <meta name="description" content="Fluxo Pet Shop &amp; Casa de Ração (R$ 69,99/mês) e Combo com Banho &amp; Tosa (R$ 79,99/mês) em Plano Único Completo: ração a granel em 1 clique, Catálogo de Vendas, Assistente Lateral, Leitor de nota (arquivo, PDF ou foto) local, Controle Remoto e NFC-e 2027 (RJ).">
@@ -14,6 +14,15 @@
   <meta property="og:url" content="https://erpfluxo.com.br/petshop/">
   <meta property="og:title" content="Fluxo Pet Shop &amp; Casa de Ração — Sistema completo em Plano Único">
   <meta property="og:description" content="R$ 69,99/mês no Pet Shop ou R$ 79,99/mês no Combo com Banho &amp; Tosa: tudo incluído, instalação grátis e 3 dias sem cartão.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/petshop.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo Pet Shop &amp; Casa de Ração">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fluxo Pet Shop &amp; Casa de Ração — Sistema completo em Plano Único">
+  <meta name="twitter:description" content="R$ 69,99/mês no Pet Shop ou R$ 79,99/mês no Combo com Banho &amp; Tosa: tudo incluído, instalação grátis e 3 dias sem cartão.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/petshop.png">
   <meta name="theme-color" content="#0d6efd">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -22,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
   <script src="../assets/js/promocoes_estado.js" defer></script>
@@ -36,12 +46,9 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
-        <li><a href="../hortifruti/">Hortifrúti</a></li>
-        <li><a href="../perfumaria/">Perfumaria</a></li>
-        <li><a href="../petshop/" aria-current="page">Pet Shop</a></li>
-        <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
-        <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../#ofertas">Sistemas</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
+        <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=petshop&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
@@ -83,6 +90,16 @@
         </div>
         <div class="cm-destaque-area" data-comerciais-destaque></div>
         <div class="cm-grade" data-comerciais-grade hidden></div>
+      </div>
+    </section>
+
+    <section class="secao faixa-escura comerciais" id="videos" data-videos-vertente="petshop" aria-labelledby="t-videos" hidden>
+      <div class="recipiente">
+        <div class="secao-cabeca">
+          <span class="ed-kicker">Na prática</span>
+          <h2 id="t-videos">Veja o Fluxo Pet Shop &amp; Casa de Ração funcionando</h2>
+        </div>
+        <div class="cm-grade" data-videos-grade></div>
       </div>
     </section>
 
@@ -395,8 +412,8 @@
             <h3>Instalador do Fluxo Pet Shop</h3>
             <p>Para computadores com Windows 10 ou Windows 11 (64 bits).</p>
             <ul class="download-dados">
-              <li><span>Versão</span><span data-versao-instalador>0.15.6</span></li>
-              <li><span>Tamanho</span><span data-tamanho-instalador>cerca de 86 MB</span></li>
+              <li><span>Versão</span><span data-versao-instalador>0.17.0</span></li>
+              <li><span>Tamanho</span><span data-tamanho-instalador>cerca de 95 MB</span></li>
               <li><span>Custo da instalação</span><span>R$ 0,00</span></li>
               <li><span>Teste grátis</span><span>3 dias sem cartão</span></li>
             </ul>
@@ -494,6 +511,16 @@
         <div>
           <h4>Sistemas</h4>
           <ul>
+            <li><a href="../acaiteria/">Açaíteria &amp; Sorveteria</a></li>
+            <li><a href="../construcao/">Material de Construção &amp; Ferragens</a></li>
+            <li><a href="../assistencia/">Assistência Técnica &amp; Oficina</a></li>
+            <li><a href="../adega/">Distribuidora de Bebidas &amp; Adega</a></li>
+            <li><a href="../lanchonete/">Hamburgueria &amp; Lanchonete</a></li>
+            <li><a href="../moda/">Moda, Roupas &amp; Calçados</a></li>
+            <li><a href="../camelo/">Camelô &amp; Ambulante</a></li>
+            <li><a href="../beleza/">Beleza, Barbearia &amp; Estética</a></li>
+            <li><a href="../papelaria/">Papelaria &amp; Armarinho</a></li>
+            <li><a href="../mercado/">Mercado &amp; Mercearia</a></li>
             <li><a href="../hortifruti/">Hortifrúti &amp; Mercearia</a></li>
             <li><a href="./" aria-current="page">Pet Shop &amp; Casa de Ração</a></li>
             <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
@@ -511,6 +538,9 @@
             <li><a href="../guias/">Guias Práticos</a></li>
             <li><a href="../rj/">Cidades do RJ</a></li>
             <li><a href="../changelog/">Novidades</a></li>
+            <li><a href="../equipamentos/">Equipamentos</a></li>
+            <li><a href="../comparativo/">Comparação</a></li>
+            <li><a href="../migrar/">Traga sua planilha</a></li>
           </ul>
         </div>
         <div>

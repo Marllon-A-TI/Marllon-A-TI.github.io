@@ -1311,6 +1311,25 @@ a[data-sem-numero] {
     overflow-x: visible;
     scroll-snap-type: none;
   }
+
+  /* Coluna estreita no computador: a etiqueta de status desce para baixo do nome em vez de passar da coluna. */
+  .semana-7 .card-pet {
+    padding: 8px;
+  }
+
+  .semana-7 .card-pet-topo {
+    flex-wrap: wrap;
+  }
+
+  .semana-7 .card-pet-nome {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .semana-7 .contador-pill {
+    max-width: 100%;
+    padding: 2px 6px;
+  }
 }
 
 .semana-col {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' https://media.erpfluxo.com.br; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Fluxo Perfumaria &amp; Cosméticos — Balcão em grade, kits presente, vale-troca e revista digital</title>
   <meta name="description" content="Fluxo Perfumaria &amp; Cosméticos: Plano Único Completo por R$ 49,99/mês. Balcão em grade com variações (ml/fragrância/cor), Kits Presente com baixa automática, Vale-Troca sem preço, Vale-Presente, Fidelidade &amp; Aniversariantes, Comissões por Vendedora, Encomendas de Revista, Revista Digital e NFC-e 2027.">
@@ -14,6 +14,15 @@
   <meta property="og:url" content="https://erpfluxo.com.br/perfumaria/">
   <meta property="og:title" content="Fluxo Perfumaria &amp; Cosméticos — Sistema completo para perfumarias, cosméticos e presentes">
   <meta property="og:description" content="Plano Único Completo por R$ 49,99/mês: Balcão em grade com variações, Kits Presente, Vale-Troca sem preço, Vale-Presente, Fidelidade, Comissões, Encomendas de Revista e NFC-e (RJ). 3 dias grátis sem cartão.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/perfumaria.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo Perfumaria &amp; Cosméticos">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fluxo Perfumaria &amp; Cosméticos — Sistema completo para perfumarias, cosméticos e presentes">
+  <meta name="twitter:description" content="Plano Único Completo por R$ 49,99/mês: Balcão em grade com variações, Kits Presente, Vale-Troca sem preço, Vale-Presente, Fidelidade, Comissões, Encomendas de Revista e NFC-e (RJ). 3 dias grátis sem cartão.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/perfumaria.png">
   <meta name="theme-color" content="#881337">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -22,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
   <script src="../assets/js/promocoes_estado.js" defer></script>
@@ -36,10 +46,9 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
-        <li><a href="./" aria-current="page">Perfumaria</a></li>
         <li><a href="../#ofertas">Sistemas</a></li>
-        <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
+        <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=perfumaria&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
@@ -76,6 +85,16 @@
           <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/perfumaria_pdv_grade.webp" data-prova-largura="1366" data-prova-altura="840" data-prova-titulo="Balcão em Grade Visual com Variações &amp; Presente" data-prova-legenda="Grade visual com filtros por marca/público/tipo, variações de volume (50ml/100ml) e opção 'Vai para presente?' em 1 clique." data-prova-alt="Balcão em Grade Visual do Fluxo Perfumaria e Cosméticos com filtros, variações de ml e marcação de presente"><img src="../assets/img/provas/perfumaria_pdv_grade.webp" alt="Balcão em Grade Visual do Fluxo Perfumaria e Cosméticos com filtros, variações de ml e marcação de presente" width="1366" height="840" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
           <figcaption class="janela-legenda">Tela real do Fluxo Perfumaria · dados de exemplo · <a href="../por-dentro/">ver todas as telas reais</a></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="secao faixa-escura comerciais" id="videos" data-videos-vertente="perfumaria" aria-labelledby="t-videos" hidden>
+      <div class="recipiente">
+        <div class="secao-cabeca">
+          <span class="ed-kicker">Na prática</span>
+          <h2 id="t-videos">Veja o Fluxo Perfumaria &amp; Cosméticos funcionando</h2>
+        </div>
+        <div class="cm-grade" data-videos-grade></div>
       </div>
     </section>
 
@@ -268,8 +287,8 @@
             <h3>Instalador do Fluxo Perfumaria &amp; Cosméticos</h3>
             <p>Para computadores com Windows 10 ou Windows 11 (64 bits).</p>
             <ul class="download-dados">
-              <li><span>Versão</span><span data-versao-instalador-perfumaria>0.15.6</span></li>
-              <li><span>Tamanho</span><span data-tamanho-instalador-perfumaria>cerca de 86 MB</span></li>
+              <li><span>Versão</span><span data-versao-instalador-perfumaria>0.17.0</span></li>
+              <li><span>Tamanho</span><span data-tamanho-instalador-perfumaria>cerca de 95 MB</span></li>
               <li><span>Custo da instalação</span><span>R$ 0,00</span></li>
               <li><span>Teste grátis</span><span>3 dias completos</span></li>
             </ul>
@@ -277,7 +296,7 @@
               <a class="botao botao-claro" href="#guia" data-download-perfumaria data-download-direto-perfumaria><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar instalador (.exe)</a>
               <a class="botao botao-contorno-claro" href="../assinar/?oferta=perfumaria&amp;isolado=1">Assinar agora</a>
             </div>
-            <p class="aviso-download" data-download-status-perfumaria>Instalador unificado v0.15.0 em preparação; teste o Demo Interativo agora.</p>
+            <p class="aviso-download" data-download-status-perfumaria>Download direto e gratuito.</p>
           </div>
 
           <div id="guia">
@@ -375,6 +394,9 @@
             <li><a href="../diagnostico/">Diagnóstico</a></li>
             <li><a href="../promocoes/">Promoções</a></li>
             <li><a href="../guias/">Guias Práticos</a></li>
+            <li><a href="../equipamentos/">Equipamentos</a></li>
+            <li><a href="../comparativo/">Comparação</a></li>
+            <li><a href="../migrar/">Traga sua planilha</a></li>
           </ul>
         </div>
         <div>

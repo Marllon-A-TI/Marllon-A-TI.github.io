@@ -3,17 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' https://media.erpfluxo.com.br; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Fluxo Hortifrúti &amp; Mercearia — Balcão rápido, balança, atacarejo e perdas no Lucro Real</title>
-  <meta name="description" content="Fluxo Hortifrúti &amp; Mercearia: Plano Único Completo por R$ 49,99/mês. Balcão rápido com PLU, etiqueta de balança, tara em 1 clique, atacarejo, perdas e quebras no Lucro Real, validade validade (vence primeiro), etiquetas de gôndola, Encarte do Dia e NFC-e própria (RJ).">
+  <meta name="description" content="Fluxo Hortifrúti &amp; Mercearia: Plano Único Completo por R$ 49,99/mês. Balcão rápido com PLU, etiqueta de balança, tara em 1 clique, atacarejo, perdas e quebras no Lucro Real, validade (vence primeiro), etiquetas de gôndola, Encarte do Dia e NFC-e própria (RJ).">
   <link rel="canonical" href="https://erpfluxo.com.br/hortifruti/">
   <meta property="og:site_name" content="Fluxo">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://erpfluxo.com.br/hortifruti/">
   <meta property="og:title" content="Fluxo Hortifrúti &amp; Mercearia — Sistema completo para sacolão, hortifrúti e mercearia">
-  <meta property="og:description" content="Plano Único Completo por R$ 49,99/mês: Balcão rápido por PLU e etiqueta de balança, tara em 1 clique, atacarejo, perdas de perecíveis no Lucro Real, validade validade (vence primeiro), Encarte do Dia e NFC-e (RJ). Instalação R$ 0,00 e 3 dias grátis.">
+  <meta property="og:description" content="Plano Único Completo por R$ 49,99/mês: Balcão rápido por PLU e etiqueta de balança, tara em 1 clique, atacarejo, perdas de perecíveis no Lucro Real, validade (vence primeiro), Encarte do Dia e NFC-e (RJ). Instalação R$ 0,00 e 3 dias grátis.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/hortifruti.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo Hortifrúti &amp; Mercearia">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fluxo Hortifrúti &amp; Mercearia — Sistema completo para sacolão, hortifrúti e mercearia">
+  <meta name="twitter:description" content="Plano Único Completo por R$ 49,99/mês: Balcão rápido por PLU e etiqueta de balança, tara em 1 clique, atacarejo, perdas de perecíveis no Lucro Real, validade (vence primeiro), Encarte do Dia e NFC-e (RJ). Instalação R$ 0,00 e 3 dias grátis.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/hortifruti.png">
   <meta name="theme-color" content="#0b2c1a">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -22,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
   <script src="../assets/js/promocoes_estado.js" defer></script>
@@ -36,10 +46,9 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
-        <li><a href="./" aria-current="page">Hortifrúti</a></li>
         <li><a href="../#ofertas">Sistemas</a></li>
-        <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
+        <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=hortifruti&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
@@ -73,9 +82,19 @@
 
         <figure class="janela janela-real" data-inclinar>
           <div class="janela-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/hortifruti_pdv_rapido.webp" data-prova-largura="1366" data-prova-altura="840" data-prova-titulo="Balcão rápido com PLU, balança, tara e atacarejo" data-prova-legenda="Código PLU curto, etiqueta de balança, desconto de tara em 1 clique e preço de atacarejo/caixa automático." data-prova-alt="Balcão de Vendas do Fluxo Hortifrúti e Mercearia com busca PLU, balança, tara rápida e tabela de produtos frescos"><img src="../assets/img/provas/hortifruti_pdv_rapido.webp" alt="Balcão de Vendas do Fluxo Hortifrúti e Mercearia com busca PLU, balança, tara rápida e tabela de produtos frescos" width="1366" height="840" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
+          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/hortifruti_pdv_rapido.webp" data-prova-largura="1366" data-prova-altura="1300" data-prova-titulo="Balcão limpo do Hortifrúti" data-prova-legenda="Um campo de busca para nome, código ou etiqueta da balança, balança e tara recolhidas e destaque para o total." data-prova-alt="Balcão de vendas do Fluxo Hortifrúti com um campo de busca, produtos em cartões, itens do cupom e total da compra"><img src="../assets/img/provas/hortifruti_pdv_rapido.webp" alt="Balcão de vendas do Fluxo Hortifrúti com um campo de busca, produtos em cartões, itens do cupom e total da compra" width="1366" height="1300" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
           <figcaption class="janela-legenda">Tela real do Fluxo Hortifrúti · dados de exemplo · <a href="../por-dentro/">ver todas as telas reais</a></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="secao faixa-escura comerciais" id="videos" data-videos-vertente="hortifruti" aria-labelledby="t-videos" hidden>
+      <div class="recipiente">
+        <div class="secao-cabeca">
+          <span class="ed-kicker">Na prática</span>
+          <h2 id="t-videos">Veja o Fluxo Hortifrúti &amp; Mercearia funcionando</h2>
+        </div>
+        <div class="cm-grade" data-videos-grade></div>
       </div>
     </section>
 
@@ -109,8 +128,8 @@
           </li>
           <li>
             <span class="icone-redondo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-            <h3>Preços do Dia, Entrada Rápida CEASA &amp; Validade validade (vence primeiro)</h3>
-            <p>Faça <strong>Alteração de Preços do Dia</strong> em segundos, lance compras pela <strong>Entrada Rápida CEASA</strong>, acompanhe lotes que vencem primeiro (validade (vence primeiro)) e mantenha a <strong>NFC-e pronta para 2027 (Regras Fiscais por Categoria)</strong>.</p>
+            <h3>Preços do Dia, Entrada Rápida CEASA &amp; Validade (vence primeiro)</h3>
+            <p>Faça <strong>Alteração de Preços do Dia</strong> em segundos, lance compras pela <strong>Entrada Rápida CEASA</strong>, acompanhe lotes que vencem primeiro (vence primeiro) e mantenha a <strong>NFC-e pronta para 2027 (Regras Fiscais por Categoria)</strong>.</p>
           </li>
           <li>
             <span class="icone-redondo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></span>
@@ -191,7 +210,7 @@
             <ul class="lista-check">
               <li>Balcão rápido com PLU, scanner, etiqueta de balança e tara em 1 clique</li>
               <li>Preços de varejo e atacarejo/caixa fechada automáticos no carrinho</li>
-              <li>Perdas &amp; Quebras de perecíveis descontadas no Lucro Real + validade validade (vence primeiro)</li>
+              <li>Perdas &amp; Quebras de perecíveis descontadas no Lucro Real + validade (vence primeiro)</li>
               <li>Etiquetas de gôndola (A4 / térmica 58 e 80 mm) e Cartazete "Oferta do Dia"</li>
               <li>Catálogo / Encarte do Dia para WhatsApp, PDF e Stories/Feed (R$ 0,00)</li>
               <li>Assistente Lateral local e Leitor de nota (arquivo, PDF ou foto) local (R$ 0,00)</li>
@@ -256,8 +275,8 @@
             <h3>Instalador do Fluxo Hortifrúti &amp; Mercearia</h3>
             <p>Para computadores com Windows 10 ou Windows 11 (64 bits).</p>
             <ul class="download-dados">
-              <li><span>Versão</span><span data-versao-instalador-hortifruti>0.15.6</span></li>
-              <li><span>Tamanho</span><span data-tamanho-instalador-hortifruti>cerca de 86 MB</span></li>
+              <li><span>Versão</span><span data-versao-instalador-hortifruti>0.17.0</span></li>
+              <li><span>Tamanho</span><span data-tamanho-instalador-hortifruti>cerca de 95 MB</span></li>
               <li><span>Custo da instalação</span><span>R$ 0,00</span></li>
               <li><span>Teste grátis</span><span>3 dias completos</span></li>
             </ul>
@@ -363,6 +382,9 @@
             <li><a href="../diagnostico/">Diagnóstico</a></li>
             <li><a href="../promocoes/">Promoções</a></li>
             <li><a href="../guias/">Guias Práticos</a></li>
+            <li><a href="../equipamentos/">Equipamentos</a></li>
+            <li><a href="../comparativo/">Comparação</a></li>
+            <li><a href="../migrar/">Traga sua planilha</a></li>
           </ul>
         </div>
         <div>

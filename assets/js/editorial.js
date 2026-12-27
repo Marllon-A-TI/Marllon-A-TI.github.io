@@ -248,6 +248,33 @@
     if (/\/petshop\/?$/i.test(p)) {
       return "petshop";
     }
+    if (/\/mercado\/?$/i.test(p)) {
+      return "mercado";
+    }
+    if (/\/papelaria\/?$/i.test(p)) {
+      return "papelaria";
+    }
+    if (/\/beleza\/?$/i.test(p)) {
+      return "beleza";
+    }
+    if (/\/construcao\/?$/i.test(p)) {
+      return "construcao";
+    }
+    if (/\/assistencia\/?$/i.test(p)) {
+      return "assistencia";
+    }
+    if (/\/adega\/?$/i.test(p)) {
+      return "adega";
+    }
+    if (/\/lanchonete\/?$/i.test(p)) {
+      return "lanchonete";
+    }
+    if (/\/moda\/?$/i.test(p)) {
+      return "moda";
+    }
+    if (/\/acaiteria\/?$/i.test(p)) {
+      return "acaiteria";
+    }
     if (/\/hortifruti\/?$/i.test(p)) {
       return "hortifruti";
     }
@@ -281,7 +308,7 @@
       aoFalhar();
     });
     video.addEventListener("play", function () {
-      document.querySelectorAll("[data-comerciais] video").forEach(function (outro) {
+      document.querySelectorAll("[data-comerciais] video, [data-videos-vertente] video").forEach(function (outro) {
         if (outro !== video && !outro.paused) {
           outro.pause();
         }

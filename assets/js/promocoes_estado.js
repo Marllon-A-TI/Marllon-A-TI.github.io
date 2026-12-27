@@ -10,6 +10,16 @@
   var raiz = document.documentElement.getAttribute("data-raiz") || "./";
 
   var ROTULOS_VERTENTE = {
+    acaiteria: "Fluxo Açaíteria & Sorveteria",
+    construcao: "Fluxo Material de Construção & Ferragens",
+    assistencia: "Fluxo Assistência Técnica & Oficina",
+    adega: "Fluxo Distribuidora de Bebidas & Adega",
+    lanchonete: "Fluxo Hamburgueria & Lanchonete",
+    moda: "Fluxo Moda, Roupas & Calçados",
+    camelo: "Fluxo Camelô & Ambulante",
+    servicos_salao: "Fluxo Beleza, Barbearia & Estética",
+    papelaria: "Fluxo Papelaria & Armarinho",
+    mercado: "Fluxo Mercado & Mercearia",
     hortifruti: "Fluxo Hortifrúti & Mercearia",
     petshop: "Fluxo Pet Shop & Casa de Ração",
     banho_tosa: "Fluxo Banho & Tosa",

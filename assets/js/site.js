@@ -117,27 +117,92 @@
         exibZap[w].hidden = false;
       }
     }
+    /* data-sem-whats-fluxo: no catálogo da loja o cliente fala com a LOJA, nunca com a equipe do Fluxo. */
     /* As demos simulam a tela cheia do ERP e não carregam o CSS do site: sem botão flutuante lá. */
     var emDemo = /\/demo\//.test(window.location.pathname);
-    if (geral && !emDemo) {
-      var botao = el("a", "whats-flutuante", zapFmt ? "WhatsApp · " + zapFmt : "WhatsApp");
+    if (geral && !emDemo && !document.body.hasAttribute("data-sem-whats-fluxo")) {
+      var botao = el("a", "whats-flutuante", "WhatsApp");
+      if (zapFmt) {
+        botao.appendChild(el("span", "whats-numero", " · " + zapFmt)); /* na barra do celular fica só "WhatsApp" */
+      }
       botao.setAttribute("href", geral);
       botao.setAttribute("target", "_blank");
       botao.setAttribute("rel", "noopener noreferrer");
       botao.setAttribute("aria-label", "Falar com a equipe no WhatsApp" + (zapFmt ? " " + zapFmt : ""));
-      document.body.appendChild(botao);
+      posicionarWhats(botao);
       evitarSobreposicaoWhats(botao);
     }
   }
 
-  /* O botão flutuante do WhatsApp nunca cobre Total, "Ver na tela", legendas ou campos de formulário:
-     quando o retângulo dele cruza um desses elementos visíveis, ele se recolhe (some e deixa clicar embaixo). */
+  /* No celular e no /assinar/ o botão fica dentro da barra do topo: ali ele nunca passa por cima de texto nem do Total.
+     No computador, nas outras páginas, continua flutuando no canto. Página sem barra: vai para o fim da página, no fluxo. */
+  function posicionarWhats(botao) {
+    var menu = document.querySelector(".topo-linha [data-menu-botao]");
+    var barra = menu ? menu.closest(".topo-linha") : null; /* apps do dono e do parceiro: a barra já tem o selo de internet */
+    var estreita = window.matchMedia("(max-width: 900px)");
+    var noCheckout = !!document.querySelector(".resumo-total");
+    function aplicar() {
+      var fixo = !estreita.matches && !noCheckout;
+      botao.classList.toggle("whats-no-topo", !fixo && !!barra);
+      botao.classList.toggle("whats-no-fim", !fixo && !barra);
+      if (!fixo && barra) {
+        menu.parentNode.insertBefore(botao, menu);
+      } else {
+        document.body.appendChild(botao);
+      }
+    }
+    aplicar();
+    estreita.addEventListener("change", aplicar);
+  }
+
+  /* O botão flutuante do WhatsApp nunca cobre Total, "Ver na tela", legendas, campos nem texto nenhum da página:
+     quando o retângulo dele cruza qualquer um deles, ele se recolhe (some e deixa clicar embaixo). */
   function evitarSobreposicaoWhats(botao) {
     var seletor = ".resumo-total, .prova-ver, .janela-legenda, figcaption, .prova-mini-botao, .prova-cartao-botao, " +
       ".janela-real-botao, .oferta-preco, .vc-cartao h3, input, select, textarea, .campo-rotulo, [data-evita-whats]";
     var agendado = false;
+    /* A lista acima não conhece todo título, parágrafo e botão do site: aqui olhamos o que está mesmo embaixo dele. */
+    function temConteudoEmbaixo(r) {
+      var colunas = [0.04, 0.2, 0.4, 0.6, 0.8, 0.96];
+      var alturas = [0.08, 0.5, 0.92];
+      var vistos = [];
+      for (var c = 0; c < colunas.length; c += 1) {
+        for (var h = 0; h < alturas.length; h += 1) {
+          var pilha = document.elementsFromPoint(r.left + r.width * colunas[c], r.top + r.height * alturas[h]);
+          var alvo = pilha[0] && botao.contains(pilha[0]) ? pilha.filter(function (e) { return !botao.contains(e); })[0] : pilha[0];
+          if (!alvo || vistos.indexOf(alvo) >= 0) {
+            continue;
+          }
+          vistos.push(alvo);
+          if (alvo.matches(".botao, button, input, select, textarea") || textoCruza(alvo, r)) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+    function textoCruza(elemento, r) {
+      for (var no = elemento.firstChild; no; no = no.nextSibling) {
+        if (no.nodeType !== 3 || !no.data.trim()) {
+          continue;
+        }
+        var faixa = document.createRange();
+        faixa.selectNodeContents(no);
+        var linhas = faixa.getClientRects();
+        for (var i = 0; i < linhas.length; i += 1) {
+          if (linhas[i].left < r.right && linhas[i].right > r.left && linhas[i].top < r.bottom && linhas[i].bottom > r.top) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
     function checar() {
       agendado = false;
+      if (botao.classList.contains("whats-no-topo") || botao.classList.contains("whats-no-fim")) {
+        botao.classList.remove("whats-recuado");
+        return;
+      }
       var r = botao.getBoundingClientRect();
       var alturaJanela = window.innerHeight || document.documentElement.clientHeight;
       var alvos = document.querySelectorAll(seletor);
@@ -149,6 +214,7 @@
         }
         cobre = a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top;
       }
+      cobre = cobre || temConteudoEmbaixo(r);
       if (botao.classList.contains("whats-recuado") !== cobre) {
         botao.classList.toggle("whats-recuado", cobre);
       }
@@ -161,6 +227,7 @@
     }
     window.addEventListener("scroll", agendar, { passive: true });
     window.addEventListener("resize", agendar, { passive: true });
+    document.addEventListener("click", function () { window.setTimeout(agendar, 60); }); /* abas e perguntas mudam o que está embaixo */
     window.setTimeout(agendar, 400);
     window.setTimeout(agendar, 1500);
   }
@@ -263,6 +330,55 @@
     var url = urlInstaladorValida(cfg.urlInstaladorPetShop);
     var urlHf = urlInstaladorValida(cfg.urlInstaladorHortifruti);
     var urlPf = urlInstaladorValida(cfg.urlInstaladorPerfumaria);
+    var urlMk = urlInstaladorValida(cfg.urlInstaladorMercado);
+    var urlPp = urlInstaladorValida(cfg.urlInstaladorPapelaria);
+    var urlBl = urlInstaladorValida(cfg.urlInstaladorBeleza);
+    var urlAc = urlInstaladorValida(cfg.urlInstaladorAcaiteria);
+    var urlCt = urlInstaladorValida(cfg.urlInstaladorConstrucao);
+    var versoesCt = document.querySelectorAll("[data-versao-instalador-construcao]");
+    for (i = 0; i < versoesCt.length; i += 1) {
+      versoesCt[i].textContent = cfg.versaoInstaladorConstrucao || "-";
+    }
+    var tamanhosCt = document.querySelectorAll("[data-tamanho-instalador-construcao]");
+    for (i = 0; i < tamanhosCt.length; i += 1) {
+      tamanhosCt[i].textContent = cfg.tamanhoInstaladorConstrucao || "-";
+    }
+    var botoesCt = document.querySelectorAll("[data-download-direto-construcao]");
+    conectarBotao(botoesCt, urlCt);
+    var urlAt = urlInstaladorValida(cfg.urlInstaladorAssistencia);
+    var versoesAt = document.querySelectorAll("[data-versao-instalador-assistencia]");
+    for (i = 0; i < versoesAt.length; i += 1) {
+      versoesAt[i].textContent = cfg.versaoInstaladorAssistencia || "-";
+    }
+    var tamanhosAt = document.querySelectorAll("[data-tamanho-instalador-assistencia]");
+    for (i = 0; i < tamanhosAt.length; i += 1) {
+      tamanhosAt[i].textContent = cfg.tamanhoInstaladorAssistencia || "-";
+    }
+    var botoesAt = document.querySelectorAll("[data-download-direto-assistencia]");
+    conectarBotao(botoesAt, urlAt);
+    var urlAd = urlInstaladorValida(cfg.urlInstaladorAdega);
+    var versoesAd = document.querySelectorAll("[data-versao-instalador-adega]");
+    for (i = 0; i < versoesAd.length; i += 1) {
+      versoesAd[i].textContent = cfg.versaoInstaladorAdega || "-";
+    }
+    var tamanhosAd = document.querySelectorAll("[data-tamanho-instalador-adega]");
+    for (i = 0; i < tamanhosAd.length; i += 1) {
+      tamanhosAd[i].textContent = cfg.tamanhoInstaladorAdega || "-";
+    }
+    var botoesAd = document.querySelectorAll("[data-download-direto-adega]");
+    conectarBotao(botoesAd, urlAd);
+    var urlLn = urlInstaladorValida(cfg.urlInstaladorLanchonete);
+    var versoesLn = document.querySelectorAll("[data-versao-instalador-lanchonete]");
+    for (i = 0; i < versoesLn.length; i += 1) {
+      versoesLn[i].textContent = cfg.versaoInstaladorLanchonete || "-";
+    }
+    var tamanhosLn = document.querySelectorAll("[data-tamanho-instalador-lanchonete]");
+    for (i = 0; i < tamanhosLn.length; i += 1) {
+      tamanhosLn[i].textContent = cfg.tamanhoInstaladorLanchonete || "-";
+    }
+    var botoesLn = document.querySelectorAll("[data-download-direto-lanchonete]");
+    conectarBotao(botoesLn, urlLn);
+    var urlMd = urlInstaladorValida(cfg.urlInstaladorModa);
     var botoes = document.querySelectorAll("[data-download-direto]"); /* os demais botões levam a /baixar/ */
     var botoesHf = document.querySelectorAll("[data-download-direto-hortifruti]");
     var botoesPf = document.querySelectorAll("[data-download-direto-perfumaria]");
@@ -294,6 +410,51 @@
     for (i = 0; i < tamanhosPf.length; i += 1) {
       tamanhosPf[i].textContent = cfg.tamanhoInstaladorPerfumaria || "-";
     }
+    var versoesMk = document.querySelectorAll("[data-versao-instalador-mercado]");
+    for (i = 0; i < versoesMk.length; i += 1) {
+      versoesMk[i].textContent = cfg.versaoInstaladorMercado || "-";
+    }
+    var tamanhosMk = document.querySelectorAll("[data-tamanho-instalador-mercado]");
+    for (i = 0; i < tamanhosMk.length; i += 1) {
+      tamanhosMk[i].textContent = cfg.tamanhoInstaladorMercado || "-";
+    }
+    var versoesPp = document.querySelectorAll("[data-versao-instalador-papelaria]");
+    for (i = 0; i < versoesPp.length; i += 1) {
+      versoesPp[i].textContent = cfg.versaoInstaladorPapelaria || "-";
+    }
+    var tamanhosPp = document.querySelectorAll("[data-tamanho-instalador-papelaria]");
+    for (i = 0; i < tamanhosPp.length; i += 1) {
+      tamanhosPp[i].textContent = cfg.tamanhoInstaladorPapelaria || "-";
+    }
+    var versoesBl = document.querySelectorAll("[data-versao-instalador-beleza]");
+    for (i = 0; i < versoesBl.length; i += 1) {
+      versoesBl[i].textContent = cfg.versaoInstaladorBeleza || "-";
+    }
+    var tamanhosBl = document.querySelectorAll("[data-tamanho-instalador-beleza]");
+    for (i = 0; i < tamanhosBl.length; i += 1) {
+      tamanhosBl[i].textContent = cfg.tamanhoInstaladorBeleza || "-";
+    }
+    var versoesAc = document.querySelectorAll("[data-versao-instalador-acaiteria]");
+    for (i = 0; i < versoesAc.length; i += 1) {
+      versoesAc[i].textContent = cfg.versaoInstaladorAcaiteria || "-";
+    }
+    var tamanhosAc = document.querySelectorAll("[data-tamanho-instalador-acaiteria]");
+    for (i = 0; i < tamanhosAc.length; i += 1) {
+      tamanhosAc[i].textContent = cfg.tamanhoInstaladorAcaiteria || "-";
+    }
+    var versoesMd = document.querySelectorAll("[data-versao-instalador-moda]");
+    for (i = 0; i < versoesMd.length; i += 1) {
+      versoesMd[i].textContent = cfg.versaoInstaladorModa || "-";
+    }
+    var tamanhosMd = document.querySelectorAll("[data-tamanho-instalador-moda]");
+    for (i = 0; i < tamanhosMd.length; i += 1) {
+      tamanhosMd[i].textContent = cfg.tamanhoInstaladorModa || "-";
+    }
+    var botoesMk = document.querySelectorAll("[data-download-direto-mercado]");
+    var botoesPp = document.querySelectorAll("[data-download-direto-papelaria]");
+    var botoesBl = document.querySelectorAll("[data-download-direto-beleza]");
+    var botoesAc = document.querySelectorAll("[data-download-direto-acaiteria]");
+    var botoesMd = document.querySelectorAll("[data-download-direto-moda]");
     for (i = 0; i < status.length; i += 1) {
       status[i].textContent = url
         ? "Download direto e gratuito. Depois de instalar, você tem 3 dias para usar tudo sem pagar nada."
@@ -307,7 +468,7 @@
     for (i = 0; i < statusPf.length; i += 1) {
       statusPf[i].textContent = urlPf
         ? "Download direto e gratuito. Depois de instalar, você tem 3 dias para usar tudo sem pagar nada."
-        : "Instalador unificado v0.15.0 em preparação na próxima etapa; teste o Demo Interativo agora.";
+        : "Clique em Baixar instalador para ver o passo a passo de instalação no Windows 10 ou 11.";
     }
     function conectarBotao(listaBotoes, destinoUrl) {
       for (var k = 0; k < listaBotoes.length; k += 1) {
@@ -332,6 +493,11 @@
     conectarBotao(botoes, url);
     conectarBotao(botoesHf, urlHf);
     conectarBotao(botoesPf, urlPf);
+    conectarBotao(botoesMk, urlMk);
+    conectarBotao(botoesPp, urlPp);
+    conectarBotao(botoesBl, urlBl);
+    conectarBotao(botoesAc, urlAc);
+    conectarBotao(botoesMd, urlMd);
   }
 
   /* Decreto 7.962/2013: identificação do fornecedor no rodapé de todas as páginas (dados só no config_site.js). */
@@ -586,7 +752,7 @@
   var cfg = window.FLUXO_SITE_CONFIG || {};
   var API_BASE = String(cfg.urlApiCheckout || "https://fluxo-api-cliente-45065395815.southamerica-east1.run.app").replace(/\/+$/, "");
   var EVENTOS_OK = { visita: true, demo_iniciado: true, quiz_concluido: true, download_24h: true, checkout_iniciado: true };
-  var VERTENTES_OK = { petshop: true, banho_tosa: true, petshop_completo: true, hortifruti: true, perfumaria: true, geral: true };
+  var VERTENTES_OK = { petshop: true, banho_tosa: true, petshop_completo: true, mercado: true, papelaria: true, servicos_salao: true, acaiteria: true, moda: true, construcao: true, assistencia: true, adega: true, lanchonete: true, camelo: true, hortifruti: true, perfumaria: true, geral: true };
   var UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
   var RE_UTM = /^[a-z0-9][a-z0-9_.\-]{0,39}$/;
   var RE_PII = /@|\d{8,}|\d{3}\.\d{3}\.\d{3}|\(\d{2}\)/;
@@ -635,6 +801,36 @@
       return v;
     }
     var p = String(window.location.pathname || "").toLowerCase();
+    if (p.indexOf("/mercado") >= 0) {
+      return "mercado";
+    }
+    if (p.indexOf("/papelaria") >= 0) {
+      return "papelaria";
+    }
+    if (p.indexOf("/beleza") >= 0 || p.indexOf("/salao/") >= 0) {
+      return "servicos_salao";
+    }
+    if (p.indexOf("/construcao") >= 0) {
+      return "construcao";
+    }
+    if (p.indexOf("/assistencia") >= 0) {
+      return "assistencia";
+    }
+    if (p.indexOf("/adega") >= 0) {
+      return "adega";
+    }
+    if (p.indexOf("/lanchonete") >= 0) {
+      return "lanchonete";
+    }
+    if (p.indexOf("/moda") >= 0) {
+      return "moda";
+    }
+    if (p.indexOf("/acaiteria") >= 0) {
+      return "acaiteria";
+    }
+    if (p.indexOf("camelo") >= 0) {
+      return "camelo";
+    }
     if (p.indexOf("perfumaria") >= 0) {
       return "perfumaria";
     }
@@ -703,14 +899,14 @@
     var vAtual = vertenteDaPagina();
     enviarEventoFunil(
       "download_24h",
-      vAtual === "banho_tosa" ? "banho_tosa" : (vAtual === "hortifruti" ? "hortifruti" : (vAtual === "perfumaria" ? "perfumaria" : "petshop"))
+      vAtual === "banho_tosa" ? "banho_tosa" : (vAtual === "hortifruti" || vAtual === "mercado" || vAtual === "papelaria" || vAtual === "servicos_salao" || vAtual === "acaiteria" || vAtual === "moda" || vAtual === "construcao" || vAtual === "assistencia" || vAtual === "adega" || vAtual === "lanchonete" ? vAtual : (vAtual === "perfumaria" ? "perfumaria" : "petshop"))
     );
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     capturarUtms();
     enviarEventoFunil("visita");
-    var downloads = document.querySelectorAll("[data-download-petshop], [data-download-hortifruti], [data-download-perfumaria]");
+    var downloads = document.querySelectorAll("[data-download-petshop], [data-download-hortifruti], [data-download-perfumaria], [data-download-direto-mercado][download], [data-download-direto-papelaria][download], [data-download-direto-beleza][download], [data-download-direto-acaiteria][download], [data-download-direto-moda][download], [data-download-direto-construcao][download], [data-download-direto-assistencia][download], [data-download-direto-adega][download], [data-download-direto-lanchonete][download]");
     for (var i = 0; i < downloads.length; i += 1) {
       downloads[i].addEventListener("click", contarDownload);
     }
@@ -719,7 +915,7 @@
       demos[j].addEventListener("click", function (ev) {
         var href = String(ev.currentTarget.getAttribute("href") || "");
         var vDemo = href.indexOf("banho-tosa") >= 0 ? "banho_tosa"
-          : (href.indexOf("hortifruti") >= 0 ? "hortifruti"
+          : (href.indexOf("mercado") >= 0 ? "mercado" : href.indexOf("papelaria") >= 0 ? "papelaria" : href.indexOf("beleza") >= 0 ? "servicos_salao" : href.indexOf("acaiteria") >= 0 ? "acaiteria" : href.indexOf("release-moda") >= 0 ? "moda" : href.indexOf("release-construcao") >= 0 ? "construcao" : href.indexOf("release-assistencia") >= 0 ? "assistencia" : href.indexOf("release-adega") >= 0 ? "adega" : href.indexOf("release-lanchonete") >= 0 ? "lanchonete" : href.indexOf("hortifruti") >= 0 ? "hortifruti"
             : (href.indexOf("perfumaria") >= 0 ? "perfumaria" : "petshop"));
         enviarEventoFunil("demo_iniciado", vDemo);
       });

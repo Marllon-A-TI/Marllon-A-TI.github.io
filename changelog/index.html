@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Novidades e Comparativo Honesto — Fluxo</title>
-  <meta name="description" content="Acompanhe as entregas reais do Fluxo Pet Shop e Banho &amp; Tosa e veja o comparativo transparente entre Fluxo, caderno/planilha e sistemas pesados em nuvem.">
+  <meta name="description" content="Acompanhe as entregas reais dos sistemas Fluxo para o comércio de bairro e veja o comparativo transparente entre Fluxo, caderno/planilha e sistemas pesados em nuvem.">
   <link rel="canonical" href="https://erpfluxo.com.br/changelog/">
   <meta property="og:site_name" content="Fluxo">
   <meta property="og:type" content="website">
@@ -14,6 +14,15 @@
   <meta property="og:url" content="https://erpfluxo.com.br/changelog/">
   <meta property="og:title" content="Novidades e Comparativo Honesto — Fluxo">
   <meta property="og:description" content="Linha do tempo transparente das melhorias do Fluxo e comparativo direto com caderno/planilha e ERPs pesados em nuvem.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo: sistemas de gestão para o comércio de bairro">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Novidades e Comparativo Honesto — Fluxo">
+  <meta name="twitter:description" content="Linha do tempo transparente das melhorias do Fluxo e comparativo direto com caderno/planilha e ERPs pesados em nuvem.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -29,12 +38,9 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
-        <li><a href="../hortifruti/">Hortifrúti</a></li>
-        <li><a href="../perfumaria/">Perfumaria</a></li>
-        <li><a href="../petshop/">Pet Shop</a></li>
-        <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
-        <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../#ofertas">Sistemas</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
+        <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
@@ -52,6 +58,51 @@
       <section aria-labelledby="t-timeline">
         <h2 id="t-timeline">Entregas recentes</h2>
         <ol class="timeline-lista">
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-versao">v0.17.0</span>
+              <span>15 opções para o comércio de bairro</span>
+            </div>
+            <h3>Cinco sistemas novos: roupas e calçados, material de construção, assistência técnica, adega e lanchonete</h3>
+            <p>O <a href="../moda/">Fluxo Moda, Roupas &amp; Calçados</a> é a 11.ª opção. A peça que o cliente leva para provar em casa sai do estoque na hora e vira venda em 1 clique na volta; a troca calcula a diferença ou gera um Vale-Crédito; e as etiquetas saem com tamanho, cor e código de barras. <a href="../moda/#download">Baixe grátis</a> ou veja a <a href="../demo/moda/">demonstração</a>.</p>
+            <p>O <a href="../construcao/">Fluxo Material de Construção &amp; Ferragens</a> é a 12.ª opção. A calculadora de m² transforma as medidas em caixas fechadas, já com a quebra; o balcão vende por metro, m², quilo e litro; e cada viagem à obra abate o saldo do cliente e imprime o romaneio. <a href="../construcao/#download">Baixe grátis</a> ou veja a <a href="../demo/construcao/">demonstração</a>.</p>
+            <p>O <a href="../assistencia/">Fluxo Assistência Técnica &amp; Oficina</a> é a 13.ª opção. Cada aparelho ganha uma Ordem de Serviço com protocolo em duas vias; peças do estoque e mão de obra ficam na mesma conta; e a garantia de 90 dias conta da entrega, com retorno ligado ao conserto original. <a href="../assistencia/#download">Baixe grátis</a> ou veja a <a href="../demo/assistencia/">demonstração</a>.</p>
+            <p>O <a href="../adega/">Fluxo Distribuidora de Bebidas &amp; Adega</a> é a 14.ª opção. A mesma bebida tem preço natural e gelada com um estoque só; o casco retornável é trazido, cobrado como caução ou fica pendente no nome do cliente; e o combo de preço fechado baixa cada item. <a href="../adega/#download">Baixe grátis</a> ou veja a <a href="../demo/adega/">demonstração</a>.</p>
+            <p>O <a href="../lanchonete/">Fluxo Hamburgueria &amp; Lanchonete</a> é a 15.ª opção. O lanche sai do jeito do cliente, com ponto da carne, ingrediente retirado, extras e combo; a cozinha vê cada senha na tela com o tempo de espera; e a taxa de entrega é cobrada por bairro. <a href="../lanchonete/#download">Baixe grátis</a> ou veja a <a href="../demo/lanchonete/">demonstração</a>.</p>
+            <p>Também nesta versão: produtos com imposto já recolhido pelo fornecedor, como boa parte das bebidas, passam a sair na nota fiscal; e a primeira abertura do programa fica bem mais rápida.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-versao">v0.16.0</span>
+              <span>10 opções para o comércio de bairro</span>
+            </div>
+            <h3>Quatro sistemas novos para computador e um aplicativo só de celular</h3>
+            <p>Agora são 10 opções. Chegaram o <a href="../mercado/">Mercado &amp; Mercearia</a> (Leve 3 Pague 2 no caixa, Busca-Preço e Abrir Fardo), a <a href="../papelaria/">Papelaria &amp; Armarinho</a> (lista escolar que vira orçamento em 1 clique, venda por metro e reajuste de preços em lote), o <a href="../beleza/">Beleza, Barbearia &amp; Estética</a> (agenda por profissional e cabine, clube de assinatura e comissões), a <a href="../acaiteria/">Açaíteria &amp; Sorveteria</a> (montador de copos, venda por peso com tara e senha da bancada) e o <a href="../camelo/">Camelô &amp; Ambulante</a>, que funciona só no celular.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-versao">v0.16.0</span>
+              <span>Pet Shop, Banho &amp; Tosa, Combo, Hortifrúti e Perfumaria</span>
+            </div>
+            <h3>Quem já usa o Fluxo também ganha</h3>
+            <p>O <a href="../petshop/">Pet Shop</a>, o <a href="../petshop/#combo">Combo</a>, o <a href="../hortifruti/">Hortifrúti</a> e a <a href="../perfumaria/">Perfumaria</a> receberam orçamento que vira venda e aviso de recompra pronto para enviar no WhatsApp. Em todos eles, e também no <a href="../banho-tosa/">Banho &amp; Tosa</a>, há limite de desconto por vendedor com autorização do gerente na hora e resumo do turno ao fechar o caixa. Atualizar preserva os dados da loja.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-versao">v0.16.0</span>
+              <span>Catálogo digital da loja</span>
+            </div>
+            <h3>Seu cliente monta o pedido e envia pelo WhatsApp</h3>
+            <p>A loja publica uma página com capa, logo, horário de funcionamento e produtos com foto. O cliente escolhe, monta o pedido e envia direto para o WhatsApp da loja, sem comissão por pedido. A loja confere preços e estoque antes de confirmar.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-versao">v0.16.0</span>
+              <span>Equipamentos e calculadoras gratuitas</span>
+            </div>
+            <h3>O que comprar para o balcão e contas prontas para usar</h3>
+            <p>A página de <a href="../equipamentos/">equipamentos recomendados</a> ganhou 18 itens separados por tipo de comércio, com lista de compras para enviar no WhatsApp. Em <a href="../ferramentas/">ferramentas</a>, quatro calculadoras gratuitas mostram preço de venda com a taxa da maquininha, lucro por copo de açaí, comissão de salão e economia com entrega própria.</p>
+          </li>
           <li class="timeline-item">
             <div class="timeline-meta">
               <span class="timeline-versao">v0.13.39</span>
@@ -129,7 +180,7 @@
               </tr>
               <tr>
                 <td><strong>Preço e transparência</strong></td>
-                <td class="col-fluxo">Tabela pública em Plano Único Completo: R$ 49,99/mês (Hortifrúti ou Banho &amp; Tosa), R$ 69,99/mês (Pet Shop) ou R$ 79,99/mês (Combo), R$ 0,00 de implantação e 3 dias grátis para testar.</td>
+                <td class="col-fluxo">Tabela pública em Plano Único Completo: R$ 49,99/mês (Hamburgueria &amp; Lanchonete, Distribuidora de Bebidas &amp; Adega, Assistência Técnica &amp; Oficina, Material de Construção &amp; Ferragens, Moda, Roupas &amp; Calçados, Açaíteria &amp; Sorveteria, Beleza &amp; Estética, Papelaria, Mercado, Hortifrúti, Perfumaria ou Banho &amp; Tosa), R$ 69,99/mês (Pet Shop) ou R$ 79,99/mês (Combo), R$ 0,00 de implantação e 3 dias grátis para testar.</td>
                 <td>Custo direto R$ 0,00, mas alto custo de tempo em erros de granel, troco e taxa de maquininha.</td>
                 <td>Planos altos, cobrança por módulo, taxa de implantação ou preço escondido em “fale com um consultor”.</td>
               </tr>
@@ -156,6 +207,7 @@
         </div>
 
         <div class="ferr-cta">
+          <a class="botao botao-secundario" href="../comparativo/">Ver a comparação completa</a>
           <a class="botao botao-primario" href="../diagnostico/">Fazer Diagnóstico em 1 minuto</a>
           <a class="botao botao-secundario" href="../ferramentas/">Usar Calculadoras Gratuitas</a>
           <a class="botao botao-secundario" href="../assinar/">Ver Planos e Preços</a>
@@ -174,8 +226,21 @@
         <div>
           <h4>Sistemas</h4>
           <ul>
-            <li><a href="../petshop/">Pet Shop</a></li>
+            <li><a href="../acaiteria/">Açaíteria &amp; Sorveteria</a></li>
+            <li><a href="../construcao/">Material de Construção &amp; Ferragens</a></li>
+            <li><a href="../assistencia/">Assistência Técnica &amp; Oficina</a></li>
+            <li><a href="../adega/">Distribuidora de Bebidas &amp; Adega</a></li>
+            <li><a href="../lanchonete/">Hamburgueria &amp; Lanchonete</a></li>
+            <li><a href="../moda/">Moda, Roupas &amp; Calçados</a></li>
+            <li><a href="../camelo/">Camelô &amp; Ambulante</a></li>
+            <li><a href="../beleza/">Beleza, Barbearia &amp; Estética</a></li>
+            <li><a href="../papelaria/">Papelaria &amp; Armarinho</a></li>
+            <li><a href="../mercado/">Mercado &amp; Mercearia</a></li>
+            <li><a href="../hortifruti/">Hortifrúti &amp; Mercearia</a></li>
+            <li><a href="../perfumaria/">Perfumaria &amp; Cosméticos</a></li>
+            <li><a href="../petshop/">Pet Shop &amp; Casa de Ração</a></li>
             <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+            <li><a href="../petshop/#combo">Pet Shop + Banho &amp; Tosa (Combo)</a></li>
             <li><a href="../app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
             <li><a href="../promocoes/">Promoções</a></li>
           </ul>
@@ -189,6 +254,9 @@
             <li><a href="../rj/">Cidades do RJ</a></li>
             <li><a href="./">Novidades</a></li>
             <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
+            <li><a href="../equipamentos/">Equipamentos</a></li>
+            <li><a href="../comparativo/">Comparação</a></li>
+            <li><a href="../migrar/">Traga sua planilha</a></li>
           </ul>
         </div>
         <div>

@@ -17,7 +17,8 @@
   function baseValida(bruta) {
     try {
       var u = new URL(String(bruta || "").trim());
-      if (u.protocol === "https:" && u.hostname) {
+      var local = u.protocol === "http:" && (u.hostname === "127.0.0.1" || u.hostname === "localhost");
+      if (local || (u.protocol === "https:" && u.hostname)) {
         return u.origin;
       }
     } catch (_e) {
@@ -118,6 +119,9 @@
     return Promise.all(
       lista.map(function (s, i) {
         return verificar(s).then(function (estado) {
+          if (itens[i].parentNode !== ul) {
+            return; /* outra verificação começou no meio e já redesenhou a lista */
+          }
           var novo = linha(s, estado);
           ul.replaceChild(novo, itens[i]);
           itens[i] = novo;

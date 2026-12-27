@@ -1,5 +1,3 @@
-/* COPIA FIEL de fluxo-core/src/fluxo_core/static/fluxo_core/css/app.css (CSS real do ERP) para a demonstracao.
- * Nao edite aqui: recopie do ERP quando ele mudar. */
 /* Fluxo Pet — Sistema Coordenado de Geometria/Camadas & Modo Escuro Opcional (CSP estrita) */
 :root {
   --fluxo-bg: #f4f6f9;
@@ -1036,6 +1034,31 @@ dialog.foto-janela::backdrop {
   border-radius: 0.5rem;
 }
 
+/* v0.15.6: App do Dono em 2 passos (QR grande + código de aprovação legível de longe) */
+.qr-pareamento-caixa.qr-dono-grande {
+  width: min(20rem, 80vw);
+}
+
+.espelho-passo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--bs-body-color);
+  color: var(--bs-body-bg);
+  font-size: 0.9rem;
+}
+
+.espelho-codigo {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+}
+
 .qr-pareamento-caixa svg,
 .qr-pareamento {
   display: block;
@@ -1162,13 +1185,13 @@ dialog.foto-janela::backdrop {
 .agenda-status-agendado { border-left-color: var(--bs-info); }
 .agenda-status-em_atendimento { border-left-color: var(--bs-warning); }
 .agenda-status-pronto { border-left-color: var(--bs-success); }
-.agenda-status-entregue { border-left-color: var(--bs-secondary); opacity: 0.85; }
-.agenda-status-cancelado { border-left-color: var(--bs-danger); opacity: 0.6; }
+.agenda-status-entregue { border-left-color: var(--bs-secondary); background-color: var(--bs-tertiary-bg); }
+.agenda-status-cancelado { border-left-color: var(--bs-danger); border-style: dashed; background-color: var(--bs-tertiary-bg); }
 .agenda-badge-agendado { background-color: var(--bs-info); color: #000; }
 .agenda-badge-em_atendimento { background-color: var(--bs-warning); color: #000; }
 .agenda-badge-pronto { background-color: var(--bs-success); color: #fff; }
 .agenda-badge-entregue { background-color: var(--bs-secondary); color: #fff; }
-.agenda-badge-cancelado { background-color: var(--bs-danger); color: #fff; }
+.agenda-badge-cancelado { background-color: #b02a37; color: #fff; }
 .agenda-vazio { margin-bottom: 0.5rem; }
 .mensagem-pronta { min-width: 12rem; overflow-wrap: anywhere; }
 .pre-venda-item .fw-semibold { overflow-wrap: anywhere; }
@@ -2734,6 +2757,94 @@ html .comprovante-papel .table {
   font-weight: 900;
 }
 
+/* v0.15.6 — PDV limpo (Hortifrúti): cartões claros na cor da marca, só Total e Itens em destaque; segue Claro/Neutro/Escuro */
+.pdv-limpo {
+  display: flex;
+  flex-direction: column;
+}
+
+.pdv-limpo #pdv-exp-barra-entrada {
+  order: -1;
+  margin: 0 0 1rem !important;
+  border: 1px solid var(--bs-border-color);
+}
+
+.pdv-resumo-card {
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.75rem;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+.pdv-resumo-total {
+  background: #ecfdf3;
+  border-color: #86d5a3;
+  color: #14532d;
+}
+
+.pdv-resumo-rotulo {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.pdv-resumo-total .pdv-visor-total-valor {
+  color: #14532d;
+}
+
+[data-bs-theme="dark"] .pdv-resumo-total {
+  background: #12291b;
+  border-color: #2f7a4b;
+  color: #bbf7d0;
+}
+
+[data-bs-theme="dark"] .pdv-resumo-total .pdv-visor-total-valor {
+  color: #bbf7d0;
+}
+
+.pdv-atalhos-claros {
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+}
+
+.pdv-atalhos-claros .pdv-exp-atalho-btn:not(.btn-success) kbd {
+  background: var(--bs-secondary-bg);
+  color: var(--bs-body-color);
+}
+
+.pdv-balanca-tara {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+.pdv-balanca-tara summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.85rem;
+  cursor: pointer;
+}
+
+.pdv-balanca-tara summary::before {
+  content: "+";
+  font-weight: 700;
+}
+
+.pdv-balanca-tara[open] summary::before {
+  content: "\2212";
+}
+
+.pdv-balanca-tara-corpo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  padding: 0.25rem 0.85rem 0.6rem;
+}
+
 /* Em Modo Express, o aside #pdv-pedido fica oculto até F7/F4/F8 abrir o fechamento como overlay */
 #pdv-balcao[data-modo-ativo="express"] #pdv-grade-col,
 #pdv-balcao[data-modo-ativo="express"] .pdv-ir-pedido {
@@ -2980,3 +3091,897 @@ html .comprovante-papel .table {
 [data-bs-theme="dark"] .btn[class*="btn-outline-"].text-dark.active { color: #111827 !important; }
 [data-bs-theme="dark"] .btn-outline-warning:hover,
 [data-bs-theme="dark"] .btn-outline-warning:focus-visible { color: #111827; background-color: #ffc107; }
+
+/* v0.15.3: QR Code Pix impresso no comprovante / comanda (legível em 58 e 80 mm). */
+.qr-pix-impresso {
+  width: 36mm;
+  max-width: 100%;
+  background: #ffffff;
+}
+@media print {
+  .qr-pix-impresso { width: 34mm; break-inside: avoid; }
+}
+
+/* v0.15.3 (Fase 2A-2b): guia inicial, faixa do Modo Treinamento e relatórios de gestão */
+.onboarding-progresso { height: 0.6rem; accent-color: var(--bs-primary); }
+.onboarding-feito { background: var(--bs-success-bg-subtle); border-color: var(--bs-success-border-subtle) !important; }
+.faixa-modo-treino {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-card);
+  background: #b45309;
+  color: #ffffff;
+  border: 2px solid #7c2d12;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  letter-spacing: 0.02em;
+}
+.faixa-modo-treino strong { color: #ffffff; }
+.relatorio-gestao-total { font-variant-numeric: tabular-nums; }
+.dre-linha-resultado { font-weight: 700; border-top: 2px solid var(--bs-border-color); }
+
+/* v0.15.3 (Fase 2B-1): gráfico de vendas por faixa de horário (SVG puro) */
+.svg-barra-pico {
+  fill: var(--bs-success);
+}
+
+.svg-hora-valor {
+  fill: var(--bs-body-color);
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.svg-hora-rotulo {
+  fill: var(--bs-body-color);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.svg-hora-qtd {
+  fill: var(--bs-secondary-color);
+  font-size: 11px;
+}
+
+.svg-horas {
+  max-height: 15rem;
+}
+
+.dash-horas {
+  margin-bottom: 1.5rem;
+}
+
+/* v0.15.3: cartaz "Internet caiu? Veja o que muda" (folha A4 de balcão) */
+.cartaz-internet {
+  max-width: 46rem;
+  padding: 1.5rem;
+  border: 2px solid var(--bs-border-color);
+  border-radius: 1rem;
+  background: var(--bs-body-bg);
+}
+
+.cartaz-topo {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.cartaz-loja {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bs-secondary-color);
+}
+
+.cartaz-titulo {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0.25rem 0;
+}
+
+.cartaz-sub {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.cartaz-bloco {
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  border: 2px solid var(--bs-border-color);
+}
+
+.cartaz-ok {
+  border-color: var(--bs-success);
+}
+
+.cartaz-espera {
+  border-color: var(--bs-warning);
+}
+
+.cartaz-bloco h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.cartaz-bloco ul {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.cartaz-nota,
+.cartaz-rodape {
+  text-align: center;
+  font-size: 1.05rem;
+  margin: 0.75rem 0 0;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  .cartaz-internet {
+    max-width: none;
+    border: 0;
+    padding: 0;
+    color: #000;
+    background: #fff;
+  }
+
+  .cartaz-titulo {
+    font-size: 2.6rem;
+  }
+
+  .cartaz-bloco {
+    border: 2px solid #000;
+    page-break-inside: avoid;
+  }
+}
+
+/* v0.15.3: leitor de código de barras pela câmera */
+.leitor-camera-painel {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.88);
+  color: #fff;
+}
+
+.leitor-camera-video {
+  width: min(100%, 36rem);
+  max-height: 60vh;
+  border-radius: 0.75rem;
+  background: #000;
+}
+
+.leitor-camera-status {
+  margin: 0;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+/* v0.15.3: Grade em Matriz */
+.matriz-tabela .matriz-celula { min-width: 7.5rem; }
+.matriz-tabela .matriz-zerado { background-color: var(--bs-danger-bg-subtle, #f8d7da); }
+.matriz-tabela .matriz-baixo { background-color: var(--bs-warning-bg-subtle, #fff3cd); }
+.matriz-tabela .matriz-vazia { background-color: var(--bs-tertiary-bg, #f8f9fa); }
+.matriz-tabela .matriz-qtd { max-width: 4.5rem; }
+
+/* ==========================================================================
+   Final-B1a — correções de contraste (A2-17/18/19), celular (A2-14) e Grade em Matriz
+   ========================================================================== */
+
+/* A2-14: nada de rolagem horizontal em 390 px (aba Licença e Tabela PLU). */
+.plu-folha-a4,
+.plu-grade,
+.plu-item-linha,
+.plu-nome {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.plu-cod { flex: 0 0 auto; }
+@media (max-width: 575.98px) {
+  .plu-item-linha { flex-wrap: wrap; font-size: 0.84rem; }
+  .plu-folha-a4 { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+  main .card-body .badge,
+  main .card-body code,
+  main .card-body .font-monospace,
+  main .card-body .form-control[readonly] {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  main .card-body .d-flex.flex-wrap { min-width: 0; }
+}
+
+/* A2-17: tema escuro — cartões de calendário, códigos PLU e iniciais legíveis. */
+[data-bs-theme="dark"] .bt-cal-cel,
+[data-bs-theme="dark"] .bt-cal-mes-card,
+[data-bs-theme="dark"] .bt-lista-servicos-check {
+  background-color: #1e293b;
+  border-color: #475569;
+  color: #e5e7eb;
+}
+[data-bs-theme="dark"] .bt-cal-cel-fora { background-color: #172033; }
+[data-bs-theme="dark"] .bt-cal-cab { color: #cbd5e1; }
+[data-bs-theme="dark"] .bt-cal-mes-card .fw-semibold,
+[data-bs-theme="dark"] .bt-cal-cel .fw-semibold { color: #f1f5f9; }
+[data-bs-theme="dark"] .bt-cal-mes-card .text-muted,
+[data-bs-theme="dark"] .bt-cal-cel .text-muted { color: #cbd5e1 !important; }
+[data-bs-theme="dark"] .plu-cod { color: #f1f5f9; }
+[data-bs-theme="dark"] .plu-item-linha { border-bottom-color: #475569; }
+[data-bs-theme="dark"] .pcard-iniciais { color: #cbd5e1; }
+[data-bs-theme="dark"] .comprovante-assinatura-fluxo { opacity: 1; color: #cbd5e1; }
+@media print {
+  .plu-cod { color: #0f172a !important; }
+  .plu-item-linha { border-bottom-color: #94a3b8 !important; }
+}
+
+/* Impressos térmicos: sempre tinta escura sobre papel branco, inclusive no Modo Escuro (A2-17). */
+html .cupom-previa *,
+html .comprovante-papel * { border-color: #9ca3af; }
+html .cupom-previa .comprovante-assinatura-fluxo,
+html .comprovante-papel .comprovante-assinatura-fluxo {
+  color: #374151 !important;
+  opacity: 1;
+}
+html .cupom-previa .text-success,
+html .comprovante-papel .text-success { color: #166534 !important; }
+html .cupom-previa .text-danger,
+html .comprovante-papel .text-danger { color: #991b1b !important; }
+
+/* A2-18: Tema Neutro — botões de contorno com pelo menos 4,5:1. */
+[data-bs-theme="neutral"] .btn-outline-secondary {
+  --bs-btn-color: #3e4c59;
+  --bs-btn-border-color: #52606d;
+  --bs-btn-hover-bg: #3e4c59;
+  --bs-btn-hover-border-color: #3e4c59;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: #323f4b;
+  --bs-btn-active-border-color: #323f4b;
+  --bs-btn-active-color: #ffffff;
+}
+[data-bs-theme="neutral"] .btn-outline-success {
+  --bs-btn-color: #14532d;
+  --bs-btn-border-color: #166534;
+  --bs-btn-hover-bg: #166534;
+  --bs-btn-hover-border-color: #166534;
+  --bs-btn-hover-color: #ffffff;
+}
+[data-bs-theme="neutral"] .btn-outline-danger {
+  --bs-btn-color: #991b1b;
+  --bs-btn-border-color: #991b1b;
+  --bs-btn-hover-bg: #991b1b;
+  --bs-btn-hover-border-color: #991b1b;
+  --bs-btn-hover-color: #ffffff;
+}
+[data-bs-theme="neutral"] .btn-outline-warning {
+  --bs-btn-color: #7a4a00;
+  --bs-btn-border-color: #7a4a00;
+  --bs-btn-hover-bg: #7a4a00;
+  --bs-btn-hover-border-color: #7a4a00;
+  --bs-btn-hover-color: #ffffff;
+}
+[data-bs-theme="neutral"] .btn-outline-info {
+  --bs-btn-color: #0b5470;
+  --bs-btn-border-color: #0b5470;
+  --bs-btn-hover-bg: #0b5470;
+  --bs-btn-hover-border-color: #0b5470;
+  --bs-btn-hover-color: #ffffff;
+}
+[data-bs-theme="neutral"] .text-muted,
+[data-bs-theme="neutral"] .text-body-secondary { color: #4b5864 !important; }
+
+/* A2-19: Tema Claro — verde sobre verde-claro e iniciais dos produtos com pares fortes. */
+[data-bs-theme="light"] .text-success,
+:root:not([data-bs-theme]) .text-success { color: #146c43; }
+[data-bs-theme="light"] .bg-success-subtle .text-success,
+[data-bs-theme="light"] .text-bg-success-subtle,
+[data-bs-theme="light"] .alert-success { color: #0f5132; }
+[data-bs-theme="light"] .bg-warning-subtle,
+[data-bs-theme="light"] .alert-warning { color: #664d03; }
+[data-bs-theme="light"] .bg-danger-subtle,
+[data-bs-theme="light"] .alert-danger { color: #842029; }
+.badge.ok { color: #0f5132; }
+.badge.warn { color: #664d03; }
+.badge.crit { color: #842029; }
+.pcard-iniciais { color: #475569; }
+.pcard-topo .pcard-iniciais,
+.pcard-avatar { color: #334155; }
+
+/* Grade em Matriz: texto das células nunca é cortado (quebra de linha e largura mínima). */
+.matriz-tabela { table-layout: auto; }
+.matriz-tabela th,
+.matriz-tabela td {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  vertical-align: middle;
+}
+.matriz-tabela thead th { min-width: 6.5rem; white-space: normal; }
+.matriz-tabela tbody th { min-width: 7.5rem; max-width: 14rem; white-space: normal; }
+.matriz-tabela .matriz-celula { min-width: 9rem; overflow: visible; }
+.matriz-tabela .matriz-celula form { flex-wrap: wrap; }
+.matriz-tabela .matriz-qtd { min-width: 4.25rem; }
+
+/* ==========================================================================
+   Final-B3 — contraste medido no navegador (>= 4,5:1; papel impresso >= 7:1).
+   ========================================================================== */
+
+/* Iniciais dos produtos: a regra clara acima não pode vencer no Tema Escuro. */
+[data-bs-theme="dark"] .pcard-topo .pcard-iniciais,
+[data-bs-theme="dark"] .pcard-avatar { color: #cbd5e1; }
+
+/* Barra escura do Caixa Rápido (e outros painéis escuros): tons claros em qualquer tema. */
+[data-bs-theme] .bg-dark .btn-outline-warning {
+  --bs-btn-color: #ffc107;
+  --bs-btn-border-color: #ffc107;
+  --bs-btn-hover-color: #111827;
+  --bs-btn-hover-bg: #ffc107;
+  --bs-btn-hover-border-color: #ffc107;
+  --bs-btn-active-color: #111827;
+  --bs-btn-active-bg: #ffc107;
+  --bs-btn-active-border-color: #ffc107;
+}
+[data-bs-theme] .bg-dark .btn-outline-danger {
+  --bs-btn-color: #ff8b97;
+  --bs-btn-border-color: #ff8b97;
+  --bs-btn-hover-color: #111827;
+  --bs-btn-hover-bg: #ff8b97;
+  --bs-btn-hover-border-color: #ff8b97;
+  --bs-btn-active-color: #111827;
+  --bs-btn-active-bg: #ff8b97;
+  --bs-btn-active-border-color: #ff8b97;
+  color: #ff8b97;
+  border-color: #ff8b97;
+}
+[data-bs-theme] .bg-dark .btn-outline-danger:hover { color: #111827; }
+[data-bs-theme] .bg-dark .btn-outline-success {
+  --bs-btn-color: #6ee7a8;
+  --bs-btn-border-color: #6ee7a8;
+  --bs-btn-hover-color: #111827;
+  --bs-btn-hover-bg: #6ee7a8;
+  --bs-btn-hover-border-color: #6ee7a8;
+}
+
+/* Prévia e papel térmico: ".bg-white" do Tema Escuro não pode escurecer o papel. */
+[data-bs-theme="dark"] .cupom-previa.bg-white,
+[data-bs-theme="dark"] .comprovante-papel.bg-white {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+/* Tema Claro: verde sobre verde-claro (vence o !important do Bootstrap em .text-success). */
+[data-bs-theme="light"] .bg-success-subtle.text-success,
+[data-bs-theme="light"] .bg-success-subtle .text-success,
+[data-bs-theme="light"] .alert-success .text-success,
+[data-bs-theme="light"] .table-success .text-success,
+[data-bs-theme="light"] .list-group-item-success .text-success { color: #0f5132 !important; }
+
+/* Tema Claro: botões de contorno legíveis também sobre o cinza do fundo da página. */
+[data-bs-theme="light"] .btn-outline-secondary {
+  --bs-btn-color: #52606d;
+  --bs-btn-border-color: #52606d;
+  --bs-btn-hover-bg: #52606d;
+  --bs-btn-hover-border-color: #52606d;
+  --bs-btn-active-bg: #3e4c59;
+  --bs-btn-active-border-color: #3e4c59;
+}
+[data-bs-theme="light"] .btn-outline-success {
+  --bs-btn-color: #146c43;
+  --bs-btn-border-color: #146c43;
+  --bs-btn-hover-bg: #146c43;
+  --bs-btn-hover-border-color: #146c43;
+  --bs-btn-active-bg: #0f5132;
+  --bs-btn-active-border-color: #0f5132;
+}
+[data-bs-theme="light"] .btn-outline-danger {
+  --bs-btn-color: #b02a37;
+  --bs-btn-border-color: #b02a37;
+  --bs-btn-hover-bg: #b02a37;
+  --bs-btn-hover-border-color: #b02a37;
+  --bs-btn-active-bg: #842029;
+  --bs-btn-active-border-color: #842029;
+}
+[data-bs-theme="light"] .btn-outline-primary {
+  --bs-btn-color: #0a58ca;
+  --bs-btn-border-color: #0a58ca;
+  --bs-btn-hover-bg: #0a58ca;
+  --bs-btn-hover-border-color: #0a58ca;
+  --bs-btn-active-bg: #084298;
+  --bs-btn-active-border-color: #084298;
+}
+
+/* v0.15.6 — Tema Escuro: linha destacada do cupom (fundo claro) com número e "×" legíveis. */
+[data-bs-theme="dark"] .pdv-exp-tabela .table-primary .text-muted {
+  color: #1f2937 !important;
+}
+
+[data-bs-theme="dark"] .pdv-exp-tabela .table-primary .btn-outline-danger {
+  color: #7f1d1d;
+  border-color: #7f1d1d;
+}
+
+@media (max-width: 575.98px) {
+  /* Celular: o campo de busca ocupa a linha inteira; câmera e botão ficam embaixo. */
+  .pdv-limpo #pdv-exp-input,
+  body[data-vertente="mercado"] #pdv-busca,
+  body[data-vertente="hortifruti"] #pdv-busca {
+    flex: 1 0 100%;
+    border-radius: 0.375rem !important;
+    margin-bottom: 0.35rem;
+  }
+
+  .pdv-limpo #pdv-exp-btn-lancar,
+  .pdv-limpo [data-leitor-camera],
+  body[data-vertente="mercado"] #pdv-form-busca .btn,
+  body[data-vertente="hortifruti"] #pdv-form-busca .btn {
+    flex: 1 1 40%;
+    margin-top: 0;
+    border-radius: 0.375rem !important;
+  }
+}
+
+/* v0.15.6 — Validade em dias/horas/minutos (Perdas & Quebras, Dashboard) e entrada por caixas */
+.validade-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem 1rem;
+}
+
+.validade-texto {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.validade-prazo {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.validade-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.validade-perda {
+  width: 19rem;
+  max-width: 100%;
+}
+
+.validade-selo { background: #166534; color: #ffffff; }
+.validade-atencao .validade-selo { background: #fde68a; color: #451a03; }
+.validade-urgente .validade-selo { background: #c2410c; color: #ffffff; }
+.validade-vencido .validade-selo { background: #991b1b; color: #ffffff; }
+.validade-urgente .validade-prazo { color: #9a3412; }
+.validade-vencido .validade-prazo { color: #991b1b; }
+
+[data-bs-theme="dark"] .validade-urgente .validade-prazo { color: #fdba74; }
+[data-bs-theme="dark"] .validade-vencido .validade-prazo { color: #fca5a5; }
+
+.campo-duracao .form-control { min-width: 2.75rem; padding-left: 0.35rem; padding-right: 0.35rem; }
+.campo-duracao .input-group-text { padding-left: 0.4rem; padding-right: 0.4rem; }
+
+.entrada-item {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem 1rem;
+  align-items: start;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.6rem;
+}
+
+.entrada-campo { min-width: 0; }
+.entrada-campo > .form-label { width: 100%; margin-bottom: 0; font-weight: 600; }
+.entrada-campo > .form-label > .form-control,
+.entrada-campo > .form-label > .form-select { margin-top: 0.3rem; font-weight: 400; }
+
+.entrada-campo-duplo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 9rem);
+  gap: 0.4rem;
+  align-items: end;
+}
+
+.ceasa-formatos-prontos { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+
+.entrada-previa {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.5rem;
+  background: var(--bs-tertiary-bg);
+}
+
+.ceasa-previa.pronta { font-weight: 700; }
+
+#formatos-entrada summary { cursor: pointer; min-height: 2.75rem; }
+
+.formato-linha {
+  display: grid;
+  grid-template-columns: minmax(8rem, 2fr) minmax(7rem, 1.2fr) minmax(8rem, 1.2fr) auto auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+@media (max-width: 767.98px) {
+  .formato-linha { grid-template-columns: 1fr 1fr; }
+  .formato-linha .formato-produto { grid-column: 1 / -1; }
+  .validade-acoes, .validade-acoes form, .validade-acoes .btn-outline-success { width: 100%; }
+}
+.entrada-campo .form-select { width: 100%; max-width: 100%; }
+[data-bs-theme="light"] .nav-tabs .nav-link:not(.active) { color: #0a58ca; }
+[data-bs-theme="neutral"] .text-success:not(.bg-dark *, .text-bg-dark *) { color: #0f5132 !important; }
+[data-bs-theme="neutral"] .text-danger:not(.bg-dark *, .text-bg-dark *) { color: #a11d2b !important; }
+
+/* Etapa 2: folha de Orçamento / Pré-Venda (A4 e Térmica 58/80mm) */
+.orcamento-a4 { max-width: 48rem; }
+.orcamento-termica { max-width: 24rem; font-size: 0.9rem; }
+
+@media print {
+  .orcamento-folha {
+    max-width: 100% !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .orcamento-folha *,
+  .orcamento-folha .text-muted {
+    color: #000000 !important;
+    background: transparent !important;
+  }
+}
+
+
+/* Etapa 4.1 — Mercado: promoções do caixa, Busca-Preço e Abrir Fardo (Claro/Neutro/Escuro) */
+.badge.pcard-promo {
+  background: #b45309;
+  color: #ffffff;
+}
+
+.pdv-promo-aplicada {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.7rem 1.1rem;
+  border: 2px solid #b45309;
+  border-radius: 0.75rem;
+  background: #fff7e6;
+  color: #713f12;
+}
+
+[data-bs-theme="dark"] .pdv-promo-aplicada {
+  background: #2b1d08;
+  color: #fde68a;
+}
+
+.promo-lista-produtos {
+  max-height: 16rem;
+  overflow-y: auto;
+}
+
+.promo-linha-produto {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  border-bottom: 1px solid var(--bs-border-color);
+  cursor: pointer;
+}
+
+/* Vence `.card label:not(.form-label)`, que empilharia a caixinha em cima do nome. */
+.card label.promo-linha-produto,
+.card .etq-lista-scroll label.form-check-label {
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+}
+
+.promo-linha-produto:has(input:checked) {
+  background: var(--bs-secondary-bg);
+}
+
+.fardo-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.fardo-conta {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  background: var(--bs-secondary-bg);
+}
+
+.bp-tela {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+.bp-topo {
+  padding: 1rem 1.5rem;
+  background: var(--fluxo-brand-dark, #1e3a8a);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.bp-centro {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.bp-centro p {
+  margin: 0;
+}
+
+.bp-titulo {
+  font-size: clamp(2.25rem, 7vw, 5rem);
+  font-weight: 700;
+}
+
+.bp-instrucao {
+  font-size: clamp(1.1rem, 2.4vw, 1.75rem);
+}
+
+.bp-nome {
+  font-size: clamp(1.6rem, 4.5vw, 3.25rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.bp-preco {
+  font-size: clamp(3.75rem, 17vw, 12rem);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bp-preco small {
+  font-size: 0.22em;
+  font-weight: 600;
+}
+
+.bp-ofertas {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.bp-ofertas .bp-promo {
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.75rem;
+  background: #b45309;
+  color: #ffffff;
+  font-size: clamp(1.5rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+}
+
+.bp-atacado {
+  font-size: clamp(1.2rem, 2.8vw, 2rem);
+  font-weight: 600;
+}
+
+.bp-aviso {
+  font-size: clamp(1.6rem, 4.5vw, 3rem);
+  font-weight: 600;
+}
+
+.bp-form {
+  display: flex;
+  gap: 0.75rem;
+  width: min(100% - 2rem, 44rem);
+  margin: 0 auto 1.5rem;
+}
+
+.bp-form .btn {
+  white-space: nowrap;
+}
+
+/* Etapa 4.2 — Papelaria & Armarinho: coluna compacta de quantidade na montagem de orçamento */
+.mol-col-qtd {
+  min-width: 100px;
+  max-width: 120px;
+}
+
+/* Etapa 4.3 — Beleza, Barbearia & Estética: recibo térmico/A4 da comanda */
+.salao-recibo-card {
+  max-width: 420px;
+}
+
+/* Cliques-B (A2-10/A2-11) — Tema Claro: textos coloridos, links em avisos, teclas e códigos com contraste >= 4,5:1.
+ * O Bootstrap usa !important em .text-* e .link-*, por isso aqui também. */
+[data-bs-theme="light"] .text-success:not(.bg-dark *, .text-bg-dark *) { color: #0f5f38 !important; }
+[data-bs-theme="light"] .text-danger:not(.bg-dark *, .text-bg-dark *) { color: #a11d2b !important; }
+[data-bs-theme="light"] .text-money.text-primary:not(.bg-dark *, .text-bg-dark *) {
+  color: color-mix(in srgb, var(--bs-primary) 82%, #000000) !important;
+}
+[data-bs-theme="light"] .link-secondary { color: #495057 !important; }
+[data-bs-theme="light"] .link-secondary:hover,
+[data-bs-theme="light"] .link-secondary:focus-visible { color: #212529 !important; }
+[data-bs-theme="light"] .alert-warning a:not(.btn) { color: #533f03; font-weight: 600; }
+[data-bs-theme="light"] .alert-info a:not(.btn) { color: #055160; font-weight: 600; }
+[data-bs-theme="light"] code { color: #9d174d; }
+[data-bs-theme="light"] .bg-dark code,
+[data-bs-theme="light"] .text-bg-dark code { color: #fbcfe8; }
+[data-bs-theme="light"] kbd.atalho-dica {
+  background: #eef2f6;
+  border-color: #94a3b8;
+  color: #334155;
+}
+.fluxo-navbar .nav-link kbd.atalho-dica,
+.btn-primary kbd.atalho-dica,
+.btn-dark kbd.atalho-dica,
+.btn-success kbd.atalho-dica {
+  background: rgba(0, 0, 0, 0.36);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+}
+[data-bs-theme="light"] .fluxo-navbar .dropdown-item kbd.atalho-dica {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+/* Cliques-B — Catálogo Online: prévia da capa e da logo na configuração da vitrine. */
+.vitrine-capa-previa {
+  display: block;
+  width: 100%;
+  max-height: 9rem;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  border: 1px solid var(--bs-border-color);
+}
+.vitrine-logo-previa {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--bs-border-color);
+}
+
+/* Extra-2: resumo do turno (texto do WhatsApp) */
+.resumo-turno-texto {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* v0.17.0: malinha, troca e etiquetas de tag */
+.moda-col-qtd { width: 6.5rem; }
+.moda-resultados { max-height: 18rem; overflow-y: auto; }
+.moda-lista-tags { max-height: 26rem; overflow-y: auto; }
+
+.moda-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.moda-tag {
+  width: 50mm;
+  padding: 3mm;
+  border: 1px dashed #94a3b8;
+  border-radius: 0.35rem;
+  background: #ffffff;
+  color: #000000;
+  text-align: center;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+
+.moda-tag-loja { font-size: 0.7rem; }
+.moda-tag-nome { font-size: 0.9rem; font-weight: 700; line-height: 1.2; margin-top: 0.15rem; }
+.moda-tag-grade { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem; font-size: 0.85rem; margin-top: 0.3rem; }
+.moda-tag-tam { border: 2px solid #000000; border-radius: 0.25rem; font-size: 1.1rem; font-weight: 800; padding: 0 0.4rem; }
+.moda-tag-preco { font-size: 1.35rem; font-weight: 800; margin-top: 0.3rem; }
+.moda-tag-barras { display: block; width: 100%; height: 11mm; margin-top: 0.35rem; }
+.moda-tag-codigo { font-family: Consolas, "Courier New", monospace; font-size: 0.75rem; letter-spacing: 0.08em; }
+
+@media print {
+  .moda-tags { gap: 0; }
+  .moda-tags-58 .moda-tag,
+  .moda-tags-80 .moda-tag { width: 100%; border: 0; border-radius: 0; break-after: page; padding: 1mm 2mm; }
+  .moda-tags-58 .moda-tag:last-child,
+  .moda-tags-80 .moda-tag:last-child { break-after: auto; }
+  .moda-tags-58 { width: 54mm; }
+  .moda-tags-80 { width: 74mm; }
+  .moda-tags-a4 .moda-tag { width: 33.33%; }
+}
+
+/* v0.17.0: calculadora de m² e entregas em obra */
+.obra-resultados { max-height: 16rem; overflow-y: auto; }
+.obra-resultados:empty { display: none; }
+.obra-lista-vendas { max-height: 24rem; overflow-y: auto; }
+.obra-campo-qtd { width: 7.5rem; flex: 0 0 auto; text-align: right; }
+.obra-resultado-principal { font-size: 2rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+
+/* v0.17.0: Ordem de Serviço */
+.os-resultados { max-height: 16rem; overflow-y: auto; }
+.os-resultados:empty { display: none; }
+.os-resumo-form { cursor: pointer; }
+.os-vias { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+@media print {
+  .os-vias { display: block; }
+  .os-via { break-after: page; }
+  .os-via:last-child { break-after: auto; }
+}
+[data-os-menos][hidden],
+[data-os-so][hidden] { display: none !important; }
+
+/* v0.17.0: gelada × natural, cascos e combos */
+.adega-linha { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.35rem; }
+.adega-grupo { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.adega-opcao { font-size: 0.78rem; line-height: 1.2; min-height: 2rem; }
+.adega-falta { outline: 2px solid #b45309; outline-offset: 2px; border-radius: 0.375rem; }
+.card label.adega-trazidos { display: flex; flex-flow: row nowrap; align-items: center; justify-content: flex-start; gap: 0.4rem; font-size: 0.8rem; }
+.adega-trazidos input { width: 4rem; text-align: center; }
+.adega-campo-qtd { width: 6.5rem; flex: 0 0 auto; text-align: right; }
+
+@media (max-width: 767.98px) {
+  .adega-opcao { min-height: 2.75rem; }
+}
+
+/* v0.17.0: Hamburgueria & Lanchonete (montador, Tela de Cozinha e Comanda da Chapa) */
+.lanche-lista { max-height: 34rem; overflow-y: auto; }
+.lanche-qtd { width: 5.5rem; text-align: center; }
+.taxa-campo { width: 6.5rem; }
+.cozinha-quadro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
+.cozinha-coluna { background: var(--fluxo-surface-alt); border: 1px solid var(--fluxo-border); border-radius: 0.75rem; padding: 0.75rem; min-height: 12rem; }
+.cozinha-cartao { background: #ffffff; color: #18181b; border: 1px solid #d4d4d8; border-left: 0.5rem solid #15803d; border-radius: 0.5rem; padding: 0.75rem; margin-bottom: 0.75rem; }
+.cozinha-cartao.cozinha-atencao { border-left-color: #ca8a04; background: #fefce8; }
+.cozinha-cartao.cozinha-atrasado { border-left-color: #b91c1c; background: #fef2f2; }
+.cozinha-cartao .btn { min-height: 2.75rem; }
+.cozinha-cartao .btn-outline-secondary { color: #3f3f46; border-color: #71717a; display: inline-flex; align-items: center; }
+.cozinha-senha { font-size: 1.75rem; font-weight: 800; line-height: 1; }
+.cozinha-tempo { font-weight: 700; white-space: nowrap; border-radius: 0.375rem; padding: 0.15rem 0.5rem; background: #dcfce7; color: #14532d; }
+.cozinha-atencao .cozinha-tempo { background: #facc15; color: #18181b; }
+.cozinha-atrasado .cozinha-tempo { background: #b91c1c; color: #ffffff; }
+.cozinha-itens { list-style: none; padding: 0; margin: 0.5rem 0 0.75rem; }
+.cozinha-itens li { border-top: 1px solid #d4d4d8; padding: 0.4rem 0; overflow-wrap: anywhere; }
+.cozinha-itens li strong { display: block; font-size: 1.05rem; }
+.cozinha-destaque, .cozinha-extra { display: inline-block; font-weight: 700; border-radius: 0.25rem; padding: 0.1rem 0.45rem; margin: 0.15rem 0.25rem 0 0; background: #18181b; color: #ffffff; }
+.cozinha-extra { background: #ffffff; color: #18181b; border: 1px solid #18181b; }
+.cozinha-balcao { color: #52525b; font-size: 0.9rem; }
+.comanda-senha { font-size: 3rem; font-weight: 800; line-height: 1.05; }
+.comanda-item { font-size: 1.15rem; font-weight: 800; }
+.comanda-destaque { font-weight: 800; border: 2px solid currentColor; padding: 0.05rem 0.35rem; margin: 0.15rem 0; }
+
+@media (max-width: 767.98px) {
+  .cozinha-quadro { grid-template-columns: minmax(0, 1fr); }
+  .cozinha-coluna { min-height: 0; }
+}

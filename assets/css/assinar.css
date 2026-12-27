@@ -92,7 +92,7 @@
 
 .opcoes-grade-4 {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 10px;
 }
 
@@ -478,11 +478,6 @@
 #btn-gerar-pagamento:disabled {
   opacity: 0.55;
   cursor: not-allowed;
-}
-
-/* v0.15.1 — o Combo ocupa as 2 colunas (sem cartão órfão) */
-.opcoes-grade-4 .opcao-card[data-edicao="petshop_completo"] {
-  grid-column: 1 / -1;
 }
 
 /* v0.15.1 — mensagem do código de parceiro (conferido ao vivo). */

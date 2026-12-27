@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../" data-vertente="lanchonete" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Demonstração — Fluxo Hamburgueria &amp; Lanchonete</title>
+  <meta name="description" content="Demonstração interativa do Fluxo Hamburgueria &amp; Lanchonete: escolha o ponto da carne, retire a cebola, monte o combo, some a taxa do bairro e avance a senha na cozinha.">
+  <link rel="canonical" href="https://erpfluxo.com.br/demo/lanchonete/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/demo/lanchonete/">
+  <meta property="og:title" content="Demonstração — Fluxo Hamburgueria &amp; Lanchonete">
+  <meta property="og:description" content="Teste no navegador a montagem do lanche, o combo, a taxa de entrega por bairro e a Tela de Cozinha com senha.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/lanchonete.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo Hamburgueria &amp; Lanchonete">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Demonstração — Fluxo Hamburgueria &amp; Lanchonete">
+  <meta name="twitter:description" content="Teste no navegador a montagem do lanche, o combo, a taxa de entrega por bairro e a Tela de Cozinha com senha.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/lanchonete.png">
+  <meta name="theme-color" content="#b91c1c">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/fluxo-erp/app.css">
+  <link rel="stylesheet" href="../../assets/css/demo_lanchonete.css">
+  <script src="../../assets/js/config_site.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/demo_lanchonete.js" defer></script>
+</head>
+<body class="bg-body-tertiary">
+  <nav class="navbar navbar-expand-xl navbar-dark sticky-top shadow-sm ln-navbar" aria-label="Navegação principal">
+    <div class="container-fluid px-2 px-lg-4 gap-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold me-0" href="./">
+        <img src="../../assets/img/marcas/lanchonete.svg" alt="" width="28" height="28">
+        <span>Fluxo Lanchonete</span>
+      </a>
+      <button type="button" class="navbar-toggler" id="navbar-toggler" aria-controls="navbar-linha" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-linha">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="caixa">Balcão de Vendas</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="cozinha">Cozinha</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="bairros">Taxas por bairro</button></li>
+        </ul>
+        <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-light fw-semibold" id="btn-ver-tour">Tour de 4 passos</button>
+          <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar">Reiniciar demo</button>
+          <a class="btn btn-sm btn-nav-app" href="../../lanchonete/">Sair da demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="ln-faixa" role="note">
+    <span><strong>Demonstração interativa no navegador</strong> · dados fictícios salvos só nesta aba</span>
+    <span class="ln-acoes">
+      <a class="btn btn-sm btn-primary fw-semibold" href="../../assinar/?oferta=lanchonete&amp;isolado=1">Assinar R$ 49,99/mês</a>
+      <a class="btn btn-sm btn-outline-dark" href="../../lanchonete/#download">Quando sai o instalador</a>
+    </span>
+  </div>
+
+  <main class="container-fluid px-2 px-lg-4 py-3">
+    <aside class="ln-tour" id="tour-convite" aria-labelledby="tour-convite-titulo" hidden>
+      <div>
+        <h2 class="h6 fw-bold mb-0" id="tour-convite-titulo">Veja o Fluxo Lanchonete funcionando em 1 minuto</h2>
+        <p class="small mb-0">4 passos: montar o lanche, virar combo, escolher o bairro da entrega e acompanhar a senha na cozinha.</p>
+      </div>
+      <div class="ln-acoes">
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-iniciar">Iniciar tour</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-pular">Explorar livre</button>
+      </div>
+    </aside>
+
+    <aside class="ln-tour" id="tour-ativo" aria-live="polite" hidden>
+      <div>
+        <span class="badge text-bg-dark" id="tour-passo">Passo 1 de 4</span>
+        <strong id="tour-titulo"></strong>
+        <p class="small mb-0 mt-1" id="tour-texto"></p>
+      </div>
+      <div class="ln-acoes">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="tour-anterior">Anterior</button>
+        <button type="button" class="btn btn-sm btn-primary fw-semibold" id="tour-proximo">Próximo</button>
+        <a class="btn btn-sm btn-primary fw-semibold" id="tour-assinar" href="../../assinar/?oferta=lanchonete&amp;isolado=1" hidden>Assinar por R$ 49,99/mês</a>
+        <button type="button" class="btn btn-sm btn-outline-dark" id="tour-fechar">Fechar tour</button>
+      </div>
+    </aside>
+
+    <section data-painel="caixa" aria-labelledby="titulo-caixa">
+      <div class="ln-cabeca">
+        <h1 class="h4 mb-0" id="titulo-caixa">Balcão de Vendas</h1>
+        <p class="mb-0">Monte o lanche do jeito do cliente, some a entrega pelo bairro e mande a senha para a cozinha.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="ln-bloco ln-montar">
+            <h2 class="h6 fw-bold">Escolha o lanche</h2>
+            <div class="ln-grade" id="caixa-lanches"></div>
+            <h2 class="h6 fw-bold mt-3 mb-0" id="montar-nome">Lanche do jeito do cliente</h2>
+            <h3>Ponto da carne</h3>
+            <div class="ln-opcoes" id="montar-ponto"></div>
+            <h3>Retirar</h3>
+            <div class="ln-opcoes" id="montar-retirar"></div>
+            <h3>Extras</h3>
+            <div class="ln-opcoes" id="montar-extras"></div>
+            <h3>Combo</h3>
+            <div class="ln-opcoes" id="montar-combo"></div>
+            <div id="montar-bloco-bebida" hidden>
+              <h3>Bebida do combo</h3>
+              <div class="ln-opcoes" id="montar-bebida"></div>
+            </div>
+            <p class="ln-aviso ln-aviso-erro mt-3 mb-0" id="montar-erro" role="status" hidden></p>
+            <div class="ln-montar-pe">
+              <div>
+                <strong class="ln-num" id="montar-total" aria-live="polite">R$ 0,00</strong>
+                <p id="montar-resumo"></p>
+              </div>
+              <button type="button" class="btn btn-primary fw-semibold" id="montar-lancar">Lançar no pedido</button>
+            </div>
+          </div>
+          <div class="ln-bloco">
+            <h2 class="h6 fw-bold">Porções, bebidas e sobremesas</h2>
+            <div class="ln-grade" id="caixa-simples"></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="ln-bloco">
+            <div class="ln-visor"><span>Total a receber</span><strong class="ln-num" id="pedido-total" aria-live="polite">R$ 0,00</strong></div>
+            <ul class="ln-lista mt-2" id="pedido-lista"></ul>
+            <dl class="ln-conta mt-3">
+              <dt>Produtos</dt><dd class="ln-num" id="pedido-produtos">R$ 0,00</dd>
+              <dt>Taxa de entrega</dt><dd class="ln-num" id="pedido-taxa">R$ 0,00</dd>
+            </dl>
+            <label class="ln-entregar mt-3" for="caixa-entregar"><input type="checkbox" id="caixa-entregar"> Entregar no endereço do cliente</label>
+            <div class="ln-campos mt-2">
+              <label for="caixa-bairro">Bairro
+                <select class="form-select" id="caixa-bairro">
+                  <option value="">Escolha o bairro</option>
+                  <option value="centro">Centro</option>
+                  <option value="jardim">Jardim Modelo</option>
+                  <option value="vila">Vila Exemplo</option>
+                  <option value="parque">Parque Fictício</option>
+                </select>
+              </label>
+              <label for="caixa-endereco">Endereço
+                <input class="form-control" type="text" id="caixa-endereco" maxlength="100" autocomplete="off">
+              </label>
+            </div>
+            <p class="small text-body-secondary mt-1 mb-0" id="caixa-tempo" aria-live="polite"></p>
+            <div class="ln-campos mt-3">
+              <label for="caixa-cliente">Cliente
+                <input class="form-control" type="text" id="caixa-cliente" maxlength="60" autocomplete="off">
+              </label>
+              <label for="caixa-forma">Forma de pagamento
+                <select class="form-select" id="caixa-forma">
+                  <option value="Pix">Pix</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                  <option value="Débito">Débito</option>
+                  <option value="Crédito">Crédito</option>
+                </select>
+              </label>
+            </div>
+            <p class="ln-aviso ln-aviso-erro mt-3 mb-0" id="caixa-erro" role="status" hidden></p>
+            <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold mt-3" id="caixa-receber">Receber e mandar para a cozinha</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-painel="cozinha" aria-labelledby="titulo-cozinha" hidden>
+      <div class="ln-cabeca">
+        <h1 class="h4 mb-0" id="titulo-cozinha">Tela de Cozinha</h1>
+        <p class="mb-0">Um toque leva a senha para a próxima etapa. Amarelo depois de 15 minutos, vermelho depois de 25.</p>
+      </div>
+      <div class="ln-cozinha">
+        <div class="ln-bloco m-0"><h2 class="h6 fw-bold">Na fila <span class="badge text-bg-dark" id="qtd-fila">0</span></h2><ul class="ln-lista" id="cozinha-fila"></ul></div>
+        <div class="ln-bloco m-0"><h2 class="h6 fw-bold">Na chapa <span class="badge text-bg-dark" id="qtd-chapa">0</span></h2><ul class="ln-lista" id="cozinha-chapa"></ul></div>
+        <div class="ln-bloco m-0"><h2 class="h6 fw-bold">Pronto <span class="badge text-bg-dark" id="qtd-pronto">0</span></h2><ul class="ln-lista" id="cozinha-pronto"></ul></div>
+      </div>
+    </section>
+
+    <section data-painel="bairros" aria-labelledby="titulo-bairros" hidden>
+      <div class="ln-cabeca">
+        <h1 class="h4 mb-0" id="titulo-bairros">Taxas por Bairro</h1>
+        <p class="mb-0">A mesma tabela vale no balcão e no Catálogo Online: o cliente escolhe o bairro e já vê a taxa e o tempo.</p>
+      </div>
+      <div class="ln-bloco">
+        <ul class="ln-lista" id="bairros-lista"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="ln-modal" id="modal-recibo" role="dialog" aria-modal="true" aria-labelledby="titulo-recibo" hidden>
+    <div class="ln-modal-janela">
+      <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+        <h2 class="h5 mb-0" id="titulo-recibo">Comanda da Chapa</h2>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-fechar-recibo">Fechar (Esc)</button>
+      </div>
+      <pre class="ln-recibo" id="texto-recibo"></pre>
+      <p class="small mt-2 mb-0" id="resumo-recibo"></p>
+    </div>
+  </div>
+
+</body>
+</html>

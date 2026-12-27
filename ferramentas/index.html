@@ -3,24 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
-  <title>Ferramentas Gratuitas para Pet Shop e Banho &amp; Tosa — Fluxo</title>
-  <meta name="description" content="3 calculadoras gratuitas em centavo por centavo para lojistas: Ração a Granel, Lucro Real vs. Taxa de Maquininha e Preço de Banho &amp; Tosa. 100% local no navegador.">
+  <title>Calculadoras Gratuitas para Lojistas (Preço, Açaí, Salão e Delivery) — Fluxo</title>
+  <meta name="description" content="4 calculadoras gratuitas em centavos para lojistas: Preço de Venda com Maquininha, Lucro e CMV de Açaí, Comissão de Barbearia e Salão Parceiro e Economia de Delivery Próprio.">
   <link rel="canonical" href="https://erpfluxo.com.br/ferramentas/">
   <meta property="og:site_name" content="Fluxo">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://erpfluxo.com.br/ferramentas/">
-  <meta property="og:title" content="Ferramentas Gratuitas para Pet Shop e Banho &amp; Tosa — Fluxo">
-  <meta property="og:description" content="Calcule preço por kg da ração a granel, lucro real descontando a maquininha e preço mínimo do banho e tosa grátis no navegador.">
+  <meta property="og:title" content="Calculadoras Gratuitas para Lojistas — Fluxo">
+  <meta property="og:description" content="Calcule preço de venda com taxa da maquininha, lucro por copo de açaí, comissão de salão parceiro e economia no delivery próprio grátis no navegador.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo: sistemas de gestão para o comércio de bairro">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadoras Gratuitas para Lojistas — Fluxo">
+  <meta name="twitter:description" content="Calcule preço de venda com taxa da maquininha, lucro por copo de açaí, comissão de salão parceiro e economia no delivery próprio grátis no navegador.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
   <script src="../assets/js/promocoes_estado.js" defer></script>
-  <script src="../ativos/ferramentas.js" defer></script>
+  <script src="../assets/js/ferramentas.js" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -30,12 +39,9 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
-        <li><a href="../hortifruti/">Hortifrúti</a></li>
-        <li><a href="../perfumaria/">Perfumaria</a></li>
-        <li><a href="../petshop/">Pet Shop</a></li>
-        <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
-        <li><a data-nav-promocoes href="../promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="../#ofertas">Sistemas</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
+        <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
       </ul>
@@ -46,82 +52,29 @@
     <div class="recipiente">
       <div class="secao-cabeca">
         <span class="sobretitulo">Ferramentas gratuitas · R$ 0,00 · Sem cadastro</span>
-        <h1>3 calculadoras práticas para o balcão do seu Pet Shop e Banho &amp; Tosa</h1>
-        <p>Tudo calculado direto no seu navegador, centavo por centavo — seus números não saem do seu computador ou celular.</p>
+        <h1>4 calculadoras gratuitas para o lucro real do seu comércio</h1>
+        <p>Contas exatas feitas direto no seu navegador, centavo por centavo — seus dados não saem do seu computador ou celular.</p>
       </div>
 
       <div class="ferr-abas" role="tablist" aria-label="Escolha a calculadora">
-        <button type="button" class="ferr-aba" role="tab" id="aba-granel" aria-controls="painel-granel" aria-selected="true" data-ferr-aba>1. Ração a Granel</button>
-        <button type="button" class="ferr-aba" role="tab" id="aba-maquininha" aria-controls="painel-maquininha" aria-selected="false" data-ferr-aba>2. Lucro Real vs. Maquininha</button>
-        <button type="button" class="ferr-aba" role="tab" id="aba-banho" aria-controls="painel-banho" aria-selected="false" data-ferr-aba>3. Preço de Banho &amp; Tosa</button>
+        <button type="button" class="ferr-aba" role="tab" id="aba-preco" aria-controls="painel-preco" aria-selected="true" data-ferr-aba="preco">1. Preço &amp; Lucro Real</button>
+        <button type="button" class="ferr-aba" role="tab" id="aba-acai" aria-controls="painel-acai" aria-selected="false" data-ferr-aba="acai">2. Copo de Açaí &amp; Sorvete</button>
+        <button type="button" class="ferr-aba" role="tab" id="aba-salao" aria-controls="painel-salao" aria-selected="false" data-ferr-aba="salao">3. Comissão Barbearia &amp; Salão</button>
+        <button type="button" class="ferr-aba" role="tab" id="aba-delivery" aria-controls="painel-delivery" aria-selected="false" data-ferr-aba="delivery">4. Economia Delivery Próprio</button>
       </div>
 
-      <section class="ferr-painel" role="tabpanel" id="painel-granel" aria-labelledby="aba-granel">
-        <h2>Calculadora de Ração a Granel</h2>
-        <p>Descubra por quanto vender o quilo considerando a quebra (farelo/sobra) e veja quantos quilos precisa vender para pagar o saco fechado.</p>
+      <section class="ferr-painel" role="tabpanel" id="painel-preco" aria-labelledby="aba-preco">
+        <h2>Preço de Venda &amp; Lucro Real (com Taxa da Maquininha)</h2>
+        <p>Informe o custo, a taxa da maquininha, suas despesas sobre a venda e a margem desejada para evitar vender no prejuízo.</p>
         <div class="ferr-grade">
           <div class="ferr-campos">
             <div class="ferr-campo">
-              <label for="gr-preco-saco">Preço de custo do saco (R$)</label>
-              <input type="text" id="gr-preco-saco" inputmode="decimal" value="140,00">
+              <label for="pc-custo">Custo do produto (R$)</label>
+              <input type="text" id="pc-custo" inputmode="decimal" value="22,50">
             </div>
             <div class="ferr-campo">
-              <label for="gr-peso-kg">Peso do saco (kg)</label>
-              <input type="text" id="gr-peso-kg" inputmode="decimal" value="15">
-            </div>
-            <div class="ferr-campo">
-              <label for="gr-quebra">Quebra / farelo estimado (%)</label>
-              <input type="text" id="gr-quebra" inputmode="decimal" value="3,00">
-            </div>
-            <div class="ferr-campo">
-              <label for="gr-margem">Markup sobre o custo (%)</label>
-              <input type="text" id="gr-margem" inputmode="decimal" value="45,00">
-            </div>
-          </div>
-          <div class="ferr-resumo" aria-live="polite">
-            <h3>Resultado estimado</h3>
-            <div class="ferr-metricas">
-              <div class="ferr-metrica destaque">
-                <span>Preço sugerido por kg</span>
-                <strong id="gr-res-preco-kg">R$ 0,00 / kg</strong>
-              </div>
-              <div class="ferr-metrica">
-                <span>Lucro estimado por saco</span>
-                <strong id="gr-res-lucro-saco">R$ 0,00</strong>
-              </div>
-              <div class="ferr-metrica">
-                <span>Ponto de equilíbrio</span>
-                <strong id="gr-res-equilibrio">0,00&nbsp;kg</strong>
-              </div>
-              <div class="ferr-metrica">
-                <span>Custo real por kg útil</span>
-                <strong id="gr-res-custo-kg">R$ 0,00 / kg</strong>
-              </div>
-            </div>
-            <div class="ferr-cta">
-              <a class="botao botao-primario" href="../demo/petshop/#abrir-saco">Testar Abrir Saco → Granel na Demo</a>
-              <a class="botao botao-secundario" href="../assinar/?produto=petshop">Conhecer o Fluxo Pet Shop</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="ferr-painel" role="tabpanel" id="painel-maquininha" aria-labelledby="aba-maquininha" hidden>
-        <h2>Calculadora de Lucro Real vs. Taxa de Maquininha</h2>
-        <p>Veja quanto cai líquido na conta depois da operadora e compare o lucro real do cartão com uma venda no Pix.</p>
-        <div class="ferr-grade">
-          <div class="ferr-campos">
-            <div class="ferr-campo">
-              <label for="mq-venda">Valor da venda (R$)</label>
-              <input type="text" id="mq-venda" inputmode="decimal" value="180,00">
-            </div>
-            <div class="ferr-campo">
-              <label for="mq-custo">Custo dos produtos (R$)</label>
-              <input type="text" id="mq-custo" inputmode="decimal" value="115,00">
-            </div>
-            <div class="ferr-campo">
-              <label for="mq-forma">Forma de pagamento</label>
-              <select id="mq-forma">
+              <label for="pc-forma">Atalho da maquininha</label>
+              <select id="pc-forma">
                 <option value="pix">Pix (0,00%)</option>
                 <option value="debito">Débito (1,69%)</option>
                 <option value="credito_vista" selected>Crédito à vista (3,49%)</option>
@@ -131,91 +84,252 @@
               </select>
             </div>
             <div class="ferr-campo">
-              <label for="mq-taxa">Taxa da maquininha (%)</label>
-              <input type="text" id="mq-taxa" inputmode="decimal" value="3,49">
+              <label for="pc-taxa">Taxa da maquininha (%)</label>
+              <input type="text" id="pc-taxa" inputmode="decimal" value="3,49">
+            </div>
+            <div class="ferr-campo">
+              <label for="pc-despesas">Despesas / impostos sobre a venda (%)</label>
+              <input type="text" id="pc-despesas" inputmode="decimal" value="8,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="pc-margem">Margem líquida desejada (%)</label>
+              <input type="text" id="pc-margem" inputmode="decimal" value="25,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="pc-preco-atual">Preço que você cobra hoje (R$, opcional)</label>
+              <input type="text" id="pc-preco-atual" inputmode="decimal" value="32,00">
             </div>
           </div>
           <div class="ferr-resumo" aria-live="polite">
             <h3>Resultado estimado</h3>
             <div class="ferr-metricas">
               <div class="ferr-metrica destaque">
-                <span>Valor líquido na conta</span>
-                <strong id="mq-res-liquido">R$ 0,00</strong>
+                <span>Preço sugerido</span>
+                <strong id="pc-res-sugerido">R$ 0,00</strong>
               </div>
               <div class="ferr-metrica">
-                <span>Lucro real na venda</span>
-                <strong id="mq-res-lucro">R$ 0,00</strong>
+                <span>Lucro líquido por unidade</span>
+                <strong id="pc-res-lucro">R$ 0,00</strong>
               </div>
               <div class="ferr-metrica">
-                <span>Desconto da maquininha</span>
-                <strong id="mq-res-taxa">R$ 0,00</strong>
+                <span>Margem real líquida</span>
+                <strong id="pc-res-margem">0,00%</strong>
               </div>
               <div class="ferr-metrica">
-                <span>Comparado ao Pix</span>
-                <strong id="mq-res-pix">R$ 0,00</strong>
+                <span>No preço atual</span>
+                <strong id="pc-res-atual">R$ 0,00</strong>
+                <small class="ferr-sub" id="pc-res-atual-sub">Margem real: 0,00%</small>
               </div>
             </div>
-            <div class="ferr-cta">
-              <a class="botao botao-primario" href="../demo/petshop/">Ver Lucro Real na Demo</a>
-              <a class="botao botao-secundario" href="../assinar/">Assinar o Fluxo</a>
+            <div class="ferr-alerta ferr-alerta-aviso" id="pc-alerta" hidden></div>
+            <div class="ferr-acoes-zap">
+              <button type="button" class="botao botao-secundario" data-copiar-zap="preco">Copiar resultado para WhatsApp</button>
+              <span class="ferr-copia-ok" id="pc-copia-ok" role="status" hidden>Resultado copiado!</span>
+            </div>
+            <div class="ferr-cta-bloco">
+              <p class="ferr-cta-texto">O Fluxo calcula isso automaticamente no cadastro</p>
+              <div class="ferr-cta">
+                <a class="botao botao-primario" href="../demo/mercado/">Testar no Fluxo Mercado</a>
+                <a class="botao botao-secundario" href="../baixar/">Baixar grátis (3 dias)</a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="ferr-painel" role="tabpanel" id="painel-banho" aria-labelledby="aba-banho" hidden>
-        <h2>Calculadora de Preço de Banho &amp; Tosa</h2>
-        <p>Calcule o preço mínimo por atendimento levando em conta insumos, comissão do tosador e o lucro líquido que você quer deixar no caixa.</p>
+      <section class="ferr-painel" role="tabpanel" id="painel-acai" aria-labelledby="aba-acai" hidden>
+        <h2>Lucro &amp; CMV por Copo de Açaí / Sorvete</h2>
+        <p>Descubra quanto custa cada copo somando base por grama, adicionais grátis e embalagem — e projete o ganho em 30 dias.</p>
         <div class="ferr-grade">
           <div class="ferr-campos">
             <div class="ferr-campo">
-              <label for="bt-insumos">Shampoo, energia e insumos (R$)</label>
-              <input type="text" id="bt-insumos" inputmode="decimal" value="12,00">
+              <label for="ac-custo-kg">Custo da base por kg (R$)</label>
+              <input type="text" id="ac-custo-kg" inputmode="decimal" value="16,00">
             </div>
             <div class="ferr-campo">
-              <label for="bt-tempo">Tempo médio do atendimento (min)</label>
-              <input type="number" id="bt-tempo" min="10" max="480" value="60">
+              <label for="ac-gramas">Gramas da base por copo (g)</label>
+              <input type="number" id="ac-gramas" min="50" max="5000" value="350">
             </div>
             <div class="ferr-campo">
-              <label for="bt-comissao">Comissão do tosador (%)</label>
-              <input type="text" id="bt-comissao" inputmode="decimal" value="30,00">
+              <label for="ac-adicionais">Adicionais grátis por copo (R$)</label>
+              <input type="text" id="ac-adicionais" inputmode="decimal" value="2,20">
             </div>
             <div class="ferr-campo">
-              <label for="bt-lucro">Lucro líquido desejado (R$)</label>
-              <input type="text" id="bt-lucro" inputmode="decimal" value="30,00">
+              <label for="ac-embalagem">Embalagem: copo, tampa e colher (R$)</label>
+              <input type="text" id="ac-embalagem" inputmode="decimal" value="1,10">
+            </div>
+            <div class="ferr-campo">
+              <label for="ac-preco">Preço de venda do copo (R$)</label>
+              <input type="text" id="ac-preco" inputmode="decimal" value="18,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="ac-copos-dia">Média de copos por dia</label>
+              <input type="number" id="ac-copos-dia" min="1" max="5000" value="30">
             </div>
           </div>
           <div class="ferr-resumo" aria-live="polite">
             <h3>Resultado estimado</h3>
             <div class="ferr-metricas">
               <div class="ferr-metrica destaque">
-                <span>Preço mínimo sugerido</span>
-                <strong id="bt-res-preco">R$ 0,00</strong>
+                <span>Lucro bruto por copo</span>
+                <strong id="ac-res-lucro">R$ 0,00</strong>
               </div>
               <div class="ferr-metrica">
-                <span>Comissão estimada</span>
-                <strong id="bt-res-comissao">R$ 0,00</strong>
+                <span>Custo sobre venda (CMV)</span>
+                <strong id="ac-res-cmv">0,00%</strong>
               </div>
               <div class="ferr-metrica">
-                <span>Margem líquida por banho</span>
-                <strong id="bt-res-margem">R$ 0,00</strong>
+                <span>Custo total do copo</span>
+                <strong id="ac-res-custo">R$ 0,00</strong>
+                <small class="ferr-sub" id="ac-res-custo-sub">Base + adicionais + embalagem</small>
               </div>
               <div class="ferr-metrica">
-                <span>Lucro líquido por hora</span>
-                <strong id="bt-res-hora">R$ 0,00 / h</strong>
+                <span>Lucro estimado em 30 dias</span>
+                <strong id="ac-res-mes">R$ 0,00</strong>
               </div>
             </div>
-            <p class="ferr-nota-banho">Este cálculo <strong>não desconta a assinatura do sistema nem a taxa da maquininha</strong>.</p>
+            <div class="ferr-alerta ferr-alerta-aviso" id="ac-alerta" hidden></div>
+            <div class="ferr-acoes-zap">
+              <button type="button" class="botao botao-secundario" data-copiar-zap="acai">Copiar resultado para WhatsApp</button>
+              <span class="ferr-copia-ok" id="ac-copia-ok" role="status" hidden>Resultado copiado!</span>
+            </div>
+            <div class="ferr-cta-bloco">
+              <p class="ferr-cta-texto">Monte copos com limite de adicionais grátis e baixe o balde automaticamente no estoque</p>
               <div class="ferr-cta">
-              <a class="botao botao-primario" href="../app-banho-tosa/">Abrir App Celular (3 dias grátis)</a>
-              <a class="botao botao-secundario" href="../demo/banho-tosa/">Testar Demo Banho &amp; Tosa</a>
-              <a class="botao botao-secundario" href="../assinar/?produto=banho_tosa">Assinar Banho &amp; Tosa</a>
+                <a class="botao botao-primario" href="../demo/acaiteria/">Testar Montador na Demo</a>
+                <a class="botao botao-secundario" href="../acaiteria/">Conhecer o Fluxo Açaíteria</a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <p class="ferr-aviso-c7"><strong>Aviso honesto:</strong> todas as calculadoras acima trazem <strong>estimativas ilustrativas</strong> baseadas apenas nos números que você digitou. Custos fixos (aluguel, água, impostos do seu regime e perdas extras) variam conforme a realidade de cada loja.</p>
+      <section class="ferr-painel" role="tabpanel" id="painel-salao" aria-labelledby="aba-salao" hidden>
+        <h2>Comissão de Barbearia &amp; Salão Parceiro</h2>
+        <p>Calcule a divisão exata entre Profissional e Salão considerando taxa da maquininha e desconto de insumo, com resumo pronto para enviar.</p>
+        <div class="ferr-grade">
+          <div class="ferr-campos">
+            <div class="ferr-campo">
+              <label for="sl-valor">Valor do serviço (R$)</label>
+              <input type="text" id="sl-valor" inputmode="decimal" value="70,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="sl-taxa">Taxa da maquininha (%)</label>
+              <input type="text" id="sl-taxa" inputmode="decimal" value="3,49">
+            </div>
+            <div class="ferr-campo">
+              <label for="sl-insumo">Desconto de insumo / material (R$)</label>
+              <input type="text" id="sl-insumo" inputmode="decimal" value="5,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="sl-comissao">Percentual do profissional (%)</label>
+              <input type="text" id="sl-comissao" inputmode="decimal" value="50,00">
+            </div>
+            <div class="ferr-campo ferr-campo-largo">
+              <label class="ferr-campo-check" for="sl-abater">
+                <input type="checkbox" id="sl-abater" checked>
+                <span>Abater taxa da maquininha e insumo antes de calcular a comissão</span>
+              </label>
+            </div>
+          </div>
+          <div class="ferr-resumo" aria-live="polite">
+            <h3>Divisão Profissional × Salão</h3>
+            <div class="ferr-metricas">
+              <div class="ferr-metrica destaque">
+                <span>Parte do Profissional</span>
+                <strong id="sl-res-prof">R$ 0,00</strong>
+              </div>
+              <div class="ferr-metrica">
+                <span>Parte líquida do Salão</span>
+                <strong id="sl-res-salao">R$ 0,00</strong>
+              </div>
+              <div class="ferr-metrica">
+                <span>Taxa + insumo descontados</span>
+                <strong id="sl-res-descontos">R$ 0,00</strong>
+                <small class="ferr-sub" id="sl-res-descontos-sub">Taxa R$ 0,00 · Insumo R$ 0,00</small>
+              </div>
+              <div class="ferr-metrica">
+                <span>Base da comissão</span>
+                <strong id="sl-res-base">R$ 0,00</strong>
+                <small class="ferr-sub" id="sl-res-regra">Abatendo taxa e insumo</small>
+              </div>
+            </div>
+            <div class="ferr-alerta ferr-alerta-aviso" id="sl-alerta" hidden></div>
+            <div class="ferr-acoes-zap">
+              <button type="button" class="botao botao-secundario" data-copiar-zap="salao">Copiar resultado para WhatsApp</button>
+              <span class="ferr-copia-ok" id="sl-copia-ok" role="status" hidden>Resumo copiado!</span>
+            </div>
+            <div class="ferr-cta-bloco">
+              <p class="ferr-cta-texto">Comanda com múltiplos profissionais, rateio exato e extrato Salão Parceiro prontos no caixa</p>
+              <div class="ferr-cta">
+                <a class="botao botao-primario" href="../demo/beleza/">Testar Demo Beleza &amp; Barbearia</a>
+                <a class="botao botao-secundario" href="../beleza/">Conhecer o Fluxo Beleza</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ferr-painel" role="tabpanel" id="painel-delivery" aria-labelledby="aba-delivery" hidden>
+        <h2>Economia de Delivery Próprio (Catálogo Digital + WhatsApp)</h2>
+        <p>Veja quanto das suas vendas fica em comissões de aplicativos por mês e por ano — e quanto volta para o caixa no canal próprio.</p>
+        <div class="ferr-grade">
+          <div class="ferr-campos">
+            <div class="ferr-campo">
+              <label for="dl-ticket">Ticket médio do pedido (R$)</label>
+              <input type="text" id="dl-ticket" inputmode="decimal" value="45,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="dl-pedidos">Pedidos por mês em aplicativos</label>
+              <input type="number" id="dl-pedidos" min="1" max="50000" value="180">
+            </div>
+            <div class="ferr-campo">
+              <label for="dl-comissao">Comissão média dos aplicativos (%)</label>
+              <input type="text" id="dl-comissao" inputmode="decimal" value="23,00">
+            </div>
+            <div class="ferr-campo">
+              <label for="dl-migracao">Clientes recorrentes no pedido direto (%)</label>
+              <input type="text" id="dl-migracao" inputmode="decimal" value="60,00">
+            </div>
+          </div>
+          <div class="ferr-resumo" aria-live="polite">
+            <h3>Resultado estimado</h3>
+            <div class="ferr-metricas">
+              <div class="ferr-metrica destaque">
+                <span>Economia por mês no canal próprio</span>
+                <strong id="dl-res-econ-mes">R$ 0,00</strong>
+              </div>
+              <div class="ferr-metrica destaque">
+                <span>Economia em 12 meses</span>
+                <strong id="dl-res-econ-ano">R$ 0,00</strong>
+              </div>
+              <div class="ferr-metrica">
+                <span>Você deixa nos apps / mês</span>
+                <strong id="dl-res-app-mes">R$ 0,00</strong>
+                <small class="ferr-sub" id="dl-res-fat-mes">Faturamento: R$ 0,00</small>
+              </div>
+              <div class="ferr-metrica">
+                <span>Você deixa nos apps / ano</span>
+                <strong id="dl-res-app-ano">R$ 0,00</strong>
+              </div>
+            </div>
+            <p class="ferr-nota-banho">O Catálogo Digital <code>/loja/</code> + WhatsApp vem incluído no Plano Único (R$ 49,99/mês) com <strong>0% de comissão por pedido</strong>.</p>
+            <div class="ferr-acoes-zap">
+              <button type="button" class="botao botao-secundario" data-copiar-zap="delivery">Copiar resultado para WhatsApp</button>
+              <span class="ferr-copia-ok" id="dl-copia-ok" role="status" hidden>Resultado copiado!</span>
+            </div>
+            <div class="ferr-cta-bloco">
+              <p class="ferr-cta-texto">Receba pedidos recorrentes direto pelo seu link sem pagar porcentagem sobre cada entrega</p>
+              <div class="ferr-cta">
+                <a class="botao botao-primario" href="../acaiteria/">Ver Catálogo no Açaíteria</a>
+                <a class="botao botao-secundario" href="../assinar/">Assinar Plano Único</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="ferr-aviso-c7"><strong>Aviso transparente:</strong> Simulação estimativa para apoio à gestão; não substitui orientação contábil. Custos fixos (aluguel, energia, tributação do seu regime e perdas extras) variam conforme a realidade de cada loja.</p>
     </div>
   </main>
 
@@ -224,26 +338,42 @@
       <div class="rodape-grade rodape-grade-4">
         <div>
           <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
-          <p>Sistemas de gestão simples e honestos para o comércio de bairro no Rio de Janeiro.</p>
+          <p>Sistemas de gestão sob medida para o comércio de bairro no Rio de Janeiro.</p>
         </div>
         <div>
           <h4>Sistemas</h4>
           <ul>
-            <li><a href="../petshop/">Pet Shop</a></li>
+            <li><a href="../acaiteria/">Açaíteria &amp; Sorveteria</a></li>
+            <li><a href="../beleza/">Beleza, Barbearia &amp; Estética</a></li>
+            <li><a href="../papelaria/">Papelaria &amp; Armarinho</a></li>
+            <li><a href="../mercado/">Mercado &amp; Mercearia</a></li>
+            <li><a href="../hortifruti/">Hortifrúti &amp; Mercearia</a></li>
+            <li><a href="../perfumaria/">Perfumaria &amp; Cosméticos</a></li>
+            <li><a href="../petshop/">Pet Shop &amp; Casa de Ração</a></li>
             <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+            <li><a href="../construcao/">Material de Construção &amp; Ferragens</a></li>
+            <li><a href="../assistencia/">Assistência Técnica &amp; Oficina</a></li>
+            <li><a href="../adega/">Distribuidora de Bebidas &amp; Adega</a></li>
+            <li><a href="../lanchonete/">Hamburgueria &amp; Lanchonete</a></li>
+            <li><a href="../moda/">Moda, Roupas &amp; Calçados</a></li>
+            <li><a href="../camelo/">Camelô &amp; Ambulante</a></li>
             <li><a href="../app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../dono/">Controle Remoto do Dono</a></li>
             <li><a href="../promocoes/">Promoções</a></li>
           </ul>
         </div>
         <div>
           <h4>Recursos</h4>
           <ul>
-            <li><a href="./">Ferramentas</a></li>
+            <li><a href="./" aria-current="page">Ferramentas</a></li>
+            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
             <li><a href="../diagnostico/">Diagnóstico</a></li>
             <li><a href="../guias/">Guias Práticos</a></li>
             <li><a href="../rj/">Cidades do RJ</a></li>
             <li><a href="../changelog/">Novidades</a></li>
-            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
+            <li><a href="../equipamentos/">Equipamentos</a></li>
+            <li><a href="../comparativo/">Comparação</a></li>
+            <li><a href="../migrar/">Traga sua planilha</a></li>
           </ul>
         </div>
         <div>

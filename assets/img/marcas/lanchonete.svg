@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Fluxo Hamburgueria &amp; Lanchonete">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#b91c1c"/>
+  <path d="M14 13h26v8H23v8h14v8H23v13h-9V13z" fill="#ffffff"/>
+  <path d="M35 44a10 8 0 0 1 20 0z" fill="#fbbf24"/><rect x="34" y="45" width="22" height="5" rx="2" fill="#18181b"/><rect x="35" y="51" width="20" height="5" rx="2" fill="#fbbf24"/>
+</svg>

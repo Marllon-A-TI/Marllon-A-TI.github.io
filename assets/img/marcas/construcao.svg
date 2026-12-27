@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Fluxo Material de Construção &amp; Ferragens">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1e293b"/>
+  <path d="M17 13h28v8H26v8h15v8H26v14h-9V13z" fill="#ffffff"/>
+  <g fill="#ea580c"><rect x="37" y="42" width="9" height="5" rx="1"/><rect x="48" y="42" width="8" height="5" rx="1"/><rect x="33" y="49" width="7" height="5" rx="1"/><rect x="42" y="49" width="9" height="5" rx="1"/><rect x="53" y="49" width="4" height="5" rx="1"/></g>
+</svg>

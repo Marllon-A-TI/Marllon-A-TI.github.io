@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../" data-vertente="assistencia" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Demonstração — Fluxo Assistência Técnica &amp; Oficina</title>
+  <meta name="description" content="Demonstração interativa do Fluxo Assistência Técnica &amp; Oficina: abra uma Ordem de Serviço, lance a peça e a mão de obra, avance até Pronta e receba no caixa com garantia de 90 dias.">
+  <link rel="canonical" href="https://erpfluxo.com.br/demo/assistencia/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/demo/assistencia/">
+  <meta property="og:title" content="Demonstração — Fluxo Assistência Técnica &amp; Oficina">
+  <meta property="og:description" content="Teste no navegador a Ordem de Serviço com protocolo em duas vias, peças e mão de obra na mesma conta e garantia de 90 dias.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/assistencia.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo Assistência Técnica &amp; Oficina">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Demonstração — Fluxo Assistência Técnica &amp; Oficina">
+  <meta name="twitter:description" content="Teste no navegador a Ordem de Serviço com protocolo em duas vias, peças e mão de obra na mesma conta e garantia de 90 dias.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/assistencia.png">
+  <meta name="theme-color" content="#0369a1">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/fluxo-erp/app.css">
+  <link rel="stylesheet" href="../../assets/css/demo_assistencia.css">
+  <script src="../../assets/js/config_site.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/demo_assistencia.js" defer></script>
+</head>
+<body class="bg-body-tertiary">
+  <nav class="navbar navbar-expand-xl navbar-dark sticky-top shadow-sm at-navbar" aria-label="Navegação principal">
+    <div class="container-fluid px-2 px-lg-4 gap-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold me-0" href="./">
+        <img src="../../assets/img/marcas/assistencia.svg" alt="" width="28" height="28">
+        <span>Fluxo Assistência</span>
+      </a>
+      <button type="button" class="navbar-toggler" id="navbar-toggler" aria-controls="navbar-linha" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-linha">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="fila">Ordens de Serviço</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="ordem">OS aberta</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="garantias">Garantias</button></li>
+        </ul>
+        <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-light fw-semibold" id="btn-ver-tour">Tour de 4 passos</button>
+          <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar">Reiniciar demo</button>
+          <a class="btn btn-sm btn-nav-app" href="../../assistencia/">Sair da demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="at-faixa" role="note">
+    <span><strong>Demonstração interativa no navegador</strong> · dados fictícios salvos só nesta aba</span>
+    <span class="at-acoes">
+      <a class="btn btn-sm btn-primary fw-semibold" href="../../assinar/?oferta=assistencia&amp;isolado=1">Assinar R$ 49,99/mês</a>
+      <a class="btn btn-sm btn-outline-dark" href="../../assistencia/#download">Quando sai o instalador</a>
+    </span>
+  </div>
+
+  <main class="container-fluid px-2 px-lg-4 py-3">
+    <aside class="at-tour" id="tour-convite" aria-labelledby="tour-convite-titulo" hidden>
+      <div>
+        <h2 class="h6 fw-bold mb-0" id="tour-convite-titulo">Veja o Fluxo Assistência funcionando em 1 minuto</h2>
+        <p class="small mb-0">4 passos: abrir a OS do aparelho, lançar a peça e a mão de obra, avançar até Pronta e receber, e conferir a garantia de 90 dias.</p>
+      </div>
+      <div class="at-acoes">
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-iniciar">Iniciar tour</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-pular">Explorar livre</button>
+      </div>
+    </aside>
+
+    <aside class="at-tour" id="tour-ativo" aria-live="polite" hidden>
+      <div>
+        <span class="badge text-bg-dark" id="tour-passo">Passo 1 de 4</span>
+        <strong id="tour-titulo"></strong>
+        <p class="small mb-0 mt-1" id="tour-texto"></p>
+      </div>
+      <div class="at-acoes">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="tour-anterior">Anterior</button>
+        <button type="button" class="btn btn-sm btn-primary fw-semibold" id="tour-proximo">Próximo</button>
+        <a class="btn btn-sm btn-primary fw-semibold" id="tour-assinar" href="../../assinar/?oferta=assistencia&amp;isolado=1" hidden>Assinar por R$ 49,99/mês</a>
+        <button type="button" class="btn btn-sm btn-outline-dark" id="tour-fechar">Fechar tour</button>
+      </div>
+    </aside>
+
+    <section data-painel="fila" aria-labelledby="titulo-fila">
+      <div class="at-cabeca">
+        <h1 class="h4 mb-0" id="titulo-fila">Ordens de Serviço</h1>
+        <p class="mb-0">Registre a entrada do aparelho, com defeito e acessórios. O cliente sai com o protocolo na mão.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-5">
+          <div class="at-bloco">
+            <h2 class="h6 fw-bold">Nova Ordem de Serviço</h2>
+            <div class="at-campos">
+              <label for="nova-cliente">Cliente
+                <input class="form-control" type="text" id="nova-cliente" maxlength="60" autocomplete="off">
+              </label>
+              <label for="nova-equipamento">Equipamento, marca e modelo
+                <input class="form-control" type="text" id="nova-equipamento" maxlength="80" autocomplete="off">
+              </label>
+              <label for="nova-serie">Série ou IMEI (opcional)
+                <input class="form-control at-num" type="text" id="nova-serie" maxlength="40" autocomplete="off">
+              </label>
+              <label for="nova-acessorios">Ficou na loja junto
+                <input class="form-control" type="text" id="nova-acessorios" maxlength="120" autocomplete="off">
+              </label>
+            </div>
+            <div class="at-campos mt-3">
+              <label for="nova-defeito">Defeito que o cliente contou
+                <input class="form-control" type="text" id="nova-defeito" maxlength="160" autocomplete="off">
+              </label>
+            </div>
+            <p class="at-aviso at-aviso-erro mt-3 mb-0" id="nova-erro" role="status" hidden></p>
+            <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold mt-3" id="nova-abrir">Abrir OS e ver protocolo</button>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="at-bloco">
+            <div class="at-visor"><span>Aparelhos na bancada</span><strong class="at-num" id="fila-total" aria-live="polite">0</strong></div>
+            <ul class="at-lista mt-2" id="fila-lista"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-painel="ordem" aria-labelledby="titulo-ordem" hidden>
+      <div class="at-cabeca">
+        <h1 class="h4 mb-1"><span id="titulo-ordem">OS</span> <span class="at-selo" id="ordem-status"></span></h1>
+        <p class="mb-0" id="ordem-resumo"></p>
+      </div>
+      <ol class="at-trilha" id="ordem-trilha" aria-label="Andamento da Ordem de Serviço"></ol>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="at-bloco">
+            <h2 class="h6 fw-bold">Peças do estoque</h2>
+            <div class="at-grade-pecas" id="ordem-pecas"></div>
+          </div>
+          <div class="at-bloco">
+            <h2 class="h6 fw-bold">Mão de obra</h2>
+            <div class="at-campos">
+              <label for="servico-descricao">Serviço
+                <input class="form-control" type="text" id="servico-descricao" maxlength="80" autocomplete="off">
+              </label>
+              <label for="servico-valor">Valor (R$)
+                <input class="form-control at-num" type="text" inputmode="decimal" id="servico-valor" maxlength="10" autocomplete="off">
+              </label>
+            </div>
+            <p class="at-aviso at-aviso-erro mt-3 mb-0" id="servico-erro" role="status" hidden></p>
+            <button type="button" class="btn btn-outline-secondary fw-semibold mt-3" id="servico-incluir">Incluir mão de obra</button>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="at-bloco">
+            <div class="at-visor"><span>Total da OS</span><strong class="at-num" id="ordem-total" aria-live="polite">R$ 0,00</strong></div>
+            <ul class="at-lista mt-2" id="ordem-itens"></ul>
+            <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold mt-3" id="ordem-avancar">Iniciar diagnóstico</button>
+            <div id="ordem-fechamento" hidden>
+              <div class="at-campos mt-3">
+                <label for="ordem-forma">Forma de pagamento
+                  <select class="form-select" id="ordem-forma">
+                    <option value="pix">Pix</option>
+                    <option value="dinheiro">Dinheiro</option>
+                    <option value="debito">Débito</option>
+                    <option value="credito">Crédito</option>
+                    <option value="fiado">Fiado (a receber)</option>
+                  </select>
+                </label>
+              </div>
+              <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold mt-3" id="ordem-fechar">Fechar e entregar</button>
+            </div>
+            <p class="at-aviso at-aviso-ok mt-3 mb-0" id="ordem-entregue" role="status" hidden></p>
+          </div>
+          <div class="at-bloco">
+            <h2 class="h6 fw-bold">Recebido no caixa</h2>
+            <ul class="at-lista" id="ordem-caixa"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-painel="garantias" aria-labelledby="titulo-garantias" hidden>
+      <div class="at-cabeca">
+        <h1 class="h4 mb-0" id="titulo-garantias">Garantias</h1>
+        <p class="mb-0">O prazo de 90 dias conta da entrega. Busque e saiba na hora se o aparelho voltou dentro da garantia.</p>
+      </div>
+      <div class="at-bloco">
+        <div class="at-campos">
+          <label for="garantia-busca">Cliente, número da OS ou série/IMEI
+            <input class="form-control" type="search" id="garantia-busca" maxlength="60" autocomplete="off">
+          </label>
+        </div>
+        <ul class="at-lista mt-3" id="garantia-lista"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="at-modal" id="modal-recibo" role="dialog" aria-modal="true" aria-labelledby="titulo-recibo" hidden>
+    <div class="at-modal-janela">
+      <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+        <h2 class="h5 mb-0" id="titulo-recibo">Comprovante</h2>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-fechar-recibo">Fechar (Esc)</button>
+      </div>
+      <pre class="at-recibo" id="texto-recibo"></pre>
+    </div>
+  </div>
+
+  <div class="at-toast" id="at-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

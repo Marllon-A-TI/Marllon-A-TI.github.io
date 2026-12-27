@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Fluxo Assistência Técnica &amp; Oficina">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0369a1"/>
+  <path d="M16 13h26v8H25v8h14v8H25v13h-9V13z" fill="#ffffff"/>
+  <circle cx="46" cy="46" r="11" fill="#0f172a"/>
+  <circle cx="46" cy="46" r="4" fill="#7dd3fc"/>
+  <path d="M44.5 32h3v5h-3zM44.5 55h3v5h-3zM32 44.5h5v3h-5zM55 44.5h5v3h-5z" fill="#0f172a"/>
+</svg>

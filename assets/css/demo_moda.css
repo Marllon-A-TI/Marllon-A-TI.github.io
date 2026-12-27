@@ -1,0 +1,181 @@
+/* Demonstração do Fluxo Moda, Roupas & Calçados (v0.17.0): Terracota & Grafite Editorial, CSP estrita. */
+:root {
+  --md-terracota: #9a3412;
+  --md-terracota-escuro: #7c2d12;
+  --md-grafite: #0f172a;
+  --md-creme: #fff7ed;
+  --md-borda: #cbd5e1;
+  --z-dialogo: 1060;
+  --z-toast: 1080;
+}
+
+[hidden] { display: none !important; }
+.md-num { font-variant-numeric: tabular-nums; }
+
+.btn-primary {
+  --bs-btn-bg: #9a3412;
+  --bs-btn-border-color: #9a3412;
+  --bs-btn-hover-bg: #7c2d12;
+  --bs-btn-hover-border-color: #7c2d12;
+  --bs-btn-active-bg: #431407;
+  --bs-btn-active-border-color: #431407;
+  --bs-btn-disabled-bg: #7c2d12;
+  --bs-btn-disabled-border-color: #7c2d12;
+}
+.btn-outline-secondary {
+  --bs-btn-color: #334155;
+  --bs-btn-border-color: #64748b;
+  --bs-btn-hover-bg: #334155;
+  --bs-btn-hover-border-color: #334155;
+}
+
+.md-navbar { background-color: var(--md-terracota) !important; border-bottom: 3px solid var(--md-grafite); }
+.md-navbar .nav-link { color: #ffedd5; white-space: nowrap; }
+.md-navbar .nav-link:hover,
+.md-navbar .nav-link.active { color: #ffffff; background-color: rgba(15, 23, 42, 0.35); border-radius: 0.375rem; }
+.md-navbar .btn-nav-app { color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.6); background: transparent; }
+.md-navbar .btn-nav-app:hover { color: #ffffff; background: rgba(15, 23, 42, 0.35); }
+
+.md-faixa {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 1.5rem;
+  background: var(--md-creme);
+  color: var(--md-terracota-escuro);
+  border-bottom: 1px solid #fdba74;
+  font-size: 0.9rem;
+}
+.md-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+
+.md-tour {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--md-creme);
+  color: var(--md-grafite);
+  border: 2px solid var(--md-terracota);
+  border-radius: 0.65rem;
+}
+.md-tour > div:first-child { flex: 1 1 320px; }
+
+.md-cabeca { margin-bottom: 1rem; }
+.md-cabeca p { color: #475569; }
+
+.md-bloco {
+  min-width: 0;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid var(--md-borda);
+  border-radius: 0.75rem;
+}
+.md-bloco + .md-bloco { margin-top: 1rem; }
+
+.md-grade-pecas { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.7rem; }
+.md-peca { padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 0.6rem; background: #ffffff; }
+.md-peca img { display: block; width: 100%; height: 74px; margin-bottom: 0.5rem; object-fit: contain; }
+.md-peca strong { display: block; font-size: 0.92rem; }
+.md-peca .md-peca-preco { color: var(--md-terracota); font-weight: 700; }
+
+.md-opcoes { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+html body button.md-opcao {
+  min-height: 36px;
+  padding: 0.3rem 0.6rem;
+  color: #1f2937;
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+html body button.md-opcao:hover { border-color: var(--md-terracota); }
+html body button.md-opcao[aria-pressed="true"] { color: #ffffff; background: var(--md-terracota); border-color: var(--md-terracota); }
+html body button.md-opcao:disabled { color: #475569; background: #f1f5f9; border-style: dashed; cursor: not-allowed; text-decoration: line-through; }
+
+.md-lista { margin: 0; padding: 0; list-style: none; }
+.md-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.92rem;
+}
+.md-linha:first-child { border-top: 0; }
+.md-linha small { display: block; color: #475569; }
+.md-vazio { padding: 1rem 0; color: #475569; }
+
+.md-visor { padding: 0.8rem 1rem; color: #ffffff; background: var(--md-grafite); border-radius: 0.6rem; }
+.md-visor span { display: block; color: #fdba74; font-size: 0.84rem; }
+.md-visor strong { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; }
+
+.md-conta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 1rem; margin: 0; }
+.md-conta dt { font-weight: 400; }
+.md-conta dd { margin: 0; text-align: right; }
+.md-conta .md-conta-final { font-size: 1.15rem; font-weight: 700; }
+
+.md-aviso { padding: 0.55rem 0.75rem; border-radius: 0.5rem; font-size: 0.88rem; }
+.md-aviso-ok { color: #14532d; background: #dcfce7; border: 1px solid #86efac; }
+.md-aviso-erro { color: #991b1b; background: #fee2e2; border: 1px solid #fca5a5; }
+.md-codigo { font-family: Consolas, "Courier New", monospace; font-weight: 700; letter-spacing: 0.04em; }
+
+.md-matriz td,
+.md-matriz th { text-align: center; }
+.md-matriz th:first-child { text-align: left; }
+.md-zerado { color: #991b1b; background: #fee2e2 !important; font-weight: 700; }
+
+.md-tags { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.6rem; }
+.md-tag { padding: 0.7rem 0.6rem; color: var(--md-grafite); background: #ffffff; border: 1px dashed #64748b; border-radius: 0.4rem; text-align: center; font-size: 0.85rem; }
+.md-tag b { display: block; font-size: 1.15rem; }
+.md-tag svg { display: block; width: 100%; height: 34px; margin: 0.35rem 0 0.15rem; }
+
+.md-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialogo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.62);
+}
+.md-modal-janela { width: 100%; max-width: 460px; max-height: 90vh; padding: 1rem; overflow-y: auto; background: #ffffff; border-radius: 0.75rem; }
+.md-recibo {
+  margin: 0;
+  padding: 1rem;
+  color: #1f2937;
+  background: #fffdf5;
+  border: 1px dashed #64748b;
+  border-radius: 0.4rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.md-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: var(--z-toast);
+  max-width: calc(100vw - 2rem);
+  padding: 0.7rem 1rem;
+  color: #ffffff;
+  background: var(--md-grafite);
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+  .md-faixa { padding: 0.55rem 0.75rem; }
+  .md-grade-pecas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md-acoes .btn { min-height: 44px; display: inline-flex; align-items: center; }
+  html body button.md-opcao { min-height: 44px; }
+}

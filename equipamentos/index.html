@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../" data-vertente="geral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Equipamentos para o balcão por tipo de loja — Fluxo</title>
+  <meta name="description" content="Vitrine de equipamentos recomendados por tipo de comércio: impressora térmica, leitor 2D, no-break, balança, etiquetas e acessórios com lista de compras para WhatsApp.">
+  <link rel="canonical" href="https://erpfluxo.com.br/equipamentos/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/equipamentos/">
+  <meta property="og:title" content="Equipamentos para o balcão por tipo de loja — Fluxo">
+  <meta property="og:description" content="Vitrine de equipamentos recomendados por tipo de comércio: impressora térmica, leitor 2D, no-break, balança, etiquetas e acessórios com lista de compras para WhatsApp.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo: sistemas de gestão para o comércio de bairro">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Equipamentos para o balcão por tipo de loja — Fluxo">
+  <meta name="twitter:description" content="Vitrine de equipamentos recomendados por tipo de comércio: impressora térmica, leitor 2D, no-break, balança, etiquetas e acessórios com lista de compras para WhatsApp.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
+  <meta name="theme-color" content="#0b1930">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/vitrine.css">
+  <script src="../assets/js/config_site.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/promocoes_estado.js" defer></script>
+  <script src="../assets/js/equipamentos.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="recipiente topo-linha">
+      <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+      <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
+      <ul class="menu" id="menu-principal">
+        <li><a href="../">Início</a></li>
+        <li><a href="../#ofertas">Sistemas</a></li>
+        <li><a href="../por-dentro/">Por dentro</a></li>
+        <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
+        <li><a href="../ajuda/">Ajuda</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="secao" id="conteudo">
+    <div class="recipiente">
+      <div class="secao-cabeca">
+        <span class="sobretitulo">Para montar o balcão</span>
+        <h1>Equipamentos &amp; Acessórios Recomendados</h1>
+        <p>Escolha o seu tipo de comércio para ver o kit sugerido, separar o que é essencial do que é reposição mensal e montar a sua lista de compras para o WhatsApp. O Fluxo funciona sem nenhum deles: compre só o que fizer sentido para o seu caixa.</p>
+      </div>
+
+      <section class="vit-controles" id="vit-catalogo" aria-label="Filtros da vitrine de equipamentos">
+        <div class="provas-filtros" id="vit-filtros" role="group" aria-label="Filtrar pelo tipo de loja"></div>
+        <div class="vit-barra-estado">
+          <p class="vit-estado" id="vit-estado" aria-live="polite">A lista aparece quando a página é aberta pela internet.</p>
+          <div class="vit-estado-extras">
+            <button type="button" class="vit-btn-destaques" id="vit-btn-destaques" data-filtro-destaques aria-pressed="false" hidden>Ver destaques</button>
+            <span class="vit-selo-verificado" id="vit-selo-verificado" hidden>Links conferidos automaticamente</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cartao vit-kit" id="vit-kit" aria-labelledby="vit-kit-titulo" hidden>
+        <div class="vit-kit-texto">
+          <span class="vit-kit-tag" id="vit-kit-tag">Kit sugerido</span>
+          <h2 id="vit-kit-titulo">O que a loja geralmente usa para começar</h2>
+          <p id="vit-kit-desc"></p>
+        </div>
+        <div class="vit-kit-acoes">
+          <button type="button" class="botao botao-secundario botao-pequeno" id="vit-kit-marcar">Marcar essenciais na minha lista</button>
+        </div>
+      </section>
+
+      <noscript><p>Para ver a lista, ative o JavaScript do navegador.</p></noscript>
+
+      <div id="vit-lista">
+        <section class="vit-secao" id="vit-secao-essenciais" aria-labelledby="vit-titulo-essenciais" hidden>
+          <div class="vit-secao-topo">
+            <h2 id="vit-titulo-essenciais">Essenciais para o balcão</h2>
+            <p class="vit-secao-sub" id="vit-sub-essenciais">Os itens principais para começar a operar com agilidade.</p>
+          </div>
+          <div class="vit-grade" id="vit-grade-essenciais"></div>
+        </section>
+
+        <section class="vit-secao" id="vit-secao-recompra" aria-labelledby="vit-titulo-recompra" hidden>
+          <div class="vit-secao-topo">
+            <h2 id="vit-titulo-recompra">Para agilizar e repor todo mês</h2>
+            <p class="vit-secao-sub">Acessórios extras e insumos de reposição contínua para não faltar no movimento.</p>
+          </div>
+          <div class="vit-grade" id="vit-grade-recompra"></div>
+        </section>
+
+        <div class="vit-grade" id="vit-grade-geral"></div>
+      </div>
+
+      <section class="cartao vit-dica" aria-labelledby="dica-titulo">
+        <h2 id="dica-titulo">Dica antes de comprar</h2>
+        <ul>
+          <li>Confira se o anúncio diz que funciona no Windows 10 ou 11.</li>
+          <li>Impressora de comprovante precisa do programa do próprio fabricante instalado no computador.</li>
+          <li>Em lojas que vendem por peso, veja a marca, o modelo e o tipo de cabo da balança e pergunte para a nossa equipe antes de fechar a compra.</li>
+          <li>Preço, prazo e garantia são sempre os que a loja parceira mostrar na hora da compra.</li>
+        </ul>
+        <p class="vit-chamada"><a class="botao botao-secundario" data-link-contato data-contato-assunto="Quero conferir um equipamento antes de comprar" href="../termos/">Perguntar antes de comprar</a></p>
+      </section>
+
+      <p class="vit-indicacao">Links de indicação: você compra direto no Mercado Livre ou Amazon com garantia da loja, sem pagar nada a mais por isso. O Fluxo pode receber uma comissão por essas compras.</p>
+    </div>
+  </main>
+
+  <aside class="vit-barra-lista" id="vit-barra-lista" aria-label="Minha lista de compras" hidden>
+    <div class="recipiente vit-barra-lista-inner">
+      <div class="vit-barra-info">
+        <strong id="vit-barra-contagem">0 itens na minha lista</strong>
+        <span class="vit-barra-feedback" id="vit-barra-feedback" aria-live="polite"></span>
+      </div>
+      <div class="vit-barra-acoes">
+        <button type="button" class="botao botao-primario botao-pequeno" id="vit-lista-whats">Enviar lista no WhatsApp</button>
+        <button type="button" class="botao botao-secundario botao-pequeno" id="vit-lista-copiar">Copiar lista</button>
+        <button type="button" class="vit-barra-limpar" id="vit-lista-limpar">Limpar</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="rodape">
+    <div class="recipiente">
+      <div class="rodape-grade rodape-grade-4">
+        <div>
+          <a class="marca" href="../"><img src="../assets/img/logo-fluxo.svg" alt="" width="32" height="32"> Fluxo</a>
+          <p>Sistemas de gestão sob medida para o comércio de bairro no Rio de Janeiro.</p>
+        </div>
+        <div>
+          <h4>Sistemas</h4>
+          <ul>
+            <li><a href="../acaiteria/">Açaíteria &amp; Sorveteria</a></li>
+            <li><a href="../construcao/">Material de Construção &amp; Ferragens</a></li>
+            <li><a href="../assistencia/">Assistência Técnica &amp; Oficina</a></li>
+            <li><a href="../adega/">Distribuidora de Bebidas &amp; Adega</a></li>
+            <li><a href="../lanchonete/">Hamburgueria &amp; Lanchonete</a></li>
+            <li><a href="../moda/">Moda, Roupas &amp; Calçados</a></li>
+            <li><a href="../camelo/">Camelô &amp; Ambulante</a></li>
+            <li><a href="../beleza/">Beleza, Barbearia &amp; Estética</a></li>
+            <li><a href="../papelaria/">Papelaria &amp; Armarinho</a></li>
+            <li><a href="../mercado/">Mercado &amp; Mercearia</a></li>
+            <li><a href="../hortifruti/">Hortifrúti &amp; Mercearia</a></li>
+            <li><a href="../petshop/">Pet Shop &amp; Casa de Ração</a></li>
+            <li><a href="../banho-tosa/">Banho &amp; Tosa</a></li>
+            <li><a href="../app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
+            <li><a href="../dono/">Controle Remoto do Dono</a></li>
+            <li><a href="../promocoes/">Promoções</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Recursos</h4>
+          <ul>
+            <li><a href="../por-dentro/">Por dentro do Fluxo</a></li>
+            <li><a href="../ferramentas/">Ferramentas</a></li>
+            <li><a href="../diagnostico/">Diagnóstico</a></li>
+            <li><a href="../guias/">Guias Práticos</a></li>
+            <li><a href="../rj/">Cidades do RJ</a></li>
+            <li><a href="../changelog/">Novidades</a></li>
+            <li><a href="../equipamentos/">Equipamentos</a></li>
+            <li><a href="../comparativo/">Comparação</a></li>
+            <li><a href="../migrar/">Traga sua planilha</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="../ajuda/">Ajuda</a></li>
+            <li><a href="../assinar/">Assinar</a></li>
+            <li><a href="../seguranca/">Segurança e seus dados</a></li>
+            <li><a href="../baixar/">Baixar</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape-legal">
+        <a href="../privacidade/">Política de Privacidade</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../termos/">Termos de Uso</a>
+        <span class="rodape-sep" aria-hidden="true">·</span>
+        <a href="../status/">Status do sistema</a>
+      </div>
+      <p class="rodape-fornecedor" data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · WhatsApp comercial <span data-whatsapp-exibicao></span> · atendimento descrito nos Termos de Uso</p>
+      <div class="rodape-base">© <span data-ano>2026</span> Fluxo.</div>
+    </div>
+  </footer>
+</body>
+</html>

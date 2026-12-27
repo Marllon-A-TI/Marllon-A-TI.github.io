@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../" data-vertente="moda" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Demonstração — Fluxo Moda, Roupas &amp; Calçados</title>
+  <meta name="description" content="Demonstração interativa do Fluxo Moda, Roupas &amp; Calçados: abra uma malinha, devolva 1 peça e feche 2 no caixa, troque P por M com Vale-Crédito e monte as etiquetas por coleção.">
+  <link rel="canonical" href="https://erpfluxo.com.br/demo/moda/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/demo/moda/">
+  <meta property="og:title" content="Demonstração — Fluxo Moda, Roupas &amp; Calçados">
+  <meta property="og:description" content="Teste no navegador a Malinha em Casa, a Troca Fácil com Vale-Crédito, a grade de tamanho e cor e as etiquetas de tag.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/moda.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo Moda, Roupas &amp; Calçados">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Demonstração — Fluxo Moda, Roupas &amp; Calçados">
+  <meta name="twitter:description" content="Teste no navegador a Malinha em Casa, a Troca Fácil com Vale-Crédito, a grade de tamanho e cor e as etiquetas de tag.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/moda.png">
+  <meta name="theme-color" content="#9a3412">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/fluxo-erp/app.css">
+  <link rel="stylesheet" href="../../assets/css/demo_moda.css">
+  <script src="../../assets/js/config_site.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/demo_moda.js" defer></script>
+</head>
+<body class="bg-body-tertiary">
+  <nav class="navbar navbar-expand-xl navbar-dark sticky-top shadow-sm md-navbar" aria-label="Navegação principal">
+    <div class="container-fluid px-2 px-lg-4 gap-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold me-0" href="./">
+        <img src="../../assets/img/marcas/moda.svg" alt="" width="28" height="28">
+        <span>Fluxo Moda</span>
+      </a>
+      <button type="button" class="navbar-toggler" id="navbar-toggler" aria-controls="navbar-linha" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-linha">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="balcao">Balcão de Vendas</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="malinha">Malinha em Casa</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="troca">Troca Fácil</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="etiquetas">Grade &amp; Etiquetas</button></li>
+        </ul>
+        <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-light fw-semibold" id="btn-ver-tour">Tour de 4 passos</button>
+          <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar">Reiniciar demo</button>
+          <a class="btn btn-sm btn-nav-app" href="../../moda/">Sair da demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="md-faixa" role="note">
+    <span><strong>Demonstração interativa no navegador</strong> · dados fictícios salvos só nesta aba</span>
+    <span class="md-acoes">
+      <a class="btn btn-sm btn-primary fw-semibold" href="../../assinar/?oferta=moda&amp;isolado=1">Assinar R$ 49,99/mês</a>
+      <a class="btn btn-sm btn-outline-dark" href="../../moda/#download">Quando sai o instalador</a>
+    </span>
+  </div>
+
+  <main class="container-fluid px-2 px-lg-4 py-3">
+    <aside class="md-tour" id="tour-convite" aria-labelledby="tour-convite-titulo" hidden>
+      <div>
+        <h2 class="h6 fw-bold mb-0" id="tour-convite-titulo">Veja o Fluxo Moda funcionando em 1 minuto</h2>
+        <p class="small mb-0">4 passos: abrir a malinha, fechar com 1 peça devolvida e 2 vendidas, trocar P por M com Vale-Crédito e montar as etiquetas da coleção.</p>
+      </div>
+      <div class="md-acoes">
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-iniciar">Iniciar tour</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-pular">Explorar livre</button>
+      </div>
+    </aside>
+
+    <aside class="md-tour" id="tour-ativo" aria-live="polite" hidden>
+      <div>
+        <span class="badge text-bg-dark" id="tour-passo">Passo 1 de 4</span>
+        <strong id="tour-titulo"></strong>
+        <p class="small mb-0 mt-1" id="tour-texto"></p>
+      </div>
+      <div class="md-acoes">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="tour-anterior">Anterior</button>
+        <button type="button" class="btn btn-sm btn-primary fw-semibold" id="tour-proximo">Próximo</button>
+        <a class="btn btn-sm btn-primary fw-semibold" id="tour-assinar" href="../../assinar/?oferta=moda&amp;isolado=1" hidden>Assinar por R$ 49,99/mês</a>
+        <button type="button" class="btn btn-sm btn-outline-dark" id="tour-fechar">Fechar tour</button>
+      </div>
+    </aside>
+
+    <section data-painel="malinha" aria-labelledby="titulo-malinha">
+      <div class="md-cabeca">
+        <h1 class="h4 mb-0" id="titulo-malinha">Malinha em Casa (Condicional)</h1>
+        <p class="mb-0">A cliente leva as peças para provar. Elas saem do estoque agora e, na volta, você marca o que voltou e o que ficou.</p>
+      </div>
+      <div class="row g-3" id="malinha-nova">
+        <div class="col-lg-7">
+          <div class="md-bloco">
+            <h2 class="h6 fw-bold">Peças da loja (tamanho, cor e quantidade)</h2>
+            <div class="md-grade-pecas" id="malinha-vitrine"></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="md-bloco">
+            <h2 class="h6 fw-bold">Nova malinha · Marina Exemplo · devolver em 2 dias</h2>
+            <ul class="md-lista" id="malinha-lista"></ul>
+            <dl class="md-conta border-top pt-2 mt-2"><dt>Total da malinha</dt><dd class="md-num md-conta-final" id="malinha-total" aria-live="polite">R$ 0,00</dd></dl>
+            <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold mt-3" id="malinha-registrar">Registrar saída e imprimir</button>
+          </div>
+        </div>
+      </div>
+      <div class="md-bloco" id="malinha-aberta" hidden>
+        <h2 class="h6 fw-bold">Fechar a malinha de Marina Exemplo</h2>
+        <p class="small mb-2">Marque cada peça. As que ficaram viram venda no caixa em 1 clique.</p>
+        <ul class="md-lista" id="malinha-fechar-lista"></ul>
+        <dl class="md-conta border-top pt-2 mt-2"><dt id="malinha-resumo"></dt><dd class="md-num md-conta-final" id="malinha-fechar-total" aria-live="polite">R$ 0,00</dd></dl>
+        <button type="button" class="btn btn-primary btn-lg fw-semibold mt-3" id="malinha-fechar">Fechar malinha</button>
+      </div>
+      <p class="small mt-3 mb-0" id="malinha-fechadas"></p>
+    </section>
+
+    <section data-painel="balcao" aria-labelledby="titulo-balcao" hidden>
+      <div class="md-cabeca">
+        <h1 class="h4 mb-0" id="titulo-balcao">Balcão de Vendas</h1>
+        <p class="mb-0">Toque no tamanho e na cor. O Vale-Crédito da troca entra aqui, com o código.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="md-bloco"><div class="md-grade-pecas" id="balcao-vitrine"></div></div>
+        </div>
+        <div class="col-lg-5">
+          <div class="md-bloco">
+            <div class="md-visor"><span>Total a pagar</span><strong class="md-num" id="balcao-total" aria-live="polite">R$ 0,00</strong></div>
+            <ul class="md-lista mt-2" id="balcao-lista"></ul>
+            <p class="small fw-semibold mb-2" id="balcao-abate"></p>
+            <label class="small fw-semibold d-block" for="vale-codigo">Código do Vale-Crédito (opcional)</label>
+            <div class="d-flex gap-2 mt-1">
+              <input type="text" class="form-control md-codigo" id="vale-codigo" maxlength="20" autocomplete="off" placeholder="VC-DEMO-0001">
+              <button type="button" class="btn btn-outline-secondary" id="vale-aplicar">Aplicar</button>
+            </div>
+            <p id="vale-mensagem" role="status" hidden></p>
+            <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold mt-3" id="balcao-finalizar">Finalizar venda</button>
+          </div>
+          <div class="md-bloco">
+            <h2 class="h6 fw-bold">Últimas vendas no caixa</h2>
+            <ul class="md-lista" id="balcao-vendas"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-painel="troca" aria-labelledby="titulo-troca" hidden>
+      <div class="md-cabeca">
+        <h1 class="h4 mb-0" id="titulo-troca">Troca Fácil por tamanho ou cor</h1>
+        <p class="mb-0">Marque a peça nova: o sistema mostra a diferença a pagar ou gera um Vale-Crédito.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="md-bloco">
+            <h2 class="h6 fw-bold">1. O que a cliente está devolvendo · Venda #148</h2>
+            <p class="mb-0">Vestido Midi Floral (P · Azul) — comprado por <strong class="md-num">R$ 159,90</strong></p>
+          </div>
+          <div class="md-bloco">
+            <h2 class="h6 fw-bold">2. O que ela vai levar no lugar</h2>
+            <div class="md-opcoes" id="troca-opcoes" role="group" aria-label="Peça nova"></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="md-bloco">
+            <h2 class="h6 fw-bold">3. Acerto</h2>
+            <dl class="md-conta" aria-live="polite">
+              <dt>Valor da peça devolvida</dt><dd class="md-num" id="troca-devolvido">—</dd>
+              <dt>Valor da peça nova</dt><dd class="md-num" id="troca-novo">—</dd>
+              <dt class="md-conta-final" id="troca-rotulo">Diferença</dt><dd class="md-num md-conta-final" id="troca-final">—</dd>
+            </dl>
+            <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold mt-3" id="troca-confirmar">Confirmar troca</button>
+          </div>
+          <div class="md-bloco">
+            <h2 class="h6 fw-bold">Vales-Crédito gerados</h2>
+            <ul class="md-lista" id="troca-vales"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-painel="etiquetas" aria-labelledby="titulo-etiquetas" hidden>
+      <div class="md-cabeca">
+        <h1 class="h4 mb-0" id="titulo-etiquetas">Grade, Coleções &amp; Etiquetas de Tag</h1>
+        <p class="mb-0">Veja o que resta de cada tamanho e cor da coleção e monte as etiquetas. O custo nunca aparece na etiqueta.</p>
+      </div>
+      <div class="md-opcoes mb-3" id="etiquetas-colecoes" role="group" aria-label="Coleção"></div>
+      <div class="row g-3">
+        <div class="col-lg-5"><div class="md-bloco"><h2 class="h6 fw-bold">Estoque por tamanho e cor</h2><div class="table-responsive" id="etiquetas-grade"></div></div></div>
+        <div class="col-lg-7"><div class="md-bloco"><h2 class="h6 fw-bold">Etiquetas prontas (58 mm, 80 mm ou A4)</h2><div class="md-tags" id="etiquetas-tags"></div></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="md-modal" id="modal-recibo" role="dialog" aria-modal="true" aria-labelledby="titulo-recibo" hidden>
+    <div class="md-modal-janela">
+      <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+        <h2 class="h5 mb-0" id="titulo-recibo">Comprovante</h2>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-fechar-recibo">Fechar (Esc)</button>
+      </div>
+      <pre class="md-recibo" id="texto-recibo"></pre>
+    </div>
+  </div>
+
+  <div class="md-toast" id="md-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

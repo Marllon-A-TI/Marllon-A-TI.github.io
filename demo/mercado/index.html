@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../" data-vertente="mercado" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Demonstração — Fluxo Mercado &amp; Mercearia</title>
+  <meta name="description" content="Demonstração interativa do Fluxo Mercado &amp; Mercearia: Leve 3 Pague 2 aplicado sozinho no caixa, pack de cervejas misturadas, Busca-Preço para o cliente e fardo que vira unidade em 1 clique.">
+  <link rel="canonical" href="https://erpfluxo.com.br/demo/mercado/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/demo/mercado/">
+  <meta property="og:title" content="Demonstração — Fluxo Mercado &amp; Mercearia">
+  <meta property="og:description" content="Teste no navegador o caixa com Leve 3 Pague 2 automático, o Busca-Preço e o fardo que vira unidade em 1 clique.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/mercado.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo Mercado &amp; Mercearia">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Demonstração — Fluxo Mercado &amp; Mercearia">
+  <meta name="twitter:description" content="Teste no navegador o caixa com Leve 3 Pague 2 automático, o Busca-Preço e o fardo que vira unidade em 1 clique.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/mercado.png">
+  <meta name="theme-color" content="#172554">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/fluxo-erp/app.css">
+  <link rel="stylesheet" href="../../assets/css/demo_mercado.css">
+  <script src="../../assets/js/config_site.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/demo_mercado.js" defer></script>
+</head>
+<body class="bg-body-tertiary">
+  <nav class="navbar navbar-expand-xl navbar-dark sticky-top shadow-sm mk-navbar" aria-label="Navegação principal">
+    <div class="container-fluid px-2 px-lg-4 gap-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold me-0" href="./">
+        <img src="../../assets/img/marcas/mercado.svg" alt="" width="28" height="28">
+        <span>Fluxo Mercado</span>
+      </a>
+      <button type="button" class="navbar-toggler" id="navbar-toggler" aria-controls="navbar-linha" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-linha">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
+          <li class="nav-item"><button type="button" class="nav-link fw-semibold active" data-tela="pdv">Vender</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="promocoes">Promoções</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="busca">Busca-Preço</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="fardo">Abrir Fardo</button></li>
+        </ul>
+        <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-light fw-semibold" id="btn-ver-tour">Tour de 5 passos</button>
+          <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar">Reiniciar demo</button>
+          <a class="btn btn-sm btn-nav-app" href="../../mercado/">Sair da demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mk-faixa" role="note">
+    <span><strong>Demonstração</strong> com 25 produtos fictícios. Nada sai desta aba.</span>
+    <span class="mk-faixa-acoes">
+      <a class="btn btn-sm btn-primary fw-semibold" href="../../assinar/?oferta=mercado&amp;isolado=1">Assinar R$ 49,99/mês</a>
+      <a class="btn btn-sm btn-outline-dark" href="../../mercado/#download">Testar 3 dias grátis</a>
+    </span>
+  </div>
+
+  <main class="container-fluid px-2 px-lg-4 py-3">
+    <aside class="mk-tour" id="tour-convite" aria-labelledby="tour-convite-titulo" hidden>
+      <div>
+        <h2 class="h6 fw-bold mb-0" id="tour-convite-titulo">Veja uma venda com Leve 3 Pague 2 em 1 minuto</h2>
+        <p class="small mb-0">5 passos: passar produtos, promoção automática, Busca-Preço, abrir fardo e o que está incluso.</p>
+      </div>
+      <div class="mk-tour-acoes">
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-iniciar">Iniciar tour</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-pular">Explorar livre</button>
+      </div>
+    </aside>
+
+    <aside class="mk-tour" id="tour-ativo" aria-live="polite" hidden>
+      <div>
+        <span class="badge text-bg-primary" id="tour-passo">Passo 1 de 5</span>
+        <strong id="tour-titulo"></strong>
+        <p class="small mb-0 mt-1" id="tour-texto"></p>
+      </div>
+      <div class="mk-tour-acoes">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="tour-anterior">Anterior</button>
+        <button type="button" class="btn btn-sm btn-primary fw-semibold" id="tour-proximo">Próximo</button>
+        <a class="btn btn-sm btn-primary fw-semibold" id="tour-assinar" href="../../assinar/?oferta=mercado&amp;isolado=1" hidden>Assinar por R$ 49,99/mês</a>
+        <button type="button" class="btn btn-sm btn-outline-dark" id="tour-fechar">Fechar tour</button>
+      </div>
+    </aside>
+
+    <section data-painel="pdv" aria-labelledby="titulo-pdv">
+      <div class="mk-cabeca">
+        <h1 class="h4 mb-0" id="titulo-pdv">Balcão de Vendas</h1>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Modo do balcão">
+          <button type="button" class="btn btn-outline-primary active" id="btn-modo-express" aria-pressed="true">Caixa Rápido</button>
+          <button type="button" class="btn btn-outline-primary" id="btn-modo-grade" aria-pressed="false">Modo Grade</button>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <form id="form-pdv" class="input-group input-group-lg mb-2">
+            <input type="search" class="form-control" id="campo-pdv" aria-label="Buscar produto por nome ou código" placeholder="Nome, código ou 3*101" autocomplete="off">
+            <button type="submit" class="btn btn-primary fw-semibold">Adicionar</button>
+          </form>
+          <div class="mk-filtros">
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
+              <button type="button" class="btn btn-sm btn-outline-primary active" data-cat="Todas">Todas</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-cat="Bebidas">Bebidas</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-cat="Mercearia">Mercearia</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-cat="Frios &amp; Laticínios">Frios &amp; Laticínios</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-cat="Padaria">Padaria</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-cat="Limpeza">Limpeza</button>
+            </div>
+            <div class="mk-balanca"><span>Balança: <strong class="mk-num" id="peso-atual">0,320 KG</strong></span>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-peso">Simular outro peso</button></div>
+          </div>
+          <div class="mk-grade" id="grade-produtos"></div>
+        </div>
+
+        <div class="col-lg-5">
+          <section class="mk-cupom" aria-labelledby="titulo-cupom">
+            <div class="mk-visor">
+              <div><span>Total da compra</span><strong class="mk-num" id="visor-total" aria-live="polite">R$ 0,00</strong></div>
+              <div><span>Itens</span><strong class="mk-num" id="visor-itens">0</strong></div>
+            </div>
+            <div class="mk-cupom-topo">
+              <h2 class="h6 mb-0" id="titulo-cupom">Itens da compra</h2>
+              <button type="button" class="btn btn-sm btn-outline-danger" id="btn-limpar">Limpar</button>
+            </div>
+            <ul class="mk-itens" id="lista-cupom"></ul>
+            <div class="mk-promos" id="bloco-promos" hidden></div>
+            <div class="mk-cupom-pe">
+              <span>O cliente economiza <strong class="mk-num" id="visor-economia">R$ 0,00</strong></span>
+              <button type="button" class="btn btn-primary btn-lg fw-semibold" id="btn-receber">Receber <span class="mk-num" id="cupom-total">R$ 0,00</span> (F7)</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section data-painel="promocoes" aria-labelledby="titulo-promocoes" hidden>
+      <div class="mk-cabeca"><div>
+        <h1 class="h4 mb-0" id="titulo-promocoes">Promoções do Balcão</h1>
+        <p class="mb-0">Crie uma vez. O caixa aplica sozinho, mesmo com sabores misturados.</p>
+      </div></div>
+      <div class="mk-cartoes" id="lista-promocoes"></div>
+      <form class="mk-form" id="form-promo">
+        <h2 class="h6 mb-0">Criar Leve X Pague Y</h2>
+        <label>Produto<select class="form-select" id="promo-grupo"></select></label>
+        <label>Leve<input type="number" class="form-control" id="promo-x" min="2" max="24" value="3" required></label>
+        <label>Pague<input type="number" class="form-control" id="promo-y" min="1" max="23" value="2" required></label>
+        <button type="submit" class="btn btn-primary fw-semibold">Criar promoção</button>
+      </form>
+    </section>
+
+    <section data-painel="busca" aria-labelledby="titulo-busca" hidden>
+      <div class="mk-busca" id="painel-busca">
+        <h1 class="mk-busca-titulo" id="titulo-busca">Consulte o preço aqui</h1>
+        <form id="form-busca" class="mk-busca-form">
+          <input type="search" class="form-control form-control-lg" id="busca-codigo" aria-label="Código de barras ou nome do produto" placeholder="Passe o código de barras" autocomplete="off">
+          <button type="submit" class="btn btn-light btn-lg fw-semibold">Ver preço</button>
+        </form>
+        <div class="mk-busca-visor" aria-live="polite">
+          <p class="mk-busca-espera" id="busca-espera">Aproxime o produto do leitor</p>
+          <div id="busca-resultado" hidden>
+            <p class="mk-busca-nome" id="busca-nome"></p>
+            <p class="mk-busca-preco mk-num" id="busca-preco"></p>
+            <p class="mk-busca-un" id="busca-unidade"></p>
+            <p class="mk-busca-promo" id="busca-promo" hidden></p>
+            <p class="mk-busca-conta" id="busca-contagem"></p>
+          </div>
+        </div>
+        <div class="mk-busca-exemplos">
+          <span>Simule um leitor:</span>
+          <button type="button" class="btn btn-sm btn-nav-app" data-exemplo="101">Refrigerante lata</button>
+          <button type="button" class="btn btn-sm btn-nav-app" data-exemplo="111">Arroz 5 kg</button>
+          <button type="button" class="btn btn-sm btn-nav-app" data-exemplo="119">Leite 1 L</button>
+        </div>
+      </div>
+      <p class="mk-nota">Esta tela só mostra nome, preço e promoção. Custo, margem, estoque e fornecedor nunca aparecem para o cliente.</p>
+    </section>
+
+    <section data-painel="fardo" aria-labelledby="titulo-fardo" hidden>
+      <div class="mk-cabeca"><div>
+        <h1 class="h4 mb-0" id="titulo-fardo">Abrir Fardo → Unidade</h1>
+        <p class="mb-0">Baixa 1 fechado e soma as unidades soltas na gôndola, com o custo de cada uma já calculado.</p>
+      </div></div>
+      <div class="mk-cartoes" id="lista-fardos"></div>
+      <h2 class="h6 mt-4">Últimas aberturas</h2>
+      <ul class="mk-historico" id="historico-fardos"></ul>
+    </section>
+  </main>
+
+  <div class="mk-modal" id="modal-receber" role="dialog" aria-modal="true" aria-labelledby="titulo-receber" hidden>
+    <div class="mk-modal-janela">
+      <div class="mk-cupom-topo">
+        <h2 class="h5 mb-0" id="titulo-receber">Receber pagamento</h2>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-fechar-receber">Fechar (Esc)</button>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <p class="mb-0">Total a pagar</p>
+          <p class="mk-receber-total mk-num" id="receber-total">R$ 0,00</p>
+          <div class="btn-group w-100 mb-3" role="group" aria-label="Forma de pagamento">
+            <button type="button" class="btn btn-outline-primary active" data-pgto="Dinheiro">Dinheiro</button>
+            <button type="button" class="btn btn-outline-primary" data-pgto="Pix">Pix</button>
+            <button type="button" class="btn btn-outline-primary" data-pgto="Débito">Débito</button>
+            <button type="button" class="btn btn-outline-primary" data-pgto="Crédito">Crédito</button>
+          </div>
+          <div id="bloco-dinheiro">
+            <label class="form-label fw-semibold" for="valor-recebido">Valor recebido (R$)</label>
+            <input type="text" inputmode="decimal" class="form-control mk-num mb-2" id="valor-recebido">
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <button type="button" class="btn btn-sm btn-outline-dark" data-nota="0">Valor exato</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" data-nota="20">R$ 20</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" data-nota="50">R$ 50</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" data-nota="100">R$ 100</button>
+            </div>
+            <p class="mk-troco">Troco: <strong class="mk-num" id="receber-troco">R$ 0,00</strong></p>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg fw-semibold w-100" id="btn-confirmar">Confirmar venda</button>
+        </div>
+        <div class="col-md-6"><pre class="mk-recibo" id="previa-cupom"></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mk-toast" id="mk-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

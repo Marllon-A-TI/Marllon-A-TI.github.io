@@ -6,57 +6,216 @@
   flex-direction: column;
 }
 
+/* Cabeçalho estilo aplicativo: capa, logo redonda por cima e dados da loja. Sem capa, fica a faixa marinho. */
 .lj-topo {
-  background: var(--marinho);
-  color: #fff;
-  padding: 12px 0;
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  background: var(--cartao);
+  border-bottom: 1px solid var(--borda);
 }
 
-.lj-topo-linha {
+.lj-capa {
+  height: clamp(120px, 28vw, 260px);
+  background: var(--marinho);
+  overflow: hidden;
+}
+
+.lj-capa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lj-cartao-loja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 14px;
+  text-align: center;
+}
+
+.lj-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin-top: -52px;
+  border: 4px solid var(--cartao);
+  border-radius: 50%;
+  background: var(--royal);
+  color: #fff;
+  font-size: 2.2rem;
+  font-weight: 800;
+  overflow: hidden;
+  box-shadow: var(--sombra-2);
+}
+
+.lj-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lj-nome {
+  margin: 4px 0 0;
+  max-width: 100%;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.lj-frase,
+.lj-local {
+  margin: 0;
+  max-width: 100%;
+  color: var(--texto-2);
+  overflow-wrap: anywhere;
+}
+
+.lj-frase {
+  color: var(--texto);
+}
+
+.lj-local {
+  font-size: 0.9rem;
+}
+
+.lj-topo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.lj-situacao {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.lj-aberto {
+  background: var(--esmeralda-fundo);
+  color: #065f46;
+}
+
+.lj-fechado {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.lj-botao-sobre {
+  border-radius: 999px;
+}
+
+.lj-ir-pedido {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  z-index: 20;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #15803d;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--sombra-2);
+}
+
+.lj-ir-pedido:hover,
+.lj-ir-pedido:focus-visible {
+  background: #166534;
+}
+
+.lj-ir-recuado {
+  visibility: hidden;
+}
+
+.lj-sobre {
+  width: min(460px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 18px;
+  border: 0;
+  background: var(--cartao);
+  color: var(--texto);
+  overflow-y: auto;
+}
+
+.lj-sobre::backdrop {
+  background: rgba(2, 8, 23, 0.55);
+}
+
+.lj-sobre-topo {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.lj-topo-textos {
-  min-width: 0;
-}
-
-.lj-nome {
+.lj-sobre h2 {
   margin: 0;
   font-size: 1.25rem;
-  line-height: 1.2;
+}
+
+.lj-sobre h3 {
+  margin: 20px 0 6px;
+  font-size: 1rem;
+}
+
+.lj-sobre p {
+  margin: 0 0 10px;
   overflow-wrap: anywhere;
 }
 
-.lj-local {
-  margin: 2px 0 0;
-  color: var(--texto-claro);
-  font-size: 0.9rem;
+.lj-horarios {
+  margin: 0 0 8px;
 }
 
-.lj-ir-pedido {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: #15803d;
-  color: #fff;
+.lj-horarios div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.lj-horarios dt,
+.lj-horarios dd {
+  margin: 0;
+}
+
+.lj-hoje {
   font-weight: 700;
-  font-size: 0.9rem;
-  text-decoration: none;
 }
 
-.lj-ir-pedido:hover,
-.lj-ir-pedido:focus-visible {
-  background: #166534;
+.lj-sobre-nota {
+  color: var(--texto-2);
+  font-size: 0.85rem;
+}
+
+.lj-assinatura {
+  margin: 0 0 10px;
+}
+
+.lj-assinatura a {
+  color: inherit;
+  font-weight: 700;
 }
 
 .lj-principal {
@@ -88,7 +247,7 @@
 
 .lj-filtros {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 12px;
   margin-bottom: 8px;
 }
@@ -142,13 +301,19 @@
 
 .lj-produto {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  grid-template-areas: "foto corpo" "acao acao";
+  grid-template-columns: 1fr 96px;
+  grid-template-areas: "corpo foto" "acao acao";
+  grid-template-rows: 1fr auto;
   gap: 8px 12px;
   padding: 12px;
   background: var(--cartao);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
+}
+
+.lj-produto-sem-foto {
+  grid-template-columns: 1fr;
+  grid-template-areas: "corpo" "acao";
 }
 
 /* Final-B3 — só a foto esmaece; nome, preço e "Indisponível" seguem legíveis. */
@@ -162,8 +327,8 @@
 
 .lj-foto {
   grid-area: foto;
-  width: 72px;
-  height: 72px;
+  width: 96px;
+  height: 96px;
   border-radius: var(--raio-p);
   background: var(--superficie);
   overflow: hidden;
@@ -467,7 +632,7 @@
 }
 
 .lj-rodape {
-  padding: 16px 0 24px;
+  padding: 16px 0 84px;
   color: var(--texto-2);
   font-size: 0.85rem;
   text-align: center;
@@ -475,7 +640,11 @@
 
 @media (max-width: 560px) {
   .lj-filtros {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lj-campo-busca {
+    grid-column: 1 / -1;
   }
 
   .lj-grade {

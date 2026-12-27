@@ -14,6 +14,16 @@
 
   /* Tabela espelho apenas para prévia visual (Plano Único Completo); o valor cobrado é sempre calculado no servidor. */
   var PRECOS_MENSAL_CENTAVOS = {
+    camelo: { completo: 2999, basico: 2999, pro: 2999 },
+    acaiteria: { completo: 4999, basico: 4999, pro: 4999 },
+    construcao: { completo: 4999, basico: 4999, pro: 4999 },
+    assistencia: { completo: 4999, basico: 4999, pro: 4999 },
+    adega: { completo: 4999, basico: 4999, pro: 4999 },
+    lanchonete: { completo: 4999, basico: 4999, pro: 4999 },
+    moda: { completo: 4999, basico: 4999, pro: 4999 },
+    servicos_salao: { completo: 4999, basico: 4999, pro: 4999 },
+    papelaria: { completo: 4999, basico: 4999, pro: 4999 },
+    mercado: { completo: 4999, basico: 4999, pro: 4999 },
     hortifruti: { completo: 4999, basico: 4999, pro: 4999 },
     perfumaria: { completo: 4999, basico: 4999, pro: 4999 },
     banho_tosa: { completo: 4999, basico: 4999, pro: 4999 },
@@ -33,7 +43,7 @@
       return false;
     }
     var novos = {};
-    var edicoes = ["hortifruti", "perfumaria", "banho_tosa", "petshop", "petshop_completo"];
+    var edicoes = ["camelo", "lanchonete", "adega", "assistencia", "construcao", "moda", "acaiteria", "servicos_salao", "papelaria", "mercado", "hortifruti", "perfumaria", "banho_tosa", "petshop", "petshop_completo"];
     for (var i = 0; i < edicoes.length; i += 1) {
       var ed = edicoes[i];
       var o = ofertas[ed];
@@ -74,6 +84,16 @@
   }
 
   var ROTULO_EDICAO = {
+    camelo: "Fluxo Camelô & Ambulante",
+    acaiteria: "Fluxo Açaíteria & Sorveteria",
+    construcao: "Fluxo Material de Construção & Ferragens",
+    assistencia: "Fluxo Assistência Técnica & Oficina",
+    adega: "Fluxo Distribuidora de Bebidas & Adega",
+    lanchonete: "Fluxo Hamburgueria & Lanchonete",
+    moda: "Fluxo Moda, Roupas & Calçados",
+    servicos_salao: "Fluxo Beleza, Barbearia & Estética",
+    papelaria: "Fluxo Papelaria & Armarinho",
+    mercado: "Fluxo Mercado & Mercearia",
     hortifruti: "Fluxo Hortifrúti & Mercearia",
     perfumaria: "Fluxo Perfumaria & Cosméticos",
     banho_tosa: "Fluxo Banho & Tosa",
@@ -82,6 +102,30 @@
   };
   var ROTULO_CICLO = { MENSAL: "Mensal (1 mês)", SEMESTRAL: "Semestral (6 meses)", ANUAL: "Anual (12 meses)" };
   var ROTULO_FORMA = { pix: "Pix", cartao: "Cartão de crédito" };
+
+  /* Sem instalador publicado não há o que baixar: a página mostra a demonstração e não gera cobrança.
+     O Camelô fica de fora porque é só aplicativo de celular. */
+  var INSTALADOR_POR_EDICAO = {
+    acaiteria: "urlInstaladorAcaiteria",
+    construcao: "urlInstaladorConstrucao",
+    assistencia: "urlInstaladorAssistencia",
+    adega: "urlInstaladorAdega",
+    lanchonete: "urlInstaladorLanchonete",
+    moda: "urlInstaladorModa",
+    servicos_salao: "urlInstaladorBeleza",
+    papelaria: "urlInstaladorPapelaria",
+    mercado: "urlInstaladorMercado",
+    hortifruti: "urlInstaladorHortifruti",
+    perfumaria: "urlInstaladorPerfumaria",
+    banho_tosa: "urlInstaladorPetShop",
+    petshop: "urlInstaladorPetShop",
+    petshop_completo: "urlInstaladorPetShop"
+  };
+
+  function semInstalador(edicao) {
+    var chave = INSTALADOR_POR_EDICAO[edicao];
+    return !!chave && !/^https:\/\/[^\s"'<>]+\.exe(\?[^\s"'<>]*)?$/i.test(String(cfg[chave] || "").trim());
+  }
 
   var estado = {
     edicao: "petshop",
@@ -329,6 +373,102 @@
 
   /* Textos do resumo por oferta (C7 estrita: Banho & Tosa nunca promete NFC-e). */
   var TEXTOS_OFERTA = {
+    camelo: {
+      ilimitado: "vendas, itens, compras no atacado, fiado, gastos da rua e fechamento do dia.",
+      notaFiscal: "Controle pessoal de vendas: os registros não têm valor fiscal",
+      detalhe: "Aplicativo só para o celular (Android e iPhone): venda em 2 toques com troco, QR Code Pix da sua chave, cartão com a taxa descontada, meta do dia, lucro livre separado da mercadoria, compras no atacado, fiado com cobrança no WhatsApp e cópia de segurança. Na rua funciona sem internet; só precisa dela para ativar, assinar e renovar.",
+      baixar: "../app-camelo/",
+      demo: "../demo/camelo/",
+      unidade: "vendas",
+      unidadeSing: "venda",
+      ticket: 15,
+      rotuloTicket: "Valor médio de uma venda na rua (R$)",
+      pergunta: "Ajuste o valor médio de uma venda sua:"
+    },
+    construcao: {
+      ilimitado: "vendas, materiais por metro, m², quilo e litro, calculadora de m², orçamentos de obra, entregas por viagens com romaneio, fiado e pedidos por fornecedor.",
+      notaFiscal: "NFC-e própria para produtos (lojas do RJ, Certificado A1 + CSC e base pronta para 2027)",
+      detalhe: "Feito para depósito de material de construção e loja de ferragens (Windows 10/11). Traz calculadora de m² com margem de quebra, venda por metro, m², quilo e litro com leitura da balança, entrega em obra por viagens com saldo e romaneio, orçamento que vira venda, Catálogo Online /loja/ sem comissão e Controle Remoto do Dono (somente com internet).",
+      baixar: "../construcao/#download",
+      demo: "../demo/construcao/",
+      unidade: "vendas",
+      unidadeSing: "venda",
+      ticket: 150,
+      rotuloTicket: "Valor médio de uma venda na sua loja (R$)",
+      pergunta: "Ajuste o valor médio de uma venda na sua loja:"
+    },
+    assistencia: {
+      ilimitado: "Ordens de Serviço, protocolos, peças e mão de obra, garantias, vendas de balcão, orçamentos, fiado e pedidos por fornecedor.",
+      notaFiscal: "NFC-e própria para as peças (lojas do RJ, Certificado A1 + CSC e base pronta para 2027)",
+      detalhe: "Feito para assistência técnica de celular, informática e eletrodoméstico e para oficina (Windows 10/11). Traz Ordem de Serviço com protocolo em duas vias, peças do estoque e mão de obra na mesma conta, garantia de 90 dias com retorno, balcão de acessórios, Catálogo Online /loja/ sem comissão e Controle Remoto do Dono (somente com internet).",
+      baixar: "../assistencia/#download",
+      demo: "../demo/assistencia/",
+      unidade: "consertos",
+      unidadeSing: "conserto",
+      ticket: 150,
+      rotuloTicket: "Valor médio de um conserto (R$)",
+      pergunta: "Ajuste o valor médio de um conserto:"
+    },
+    adega: {
+      ilimitado: "Vendas de balcão, bebidas natural e gelada, cascos e cauções, combos, entregas, fiado, orçamentos e pedidos por fornecedor.",
+      notaFiscal: "NFC-e própria das mercadorias (lojas do RJ, Certificado A1 + CSC e base pronta para 2027); a caução do casco fica fora da nota",
+      detalhe: "Feito para adega, distribuidora e depósito de bebidas (Windows 10/11). Traz preço natural e gelada com um estoque só, controle de casco retornável com caução, combos e Kit Festa que baixam cada item, fila de entregas, Catálogo Online /loja/ sem comissão e Controle Remoto do Dono (somente com internet).",
+      baixar: "../adega/#download",
+      demo: "../demo/adega/",
+      unidade: "vendas",
+      unidadeSing: "venda",
+      ticket: 45,
+      rotuloTicket: "Valor médio de uma venda (R$)",
+      pergunta: "Ajuste o valor médio de uma venda:"
+    },
+    lanchonete: {
+      ilimitado: "Vendas de balcão, lanches montados, combos, senhas da cozinha, mesas, entregas por bairro, fiado, orçamentos e pedidos por fornecedor.",
+      notaFiscal: "NFC-e própria das mercadorias (lojas do RJ, Certificado A1 + CSC e base pronta para 2027)",
+      detalhe: "Feito para hamburgueria, lanchonete e food truck com computador no balcão (Windows 10/11). Traz montagem do lanche com ponto da carne, retirada e extras, combo com batata e bebida, Tela de Cozinha com senha e tempo de espera, Comanda da Chapa em 58 ou 80 mm, taxa de entrega por bairro, Catálogo Online /loja/ sem comissão e Controle Remoto do Dono (somente com internet).",
+      baixar: "../lanchonete/#download",
+      demo: "../demo/lanchonete/",
+      unidade: "pedidos",
+      unidadeSing: "pedido",
+      ticket: 40,
+      rotuloTicket: "Valor médio de um pedido (R$)",
+      pergunta: "Ajuste o valor médio de um pedido:"
+    },
+    moda: {
+      ilimitado: "vendas, peças com grade de tamanho e cor, Malinha em Casa, Troca Fácil com Vale-Crédito, etiquetas de tag, coleções, Vale-Presente, fidelidade e comissões.",
+      notaFiscal: "NFC-e própria para produtos (lojas do RJ, Certificado A1 + CSC e base pronta para 2027)",
+      detalhe: "Feito para loja de roupas, calçados e acessórios (Windows 10/11). Traz grade de tamanho e cor, Malinha em Casa com fechamento em 1 clique, Troca Fácil com diferença exata e Vale-Crédito de código único, etiquetas de tag em 58 mm, 80 mm ou A4, liquidação por coleção, Catálogo Online /loja/ sem comissão e Controle Remoto do Dono (somente com internet).",
+      baixar: "../moda/#download",
+      demo: "../demo/moda/",
+      unidade: "vendas",
+      unidadeSing: "venda",
+      ticket: 90,
+      rotuloTicket: "Valor médio de uma venda na sua loja (R$)",
+      pergunta: "Ajuste o valor médio de uma venda na sua loja:"
+    },
+    acaiteria: {
+      ilimitado: "vendas, Montador de Copos e Barcas com limite de grátis, Self-Service por peso com Tara 1 clique + Happy Hour do Quilo no mesmo cupom, Via da Bancada com senha, Ficha Técnica de Insumos (Balde 10 L) e Comandas/Mesas.",
+      notaFiscal: "NFC-e própria para produtos (lojas do RJ, Certificado A1 + CSC e base pronta para 2027); sem integração automática com iFood/99Food nesta fase (lançamento manual JÁ PAGO + canal /loja/ 0% comissão)",
+      detalhe: "Feito para açaíteria e sorveteria (Windows 10/11): Montador 3 toques com limite de adicionais grátis, extras, premium e Meio a Meio, Modo Híbrido no mesmo cupom (copo montado + Self-Service com Tara 1 clique + Happy Hour do Quilo), Via da Bancada 58/80 mm com senha sequencial e selo JÁ PAGO (sem integração automática com iFood/99Food nesta fase), Ficha Técnica com baixa automática do Balde 10 L e CMV real, Mesas/Comandas, Catálogo Online /loja/ sem comissão, Balança Universal e Controle Remoto do Dono (somente com internet).",
+      baixar: "../acaiteria/#download",
+      demo: "../demo/acaiteria/",
+      unidade: "copos",
+      unidadeSing: "copo",
+      ticket: 24,
+      rotuloTicket: "Valor médio de um pedido na sua loja (R$)",
+      pergunta: "Ajuste o valor médio de um pedido na sua açaíteria:"
+    },
+    servicos_salao: {
+      ilimitado: "profissionais ilimitados, agenda por profissional e salas/cabines, Clube & Pacotes, Comanda Multiprofissional, Comissões Salão Parceiro, Ficha Técnica/Anamnese e Retorno Programado.",
+      notaFiscal: "Serviços saem no recibo/comanda da loja (eventual NFS-e emitida no portal nacional gratuito); revenda opcional de produtos separada automaticamente",
+      detalhe: "Feito para barbearia, salão de beleza, esmalteria, estúdio de cílios e clínica de estética (Windows 10/11) com perfil adaptável em 1 clique: profissionais ilimitados sem taxa extra, agenda com bloqueio de conflito de profissional e sala/cabine, encaixe, sinal Pix local, Clube Mensal e Pacotes de Sessões com rateio de comissão, Comanda Multiprofissional e Comissões Lei do Salão Parceiro, Ficha Técnica/Anamnese (uso estético/beleza, não médico), Fotos Antes/Depois locais (LGPD), Estoque Uso Interno × Revenda e Retorno Programado + Cadeira Vazia.",
+      baixar: "../beleza/#download",
+      demo: "../demo/beleza/",
+      unidade: "atendimentos",
+      unidadeSing: "atendimento",
+      ticket: 65,
+      rotuloTicket: "Valor médio de um atendimento no seu espaço (R$)",
+      pergunta: "Ajuste o valor médio de um atendimento no seu espaço:"
+    },
     banho_tosa: {
       ilimitado: "atendimentos, agenda 7 colunas, caixa, tutores, pets e serviços.",
       notaFiscal: "Recibo não fiscal do atendimento; a NFS-e do serviço é emitida no portal da prefeitura",
@@ -341,10 +481,34 @@
       rotuloTicket: "Valor médio de 1 atendimento de banho (R$)",
       pergunta: "Ajuste o valor médio de um banho no seu salão:"
     },
+    papelaria: {
+      ilimitado: "vendas, Listas Escolares em 1 clique, serviços de balcão (xerox/encadernação), metro fracionado (MT), etiquetas de miudezas e reajuste em lote.",
+      notaFiscal: "NFC-e própria para produtos (lojas do RJ, Certificado A1 + CSC e base pronta para 2027); serviços de balcão saem separados no recibo",
+      detalhe: "Feito para papelaria, bazar e armarinho (Windows 10/11): modelos de Lista Escolar por escola e série que viram orçamento em 1 clique com alerta de estoque, serviços rápidos de balcão (xerox, impressão, encadernação, plastificação) na mesma venda separados da NFC-e, armarinho por metro fracionado (MT), gerador de código interno e etiquetas para miudezas, reajuste de preço em lote com prévia e auditoria, grade de cores, caixa que vende sem internet e Controle Remoto do Dono (somente com internet).",
+      baixar: "../papelaria/#download",
+      demo: "../demo/papelaria/",
+      unidade: "vendas",
+      unidadeSing: "venda",
+      ticket: 35,
+      rotuloTicket: "Valor médio de uma compra na sua papelaria (R$)",
+      pergunta: "Ajuste o valor médio de uma compra na sua papelaria:"
+    },
+    mercado: {
+      ilimitado: "vendas, Leve X Pague Y e pack no caixa, Busca-Preço, Abrir Fardo, balança, etiquetas e validade.",
+      notaFiscal: "NFC-e própria para produtos (lojas do RJ, Certificado A1 + CSC e base pronta para 2027)",
+      detalhe: "Feito para mercado de bairro, mercearia e loja de bebidas (Windows 10/11): Leve X Pague Y e pack com preço fechado aplicados sozinhos no caixa, Busca-Preço para o cliente, Abrir Fardo em unidades com o custo certo, balança e etiquetas de gôndola, validade, perdas no Lucro Real, caixa que vende sem internet, Leitor de nota (arquivo, PDF ou foto) local e Controle Remoto do Dono (somente com internet).",
+      baixar: "../mercado/#download",
+      demo: "../demo/mercado/",
+      unidade: "vendas",
+      unidadeSing: "venda",
+      ticket: 45,
+      rotuloTicket: "Valor médio de uma compra no seu mercado (R$)",
+      pergunta: "Ajuste o valor médio de uma compra no seu mercado:"
+    },
     hortifruti: {
       ilimitado: "vendas, Balcão rápido PLU/balança, tara 1 clique, atacarejo, perdas, validade (vence primeiro), etiquetas e Encarte do Dia.",
       notaFiscal: "NFC-e própria para produtos (lojas do RJ, Certificado A1 + CSC e base pronta para 2027)",
-      detalhe: "Feito para Hortifrúti, Sacolão e Mercearia (Windows 10/11 + suporte universal a balanças novas e antigas): Balcão em Caixa Rápido Express por PLU e etiqueta de código de barras com tara em 1 clique, atacarejo automático, Perdas & Quebras no Lucro Real, validade validade (vence primeiro), etiquetas de gôndola, Encarte do Dia, Assistente Lateral local, Leitor PDF/Foto local e Controle Remoto do Dono (somente com internet).",
+      detalhe: "Feito para Hortifrúti, Sacolão e Mercearia (Windows 10/11 + suporte universal a balanças novas e antigas): Balcão em Caixa Rápido Express por PLU e etiqueta de código de barras com tara em 1 clique, atacarejo automático, Perdas & Quebras no Lucro Real, validade (vence primeiro), etiquetas de gôndola, Encarte do Dia, Assistente Lateral local, Leitor PDF/Foto local e Controle Remoto do Dono (somente com internet).",
       baixar: "../hortifruti/#download",
       demo: "../demo/hortifruti/",
       unidade: "vendas",
@@ -398,6 +562,13 @@
     }
   }
 
+  /* O Camelô é só celular: loja, filial, computador e nota somem da tela; os textos do aplicativo aparecem. */
+  function alternarBlocos(seletor, visivel) {
+    Array.prototype.forEach.call(document.querySelectorAll(seletor), function (no) {
+      no.hidden = !visivel;
+    });
+  }
+
   function atualizarTextosDaOferta() {
     var o = TEXTOS_OFERTA[estado.edicao] || TEXTOS_OFERTA.petshop;
     var soServico = estado.edicao === "banho_tosa";
@@ -410,9 +581,12 @@
     if ($("res-teste-demo")) {
       $("res-teste-demo").setAttribute("href", o.demo);
     }
+    var soCamelo = estado.edicao === "camelo";
+    alternarBlocos("[data-so-loja]", !soCamelo);
+    alternarBlocos("[data-so-camelo]", soCamelo);
     var requisito = document.querySelector("[data-requisito-windows]");
     if (requisito) {
-      requisito.hidden = soServico;
+      requisito.hidden = soServico || soCamelo;
     }
     if ($("res-so-celular")) {
       $("res-so-celular").hidden = !soServico;
@@ -452,7 +626,7 @@
     caixa.setAttribute("data-payback-unidade", o.unidade);
     caixa.setAttribute("data-payback-unidade-sing", o.unidadeSing);
     definirTexto("payback-tag", "Plano Único " + formatarCentavos(porMes) + "/mês · ciclo " + nomeCiclo);
-    definirTexto("payback-texto", (ROTULO_EDICAO[estado.edicao] || "") + " · Plano Único Completo no ciclo " + nomeCiclo + ", por loja. " + o.pergunta);
+    definirTexto("payback-texto", (ROTULO_EDICAO[estado.edicao] || "") + " · Plano Único Completo no ciclo " + nomeCiclo + (estado.edicao === "camelo" ? ", por celular. " : ", por loja. ") + o.pergunta);
     var rotulo = caixa.querySelector("label");
     if (rotulo) {
       rotulo.textContent = o.rotuloTicket;
@@ -467,6 +641,9 @@
   }
 
   function atualizarResumo() {
+    if (estado.edicao === "camelo") {
+      estado.qtdLojas = "1"; /* cada celular tem a sua assinatura: não há rede de lojas */
+    }
     atualizarBotoesGrupo("data-edicao", estado.edicao);
     atualizarBotoesGrupo("data-qtd-lojas", estado.qtdLojas);
     atualizarBotoesGrupo("data-ciclo", estado.ciclo);
@@ -566,10 +743,18 @@
       }
     }
 
+    var emPreparo = semInstalador(estado.edicao);
+    $("aviso-sem-instalador").hidden = !emPreparo;
+    $("form-teste-baixar").hidden = emPreparo || estado.edicao === "camelo";
+    $("res-teste-baixar").textContent = emPreparo ? "Veja o que já dá para baixar" : "Baixe grátis e use 3 dias completos";
+    if (emPreparo) {
+      $("aviso-sem-instalador-nome").textContent = ROTULO_EDICAO[estado.edicao] || "Este sistema";
+      $("aviso-sem-instalador-demo").setAttribute("href", (TEXTOS_OFERTA[estado.edicao] || {}).demo || "../demo/petshop/");
+    }
     var btnGerar = $("btn-gerar-pagamento");
     var aceiteEl = $("ck-aceite");
     if (btnGerar && aceiteEl) {
-      btnGerar.disabled = ehQuatroMais || !aceiteEl.checked;
+      btnGerar.disabled = emPreparo || ehQuatroMais || !aceiteEl.checked;
     }
 
     var cupomDigitado = estado.pedido ? "" : limparCupom($("ck-cupom") ? $("ck-cupom").value : "");
@@ -998,6 +1183,12 @@
       return;
     }
 
+    if (semInstalador(estado.edicao)) {
+      erroBox.textContent = "Este sistema ainda não está disponível para baixar, por isso a assinatura está fechada. Nenhuma cobrança foi gerada.";
+      erroBox.hidden = false;
+      return;
+    }
+
     if (estado.qtdLojas === "4+") {
       erroBox.textContent = "Redes com 4 ou mais lojas exigem liberação pela equipe. Use o botão Falar com a equipe ou escolha 1, 2 ou 3 lojas.";
       erroBox.hidden = false;
@@ -1078,7 +1269,37 @@
     var prod = String(params.get("oferta") || params.get("produto") || params.get("edicao") || "").trim().toLowerCase();
     var adic = String(params.get("adicional") || "").trim().toLowerCase();
     var ofertaValida = false;
-    if (prod === "hortifruti" || prod === "mercearia" || prod === "sacolao") {
+    if (prod === "camelo" || prod === "ambulante") {
+      estado.edicao = "camelo";
+      ofertaValida = true;
+    } else if (prod === "construcao" || prod === "ferragens" || prod === "ferragem" || prod === "deposito") {
+      estado.edicao = "construcao";
+      ofertaValida = true;
+    } else if (prod === "assistencia" || prod === "assistencia-tecnica" || prod === "oficina" || prod === "conserto") {
+      estado.edicao = "assistencia";
+      ofertaValida = true;
+    } else if (prod === "adega" || prod === "distribuidora" || prod === "bebidas" || prod === "deposito-bebidas") {
+      estado.edicao = "adega";
+      ofertaValida = true;
+    } else if (prod === "lanchonete" || prod === "hamburgueria" || prod === "lanches" || prod === "food-truck") {
+      estado.edicao = "lanchonete";
+      ofertaValida = true;
+    } else if (prod === "moda" || prod === "roupas" || prod === "calcados" || prod === "boutique") {
+      estado.edicao = "moda";
+      ofertaValida = true;
+    } else if (prod === "acaiteria" || prod === "acai" || prod === "sorveteria" || prod === "gelateria") {
+      estado.edicao = "acaiteria";
+      ofertaValida = true;
+    } else if (prod === "servicos_salao" || prod === "beleza" || prod === "salao" || prod === "barbearia" || prod === "estetica") {
+      estado.edicao = "servicos_salao";
+      ofertaValida = true;
+    } else if (prod === "papelaria" || prod === "armarinho" || prod === "bazar") {
+      estado.edicao = "papelaria";
+      ofertaValida = true;
+    } else if (prod === "mercado" || prod === "mercadinho" || prod === "minimercado") {
+      estado.edicao = "mercado";
+      ofertaValida = true;
+    } else if (prod === "hortifruti" || prod === "mercearia" || prod === "sacolao") {
       estado.edicao = "hortifruti";
       ofertaValida = true;
     } else if (prod === "perfumaria" || prod === "cosmeticos" || prod === "presentes") {
@@ -1164,7 +1385,7 @@
     $("form-checkout").addEventListener("submit", enviarCheckout);
 
     function sincronizarAceite() {
-      $("btn-gerar-pagamento").disabled = estado.qtdLojas === "4+" || !$("ck-aceite").checked;
+      $("btn-gerar-pagamento").disabled = semInstalador(estado.edicao) || estado.qtdLojas === "4+" || !$("ck-aceite").checked;
     }
     $("ck-aceite").addEventListener("change", sincronizarAceite);
     sincronizarAceite();

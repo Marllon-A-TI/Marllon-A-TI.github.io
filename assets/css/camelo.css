@@ -1,0 +1,45 @@
+/* Página do Fluxo Camelô & Ambulante (/camelo/): Âmbar Urbano (#d97706) e Grafite (#0f172a). */
+.heroi-camelo {
+  background:
+    radial-gradient(760px 460px at 88% 8%, rgba(217, 119, 6, 0.34), rgba(217, 119, 6, 0) 70%),
+    linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+}
+
+.heroi-camelo .selo { background: rgba(217, 119, 6, 0.24); border-color: rgba(252, 211, 77, 0.55); color: #fde68a; }
+.botao-ambar { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+.botao-ambar:hover { background: #fbbf24; color: #0f172a; }
+
+/* Duas telas reais do aplicativo lado a lado, como o celular na mão. */
+.telas-celular { display: flex; gap: 16px; align-items: flex-start; max-width: 520px; margin: 0 auto; }
+.telas-celular img { display: block; flex: 1 1 0; min-width: 0; width: 50%; height: auto; border: 6px solid #020617; border-radius: 26px; box-shadow: 0 18px 44px rgba(2, 6, 23, 0.45); }
+.telas-celular img + img { margin-top: 34px; }
+.telas-legenda { margin-top: 14px; text-align: center; color: #cbd5e1; font-size: 0.9rem; }
+
+.dia { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.dia li { padding: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #d97706; border-radius: 14px; }
+.dia-quando { display: block; margin-bottom: 6px; color: #92400e; font-weight: 700; font-size: 0.9rem; }
+.dia h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.dia p { margin: 0; color: #334155; }
+
+.conta-dia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 36px; align-items: center; }
+.conta-quadro { padding: 24px; background: #0f172a; color: #ffffff; border-radius: 20px; }
+.conta-quadro dl { margin: 0; }
+.conta-quadro dl > div { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid #334155; }
+.conta-quadro dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.conta-quadro .conta-lucro { margin-top: 14px; padding: 16px; background: #dcfce7; color: #14532d; border: 0; border-radius: 14px; font-size: 1.25rem; align-items: center; }
+.conta-quadro p { margin: 14px 0 0; font-size: 0.88rem; color: #cbd5e1; }
+
+#planos > .recipiente > .preco-camelo { max-width: 620px; margin: 0 auto; }
+.preco-camelo .plano { border-color: #d97706; }
+.preco-camelo .plano-acoes + .nota-pequena { margin-top: 12px; }
+
+@media (max-width: 900px) {
+  .dia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .conta-dia { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+
+@media (max-width: 600px) {
+  .dia { grid-template-columns: minmax(0, 1fr); }
+  .telas-celular { gap: 10px; }
+  .telas-celular img { border-width: 4px; border-radius: 18px; }
+}

@@ -1,0 +1,29 @@
+/* Demonstração do Fluxo Camelô & Ambulante: passeio guiado por cima das telas reais do aplicativo (app_camelo.css). */
+.demo-marca { display: inline-flex; align-items: center; min-height: 44px; }
+
+.passeio {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: #fef3c7;
+  color: #451a03;
+  border: 2px solid #d97706;
+  border-radius: 14px;
+}
+
+.passeio-cab { display: flex; align-items: center; gap: 10px; }
+.passeio-cab strong { white-space: nowrap; }
+.passeio-cab progress { flex: 1; min-width: 0; height: 10px; accent-color: #b45309; }
+.passeio h2 { font-size: 1.15rem; }
+.passeio .btn-primario { background: #0f172a; color: #ffffff; }
+.passeio .btn-claro { background: #ffffff; color: #0f172a; border-color: #b45309; }
+.passeio.passeio-feito { background: #dcfce7; color: #14532d; border-color: #15803d; }
+.passeio.passeio-feito .btn-claro { border-color: #15803d; }
+
+.demo-alvo { outline: 4px solid #d97706; outline-offset: 3px; }
+.previa-mensagem { padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: #dcf8c6; color: #0f172a; border-radius: 12px 12px 12px 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-alvo { animation: demo-pulso 1.6s ease-in-out infinite; }
+  @keyframes demo-pulso { 50% { outline-offset: 7px; } }
+}

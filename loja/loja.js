@@ -1,7 +1,9 @@
 /* Catálogo Online da loja (/loja/?s=<endereço>) — v0.15.4
  * CSP estrita: zero inline, só textContent e createElement (nada de HTML montado com dados da loja).
  * Dinheiro sempre em centavos inteiros (texto "12.50" vira 1250 por regra de texto, nunca por número decimal) e
- * quantidade em milésimos inteiros. O texto do pedido segue o formato lido pelo "Colar pedido do WhatsApp" do ERP.
+ * quantidade em milésimos inteiros. Aberto/Fechado usa sempre o horário de Brasília (UTC-3), não o do aparelho.
+ * Loja com taxas por bairro (v0.17.0): o cliente escolhe o bairro e o pedido leva a linha "Bairro:".
+ * O texto do pedido segue o formato lido pelo "Colar pedido do WhatsApp" do ERP.
  */
 (function () {
   "use strict";
@@ -14,6 +16,9 @@
   var RE_IMAGEM = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
   var POR_PAGINA = 40;
   var QTD_MAX_MILESIMOS = 99000;
+  var RE_HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
+  var DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"];
+  var MIN_DIA = 1440;
 
   var estado = {
     slug: "",
@@ -22,7 +27,8 @@
     porCodigo: {},
     carrinho: {},
     visiveis: POR_PAGINA,
-    filtrados: []
+    filtrados: [],
+    bairros: []
   };
 
   function $(id) {
@@ -234,6 +240,128 @@
     });
   }
 
+  /* ---------------------------------------------------------------- vitrine da loja (tudo opcional) */
+  function imagemSegura(valor) {
+    return typeof valor === "string" && RE_IMAGEM.test(valor) ? valor : "";
+  }
+
+  function criarImagem(origem, largura, altura) {
+    var img = document.createElement("img");
+    img.src = origem;
+    img.alt = "";
+    img.width = largura;
+    img.height = altura;
+    return img;
+  }
+
+  function minutosDe(hora) {
+    return parseInt(hora.slice(0, 2), 10) * 60 + parseInt(hora.slice(3), 10);
+  }
+
+  /* Lista de 7 posições (0 = segunda); dia sem horário = fechado. */
+  function lerHorarios(bruto) {
+    var semana = [null, null, null, null, null, null, null];
+    var tem = false;
+    (Array.isArray(bruto) ? bruto : []).forEach(function (h) {
+      if (h && DIAS[h.dia] && RE_HORA.test(h.abre) && RE_HORA.test(h.fecha) && h.abre !== h.fecha) {
+        semana[h.dia] = { abre: h.abre, fecha: h.fecha };
+        tem = true;
+      }
+    });
+    return tem ? semana : null;
+  }
+
+  function agoraBrasilia() {
+    var d = new Date(Date.now() - 180 * 60000);
+    return { dia: (d.getUTCDay() + 6) % 7, minuto: d.getUTCHours() * 60 + d.getUTCMinutes() };
+  }
+
+  /* `fecha` menor que `abre` = a loja passa da meia-noite; por isso o turno de ontem também conta. */
+  function situacaoDaLoja(semana, agora) {
+    var ontem = semana[(agora.dia + 6) % 7];
+    if (ontem && minutosDe(ontem.fecha) < minutosDe(ontem.abre) && agora.minuto < minutosDe(ontem.fecha)) {
+      return { aberto: true, texto: "Aberto · até " + ontem.fecha };
+    }
+    var hoje = semana[agora.dia];
+    if (hoje) {
+      var abre = minutosDe(hoje.abre);
+      var fecha = minutosDe(hoje.fecha);
+      if (agora.minuto >= abre && agora.minuto < (fecha < abre ? fecha + MIN_DIA : fecha)) {
+        return { aberto: true, texto: "Aberto · até " + hoje.fecha };
+      }
+      if (agora.minuto < abre) {
+        return { aberto: false, texto: "Fechado · abre hoje às " + hoje.abre };
+      }
+    }
+    for (var i = 1; i <= 7; i += 1) {
+      var dia = (agora.dia + i) % 7;
+      if (semana[dia]) {
+        return { aberto: false, texto: "Fechado · abre " + (i === 1 ? "amanhã" : DIAS[dia]) + " às " + semana[dia].abre };
+      }
+    }
+    return { aberto: false, texto: "Fechado" };
+  }
+
+  function desenharSituacao() {
+    var selo = $("lj-situacao");
+    if (!estado.semana) {
+      selo.hidden = true;
+      return;
+    }
+    var s = situacaoDaLoja(estado.semana, agoraBrasilia());
+    if (selo.textContent !== s.texto) {
+      selo.textContent = s.texto;
+    }
+    selo.className = "lj-situacao " + (s.aberto ? "lj-aberto" : "lj-fechado");
+    selo.hidden = false;
+  }
+
+  function formatarCnpj(bruto) {
+    var m = /^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/.exec(String(bruto || ""));
+    return m ? m[1] + "." + m[2] + "." + m[3] + "/" + m[4] + "-" + m[5] : "";
+  }
+
+  function aplicarVitrine(nome) {
+    var loja = estado.loja;
+    var capa = imagemSegura(loja.capa_data_url);
+    limpar($("lj-capa"));
+    if (capa) {
+      $("lj-capa").appendChild(criarImagem(capa, 1200, 630));
+    }
+    var logo = imagemSegura(loja.logo_data_url);
+    limpar($("lj-logo"));
+    if (logo) {
+      $("lj-logo").appendChild(criarImagem(logo, 96, 96));
+    } else {
+      $("lj-logo").textContent = nome.charAt(0).toUpperCase();
+    }
+    var frase = umaLinha(loja.frase_curta, 80);
+    $("lj-frase").hidden = !frase;
+    $("lj-frase").textContent = frase;
+
+    estado.semana = lerHorarios(loja.horarios);
+    desenharSituacao();
+    var lista = $("lj-horarios");
+    limpar(lista);
+    if (estado.semana) {
+      var hoje = agoraBrasilia().dia;
+      estado.semana.forEach(function (h, dia) {
+        var linha = el("div", dia === hoje ? "lj-hoje" : "");
+        linha.appendChild(el("dt", "", DIAS[dia].charAt(0).toUpperCase() + DIAS[dia].slice(1) + (dia === hoje ? " (hoje)" : "")));
+        linha.appendChild(el("dd", "", h ? h.abre + " às " + h.fecha : "Fechado"));
+        lista.appendChild(linha);
+      });
+    }
+    var endereco = umaLinha(loja.endereco_loja, 160);
+    var cnpj = formatarCnpj(loja.cnpj_exibicao);
+    $("lj-sobre-horarios").hidden = !estado.semana;
+    $("lj-sobre-endereco").hidden = !endereco;
+    $("lj-sobre-endereco-texto").textContent = endereco;
+    $("lj-sobre-cnpj").hidden = !cnpj;
+    $("lj-sobre-cnpj-texto").textContent = cnpj;
+    $("lj-sobre-abrir").hidden = !(estado.semana || endereco || cnpj) || typeof $("lj-sobre").showModal !== "function";
+  }
+
   function aplicarCatalogo(corpo) {
     estado.loja = corpo.loja;
     estado.produtos = corpo.produtos.filter(function (p) {
@@ -254,6 +382,8 @@
     var boasVindas = umaLinha(estado.loja.mensagem_boas_vindas, 240);
     $("lj-boas-vindas").hidden = !boasVindas;
     $("lj-boas-vindas").textContent = boasVindas;
+    $("lj-idade").hidden = estado.loja.vertente_id !== "adega";
+    aplicarVitrine(nome);
 
     var cats = {};
     estado.produtos.forEach(function (p) {
@@ -277,9 +407,8 @@
     $("lj-opcao-entrega").hidden = !entrega;
     var taxa = centavosDeTexto(estado.loja.taxa_entrega_padrao);
     estado.taxaCent = entrega && taxa > 0 ? taxa : 0;
-    $("lj-taxa").textContent = estado.taxaCent > 0
-      ? "Taxa de entrega: " + moeda(estado.taxaCent) + " (a loja confirma no atendimento)."
-      : "A loja combina o valor da entrega no atendimento.";
+    estado.bairros = entrega ? lerBairros(estado.loja.taxas_bairro) : [];
+    montarBairros();
 
     if (!estado.produtos.length) {
       mostrarEstado("Esta loja ainda não colocou produtos no catálogo.", false);
@@ -289,6 +418,48 @@
     $("lj-vitrine").hidden = false;
     filtrar();
     desenharPedido();
+  }
+
+  /* Lista opcional de bairros com taxa e tempo: a loja só entrega no que está nela. Sem lista, vale a taxa única. */
+  function lerBairros(bruto) {
+    return (Array.isArray(bruto) ? bruto : []).map(function (b) {
+      return { nome: umaLinha(b && b.bairro, 80), taxa: centavosDeTexto(b && b.taxa), tempo: Number(b && b.tempo_min) };
+    }).filter(function (b) {
+      return b.nome && b.taxa >= 0 && b.tempo >= 1 && b.tempo <= 600 && Math.floor(b.tempo) === b.tempo;
+    });
+  }
+
+  function montarBairros() {
+    var sel = $("lj-bairro");
+    limpar(sel);
+    var vazio = el("option", "", "Escolha o bairro");
+    vazio.value = "";
+    sel.appendChild(vazio);
+    estado.bairros.forEach(function (b, n) {
+      var o = el("option", "", b.nome + " · " + (b.taxa ? moeda(b.taxa) : "grátis"));
+      o.value = String(n);
+      sel.appendChild(o);
+    });
+    $("lj-campo-bairro").hidden = !estado.bairros.length;
+    $("lj-endereco").placeholder = estado.bairros.length ? "Rua e número" : "Rua, número e bairro";
+  }
+
+  function bairroEscolhido() {
+    var valor = $("lj-bairro").value;
+    return valor === "" ? null : estado.bairros[parseInt(valor, 10)] || null;
+  }
+
+  function textoDaTaxa() {
+    var b = bairroEscolhido();
+    if (b) {
+      return (b.taxa ? "Taxa de entrega: " + moeda(b.taxa) : "Entrega grátis") + " · cerca de " + b.tempo + " min (a loja confirma no atendimento).";
+    }
+    if (estado.bairros.length) {
+      return "Escolha o bairro para ver a taxa e o tempo. Não achou o seu? Fale com a loja.";
+    }
+    return estado.taxaCent > 0
+      ? "Taxa de entrega: " + moeda(estado.taxaCent) + " (a loja confirma no atendimento)."
+      : "A loja combina o valor da entrega no atendimento.";
   }
 
   function filtrar() {
@@ -303,23 +474,33 @@
       }
       return semAcento(p.nome).indexOf(termo) >= 0 || semAcento(p.codigo).indexOf(termo) >= 0;
     });
+    ordenar(estado.filtrados, $("lj-ordem").value);
     estado.visiveis = POR_PAGINA;
     desenharGrade();
   }
 
-  function cartaoProduto(p) {
-    var li = el("li", "lj-produto" + (p.disponivel === false ? " lj-produto-indisponivel" : ""));
-    var foto = el("div", "lj-foto");
-    if (typeof p.imagem_data_url === "string" && RE_IMAGEM.test(p.imagem_data_url)) {
-      var img = document.createElement("img");
-      img.src = p.imagem_data_url;
-      img.alt = "";
-      img.loading = "lazy";
-      img.width = 96;
-      img.height = 96;
-      foto.appendChild(img);
+  /* Produto "sob consulta" não tem preço: fica sempre no fim quando a ordem é por preço. */
+  function ordenar(lista, ordem) {
+    if (ordem === "nome") {
+      lista.sort(function (a, b) {
+        return a.nome.localeCompare(b.nome, "pt-BR");
+      });
+    } else if (ordem === "menor" || ordem === "maior") {
+      lista.sort(function (a, b) {
+        var pa = precoUnitario(a);
+        var pb = precoUnitario(b);
+        if (pa < 0 || pb < 0) {
+          return (pa < 0 ? 1 : 0) - (pb < 0 ? 1 : 0);
+        }
+        return ordem === "menor" ? pa - pb : pb - pa;
+      });
     }
-    li.appendChild(foto);
+  }
+
+  function cartaoProduto(p) {
+    var foto = imagemSegura(p.imagem_data_url);
+    var li = el("li", "lj-produto" + (p.disponivel === false ? " lj-produto-indisponivel" : "")
+      + (foto ? "" : " lj-produto-sem-foto"));
     var corpo = el("div", "lj-produto-corpo");
     var selo = umaLinha(p.selo, 30);
     if (selo) {
@@ -345,6 +526,13 @@
     }
     corpo.appendChild(preco);
     li.appendChild(corpo);
+    if (foto) {
+      var caixa = el("div", "lj-foto");
+      var img = criarImagem(foto, 96, 96);
+      img.loading = "lazy";
+      caixa.appendChild(img);
+      li.appendChild(caixa);
+    }
 
     var acao = el("div", "lj-produto-acao");
     var qtd = estado.carrinho[p.codigo] || 0;
@@ -423,8 +611,9 @@
       }
     });
     var entrega = modoEntrega() === "entrega" && estado.loja && estado.loja.entrega_disponivel === true;
-    var taxa = entrega ? (estado.taxaCent || 0) : 0;
-    return { linhas: linhas, subtotal: soma, taxa: taxa, total: soma + taxa, consulta: consulta, entrega: entrega };
+    var bairro = entrega ? bairroEscolhido() : null;
+    var taxa = !entrega ? 0 : estado.bairros.length ? (bairro ? bairro.taxa : 0) : (estado.taxaCent || 0);
+    return { linhas: linhas, subtotal: soma, taxa: taxa, total: soma + taxa, consulta: consulta, entrega: entrega, bairro: bairro };
   }
 
   function desenharPedido() {
@@ -453,6 +642,7 @@
       lista.appendChild(li);
     });
     $("lj-bloco-entrega").hidden = !t.entrega;
+    $("lj-taxa").textContent = textoDaTaxa();
     $("lj-linha-taxa").hidden = !(t.entrega && t.taxa > 0);
     $("lj-taxa-valor").textContent = moeda(t.taxa);
     $("lj-subtotal").textContent = moeda(t.subtotal);
@@ -483,6 +673,10 @@
     if (t.entrega) {
       endereco = umaLinha($("lj-endereco").value, 160);
       var ref = umaLinha($("lj-referencia").value, 60);
+      if (estado.bairros.length && !t.bairro) {
+        erro("Escolha o bairro da entrega ou marque retirada na loja.");
+        return "";
+      }
       if (!endereco) {
         erro("Informe o endereço de entrega ou escolha retirada na loja.");
         return "";
@@ -501,6 +695,9 @@
     linhas.push("Entrega: " + (t.entrega ? "Sim" : "Não"));
     if (t.entrega) {
       linhas.push("Endereço: " + endereco);
+      if (t.bairro) {
+        linhas.push("Bairro: " + t.bairro.nome);
+      }
     }
     linhas.push("Forma: " + umaLinha($("lj-forma").value, 40));
     var obs = umaLinha($("lj-obs").value, 120);
@@ -511,16 +708,13 @@
     return linhas.join("\n");
   }
 
-  function copiar(texto) {
-    var feito = function () {
-      ok("Pedido copiado. Cole na conversa com a loja.");
-    };
+  function copiar(texto, feito, falhou, onde) {
     var alternativo = function () {
       var area = document.createElement("textarea");
       area.value = texto;
       area.className = "lj-copia-oculta";
       area.setAttribute("readonly", "readonly");
-      document.body.appendChild(area);
+      onde.appendChild(area); /* dentro da janela aberta: fora dela o navegador não deixa selecionar */
       area.select();
       var certo = false;
       try {
@@ -528,11 +722,11 @@
       } catch (_e) {
         certo = false;
       }
-      document.body.removeChild(area);
+      onde.removeChild(area);
       if (certo) {
         feito();
       } else {
-        erro("Não consegui copiar sozinho. Use o botão do WhatsApp.");
+        falhou();
       }
     };
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
@@ -561,8 +755,50 @@
     ok("");
     var texto = montarTexto();
     if (texto) {
-      copiar(texto);
+      copiar(texto, function () {
+        ok("Pedido copiado. Cole na conversa com a loja.");
+      }, function () {
+        erro("Não consegui copiar sozinho. Use o botão do WhatsApp.");
+      }, document.body);
     }
+  }
+
+  function aoCopiarEndereco() {
+    var aviso = function (texto) {
+      return function () {
+        $("lj-endereco-ok").textContent = texto;
+        $("lj-endereco-ok").hidden = false;
+      };
+    };
+    copiar($("lj-sobre-endereco-texto").textContent, aviso("Endereço copiado."),
+      aviso("Não consegui copiar sozinho. Selecione o endereço acima."), $("lj-sobre"));
+  }
+
+  function iniciarSobre() {
+    var janela = $("lj-sobre");
+    $("lj-sobre-abrir").addEventListener("click", function () {
+      $("lj-endereco-ok").hidden = true;
+      janela.showModal();
+    });
+    $("lj-sobre-fechar").addEventListener("click", function () {
+      janela.close();
+    });
+    janela.addEventListener("click", function (ev) {
+      if (ev.target === janela) {
+        janela.close(); /* toque fora da gaveta */
+      }
+    });
+    $("lj-copiar-endereco").addEventListener("click", aoCopiarEndereco);
+  }
+
+  /* O botão flutuante "Ver meu pedido" sai da frente quando o pedido já está na tela. */
+  function observarPedido() {
+    if (typeof window.IntersectionObserver !== "function") {
+      return;
+    }
+    new window.IntersectionObserver(function (entradas) {
+      $("lj-ir-pedido").classList.toggle("lj-ir-recuado", entradas[0].isIntersecting);
+    }).observe($("pedido"));
   }
 
   function aoLimpar() {
@@ -577,6 +813,10 @@
   function iniciar() {
     $("lj-busca").addEventListener("input", filtrar);
     $("lj-categoria").addEventListener("change", filtrar);
+    $("lj-ordem").addEventListener("change", filtrar);
+    iniciarSobre();
+    observarPedido();
+    window.setInterval(desenharSituacao, 60000);
     $("lj-mais-botao").addEventListener("click", function () {
       estado.visiveis += POR_PAGINA;
       desenharGrade();
@@ -585,6 +825,7 @@
     for (var i = 0; i < radios.length; i += 1) {
       radios[i].addEventListener("change", desenharPedido);
     }
+    $("lj-bairro").addEventListener("change", desenharPedido);
     $("lj-enviar").addEventListener("click", aoEnviar);
     $("lj-copiar").addEventListener("click", aoCopiar);
     $("lj-limpar").addEventListener("click", aoLimpar);

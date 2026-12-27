@@ -3,17 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Fluxo — Sistemas de gestão sob medida para cada comércio de bairro</title>
-  <meta name="description" content="Fluxo: sistemas de gestão sob medida para o comércio de bairro em Plano Único Completo. Hortifrúti &amp; Mercearia (R$ 49,99/mês), Banho &amp; Tosa (R$ 49,99/mês), Pet Shop &amp; Casa de Ração (R$ 69,99/mês) e Combo (R$ 79,99/mês). Instalação R$ 0 e 3 dias grátis sem cartão.">
+  <meta name="description" content="Sistemas de gestão para o comércio de bairro em Plano Único Completo: Banho &amp; Tosa, Hortifrúti, Perfumaria, Mercado, Moda e outros por R$ 49,99/mês; Pet Shop por R$ 69,99/mês, Combo Pet por R$ 79,99/mês e Camelô no celular por R$ 29,99/mês. Instalação R$ 0 e 3 dias grátis sem cartão.">
   <link rel="canonical" href="https://erpfluxo.com.br/">
   <meta property="og:site_name" content="Fluxo">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://erpfluxo.com.br/">
   <meta property="og:title" content="Fluxo — Sistemas de gestão sob medida para cada comércio de bairro">
-  <meta property="og:description" content="Plano Único Completo sem taxas escondidas: Hortifrúti &amp; Mercearia (R$ 49,99/mês), Banho &amp; Tosa (R$ 49,99/mês), Pet Shop (R$ 69,99/mês) e Combo (R$ 79,99/mês). Instalação grátis e 3 dias para testar.">
+  <meta property="og:description" content="Banho &amp; Tosa, Pet Shop, Hortifrúti, Perfumaria e mais 11 ofertas em Plano Único Completo, a partir de R$ 29,99/mês. Instalação grátis e 3 dias para testar, sem cartão.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo: sistemas de gestão para o comércio de bairro">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fluxo — Sistemas de gestão sob medida para cada comércio de bairro">
+  <meta name="twitter:description" content="Banho &amp; Tosa, Pet Shop, Hortifrúti, Perfumaria e mais 11 ofertas em Plano Único Completo, a partir de R$ 29,99/mês. Instalação grátis e 3 dias para testar, sem cartão.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css">
@@ -26,7 +35,7 @@
   <script src="assets/js/editorial.js" defer></script>
   <script src="assets/js/promocoes_estado.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Fluxo Ecossistema","url":"https://erpfluxo.com.br","areaServed":{"@type":"State","name":"Rio de Janeiro"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fluxo Ecossistema Multi-Comércios","operatingSystem":"Windows 10, Windows 11, Web PWA","applicationCategory":"BusinessApplication","offers":{"@type":"AggregateOffer","priceCurrency":"BRL","lowPrice":"49.99","highPrice":"79.99"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fluxo Ecossistema Multi-Comércios","operatingSystem":"Windows 10, Windows 11, Web PWA","applicationCategory":"BusinessApplication","offers":{"@type":"AggregateOffer","priceCurrency":"BRL","lowPrice":"29.99","highPrice":"79.99"}}</script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -37,13 +46,10 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="./" aria-current="page">Início</a></li>
-        <li><a href="./hortifruti/">Hortifrúti</a></li>
-        <li><a href="./perfumaria/">Perfumaria</a></li>
-        <li><a href="./petshop/">Pet Shop</a></li>
-        <li><a href="./banho-tosa/">Banho &amp; Tosa</a></li>
-        <li><a data-nav-promocoes href="./promocoes/">Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a href="./#ofertas">Sistemas</a></li>
         <li><a href="./por-dentro/">Por dentro</a></li>
-        <li><a class="menu-cta" href="assinar/">Assinar</a></li>
+        <li><a href="./promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
+        <li><a class="menu-cta" href="./assinar/">Assinar</a></li>
         <li><a href="./ajuda/">Ajuda</a></li>
       </ul>
     </div>
@@ -55,11 +61,15 @@
         <div>
           <span class="selo">Ecossistema Multi-Comércios · Plano Único Completo</span>
           <h1 class="ed-display">Sistemas de gestão feitos sob medida para cada comércio de bairro.</h1>
-          <p class="lead">O Fluxo roda direto no computador da loja — sem travar quando a internet cai — com tudo incluído num único plano transparente. Escolha a vertente feita para o seu balcão: <strong>Hortifrúti &amp; Mercearia</strong>, <strong>Perfumaria &amp; Cosméticos</strong>, <strong>Banho &amp; Tosa</strong>, <strong>Pet Shop &amp; Casa de Ração</strong> ou <strong>Combo Pet</strong>.</p>
+          <p class="lead">O Fluxo roda direto no computador da loja — sem travar quando a internet cai — com tudo incluído num único plano transparente. Do <strong>Banho &amp; Tosa</strong>, do <strong>Pet Shop</strong>, do <strong>Hortifrúti</strong> e da <strong>Perfumaria</strong> à hamburgueria, à oficina e a quem vende na rua, cada comércio recebe só as telas que usa.</p>
           <div class="botoes">
             <a class="botao botao-primario" href="#ofertas">Escolher meu sistema</a>
             <a class="botao botao-contorno-claro" href="baixar/">Baixar e testar 3 dias grátis</a>
           </div>
+          <a class="heroi-diagnostico" href="diagnostico/">
+            <strong>Descubra qual Fluxo é para sua loja</strong>
+            <span>4 perguntas rápidas, sem cadastro</span>
+          </a>
           <ul class="heroi-notas">
             <li>Instalação grátis R$ 0,00</li>
             <li>3 dias grátis sem cartão</li>
@@ -75,7 +85,7 @@
         <figure class="janela janela-real" data-inclinar>
           <div class="janela-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
           <button type="button" class="janela-real-botao" data-prova-src="assets/img/provas/dashboard_svg.webp" data-prova-largura="1280" data-prova-altura="800" data-prova-titulo="Painel do dia (Dashboard)" data-prova-legenda="4 indicadores no topo, vendas de segunda a domingo com trilha de meta e as formas de pagamento." data-prova-alt="Painel do Fluxo com vendas pagas hoje, saldo do dia, compromissos de 7 dias, fiados, barras da semana e anel das formas de pagamento"><img src="assets/img/provas/dashboard_svg.webp" alt="Painel do Fluxo com vendas pagas hoje, saldo do dia, compromissos de 7 dias, fiados, barras da semana e anel das formas de pagamento" width="1280" height="800" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
-          <figcaption class="janela-legenda">Telas reais do Fluxo · dados de exemplo · <a href="por-dentro/">ver todas as 31 telas e impressos</a></figcaption>
+          <figcaption class="janela-legenda">Telas reais do Fluxo · dados de exemplo · <a href="por-dentro/">ver todas as 72 telas e impressos</a></figcaption>
         </figure>
       </div>
     </section>
@@ -95,55 +105,13 @@
     <section class="secao" id="ofertas">
       <div class="recipiente">
         <div class="secao-cabeca">
-          <span class="ed-kicker">5 ofertas ativas · Plano Único Completo</span>
+          <span class="ed-kicker">15 ofertas ativas · Plano Único Completo</span>
           <h2 class="ed-titulo">Cada comércio com as telas que usa de verdade — tudo incluído, sem taxas surpresa.</h2>
           <p>Não existe pacote travado nem cobrança extra para liberar recursos. Cada oferta já entrega o sistema inteiro da sua vertente, com instalação R$ 0,00 e 3 dias grátis sem cartão.</p>
         </div>
 
         <p class="selo-garantias">Instalação R$ 0,00 · 3 dias grátis sem cartão · Direito de arrependimento de 7 dias (CDC, art. 49) · Seus dados exportáveis sempre</p>
         <div class="ofertas ofertas-4">
-          <article class="cartao oferta oferta-hortifruti" data-vertente-bloco="hortifruti">
-            <span class="etiqueta">Nova vertente · Sacolão &amp; Mercearia</span>
-            <h3>Fluxo Hortifrúti &amp; Mercearia</h3>
-            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
-            <p class="nota-pequena" data-promo-slot="hortifruti:completo" hidden></p>
-            <p class="oferta-entrega">Feito para o giro rápido de hortifrúti, sacolão, feira e mercearia de bairro.</p>
-            <ul class="lista-check">
-              <li>Balcão ágil com código PLU, etiqueta de balança e tara em 1 clique</li>
-              <li>Múltiplos preços (varejo × atacarejo/caixa) automáticos por quantidade</li>
-              <li>Controle de Perdas &amp; Quebras de perecíveis descontado no Lucro Real</li>
-              <li>Validade validade (vence primeiro), Etiquetas de Gôndola/Cartazetes e Encarte do Dia</li>
-              <li>Assistente Lateral, Leitor de nota (arquivo, PDF ou foto) local e Controle Remoto do Dono</li>
-              <li class="incluso-nfce">NFC-e própria inclusa (RJ · pronta para 2027)</li>
-            </ul>
-            <div class="botoes">
-              <a class="botao botao-primario oferta-acao-inteira" href="hortifruti/">Conhecer Hortifrúti</a>
-              <a class="botao botao-secundario" href="assinar/?produto=hortifruti">Assinar</a>
-              <a class="botao botao-secundario" href="baixar/#hortifruti" data-download-hortifruti>Testar 3 dias</a>
-            </div>
-          </article>
-
-          <article class="cartao oferta oferta-perfumaria" data-vertente-bloco="perfumaria">
-            <span class="etiqueta">Nova vertente · Cosméticos &amp; Presentes</span>
-            <h3>Fluxo Perfumaria &amp; Cosméticos</h3>
-            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
-            <p class="nota-pequena" data-promo-slot="perfumaria:completo" hidden></p>
-            <p class="oferta-entrega">Feito para perfumarias, maquiagem, cosméticos e presentes — do balcão em grade ao pós-venda.</p>
-            <ul class="lista-check">
-              <li>Balcão em Grade Visual com variações (ml, fragrância, cor) e Modo Caixa Rápido</li>
-              <li>Kits Presente com baixa automática + "Vai para presente?" com Vale-Troca sem preço</li>
-              <li>Vale-Presente (<code>VP-XXXX-XXXX</code>) + Fidelidade, Recompra &amp; Aniversariantes</li>
-              <li>Comissões por Vendedora, Provadores no Lucro Real e Encomendas de Revista</li>
-              <li>Revista &amp; Catálogo Digital (R$ 0,00), Modo Caixa Autônomo e App do Dono</li>
-              <li class="incluso-nfce">NFC-e própria inclusa (RJ · pronta para 2027)</li>
-            </ul>
-            <div class="botoes">
-              <a class="botao botao-primario oferta-acao-inteira" href="perfumaria/">Conhecer Perfumaria</a>
-              <a class="botao botao-secundario" href="demo/perfumaria/">Testar Demo</a>
-              <a class="botao botao-secundario" href="assinar/?oferta=perfumaria&amp;isolado=1">Assinar</a>
-            </div>
-          </article>
-
           <article class="cartao oferta" data-vertente-bloco="banho_tosa">
             <span class="etiqueta">Estética pet · PC e Celular</span>
             <h3>Fluxo Banho &amp; Tosa</h3>
@@ -207,9 +175,260 @@
               <a class="botao botao-secundario" href="baixar/" data-download-petshop>Testar 3 dias</a>
             </div>
           </article>
+
+          <article class="cartao oferta oferta-hortifruti" data-vertente-bloco="hortifruti">
+            <span class="etiqueta">Sacolão, feira e mercearia</span>
+            <h3>Fluxo Hortifrúti &amp; Mercearia</h3>
+            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
+            <p class="nota-pequena" data-promo-slot="hortifruti:completo" hidden></p>
+            <p class="oferta-entrega">Feito para o giro rápido de hortifrúti, sacolão, feira e mercearia de bairro.</p>
+            <ul class="lista-check">
+              <li>Balcão ágil com código PLU, etiqueta de balança e tara em 1 clique</li>
+              <li>Múltiplos preços (varejo × atacarejo/caixa) automáticos por quantidade</li>
+              <li>Controle de Perdas &amp; Quebras de perecíveis descontado no Lucro Real</li>
+              <li>Validade (vence primeiro), Etiquetas de Gôndola/Cartazetes e Encarte do Dia</li>
+              <li>Assistente Lateral, Leitor de nota (arquivo, PDF ou foto) local e Controle Remoto do Dono</li>
+              <li class="incluso-nfce">NFC-e própria inclusa (RJ · pronta para 2027)</li>
+            </ul>
+            <div class="botoes">
+              <a class="botao botao-primario oferta-acao-inteira" href="hortifruti/">Conhecer Hortifrúti</a>
+              <a class="botao botao-secundario" href="assinar/?produto=hortifruti">Assinar</a>
+              <a class="botao botao-secundario" href="baixar/#hortifruti" data-download-hortifruti>Testar 3 dias</a>
+            </div>
+          </article>
+
+          <article class="cartao oferta oferta-perfumaria" data-vertente-bloco="perfumaria">
+            <span class="etiqueta">Cosméticos e presentes</span>
+            <h3>Fluxo Perfumaria &amp; Cosméticos</h3>
+            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
+            <p class="nota-pequena" data-promo-slot="perfumaria:completo" hidden></p>
+            <p class="oferta-entrega">Feito para perfumarias, maquiagem, cosméticos e presentes — do balcão em grade ao pós-venda.</p>
+            <ul class="lista-check">
+              <li>Balcão em Grade Visual com variações (ml, fragrância, cor) e Modo Caixa Rápido</li>
+              <li>Kits Presente com baixa automática + "Vai para presente?" com Vale-Troca sem preço</li>
+              <li>Vale-Presente (<code>VP-XXXX-XXXX</code>) + Fidelidade, Recompra &amp; Aniversariantes</li>
+              <li>Comissões por Vendedora, Provadores no Lucro Real e Encomendas de Revista</li>
+              <li>Revista &amp; Catálogo Digital (R$ 0,00), Modo Caixa Autônomo e App do Dono</li>
+              <li class="incluso-nfce">NFC-e própria inclusa (RJ · pronta para 2027)</li>
+            </ul>
+            <div class="botoes">
+              <a class="botao botao-primario oferta-acao-inteira" href="perfumaria/">Conhecer Perfumaria</a>
+              <a class="botao botao-secundario" href="demo/perfumaria/">Testar Demo</a>
+              <a class="botao botao-secundario" href="assinar/?oferta=perfumaria&amp;isolado=1">Assinar</a>
+            </div>
+          </article>
+
+          <article class="cartao oferta oferta-mercado" data-vertente-bloco="mercado">
+            <span class="etiqueta">Mercado de bairro</span>
+            <h3>Fluxo Mercado &amp; Mercearia</h3>
+            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
+            <p class="nota-pequena" data-promo-slot="mercado:completo" hidden></p>
+            <p class="oferta-entrega">Feito para mercado de bairro, mercearia, empório e loja de bebidas.</p>
+            <ul class="lista-check">
+              <li>Leve 3 Pague 2 e pack de bebidas calculados sozinhos no caixa</li>
+              <li>Busca-Preço: o cliente passa o produto e vê o preço em letra grande</li>
+              <li>Abrir Fardo: 1 fechado vira unidades soltas com o custo certo</li>
+              <li>Balança, etiquetas de gôndola, validade e perdas no Lucro Real</li>
+              <li>Assistente Lateral, Leitor de nota (arquivo, PDF ou foto) local e Controle Remoto do Dono</li>
+              <li class="incluso-nfce">NFC-e própria inclusa (RJ · pronta para 2027)</li>
+            </ul>
+            <div class="botoes">
+              <a class="botao botao-primario oferta-acao-inteira" href="mercado/">Conhecer Mercado</a>
+              <a class="botao botao-secundario" href="demo/mercado/">Testar Demo</a>
+              <a class="botao botao-secundario" href="assinar/?oferta=mercado&amp;isolado=1">Assinar</a>
+            </div>
+          </article>
+
+          <article class="cartao oferta oferta-papelaria" data-vertente-bloco="papelaria">
+            <span class="etiqueta">Papelaria &amp; Armarinho</span>
+            <h3>Fluxo Papelaria &amp; Armarinho</h3>
+            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
+            <p class="nota-pequena" data-promo-slot="papelaria:completo" hidden></p>
+            <p class="oferta-entrega">Feito para papelaria, bazar, material escolar e armarinho de bairro.</p>
+            <ul class="lista-check">
+              <li>Modelos de Lista Escolar por escola/série → Orçamento em 1 clique</li>
+              <li>Xerox, impressão e encadernação na mesma venda (separados no recibo)</li>
+              <li>Armarinho por metro fracionado (MT) + código interno e etiquetas de miudezas</li>
+              <li>Reajuste de preço em lote por categoria/marca com prévia e auditoria</li>
+              <li>Grade de cores, kits escolares, Assistente Lateral e Controle Remoto do Dono</li>
+              <li class="incluso-nfce">NFC-e própria inclusa para produtos (RJ · pronta para 2027)</li>
+            </ul>
+            <div class="botoes">
+              <a class="botao botao-primario oferta-acao-inteira" href="papelaria/">Conhecer Papelaria</a>
+              <a class="botao botao-secundario" href="demo/papelaria/">Testar Demo</a>
+              <a class="botao botao-secundario" href="assinar/?oferta=papelaria&amp;isolado=1">Assinar</a>
+            </div>
+          </article>
+
+          <article class="cartao oferta oferta-beleza" data-vertente-bloco="servicos_salao">
+            <span class="etiqueta">Beleza &amp; Estética</span>
+            <h3>Fluxo Beleza, Barbearia &amp; Estética</h3>
+            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
+            <p class="nota-pequena" data-promo-slot="servicos_salao:completo" hidden></p>
+            <p class="oferta-entrega">Adaptável em 1 clique para barbearia, salão, esmalteria, cílios e clínica de estética.</p>
+            <ul class="lista-check">
+              <li>Profissionais ilimitados sem taxa extra + agenda com salas/cabines e encaixe</li>
+              <li>Clube de Assinatura Mensal e Pacotes de Sessões com rateio de comissão</li>
+              <li>Comanda multiprofissional + Comissões Lei do Salão Parceiro (taxa/insumo opcionais)</li>
+              <li>Ficha Técnica, Anamnese estética (não médica), Termo PDF e Fotos Antes/Depois locais</li>
+              <li>Estoque Uso Interno × Revenda, Retorno Programado, Cadeira Vazia e link de agendamento</li>
+              <li>Recibo/comanda da loja (eventual NFS-e no portal nacional gratuito; revenda separada)</li>
+            </ul>
+            <div class="botoes">
+              <a class="botao botao-primario oferta-acao-inteira" href="beleza/">Conhecer Beleza &amp; Estética</a>
+              <a class="botao botao-secundario" href="demo/beleza/">Testar Demo</a>
+              <a class="botao botao-secundario" href="assinar/?oferta=servicos_salao&amp;isolado=1">Assinar</a>
+            </div>
+          </article>
+
+          <article class="cartao oferta oferta-acaiteria" data-vertente-bloco="acaiteria">
+            <span class="etiqueta">Açaíteria &amp; Sorveteria</span>
+            <h3>Fluxo Açaíteria &amp; Sorveteria</h3>
+            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
+            <p class="nota-pequena" data-promo-slot="acaiteria:completo" hidden></p>
+            <p class="oferta-entrega">Feito para açaíterias, sorveterias e gelaterias — do copo montado ao self-service por peso.</p>
+            <ul class="lista-check">
+              <li>Montador 3 toques com limite de adicionais grátis, extras, premium e Meio a Meio</li>
+              <li>Modo Híbrido no mesmo cupom: montado + Self-Service com Tara 1 clique + Happy Hour do Quilo</li>
+              <li>Via da Bancada 58/80 mm com senha sequencial + controle explícito JÁ PAGO × COBRAR</li>
+              <li>Ficha Técnica com baixa automática de Balde 10 L, copo, tampa e colher + CMV real</li>
+              <li>Comandas/Mesas, Balança Universal e Catálogo /loja/ + WhatsApp (0% comissão)</li>
+              <li class="incluso-nfce">NFC-e própria inclusa (RJ · pronta para 2027)</li>
+            </ul>
+            <div class="botoes">
+              <a class="botao botao-primario oferta-acao-inteira" href="acaiteria/">Conhecer Açaíteria</a>
+              <a class="botao botao-secundario" href="demo/acaiteria/">Testar Demo</a>
+              <a class="botao botao-secundario" href="assinar/?oferta=acaiteria&amp;isolado=1">Assinar</a>
+            </div>
+          </article>
+
+          <article class="cartao oferta oferta-moda" data-vertente-bloco="moda">
+            <span class="etiqueta">Roupas, calçados e acessórios</span>
+            <h3>Fluxo Moda, Roupas &amp; Calçados</h3>
+            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
+            <p class="nota-pequena" data-promo-slot="moda:completo" hidden></p>
+            <p class="oferta-entrega">Para lojas de roupas, calçados e acessórios — da peça que foi provar em casa à troca de tamanho.</p>
+            <ul class="lista-check">
+              <li>Malinha em Casa: sai do estoque na hora e vira venda em 1 clique na volta</li>
+              <li>Troca Fácil por tamanho ou cor com diferença exata e Vale-Crédito de código único</li>
+              <li>Etiquetas de tag em 58 mm, 80 mm ou A4 com tamanho, cor, preço e código de barras</li>
+              <li>Grade de tamanho e cor na mesma tela e liquidação por coleção</li>
+              <li>Vale-Presente, comissões e Catálogo /loja/ + WhatsApp (0% comissão)</li>
+              <li class="incluso-nfce">NFC-e própria inclusa (RJ · pronta para 2027)</li>
+            </ul>
+            <div class="botoes">
+              <a class="botao botao-primario oferta-acao-inteira" href="moda/">Conhecer Moda</a>
+              <a class="botao botao-secundario" href="demo/moda/">Testar Demo</a>
+              <a class="botao botao-secundario" href="assinar/?oferta=moda&amp;isolado=1">Assinar</a>
+            </div>
+          </article>
+
+          <article class="cartao oferta oferta-construcao" data-vertente-bloco="construcao">
+            <span class="etiqueta">Depósito e ferragens</span>
+            <h3>Fluxo Material de Construção &amp; Ferragens</h3>
+            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
+            <p class="nota-pequena" data-promo-slot="construcao:completo" hidden></p>
+            <p class="oferta-entrega">Para depósitos e lojas de ferragens — da conta do piso à última viagem de cimento.</p>
+            <ul class="lista-check">
+              <li>Calculadora de m² com quebra: das medidas às caixas fechadas</li>
+              <li>Entrega em obra por viagens, com romaneio e saldo a entregar</li>
+              <li>Venda por metro, m², quilo e litro, com leitura da balança</li>
+              <li>Orçamento de obra que vira venda em 1 clique</li>
+              <li>Fiado, pedido por fornecedor e Catálogo /loja/ + WhatsApp (0% comissão)</li>
+              <li class="incluso-nfce">NFC-e própria inclusa (RJ · pronta para 2027)</li>
+            </ul>
+            <div class="botoes">
+              <a class="botao botao-primario oferta-acao-inteira" href="construcao/">Conhecer Construção</a>
+              <a class="botao botao-secundario" href="demo/construcao/">Testar Demo</a>
+              <a class="botao botao-secundario" href="assinar/?oferta=construcao&amp;isolado=1">Assinar</a>
+            </div>
+          </article>
+
+          <article class="cartao oferta oferta-assistencia" data-vertente-bloco="assistencia">
+            <span class="etiqueta">Consertos e oficina</span>
+            <h3>Fluxo Assistência Técnica &amp; Oficina</h3>
+            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
+            <p class="nota-pequena" data-promo-slot="assistencia:completo" hidden></p>
+            <p class="oferta-entrega">Para celular, notebook, eletro e moto — do defeito anotado à garantia.</p>
+            <ul class="lista-check">
+              <li>Ordem de Serviço com protocolo em duas vias (58 ou 80 mm)</li>
+              <li>Peças do estoque e mão de obra na mesma conta</li>
+              <li>Garantia de 90 dias, com retorno ligado à OS original</li>
+              <li>Histórico por número de série ou IMEI</li>
+              <li>Balcão de acessórios, fiado e Catálogo /loja/ + WhatsApp (0% comissão)</li>
+              <li class="incluso-nfce">NFC-e própria das peças inclusa (RJ · pronta para 2027)</li>
+            </ul>
+            <div class="botoes">
+              <a class="botao botao-primario oferta-acao-inteira" href="assistencia/">Conhecer Assistência</a>
+              <a class="botao botao-secundario" href="demo/assistencia/">Testar Demo</a>
+              <a class="botao botao-secundario" href="assinar/?oferta=assistencia&amp;isolado=1">Assinar</a>
+            </div>
+          </article>
+
+          <article class="cartao oferta oferta-adega" data-vertente-bloco="adega">
+            <span class="etiqueta">Adega e distribuidora</span>
+            <h3>Fluxo Distribuidora de Bebidas &amp; Adega</h3>
+            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
+            <p class="nota-pequena" data-promo-slot="adega:completo" hidden></p>
+            <p class="oferta-entrega">Para adega, distribuidora e depósito — do balcão à entrega da noite.</p>
+            <ul class="lista-check">
+              <li>Preço natural e gelada com um estoque só</li>
+              <li>Casco retornável com caução ou saldo no nome do cliente</li>
+              <li>Combos e Kit Festa que baixam cada item do estoque</li>
+              <li>Abertura de fardo, preço de atacado e validade</li>
+              <li>Fila de entregas, fiado e Catálogo /loja/ + WhatsApp (0% comissão)</li>
+              <li class="incluso-nfce">NFC-e própria inclusa (RJ · pronta para 2027)</li>
+            </ul>
+            <div class="botoes">
+              <a class="botao botao-primario oferta-acao-inteira" href="adega/">Conhecer Adega</a>
+              <a class="botao botao-secundario" href="demo/adega/">Testar Demo</a>
+              <a class="botao botao-secundario" href="assinar/?oferta=adega&amp;isolado=1">Assinar</a>
+            </div>
+          </article>
+
+          <article class="cartao oferta oferta-lanchonete" data-vertente-bloco="lanchonete">
+            <span class="etiqueta">Lanches e hambúrguer</span>
+            <h3>Fluxo Hamburgueria &amp; Lanchonete</h3>
+            <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
+            <p class="nota-pequena" data-promo-slot="lanchonete:completo" hidden></p>
+            <p class="oferta-entrega">Para hamburgueria, lanchonete e food truck — do pedido à chapa, sem grito.</p>
+            <ul class="lista-check">
+              <li>Lanche com ponto da carne, retirada de ingrediente e extras</li>
+              <li>Combo com batata e bebida em preço fechado</li>
+              <li>Tela de Cozinha com senha e tempo de espera</li>
+              <li>Comanda da Chapa em 58 ou 80 mm, sem preço</li>
+              <li>Taxa de entrega por bairro no balcão e no Catálogo /loja/</li>
+              <li class="incluso-nfce">NFC-e própria inclusa (RJ · pronta para 2027)</li>
+            </ul>
+            <div class="botoes">
+              <a class="botao botao-primario oferta-acao-inteira" href="lanchonete/">Conhecer Lanchonete</a>
+              <a class="botao botao-secundario" href="demo/lanchonete/">Testar Demo</a>
+              <a class="botao botao-secundario" href="assinar/?oferta=lanchonete&amp;isolado=1">Assinar</a>
+            </div>
+          </article>
+
+          <article class="cartao oferta oferta-camelo" data-vertente-bloco="camelo">
+            <div>
+              <span class="etiqueta">Novo · Só no celular, sem computador</span>
+              <h3>Fluxo Camelô &amp; Ambulante</h3>
+              <p class="oferta-preco"><strong>R$ 29,99</strong>/mês <span class="selo-unico">Tudo incluído</span></p>
+              <p class="nota-pequena" data-promo-slot="camelo:completo" hidden></p>
+              <p class="oferta-entrega">Para quem vende na rua: anote a venda em 2 toques e saiba quanto sobra para casa, mesmo sem sinal.</p>
+            </div>
+            <ul class="lista-check">
+              <li>Troco na hora, QR Code Pix com o valor e venda no cartão</li>
+              <li>Lucro livre separado do dinheiro para repor mercadoria</li>
+              <li>Compras no atacado, fiado com cobrança no WhatsApp e gastos da rua</li>
+            </ul>
+            <div class="botoes">
+              <a class="botao botao-primario oferta-acao-inteira" href="camelo/">Conhecer Camelô</a>
+              <a class="botao botao-secundario" href="demo/camelo/">Testar Demo</a>
+              <a class="botao botao-secundario" href="assinar/?oferta=camelo&amp;isolado=1">Assinar</a>
+            </div>
+          </article>
         </div>
 
-        <p class="faixa-em-breve"><strong>Em breve:</strong> novas vertentes de comércio de bairro — sempre com a mesma base local rápida, instalação R$ 0,00 e Plano Único Completo.</p>
+        <p class="faixa-em-breve">Ainda no caderno, na planilha ou em outro sistema? <a href="comparativo/">Veja a comparação honesta</a> · <a href="migrar/">Traga sua planilha</a> · <a href="equipamentos/">Equipamentos para o balcão</a></p>
 
         <div class="seo-aviso-fiscal">
           <strong>Não sabe qual escolher?</strong> Responda 4 perguntas rápidas no navegador e veja qual oferta encaixa na sua loja: <a href="diagnostico/">Fazer diagnóstico rápido</a> · <a href="promocoes/">Ver promoções vigentes</a>.
@@ -295,12 +514,12 @@
 
         <div class="caixa-nfce-2027" id="nfce-2027">
           <h3>Transparência fiscal: NFC-e própria mirando a Reforma Tributária 2027 (IBS/CBS)</h3>
-          <p>Nas vertentes de varejo (<strong>Hortifrúti &amp; Mercearia</strong>, <strong>Pet Shop</strong> e <strong>Combo</strong>), o Fluxo já emite NFC-e própria sem taxa por nota e traz a estrutura preparada para os novos campos da <strong>Reforma Tributária 2027 (IBS/CBS)</strong>, prontos para ativação e validação junto ao contador da sua loja.</p>
+          <p>Nas vertentes de varejo (<strong>Papelaria &amp; Armarinho</strong>, <strong>Mercado &amp; Mercearia</strong>, <strong>Hortifrúti &amp; Mercearia</strong>, <strong>Perfumaria</strong>, <strong>Pet Shop</strong> e <strong>Combo</strong>), o Fluxo já emite NFC-e própria sem taxa por nota e traz a estrutura preparada para os novos campos da <strong>Reforma Tributária 2027 (IBS/CBS)</strong>, prontos para ativação e validação junto ao contador da sua loja.</p>
           <p class="selo-confianca"><strong>Notas ilimitadas (sem cobrança por nota emitida)</strong></p>
           <ul>
             <li><strong>Requisitos da loja:</strong> exige <strong>Certificado Digital A1</strong> e código <strong>CSC</strong> cadastrados pelo dono no computador principal.</li>
             <li><strong>Abrangência atual:</strong> emissão fiscal hoje focada no <strong>varejo do Rio de Janeiro (RJ)</strong>; se a internet cair, a nota sai em contingência e transmite depois.</li>
-            <li><strong>Serviços (Banho &amp; Tosa):</strong> atendimentos de estética geram recibo não fiscal; a nota de serviço (NFS-e) é emitida no portal gratuito da prefeitura ou no Emissor Nacional (gov.br).</li>
+            <li><strong>Serviços (Banho &amp; Tosa e Beleza/Estética):</strong> atendimentos de serviços geram recibo/comanda da loja; a nota de serviço (NFS-e) é emitida no portal gratuito da prefeitura ou no Emissor Nacional (gov.br), e eventual revenda de produtos sai separada.</li>
           </ul>
         </div>
 
@@ -353,7 +572,7 @@
 
         <div class="tf-painel" role="tabpanel" id="tf-painel-balcao" aria-labelledby="tf-aba-balcao" tabindex="0">
           <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="M12 16v4"/></svg>Balcão de Vendas &amp; Entregas</h3>
-          <figure class="prova-mini"><button type="button" class="prova-mini-botao" data-prova-src="assets/img/provas/pdv_entregas.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Balcão de Vendas com entrega" data-prova-legenda="Produtos com foto e estoque, pedido montado e os dados da entrega na mesma tela." data-prova-alt="Balcão de vendas do Fluxo com cartões de produtos, pedido em andamento e campos de entrega"><img src="assets/img/provas/pdv_entregas.webp" alt="Balcão de vendas do Fluxo com cartões de produtos, pedido em andamento e campos de entrega" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Balcão de Vendas com entrega</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Produtos com foto e estoque, pedido montado e os dados da entrega na mesma tela.<span class="prova-mini-links"><a href="por-dentro/">Ver todas as 23 telas</a><a href="demo/petshop/">Testar na Demo</a></span></figcaption></figure>
+          <figure class="prova-mini"><button type="button" class="prova-mini-botao" data-prova-src="assets/img/provas/pdv_entregas.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Balcão de Vendas com entrega" data-prova-legenda="Produtos com foto e estoque, pedido montado e os dados da entrega na mesma tela." data-prova-alt="Balcão de vendas do Fluxo com cartões de produtos, pedido em andamento e campos de entrega"><img src="assets/img/provas/pdv_entregas.webp" alt="Balcão de vendas do Fluxo com cartões de produtos, pedido em andamento e campos de entrega" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Balcão de Vendas com entrega</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Produtos com foto e estoque, pedido montado e os dados da entrega na mesma tela.<span class="prova-mini-links"><a href="por-dentro/">Ver todas as 34 telas</a><a href="demo/petshop/">Testar na Demo</a></span></figcaption></figure>
           <ul class="tf-itens">
             <li class="tf-item"><h4>Leitor de código de barras e balança com código de barras</h4><p>Bipou, entrou no pedido. Código PLU curto e tara rápida no Hortifrúti, busca imediata em todas as vertentes.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Plano Único Completo</li></ul></li>
             <li class="tf-item"><h4>Pagamento dividido</h4><p>Pix, dinheiro, cartão e fiado na mesma venda, com o troco calculado sozinho.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Plano Único Completo</li></ul></li>
@@ -368,12 +587,12 @@
 
         <div class="tf-painel" role="tabpanel" id="tf-painel-granel" aria-labelledby="tf-aba-granel" tabindex="0">
           <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l1 5H5z"/><path d="M5 8v12h14V8"/><path d="M9 12h6"/></svg>Hortifrúti, Granel &amp; Estoque</h3>
-          <figure class="prova-mini"><button type="button" class="prova-mini-botao" data-prova-src="assets/img/provas/hortifruti_pdv_rapido.webp" data-prova-largura="1366" data-prova-altura="840" data-prova-titulo="Balcão rápido do Hortifrúti com PLU, balança e atacarejo" data-prova-legenda="Código PLU curto, etiqueta de código de barras, desconto de tara em 1 clique e preço de atacarejo/caixa automático." data-prova-alt="Balcão de Vendas do Fluxo Hortifrúti e Mercearia com busca PLU, balança, tara rápida e tabela de produtos frescos"><img src="assets/img/provas/hortifruti_pdv_rapido.webp" alt="Balcão de Vendas do Fluxo Hortifrúti e Mercearia com busca PLU, balança, tara rápida e tabela de produtos frescos" width="1366" height="840" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Balcão rápido com PLU, balança e atacarejo</strong><span class="prova-mini-selo">Tela real do Hortifrúti 0.14.0 · dados de exemplo</span>Código PLU curto, desconto de tara em 1 clique e preço de atacarejo/caixa automático.<span class="prova-mini-links"><a href="hortifruti/">Ver página do Hortifrúti</a><a href="por-dentro/">Ver todas as telas</a></span></figcaption></figure>
+          <figure class="prova-mini"><button type="button" class="prova-mini-botao" data-prova-src="assets/img/provas/hortifruti_pdv_rapido.webp" data-prova-largura="1366" data-prova-altura="1300" data-prova-titulo="Balcão limpo do Hortifrúti" data-prova-legenda="Um campo de busca para nome, código ou etiqueta da balança, balança e tara recolhidas e destaque para o total." data-prova-alt="Balcão de vendas do Fluxo Hortifrúti com um campo de busca, produtos em cartões, itens do cupom e total da compra"><img src="assets/img/provas/hortifruti_pdv_rapido.webp" alt="Balcão de vendas do Fluxo Hortifrúti com um campo de busca, produtos em cartões, itens do cupom e total da compra" width="1366" height="1300" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Balcão limpo do Hortifrúti</strong><span class="prova-mini-selo">Tela real do Hortifrúti 0.15.6 · dados de exemplo</span>Um campo de busca para nome, código ou etiqueta da balança, balança e tara recolhidas e destaque para o total.<span class="prova-mini-links"><a href="hortifruti/">Ver página do Hortifrúti</a><a href="por-dentro/">Ver todas as telas</a></span></figcaption></figure>
           <ul class="tf-itens">
-            <li class="tf-item"><h4>Perdas &amp; Quebras de perecíveis (Hortifrúti)</h4><p>Registre murcha, avaria e descarte em 2 cliques com baixa automática e dedução exata no Lucro Real.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Hortifrúti &amp; Mercearia</li></ul></li>
-            <li class="tf-item"><h4>Múltiplos preços: varejo × atacarejo/caixa</h4><p>Ao atingir a quantidade mínima, o preço cai automaticamente para a faixa de atacarejo ou caixa fechada.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Hortifrúti &amp; Mercearia</li></ul></li>
+            <li class="tf-item"><h4>Perdas &amp; Quebras de perecíveis (Hortifrúti)</h4><p>Registre murcha, avaria e descarte em 2 cliques com baixa automática e dedução exata no Lucro Real.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Mercado e Hortifrúti</li></ul></li>
+            <li class="tf-item"><h4>Múltiplos preços: varejo × atacarejo/caixa</h4><p>Ao atingir a quantidade mínima, o preço cai automaticamente para a faixa de atacarejo ou caixa fechada.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Mercado e Hortifrúti</li></ul></li>
             <li class="tf-item"><h4>Abrir saco → ração a granel em 1 clique</h4><p>O saco fechado vira quilos no estoque na hora, com custo por kg calculado e controle de lote.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Pet Shop e Combo</li></ul></li>
-            <li class="tf-item"><h4>Validade validade (vence primeiro) e alertas de reposição</h4><p>O que vence primeiro sai primeiro, com aviso de validade próxima e lista de reposição.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Plano Único Completo</li></ul></li>
+            <li class="tf-item"><h4>Validade (vence primeiro) e alertas de reposição</h4><p>O que vence primeiro sai primeiro, com aviso de validade próxima e lista de reposição.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Plano Único Completo</li></ul></li>
             <li class="tf-item"><h4>Etiquetas de gôndola e cartazetes</h4><p>Imprima etiquetas de preço em A4, bobina térmica 58/80mm ou cartazete Oferta do Dia.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Plano Único Completo</li></ul></li>
             <li class="tf-item"><h4>Excel inteligente em 2 passos</h4><p>Planilha modelo, prévia editável antes de gravar e exportação do catálogo e do estoque.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Plano Único Completo</li></ul></li>
           </ul>
@@ -443,7 +662,7 @@
           <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>NFC-e 2027, Backup &amp; Segurança</h3>
           <figure class="prova-mini"><button type="button" class="prova-mini-botao prova-mini-retrato" data-prova-src="assets/img/provas/impresso_nfce_amostra.webp" data-prova-largura="684" data-prova-altura="1702" data-prova-titulo="NFC-e (AMOSTRA)" data-prova-legenda="Prévia do cupom fiscal em ambiente de homologação, marcada como AMOSTRA e sem valor fiscal." data-prova-alt="Prévia de NFC-e marcada como amostra, emitida em homologação e sem valor fiscal"><img src="assets/img/provas/impresso_nfce_amostra.webp" alt="Prévia de NFC-e marcada como amostra, emitida em homologação e sem valor fiscal" width="684" height="1702" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>NFC-e (AMOSTRA · pronta para 2027)</strong><span class="prova-mini-selo">Homologação · sem valor fiscal</span>Cupom fiscal próprio para varejo no RJ, já estruturado para os campos IBS/CBS de 2027.<span class="prova-mini-links"><a href="por-dentro/">Ver todos os impressos</a></span></figcaption></figure>
           <ul class="tf-itens">
-            <li class="tf-item"><h4>NFC-e própria mirando 2027 (IBS/CBS)</h4><p>Para varejo (Hortifrúti, Pet Shop e Combo) no RJ, sem taxa por nota e com campos da Reforma Tributária 2027 prontos para ativar com seu contador.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-a1">Certificado A1 + CSC</li><li class="tag tag-aviso">Varejo · RJ</li></ul></li>
+            <li class="tf-item"><h4>NFC-e própria mirando 2027 (IBS/CBS)</h4><p>Para varejo (Papelaria, Mercado, Hortifrúti, Perfumaria, Pet Shop e Combo) no RJ, sem taxa por nota e com campos da Reforma Tributária 2027 prontos para ativar com seu contador.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-a1">Certificado A1 + CSC</li><li class="tag tag-aviso">Varejo · RJ</li></ul></li>
             <li class="tf-item"><h4>Pacote do Contador</h4><p>ZIP mensal com os XMLs das notas em 1 clique, mais link temporário opcional para o contador.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Plano Único Completo</li></ul></li>
             <li class="tf-item"><h4>Tour Guiado em 6 capítulos</h4><p>Aprenda o sistema na prática, com a Central de Ajuda dentro do programa.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Plano Único Completo</li></ul></li>
             <li class="tf-item"><h4>Backup trancado e testado</h4><p>Cópia cifrada no seu computador e envio automático cifrado para a nuvem (com assinatura ativa e internet), teste diário de integridade e Código de Recuperação exclusivo do dono.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Plano Único Completo</li></ul></li>
@@ -535,7 +754,7 @@
               <li>Altere preços e produtos à distância para 1 loja ou para todas — cada loja aplica e registra quem pediu.</li>
               <li><strong>Só para lojas do mesmo titular:</strong> mesmo CPF do dono ou mesma raiz de CNPJ da matriz (ex.: <code>/0001</code> e <code>/0002</code>).</li>
             </ul>
-            <p class="multi-exemplo"><strong>Exemplo no Hortifrúti ou Banho &amp; Tosa:</strong> 1.ª loja R$ 49,99 · 2.ª loja R$ 39,99 · 3.ª loja R$ 34,99. <strong>No Pet Shop:</strong> 1.ª R$ 69,99 · 2.ª R$ 55,99 · 3.ª R$ 48,99 (valores mensais).</p>
+            <p class="multi-exemplo"><strong>Exemplo na Papelaria, Mercado, Hortifrúti, Perfumaria ou Banho &amp; Tosa:</strong> 1.ª loja R$ 49,99 · 2.ª loja R$ 39,99 · 3.ª loja R$ 34,99. <strong>No Pet Shop:</strong> 1.ª R$ 69,99 · 2.ª R$ 55,99 · 3.ª R$ 48,99 (valores mensais).</p>
           </div>
           <figure class="rede-diagrama" aria-label="Diagrama: o dono vê as 3 lojas; as lojas não se veem">
             <div class="rede-dono"><strong>Você, o dono</strong><span>Controle Remoto (/dono/) · consolidado</span></div>
@@ -653,7 +872,7 @@
           <h2>Do site ao balcão, sem falar com vendedor</h2>
         </div>
         <ol class="passos">
-          <li><strong>Escolha sua vertente</strong>Hortifrúti &amp; Mercearia, Banho &amp; Tosa, Pet Shop &amp; Casa de Ração ou Combo.</li>
+          <li><strong>Escolha sua vertente</strong>Papelaria &amp; Armarinho, Mercado &amp; Mercearia, Hortifrúti &amp; Mercearia, Perfumaria, Banho &amp; Tosa, Pet Shop &amp; Casa de Ração ou Combo.</li>
           <li><strong>Baixe e instale grátis</strong>Instalação R$ 0,00 no Windows 10/11 (64 bits), com guia claro para o aviso do Windows.</li>
           <li><strong>Use 3 dias grátis sem cartão</strong>Ao abrir o programa (ou o app do Banho &amp; Tosa no celular), você usa tudo por 3 dias sem pagar.</li>
           <li><strong>Assine quando gostar</strong>Pague por Pix ou cartão no ciclo mensal, semestral (10% OFF) ou anual (2 meses grátis).</li>
@@ -708,7 +927,7 @@
           </div>
           <div class="botoes">
             <a class="botao botao-claro" href="baixar/">Baixar instalador (3 dias grátis)</a>
-            <a class="botao botao-contorno-claro" href="por-dentro/">Ver todas as 23 telas</a>
+            <a class="botao botao-contorno-claro" href="por-dentro/">Ver todas as 72 telas</a>
             <a class="botao botao-contorno-claro" href="assinar/">Assinar Plano Único</a>
           </div>
         </div>
@@ -726,6 +945,16 @@
         <div>
           <h4>Sistemas</h4>
           <ul>
+            <li><a href="acaiteria/">Açaíteria &amp; Sorveteria</a></li>
+            <li><a href="construcao/">Material de Construção &amp; Ferragens</a></li>
+            <li><a href="assistencia/">Assistência Técnica &amp; Oficina</a></li>
+            <li><a href="adega/">Distribuidora de Bebidas &amp; Adega</a></li>
+            <li><a href="lanchonete/">Hamburgueria &amp; Lanchonete</a></li>
+            <li><a href="moda/">Moda, Roupas &amp; Calçados</a></li>
+            <li><a href="camelo/">Camelô &amp; Ambulante</a></li>
+            <li><a href="beleza/">Beleza, Barbearia &amp; Estética</a></li>
+            <li><a href="papelaria/">Papelaria &amp; Armarinho</a></li>
+            <li><a href="mercado/">Mercado &amp; Mercearia</a></li>
             <li><a href="hortifruti/">Hortifrúti &amp; Mercearia</a></li>
             <li><a href="perfumaria/">Perfumaria &amp; Cosméticos</a></li>
             <li><a href="petshop/">Pet Shop &amp; Casa de Ração</a></li>
@@ -744,6 +973,9 @@
             <li><a href="guias/">Guias Práticos</a></li>
             <li><a href="rj/">Cidades do RJ</a></li>
             <li><a href="changelog/">Novidades</a></li>
+            <li><a href="equipamentos/">Equipamentos</a></li>
+            <li><a href="comparativo/">Comparação</a></li>
+            <li><a href="migrar/">Traga sua planilha</a></li>
           </ul>
         </div>
         <div>

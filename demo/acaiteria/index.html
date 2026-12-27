@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../" data-vertente="acaiteria" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Demonstração — Fluxo Açaíteria &amp; Sorveteria</title>
+  <meta name="description" content="Demonstração interativa do Fluxo Açaíteria &amp; Sorveteria: monte um Copo 500 ml vendo o 4.º adicional passar a pago automaticamente, pese um pote Self-Service com Tara + Happy Hour do Quilo no mesmo cupom e gere a Via da Bancada #042.">
+  <link rel="canonical" href="https://erpfluxo.com.br/demo/acaiteria/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/demo/acaiteria/">
+  <meta property="og:title" content="Demonstração — Fluxo Açaíteria &amp; Sorveteria">
+  <meta property="og:description" content="Teste no navegador o Montador de Copos e Barcas com limite de grátis, Self-Service com Tara 1 clique + Happy Hour, Via da Bancada #042, Ficha Técnica de Balde 10 L e Comandas/Mesas.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/acaiteria.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo Açaíteria &amp; Sorveteria">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Demonstração — Fluxo Açaíteria &amp; Sorveteria">
+  <meta name="twitter:description" content="Teste no navegador o Montador de Copos e Barcas com limite de grátis, Self-Service com Tara 1 clique + Happy Hour, Via da Bancada #042, Ficha Técnica de Balde 10 L e Comandas/Mesas.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/acaiteria.png">
+  <meta name="theme-color" content="#581c87">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/fluxo-erp/app.css">
+  <link rel="stylesheet" href="../../assets/css/demo_acaiteria.css">
+  <script src="../../assets/js/config_site.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/demo_acaiteria.js" defer></script>
+</head>
+<body class="bg-body-tertiary">
+  <nav class="navbar navbar-expand-xl navbar-dark sticky-top shadow-sm ac-navbar" aria-label="Navegação principal">
+    <div class="container-fluid px-2 px-lg-4 gap-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold me-0" href="./">
+        <img src="../../assets/img/marcas/acaiteria.svg" alt="" width="28" height="28">
+        <span>Fluxo Açaíteria</span>
+      </a>
+      <button type="button" class="navbar-toggler" id="navbar-toggler" aria-controls="navbar-linha" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-linha">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
+          <li class="nav-item"><button type="button" class="nav-link fw-semibold active" data-tela="montador">Montador &amp; Cupom Híbrido</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="bancada">Bancada &amp; Senhas</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="ficha">Ficha Técnica &amp; CMV</button></li>
+          <li class="nav-item"><button type="button" class="nav-link" data-tela="mesas">Mesas / Comandas</button></li>
+        </ul>
+        <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-light fw-semibold" id="btn-ver-tour">Tour de 5 passos</button>
+          <button type="button" class="btn btn-sm btn-nav-app" id="btn-reiniciar">Reiniciar demo</button>
+          <a class="btn btn-sm btn-nav-app" href="../../acaiteria/">Sair da demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="ac-faixa" role="note">
+    <span><strong>Demonstração interativa no navegador</strong> · dados fictícios salvos só nesta aba · 0% comissão no <code>/loja/</code></span>
+    <span class="ac-faixa-acoes">
+      <a class="btn btn-sm btn-primary fw-semibold" href="../../assinar/?oferta=acaiteria&amp;isolado=1">Assinar R$ 49,99/mês</a>
+      <a class="btn btn-sm btn-outline-dark" href="../../acaiteria/#download">Testar 3 dias grátis</a>
+    </span>
+  </div>
+
+  <main class="container-fluid px-2 px-lg-4 py-3">
+    <aside class="ac-tour" id="tour-convite" aria-labelledby="tour-convite-titulo" hidden>
+      <div>
+        <h2 class="h6 fw-bold mb-0" id="tour-convite-titulo">Veja o Fluxo Açaíteria &amp; Sorveteria funcionando em 1 minuto</h2>
+        <p class="small mb-0">5 passos: montar Copo 500 ml com limite de 3 grátis, pesar Self-Service com Tara + Happy Hour no mesmo cupom, gerar Via da Bancada #042, conferir Ficha Técnica do Balde 10 L e fechar uma Mesa.</p>
+      </div>
+      <div class="ac-tour-acoes">
+        <button type="button" class="btn btn-primary btn-sm fw-semibold" id="tour-iniciar">Iniciar tour</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="tour-pular">Explorar livre</button>
+      </div>
+    </aside>
+
+    <aside class="ac-tour" id="tour-ativo" aria-live="polite" hidden>
+      <div>
+        <span class="badge text-bg-dark" id="tour-passo">Passo 1 de 5</span>
+        <strong id="tour-titulo"></strong>
+        <p class="small mb-0 mt-1" id="tour-texto"></p>
+      </div>
+      <div class="ac-tour-acoes">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="tour-anterior">Anterior</button>
+        <button type="button" class="btn btn-sm btn-primary fw-semibold" id="tour-proximo">Próximo</button>
+        <a class="btn btn-sm btn-primary fw-semibold" id="tour-assinar" href="../../assinar/?oferta=acaiteria&amp;isolado=1" hidden>Assinar por R$ 49,99/mês</a>
+        <button type="button" class="btn btn-sm btn-outline-dark" id="tour-fechar">Fechar tour</button>
+      </div>
+    </aside>
+
+    <!-- TELA 1: MONTADOR + SELF-SERVICE (MODO HÍBRIDO NO MESMO CUPOM) -->
+    <section data-painel="montador" aria-labelledby="titulo-montador">
+      <div class="ac-cabeca">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-montador">Balcão Híbrido — Montador de Copos + Self-Service no Mesmo Cupom</h1>
+          <p class="mb-0">Monte um Copo 500 ml (3 grátis), veja o 4.º adicional passar a pago automaticamente e misture com pesagem Self-Service + Tara.</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="ac-card mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h2 class="h6 fw-bold mb-0">1. Montador Rápido de Copos, Tigelas &amp; Barcas</h2>
+              <span class="badge ac-badge-menta" id="badge-limite-gratis">0 de 3 grátis usados</span>
+            </div>
+
+            <div class="small fw-semibold text-secondary mb-1">Tamanho / Recipiente</div>
+            <div class="ac-grade-tamanhos mb-3" id="grade-tamanhos" role="group" aria-label="Tamanhos"></div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-1">
+              <span class="small fw-semibold text-secondary">Base / Creme (até 2 para Meio a Meio)</span>
+              <span class="small text-secondary" id="resumo-bases-lbl">1 selecionada</span>
+            </div>
+            <div class="ac-chips mb-3" id="grade-bases" role="group" aria-label="Bases"></div>
+
+            <div class="small fw-semibold text-secondary mb-1">Acompanhamentos inclusos no limite (acima do limite soma automaticamente)</div>
+            <div class="ac-chips mb-3" id="grade-inclusos" role="group" aria-label="Acompanhamentos inclusos"></div>
+
+            <div class="small fw-semibold text-secondary mb-1">Adicionais Premium (sempre cobrados à parte)</div>
+            <div class="ac-chips mb-3" id="grade-premium" role="group" aria-label="Adicionais premium"></div>
+
+            <div class="row g-2 align-items-end">
+              <div class="col-md-7">
+                <label class="small fw-semibold d-block" for="mont-obs">Observação rápida para a bancada
+                  <input type="text" class="form-control form-control-sm mt-1" id="mont-obs" maxlength="80" placeholder="Ex.: sem granola, para viagem, tampa bolha">
+                </label>
+              </div>
+              <div class="col-md-5 d-grid">
+                <button type="button" class="btn btn-primary fw-semibold" id="btn-add-montado">Adicionar ao cupom (<span class="ac-num" id="mont-total-btn">R$ 19,00</span>)</button>
+              </div>
+            </div>
+            <div class="ac-previa-montagem mt-2 small" id="previa-montagem" aria-live="polite"></div>
+          </div>
+
+          <div class="ac-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h2 class="h6 fw-bold mb-0">2. Self-Service por Peso (Tara 1 clique + Happy Hour do Quilo)</h2>
+              <label class="form-check form-switch mb-0 small fw-semibold">
+                <input class="form-check-input" type="checkbox" id="chk-happy-hour">
+                <span>Happy Hour ativo (<span class="ac-num" id="lbl-preco-kg">R$ 58,90/kg</span>)</span>
+              </label>
+            </div>
+            <div class="row g-2 align-items-end">
+              <div class="col-sm-4">
+                <label class="small fw-semibold d-block" for="ss-peso-bruto">Peso bruto na balança (kg)
+                  <input type="number" class="form-control form-control-sm mt-1 ac-num" id="ss-peso-bruto" min="0.010" max="5.000" step="0.005" value="0.415">
+                </label>
+              </div>
+              <div class="col-sm-8">
+                <div class="small fw-semibold mb-1">Tara do recipiente (1 clique)</div>
+                <div class="ac-chips" id="grade-taras" role="group" aria-label="Taras"></div>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 pt-2 border-top">
+              <div class="small" id="ss-resumo-peso" aria-live="polite">Peso líquido: <strong>0,390 kg</strong></div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-sm btn-success fw-semibold" id="btn-add-self-service">+ Pesar no cupom</button>
+                <button type="button" class="btn btn-sm btn-outline-dark" id="btn-add-agua">+ Água 500 ml (R$ 4,00)</button>
+                <button type="button" class="btn btn-sm btn-outline-dark" id="btn-add-picole">+ Picolé (R$ 7,50)</button>
+              </div>
+            </div>
+            <p class="ac-erro mt-2 mb-0" id="ss-erro" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <section class="ac-cupom" aria-labelledby="titulo-cupom">
+            <div class="ac-visor">
+              <div><span>Total do cupom híbrido</span><strong class="ac-num" id="cupom-total" aria-live="polite">R$ 0,00</strong></div>
+              <div><span>Itens</span><strong class="ac-num" id="cupom-qtd">0</strong></div>
+            </div>
+            <div class="ac-cupom-topo">
+              <h2 class="h6 mb-0" id="titulo-cupom">Cupom atual (Montado + Peso + Bebidas)</h2>
+              <button type="button" class="btn btn-sm btn-outline-danger" id="btn-limpar-cupom">Limpar</button>
+            </div>
+            <ul class="ac-itens" id="lista-cupom"></ul>
+            <div class="ac-cupom-controles">
+              <label class="small fw-semibold d-block mb-2" for="cupom-cliente">Cliente / Identificação para senha
+                <input type="text" class="form-control form-control-sm mt-1" id="cupom-cliente" maxlength="60" value="Lucas (Balcão)">
+              </label>
+              <div class="d-flex flex-wrap gap-3 small mb-2">
+                <label class="form-check-label">
+                  <input type="radio" class="form-check-input me-1" name="cupom-pgto" value="COBRAR" checked>
+                  Cobrar no Balcão (Pix/Cartão)
+                </label>
+                <label class="form-check-label">
+                  <input type="radio" class="form-check-input me-1" name="cupom-pgto" value="JA_PAGO">
+                  <strong>JÁ PAGO</strong> (Online / App externo)
+                </label>
+              </div>
+              <div class="ac-aviso-c7 mb-2">
+                <strong>Transparência:</strong> não há integração automática com iFood, 99Food ou Aiqfome nesta fase. Pedidos recebidos de fora entram com o selo <strong>JÁ PAGO</strong> para sair na bancada sem cobrar em dobro no caixa.
+              </div>
+              <button type="button" class="btn btn-primary btn-lg w-100 fw-semibold" id="btn-finalizar-cupom">Concluir venda e gerar Via da Bancada</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 2: FILA DE PREPARO / SENHAS + VIA DA BANCADA -->
+    <section data-painel="bancada" aria-labelledby="titulo-bancada" hidden>
+      <div class="ac-cabeca">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-bancada">Fila de Preparo / Senhas &amp; Via da Bancada (58/80 mm)</h1>
+          <p class="mb-0">Avance os pedidos de Preparando → Pronto → Entregue, imprima a Via da Bancada em fonte grande e confira o selo JÁ PAGO.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary fw-semibold" id="btn-lancar-externo">+ Lançar pedido manual JÁ PAGO</button>
+      </div>
+
+      <div class="ac-aviso-c7 mb-3">
+        <strong>Transparência sobre delivery:</strong> não há integração automática com iFood, 99Food ou Aiqfome nesta fase. Use o lançamento manual com selo <strong>JÁ PAGO</strong> para pedidos externos ou receba pedidos diretos sem comissão pelo Catálogo Online <code>/loja/</code> + WhatsApp.
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="ac-card">
+            <h2 class="h6 fw-bold mb-2">Preparando na Bancada</h2>
+            <div class="d-grid gap-2" id="col-preparando"></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ac-card">
+            <h2 class="h6 fw-bold mb-2">Pronto para Retirar / Entregar</h2>
+            <div class="d-grid gap-2" id="col-pronto"></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ac-card">
+            <h2 class="h6 fw-bold mb-2">Entregues Hoje</h2>
+            <div class="d-grid gap-2" id="col-entregue"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 3: FICHA TÉCNICA & CMV -->
+    <section data-painel="ficha" aria-labelledby="titulo-ficha" hidden>
+      <div class="ac-cabeca">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-ficha">Ficha Técnica, Baixa Automática de Insumos &amp; Lucro Real (CMV)</h1>
+          <p class="mb-0">Cada copo concluído no balcão desconta automaticamente do Balde de Açaí 10 L, copo, tampa e colher e alimenta o Ponto de Pedido.</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-5">
+          <div class="ac-card">
+            <h2 class="h6 fw-bold mb-2">Estoque ao vivo de insumos (atualiza quando você vende)</h2>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Insumo</th>
+                    <th class="text-end">Saldo</th>
+                    <th class="text-end">Mínimo</th>
+                  </tr>
+                </thead>
+                <tbody id="tabela-insumos"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3" id="grade-fichas"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 4: COMANDAS / MESAS LEVES -->
+    <section data-painel="mesas" aria-labelledby="titulo-mesas" hidden>
+      <div class="ac-cabeca">
+        <div>
+          <h1 class="h4 mb-0" id="titulo-mesas">Comandas / Mesas Leves</h1>
+          <p class="mb-0">Adicione rodadas de copos ou bebidas na mesa, imprima conferência parcial e feche direto no caixa sem duplicar.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary fw-semibold" id="btn-nova-mesa">+ Abrir nova mesa</button>
+      </div>
+      <div class="row g-3" id="grade-mesas"></div>
+    </section>
+  </main>
+
+  <div class="ac-modal" id="modal-via" role="dialog" aria-modal="true" aria-labelledby="titulo-via" hidden>
+    <div class="ac-modal-janela">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h5 mb-0" id="titulo-via">Via da Bancada (80 mm)</h2>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-fechar-via">Fechar (Esc)</button>
+      </div>
+      <pre class="ac-recibo" id="texto-via"></pre>
+    </div>
+  </div>
+
+  <div class="ac-toast" id="ac-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

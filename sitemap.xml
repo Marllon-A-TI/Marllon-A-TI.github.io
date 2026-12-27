@@ -1,19 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://erpfluxo.com.br/</loc></url>
+  <url><loc>https://erpfluxo.com.br/acaiteria/</loc></url>
+  <url><loc>https://erpfluxo.com.br/adega/</loc></url>
   <url><loc>https://erpfluxo.com.br/ajuda/</loc></url>
   <url><loc>https://erpfluxo.com.br/app-banho-tosa/</loc></url>
+  <url><loc>https://erpfluxo.com.br/app-camelo/</loc></url>
   <url><loc>https://erpfluxo.com.br/assinar/</loc></url>
+  <url><loc>https://erpfluxo.com.br/assistencia/</loc></url>
   <url><loc>https://erpfluxo.com.br/avaliar/</loc></url>
   <url><loc>https://erpfluxo.com.br/baixar/</loc></url>
   <url><loc>https://erpfluxo.com.br/banho-tosa/</loc></url>
+  <url><loc>https://erpfluxo.com.br/beleza/</loc></url>
+  <url><loc>https://erpfluxo.com.br/camelo/</loc></url>
   <url><loc>https://erpfluxo.com.br/changelog/</loc></url>
+  <url><loc>https://erpfluxo.com.br/comparativo/</loc></url>
+  <url><loc>https://erpfluxo.com.br/construcao/</loc></url>
+  <url><loc>https://erpfluxo.com.br/demo/acaiteria/</loc></url>
+  <url><loc>https://erpfluxo.com.br/demo/adega/</loc></url>
+  <url><loc>https://erpfluxo.com.br/demo/assistencia/</loc></url>
   <url><loc>https://erpfluxo.com.br/demo/banho-tosa/</loc></url>
+  <url><loc>https://erpfluxo.com.br/demo/beleza/</loc></url>
+  <url><loc>https://erpfluxo.com.br/demo/camelo/</loc></url>
+  <url><loc>https://erpfluxo.com.br/demo/construcao/</loc></url>
   <url><loc>https://erpfluxo.com.br/demo/hortifruti/</loc></url>
+  <url><loc>https://erpfluxo.com.br/demo/lanchonete/</loc></url>
+  <url><loc>https://erpfluxo.com.br/demo/mercado/</loc></url>
+  <url><loc>https://erpfluxo.com.br/demo/moda/</loc></url>
+  <url><loc>https://erpfluxo.com.br/demo/papelaria/</loc></url>
   <url><loc>https://erpfluxo.com.br/demo/perfumaria/</loc></url>
   <url><loc>https://erpfluxo.com.br/demo/petshop/</loc></url>
   <url><loc>https://erpfluxo.com.br/diagnostico/</loc></url>
   <url><loc>https://erpfluxo.com.br/dono/</loc></url>
+  <url><loc>https://erpfluxo.com.br/equipamentos/</loc></url>
   <url><loc>https://erpfluxo.com.br/ferramentas/</loc></url>
   <url><loc>https://erpfluxo.com.br/guias/</loc></url>
   <url><loc>https://erpfluxo.com.br/guias/controle-racao-granel/</loc></url>
@@ -21,6 +40,11 @@
   <url><loc>https://erpfluxo.com.br/guias/lucro-real-taxa-maquininha/</loc></url>
   <url><loc>https://erpfluxo.com.br/guias/sistema-offline-pet-shop-nfce-rj/</loc></url>
   <url><loc>https://erpfluxo.com.br/hortifruti/</loc></url>
+  <url><loc>https://erpfluxo.com.br/lanchonete/</loc></url>
+  <url><loc>https://erpfluxo.com.br/mercado/</loc></url>
+  <url><loc>https://erpfluxo.com.br/migrar/</loc></url>
+  <url><loc>https://erpfluxo.com.br/moda/</loc></url>
+  <url><loc>https://erpfluxo.com.br/papelaria/</loc></url>
   <url><loc>https://erpfluxo.com.br/perfumaria/</loc></url>
   <url><loc>https://erpfluxo.com.br/petshop/</loc></url>
   <url><loc>https://erpfluxo.com.br/petshop/guia-instalacao-petshop.html</loc></url>

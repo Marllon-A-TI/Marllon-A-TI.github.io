@@ -1,0 +1,797 @@
+{
+  "versao": 2,
+  "_como_trocar": [
+    "Para colocar o seu link de afiliado, troque os endereços em 'links' neste arquivo ou sincronize pela API pública de equipamentos.",
+    "Os links estáticos abaixo funcionam imediatamente como segurança mesmo se a nuvem oscilar.",
+    "Endereços aceitos: mercadolivre.com.br, www.mercadolivre.com.br, lista.mercadolivre.com.br, produto.mercadolivre.com.br, meli.la, amazon.com.br, www.amazon.com.br e amzn.to (sempre com https).",
+    "Não escreva preço em nenhum campo: o preço muda toda hora e as regras de afiliado não permitem."
+  ],
+  "nichos": {
+    "petshop": "Pet Shop",
+    "banho_tosa": "Banho & Tosa",
+    "hortifruti": "Hortifrúti",
+    "perfumaria": "Perfumaria",
+    "mercado": "Mercado",
+    "papelaria": "Papelaria",
+    "servicos_salao": "Beleza & Estética",
+    "acaiteria": "Açaíteria",
+    "moda": "Moda",
+    "construcao": "Construção",
+    "assistencia": "Assistência Técnica",
+    "adega": "Bebidas & Adega",
+    "lanchonete": "Lanchonete"
+  },
+  "kits_vertente": {
+    "petshop": {
+      "titulo": "O que um Pet Shop geralmente usa para começar",
+      "descricao": "Para atender rápido ração a granel e sacos fechados: impressora térmica, leitor 2D USB, balança de balcão, etiquetadora manual e no-break para proteger o caixa."
+    },
+    "banho_tosa": {
+      "titulo": "O que um Banho & Tosa geralmente usa para começar",
+      "descricao": "Balcão leve e direto ao ponto: impressora térmica para ficha e recibo, suporte de celular para o App Banho & Tosa, display de QR Code no balcão e no-break para o computador."
+    },
+    "hortifruti": {
+      "titulo": "O que um Hortifrúti geralmente usa para começar",
+      "descricao": "Pensado para não formar fila no movimento: balança digital com saída para o computador, impressora 80 mm com corte automático, leitor 2D ou fixo de mesa e no-break."
+    },
+    "perfumaria": {
+      "titulo": "O que uma Perfumaria geralmente usa para começar",
+      "descricao": "Foco em atendimento ágil e apresentação impecável: leitor 2D para códigos pequenos, impressora térmica, etiquetadora de preços, display QR Code e no-break."
+    },
+    "mercado": {
+      "titulo": "O que um Mercado geralmente usa para começar",
+      "descricao": "Caixa preparado para giro alto: leitor 2D ou fixo de mesa, impressora 80 mm com guilhotina, gaveta automática, balança de balcão, etiquetadora e no-break."
+    },
+    "papelaria": {
+      "titulo": "O que uma Papelaria geralmente usa para começar",
+      "descricao": "Pronto para miudezas com código interno INT- e serviços de balcão: leitor 2D USB, impressora de etiquetas adesivas, impressora de cupom, encadernadora/plastificadora e no-break."
+    },
+    "servicos_salao": {
+      "titulo": "O que um espaço de Beleza & Estética geralmente usa para começar",
+      "descricao": "Recepção organizada e sem fios sobrando: display acrílico QR Code para agendamento online e Pix, impressora de recibo/comanda, suporte de celular, ring light para fotos Antes/Depois e no-break."
+    },
+    "acaiteria": {
+      "titulo": "O que uma Açaíteria geralmente usa para começar",
+      "descricao": "Ritmo forte no balcão e nas entregas: impressora 80 mm para Via da Bancada com senha, balança digital para o self-service, gaveta de dinheiro, display QR Code do catálogo/Pix, mochila térmica e no-break."
+    },
+    "moda": {
+      "titulo": "O que uma loja de Moda geralmente usa para começar",
+      "descricao": "Peça etiquetada e caixa rápido: impressora de etiquetas adesivas, pistola aplicadora de tag, leitor 2D USB, impressora de cupom, ring light para as fotos do catálogo e no-break."
+    },
+    "construcao": {
+      "titulo": "O que um depósito ou loja de ferragens geralmente usa para começar",
+      "descricao": "Venda a quilo e por metro e caixa rápido: balança de balcão, leitor 2D USB, impressora de cupom 80 mm para comprovante e romaneio, etiquetadora MX-5500 e no-break."
+    },
+    "assistencia": {
+      "titulo": "O que uma assistência técnica ou oficina geralmente usa para começar",
+      "descricao": "Aparelho identificado e balcão rápido: impressora de cupom 80 mm para protocolo e garantia, impressora de etiquetas para colar o número da OS, leitor 2D USB, bobinas e no-break."
+    },
+    "adega": {
+      "titulo": "O que uma adega ou distribuidora de bebidas geralmente usa para começar",
+      "descricao": "Balcão rápido e entrega à noite: impressora de cupom 80 mm para venda, casco e comanda, leitor 2D USB, gaveta de dinheiro, bag térmica e no-break."
+    },
+    "lanchonete": {
+      "titulo": "O que uma hamburgueria ou lanchonete geralmente usa para começar",
+      "descricao": "Pedido claro na chapa e entrega rápida: impressora de cupom 80 mm para comanda e venda, bobinas, suporte de tablet para a Tela de Cozinha, mochila térmica e no-break."
+    }
+  },
+  "itens": [
+    {
+      "id": "etiquetadora-manual",
+      "nome": "Etiquetadora manual de preços (tipo MX-5500)",
+      "categoria": "Etiquetas",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "petshop",
+        "mercado",
+        "papelaria",
+        "hortifruti",
+        "perfumaria",
+        "construcao",
+        "adega"
+      ],
+      "essencial_em": [
+        "petshop",
+        "mercado",
+        "papelaria",
+        "perfumaria",
+        "construcao"
+      ],
+      "resumo": "A pistola manual que cola o preço na mercadoria em um aperto, sem precisar ligar no computador.",
+      "por_que_recomendamos": "É o jeito mais rápido de marcar preço na prateleira e na gôndola. Combine com rolos de etiqueta do mesmo modelo MX-5500.",
+      "selos": [
+        "Marca o preço na hora",
+        "Não precisa de computador"
+      ],
+      "icone_svg": "assets/img/equipamentos/etiquetadora.svg",
+      "termo_busca_ml": "pistola etiquetadora de preco mx 5500",
+      "termo_busca_amazon": "pistola etiquetadora de preco mx 5500",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/pistola-etiquetadora-de-preco-mx-5500",
+        "amazon": "https://www.amazon.com.br/s?k=pistola+etiquetadora+de+preco+mx+5500"
+      }
+    },
+    {
+      "id": "leitor-2d-usb",
+      "nome": "Leitor de código de barras 2D com fio USB",
+      "categoria": "Leitor",
+      "tipo": "equipamento",
+      "destaque_padrao": true,
+      "nichos": [
+        "petshop",
+        "mercado",
+        "papelaria",
+        "hortifruti",
+        "perfumaria",
+        "acaiteria",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega",
+        "lanchonete"
+      ],
+      "essencial_em": [
+        "petshop",
+        "mercado",
+        "papelaria",
+        "hortifruti",
+        "perfumaria",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega"
+      ],
+      "resumo": "Lê código de barras de produto, QR Code na tela do celular e, em muitos modelos, boleto.",
+      "por_que_recomendamos": "Passa as vendas sem digitar e evita erro de preço no caixa. Antes de comprar, confira no anúncio se o modelo lê boleto, caso queira usar para contas.",
+      "selos": [
+        "Funciona direto no Fluxo",
+        "Sem instalar programa",
+        "Lê tela de celular"
+      ],
+      "icone_svg": "assets/img/equipamentos/leitor.svg",
+      "termo_busca_ml": "leitor codigo de barras 2d imager usb",
+      "termo_busca_amazon": "leitor codigo de barras 2d imager usb",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/leitor-codigo-de-barras-2d-imager-usb",
+        "amazon": "https://www.amazon.com.br/s?k=leitor+codigo+de+barras+2d+imager+usb"
+      }
+    },
+    {
+      "id": "impressora-termica-80mm",
+      "nome": "Impressora térmica 80 mm USB com corte automático",
+      "categoria": "Impressora",
+      "tipo": "equipamento",
+      "destaque_padrao": true,
+      "nichos": [
+        "petshop",
+        "banho_tosa",
+        "hortifruti",
+        "perfumaria",
+        "mercado",
+        "papelaria",
+        "servicos_salao",
+        "acaiteria",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega",
+        "lanchonete"
+      ],
+      "essencial_em": [
+        "petshop",
+        "banho_tosa",
+        "hortifruti",
+        "perfumaria",
+        "mercado",
+        "papelaria",
+        "servicos_salao",
+        "acaiteria",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega",
+        "lanchonete"
+      ],
+      "resumo": "Para comprovante, Via da Bancada com senha, ficha de atendimento e código do Pix, em papel largo.",
+      "por_que_recomendamos": "É a que melhor aguenta o movimento diário: imprime rápido, fica fácil de ler e corta o papel sozinha.",
+      "selos": [
+        "Imprime o código do Pix",
+        "Corte automático"
+      ],
+      "icone_svg": "assets/img/equipamentos/impressora80.svg",
+      "termo_busca_ml": "impressora termica 80mm usb guilhotina",
+      "termo_busca_amazon": "impressora termica 80mm usb guilhotina",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/impressora-termica-80mm-usb-guilhotina",
+        "amazon": "https://www.amazon.com.br/s?k=impressora+termica+80mm+usb+guilhotina"
+      }
+    },
+    {
+      "id": "impressora-termica-58mm",
+      "nome": "Impressora térmica 58 mm USB compacta",
+      "categoria": "Impressora",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "petshop",
+        "banho_tosa",
+        "hortifruti",
+        "perfumaria",
+        "mercado",
+        "papelaria",
+        "servicos_salao",
+        "acaiteria",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega",
+        "lanchonete"
+      ],
+      "essencial_em": [
+        "banho_tosa",
+        "perfumaria",
+        "servicos_salao",
+        "moda"
+      ],
+      "resumo": "A opção compacta para balcão pequeno, com papel estreito.",
+      "por_que_recomendamos": "Ocupa pouco espaço e resolve bem comércios de menor volume de impressão. O corte do papel é manual na serrilha.",
+      "selos": [
+        "Ocupa pouco espaço",
+        "Driver do fabricante no Windows"
+      ],
+      "icone_svg": "assets/img/equipamentos/impressora58.svg",
+      "termo_busca_ml": "impressora termica 58mm usb",
+      "termo_busca_amazon": "impressora termica 58mm usb",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/impressora-termica-58mm-usb",
+        "amazon": "https://www.amazon.com.br/s?k=impressora+termica+58mm+usb"
+      }
+    },
+    {
+      "id": "bobinas-termicas",
+      "nome": "Bobinas térmicas 80 mm ou 58 mm (caixa fechada)",
+      "categoria": "Papel",
+      "tipo": "recompra",
+      "destaque_padrao": false,
+      "nichos": [
+        "petshop",
+        "banho_tosa",
+        "hortifruti",
+        "perfumaria",
+        "mercado",
+        "papelaria",
+        "servicos_salao",
+        "acaiteria",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega",
+        "lanchonete"
+      ],
+      "essencial_em": [
+        "assistencia",
+        "lanchonete"
+      ],
+      "resumo": "O papel térmico de reposição da impressora de comprovante e comanda.",
+      "por_que_recomendamos": "Comprar a caixa fechada evita ficar sem papel no pico do movimento. Confira se a sua impressora usa 80 mm ou 58 mm.",
+      "selos": [
+        "Reposição mensal",
+        "Confira a largura antes"
+      ],
+      "icone_svg": "assets/img/equipamentos/bobina.svg",
+      "termo_busca_ml": "bobina termica 80mm caixa",
+      "termo_busca_amazon": "bobina termica 80mm caixa",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/bobina-termica-80mm-caixa",
+        "amazon": "https://www.amazon.com.br/s?k=bobina+termica+80mm+caixa"
+      }
+    },
+    {
+      "id": "balanca-balcao",
+      "nome": "Balança digital de balcão com saída para computador",
+      "categoria": "Balança",
+      "tipo": "equipamento",
+      "destaque_padrao": true,
+      "nichos": [
+        "petshop",
+        "mercado",
+        "hortifruti",
+        "acaiteria",
+        "construcao"
+      ],
+      "essencial_em": [
+        "petshop",
+        "mercado",
+        "hortifruti",
+        "acaiteria",
+        "construcao"
+      ],
+      "resumo": "Para açaí e sorvete self-service, frutas, legumes e ração a granel, ligada ao computador por cabo serial ou USB.",
+      "por_que_recomendamos": "O peso vai direto para a venda no Fluxo, sem digitar. Compatível com os modelos mais usados (Toledo, Filizola, Elgin e outros). Para venda por peso, escolha modelo com selo do Inmetro.",
+      "selos": [
+        "Peso direto na venda",
+        "Selo do Inmetro"
+      ],
+      "icone_svg": "assets/img/equipamentos/balanca.svg",
+      "termo_busca_ml": "balanca de balcao com saida serial usb inmetro",
+      "termo_busca_amazon": "balanca de balcao com saida serial usb inmetro",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/balanca-de-balcao-com-saida-serial-usb-inmetro",
+        "amazon": "https://www.amazon.com.br/s?k=balanca+de+balcao+com+saida+serial+usb+inmetro"
+      }
+    },
+    {
+      "id": "gaveta-dinheiro",
+      "nome": "Gaveta de dinheiro automática (conector RJ11)",
+      "categoria": "Gaveta",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "petshop",
+        "banho_tosa",
+        "hortifruti",
+        "perfumaria",
+        "mercado",
+        "papelaria",
+        "servicos_salao",
+        "acaiteria",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega",
+        "lanchonete"
+      ],
+      "essencial_em": [
+        "mercado",
+        "hortifruti",
+        "petshop",
+        "acaiteria",
+        "adega"
+      ],
+      "resumo": "Conecta na impressora térmica e abre sozinha ao finalizar a venda.",
+      "por_que_recomendamos": "Organiza notas e moedas, traz mais segurança no troco e evita gaveta solta. Confira se sua impressora possui saída RJ11.",
+      "selos": [
+        "Liga na impressora",
+        "Abertura automática"
+      ],
+      "icone_svg": "assets/img/equipamentos/gaveta.svg",
+      "termo_busca_ml": "gaveta de dinheiro rj11 impressora termica",
+      "termo_busca_amazon": "gaveta de dinheiro rj11 impressora termica",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/gaveta-de-dinheiro-rj11-impressora-termica",
+        "amazon": "https://www.amazon.com.br/s?k=gaveta+de+dinheiro+rj11+impressora+termica"
+      }
+    },
+    {
+      "id": "suporte-celular",
+      "nome": "Suporte articulado de celular para balcão",
+      "categoria": "Celular",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "petshop",
+        "banho_tosa",
+        "hortifruti",
+        "perfumaria",
+        "mercado",
+        "papelaria",
+        "servicos_salao",
+        "acaiteria",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega",
+        "lanchonete"
+      ],
+      "essencial_em": [
+        "banho_tosa",
+        "servicos_salao"
+      ],
+      "resumo": "Deixa o celular firme e em pé no balcão, com as mãos livres para atender.",
+      "por_que_recomendamos": "Excelente para acompanhar o Controle Remoto do Dono, o App Banho & Tosa ou a agenda do espaço enquanto trabalha.",
+      "selos": [
+        "Mãos livres",
+        "Base firme de mesa"
+      ],
+      "icone_svg": "assets/img/equipamentos/suporte.svg",
+      "termo_busca_ml": "suporte articulado de celular para mesa",
+      "termo_busca_amazon": "suporte articulado de celular para mesa",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/suporte-articulado-de-celular-para-mesa",
+        "amazon": "https://www.amazon.com.br/s?k=suporte+articulado+de+celular+para+mesa"
+      }
+    },
+    {
+      "id": "rolos-etiqueta-mx5500",
+      "nome": "Rolos de etiqueta para pistola MX-5500",
+      "categoria": "Etiquetas",
+      "tipo": "recompra",
+      "destaque_padrao": false,
+      "nichos": [
+        "petshop",
+        "mercado",
+        "papelaria",
+        "perfumaria",
+        "hortifruti",
+        "construcao",
+        "adega"
+      ],
+      "essencial_em": [],
+      "resumo": "Tubetes de etiquetas adesivas 21×12 mm para repor a etiquetadora manual MX-5500.",
+      "por_que_recomendamos": "Insumo de giro constante na loja. Manter um pacote reserva evita parar a remarcação de prateleira na troca de preços.",
+      "selos": [
+        "Reposição mensal",
+        "Padrão MX-5500"
+      ],
+      "icone_svg": "assets/img/equipamentos/rolos-mx5500.svg",
+      "termo_busca_ml": "rolo etiqueta etiquetadora mx 5500",
+      "termo_busca_amazon": "rolo etiqueta etiquetadora mx 5500",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/rolo-etiqueta-etiquetadora-mx-5500",
+        "amazon": "https://www.amazon.com.br/s?k=rolo+etiqueta+etiquetadora+mx+5500"
+      }
+    },
+    {
+      "id": "impressora-etiquetas-adesivas",
+      "nome": "Impressora de etiquetas adesivas térmica",
+      "categoria": "Etiquetas",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "petshop",
+        "papelaria",
+        "perfumaria",
+        "mercado",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega"
+      ],
+      "essencial_em": [
+        "papelaria",
+        "petshop",
+        "moda",
+        "assistencia"
+      ],
+      "resumo": "Imprime etiquetas com código de barras próprio (como INT-), nome e preço sem usar tinta.",
+      "por_que_recomendamos": "Indispensável para miudezas sem código de fábrica na Papelaria, kits presente na Perfumaria e pacotes fracionados no Pet Shop e Mercado.",
+      "selos": [
+        "Ideal para código INT-",
+        "Não usa tinta"
+      ],
+      "icone_svg": "assets/img/equipamentos/impressora-etiqueta.svg",
+      "termo_busca_ml": "impressora termica etiquetas adesivas usb",
+      "termo_busca_amazon": "impressora termica etiquetas adesivas usb",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/impressora-termica-etiquetas-adesivas-usb",
+        "amazon": "https://www.amazon.com.br/s?k=impressora+termica+etiquetas+adesivas+usb"
+      }
+    },
+    {
+      "id": "rolos-etiqueta-adesiva",
+      "nome": "Rolos de etiqueta adesiva térmica (40×40 / 60×40 mm)",
+      "categoria": "Etiquetas",
+      "tipo": "recompra",
+      "destaque_padrao": false,
+      "nichos": [
+        "hortifruti",
+        "mercado",
+        "petshop",
+        "papelaria",
+        "perfumaria",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega"
+      ],
+      "essencial_em": [],
+      "resumo": "Etiquetas térmicas adesivas para impressão de código de barras, validade e identificação de embalagens.",
+      "por_que_recomendamos": "Confira no anúncio a largura (40×40 ou 60×40 mm) e o tamanho do tubete compatível com o seu equipamento térmico.",
+      "selos": [
+        "Reposição mensal",
+        "40×40 ou 60×40 mm"
+      ],
+      "icone_svg": "assets/img/equipamentos/rolos-adesiva.svg",
+      "termo_busca_ml": "etiqueta termica adesiva 40x40 60x40",
+      "termo_busca_amazon": "etiqueta termica adesiva 40x40 60x40",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/etiqueta-termica-adesiva-40x40-60x40",
+        "amazon": "https://www.amazon.com.br/s?k=etiqueta+termica+adesiva+40x40+60x40"
+      }
+    },
+    {
+      "id": "leitor-fixo-mesa-2d",
+      "nome": "Leitor fixo de mesa 2D (omnidirecional)",
+      "categoria": "Leitor",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "mercado",
+        "hortifruti",
+        "petshop",
+        "construcao",
+        "adega"
+      ],
+      "essencial_em": [
+        "mercado",
+        "hortifruti"
+      ],
+      "resumo": "Fica parado no balcão e lê o código em qualquer ângulo só passando o produto na frente.",
+      "por_que_recomendamos": "Acelera muito a fila em Mercados, Hortifrútis e Pet Shops de alto movimento, deixando as duas mãos livres para embalar.",
+      "selos": [
+        "Mãos livres no caixa",
+        "Leitura em qualquer ângulo"
+      ],
+      "icone_svg": "assets/img/equipamentos/leitor-mesa.svg",
+      "termo_busca_ml": "leitor codigo de barras fixo mesa 2d omnidirecional",
+      "termo_busca_amazon": "leitor codigo de barras fixo mesa 2d omnidirecional",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/leitor-codigo-de-barras-fixo-mesa-2d-omnidirecional",
+        "amazon": "https://www.amazon.com.br/s?k=leitor+codigo+de+barras+fixo+mesa+2d+omnidirecional"
+      }
+    },
+    {
+      "id": "nobreak-caixa",
+      "nome": "No-Break 600–1200 VA para caixa",
+      "categoria": "Energia",
+      "tipo": "equipamento",
+      "destaque_padrao": true,
+      "nichos": [
+        "petshop",
+        "banho_tosa",
+        "hortifruti",
+        "perfumaria",
+        "mercado",
+        "papelaria",
+        "servicos_salao",
+        "acaiteria",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega",
+        "lanchonete"
+      ],
+      "essencial_em": [
+        "petshop",
+        "banho_tosa",
+        "hortifruti",
+        "perfumaria",
+        "mercado",
+        "papelaria",
+        "servicos_salao",
+        "acaiteria",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega",
+        "lanchonete"
+      ],
+      "resumo": "Mantém o computador e o roteador ligados se a luz piscar ou cair no meio do atendimento.",
+      "por_que_recomendamos": "Protege o banco de dados da loja, evita perder a venda que estava aberta e dá tempo de finalizar o atendimento com calma.",
+      "selos": [
+        "Protege o banco e o caixa",
+        "Essencial no balcão"
+      ],
+      "icone_svg": "assets/img/equipamentos/nobreak.svg",
+      "termo_busca_ml": "nobreak 600va 1200va computador",
+      "termo_busca_amazon": "nobreak 600va 1200va computador",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/nobreak-600va-1200va-computador",
+        "amazon": "https://www.amazon.com.br/s?k=nobreak+600va+1200va+computador"
+      }
+    },
+    {
+      "id": "seladora-saquinhos",
+      "nome": "Seladora manual de saquinhos",
+      "categoria": "Embalagem",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "petshop",
+        "mercado",
+        "hortifruti"
+      ],
+      "essencial_em": [],
+      "resumo": "Fecha saquinhos plásticos em segundos com acabamento limpo e higiênico.",
+      "por_que_recomendamos": "Ótima para fracionar ração a granel no Pet Shop, porções de grãos no Mercado ou verduras e temperos no Hortifrúti.",
+      "selos": [
+        "Ideal para granel",
+        "Acabamento profissional"
+      ],
+      "icone_svg": "assets/img/equipamentos/seladora.svg",
+      "termo_busca_ml": "seladora manual saquinhos plasticos",
+      "termo_busca_amazon": "seladora manual saquinhos plasticos",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/seladora-manual-saquinhos-plasticos",
+        "amazon": "https://www.amazon.com.br/s?k=seladora+manual+saquinhos+plasticos"
+      }
+    },
+    {
+      "id": "display-acrilico-qr",
+      "nome": "Display acrílico QR Code de balcão",
+      "categoria": "Balcão",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "petshop",
+        "banho_tosa",
+        "hortifruti",
+        "perfumaria",
+        "mercado",
+        "papelaria",
+        "servicos_salao",
+        "acaiteria",
+        "moda",
+        "construcao",
+        "assistencia",
+        "adega",
+        "lanchonete"
+      ],
+      "essencial_em": [
+        "servicos_salao",
+        "acaiteria",
+        "banho_tosa",
+        "perfumaria"
+      ],
+      "resumo": "Suporte de acrílico para deixar visível no balcão o QR Code do Pix, do catálogo online ou do agendamento.",
+      "por_que_recomendamos": "O cliente aponta a câmera sozinho para pagar no Pix, ver o catálogo da loja ou marcar o próximo horário sem tomar tempo no balcão.",
+      "selos": [
+        "Pix e Catálogo à vista",
+        "Visual organizado"
+      ],
+      "icone_svg": "assets/img/equipamentos/display-qr.svg",
+      "termo_busca_ml": "display acrilico qr code pix balcao",
+      "termo_busca_amazon": "display acrilico qr code pix balcao",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/display-acrilico-qr-code-pix-balcao",
+        "amazon": "https://www.amazon.com.br/s?k=display+acrilico+qr+code+pix+balcao"
+      }
+    },
+    {
+      "id": "ring-light-mesa",
+      "nome": "Ring Light / Mini estúdio de mesa",
+      "categoria": "Foto",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "servicos_salao",
+        "perfumaria",
+        "acaiteria",
+        "petshop",
+        "papelaria",
+        "moda",
+        "lanchonete"
+      ],
+      "essencial_em": [
+        "servicos_salao",
+        "moda"
+      ],
+      "resumo": "Iluminação uniforme de mesa para fotos nítidas de produtos, copos, kits presente e resultados Antes/Depois.",
+      "por_que_recomendamos": "Deixa as fotos do catálogo online (/loja/) e das fichas Antes/Depois com cara profissional usando só o celular.",
+      "selos": [
+        "Fotos melhores no catálogo",
+        "Ideal para Antes/Depois"
+      ],
+      "icone_svg": "assets/img/equipamentos/ring-light.svg",
+      "termo_busca_ml": "ring light mesa mini estudio foto",
+      "termo_busca_amazon": "ring light mesa mini estudio foto",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/ring-light-mesa-mini-estudio-foto",
+        "amazon": "https://www.amazon.com.br/s?k=ring+light+mesa+mini+estudio+foto"
+      }
+    },
+    {
+      "id": "encadernadora-plastificadora",
+      "nome": "Encadernadora espiral & plastificadora A4",
+      "categoria": "Serviços",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "papelaria"
+      ],
+      "essencial_em": [
+        "papelaria"
+      ],
+      "resumo": "Equipamentos de bancada para oferecer encadernação de apostilas e plastificação de documentos na hora.",
+      "por_que_recomendamos": "Serviços rápidos de balcão aumentam o tíquete médio da Papelaria e já saem separados das mercadorias no recibo do Fluxo.",
+      "selos": [
+        "Serviços de balcão A4",
+        "Alta margem na Papelaria"
+      ],
+      "icone_svg": "assets/img/equipamentos/encadernadora.svg",
+      "termo_busca_ml": "encadernadora espiral plastificadora a4",
+      "termo_busca_amazon": "encadernadora espiral plastificadora a4",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/encadernadora-espiral-plastificadora-a4",
+        "amazon": "https://www.amazon.com.br/s?k=encadernadora+espiral+plastificadora+a4"
+      }
+    },
+    {
+      "id": "bag-termica-delivery",
+      "nome": "Saco térmico / Mochila de delivery",
+      "categoria": "Entrega",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "acaiteria",
+        "petshop",
+        "hortifruti",
+        "mercado",
+        "adega",
+        "lanchonete"
+      ],
+      "essencial_em": [
+        "acaiteria",
+        "adega",
+        "lanchonete"
+      ],
+      "resumo": "Bolsa ou mochila com manta térmica interna para entregar pedidos no bairro mantendo temperatura e estabilidade.",
+      "por_que_recomendamos": "Essencial para o açaí e o sorvete chegarem firmes na casa do cliente e muito útil nas entregas rápidas de bairro.",
+      "selos": [
+        "Conserva a temperatura",
+        "Entregas do bairro"
+      ],
+      "icone_svg": "assets/img/equipamentos/bag-delivery.svg",
+      "termo_busca_ml": "mochila bag termica delivery",
+      "termo_busca_amazon": "mochila bag termica delivery",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/mochila-bag-termica-delivery",
+        "amazon": "https://www.amazon.com.br/s?k=mochila+bag+termica+delivery"
+      }
+    },
+    {
+      "id": "aplicador-tag-roupa",
+      "nome": "Pistola aplicadora de tag com pinos plásticos",
+      "categoria": "Etiquetas",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "moda"
+      ],
+      "essencial_em": [
+        "moda"
+      ],
+      "resumo": "Prende a etiqueta de papel na costura da roupa com um pino plástico fino, sem furar o tecido à vista.",
+      "por_que_recomendamos": "Completa a etiqueta de tag impressa no sistema: a peça vai para a arara com tamanho, cor, preço e código de barras.",
+      "selos": [
+        "Para roupas e bolsas",
+        "Usa pinos plásticos"
+      ],
+      "icone_svg": "assets/img/equipamentos/aplicador-tag.svg",
+      "termo_busca_ml": "pistola aplicadora tag roupa pinos",
+      "termo_busca_amazon": "pistola aplicadora tag roupa pinos",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/pistola-aplicadora-tag-roupa-pinos",
+        "amazon": "https://www.amazon.com.br/s?k=pistola+aplicadora+tag+roupa+pinos"
+      }
+    },
+    {
+      "id": "suporte-tablet-cozinha",
+      "nome": "Suporte de tablet para a cozinha",
+      "categoria": "Cozinha",
+      "tipo": "equipamento",
+      "destaque_padrao": false,
+      "nichos": [
+        "lanchonete",
+        "acaiteria"
+      ],
+      "essencial_em": [
+        "lanchonete"
+      ],
+      "resumo": "Prende o tablet na parede ou na prateleira, na altura dos olhos de quem está preparando o pedido.",
+      "por_que_recomendamos": "Deixa a tela da cozinha à vista e longe da gordura, com as mãos livres para trabalhar. Confira se a medida serve no seu tablet.",
+      "selos": [
+        "Fica na parede ou prateleira",
+        "Braço ajustável"
+      ],
+      "icone_svg": "assets/img/equipamentos/suporte-tablet.svg",
+      "termo_busca_ml": "suporte tablet parede articulado",
+      "termo_busca_amazon": "suporte tablet parede articulado",
+      "links": {
+        "mercadolivre": "https://lista.mercadolivre.com.br/suporte-tablet-parede-articulado",
+        "amazon": "https://www.amazon.com.br/s?k=suporte+tablet+parede+articulado"
+      }
+    }
+  ]
+}

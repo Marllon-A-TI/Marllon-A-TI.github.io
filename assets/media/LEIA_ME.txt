@@ -22,6 +22,11 @@ Mídia do site (plug-and-play). Caminhos no manifesto são relativos a esta past
      Comercial que fala de NFC-e cita o RJ e NUNCA lista "banho-tosa" (Regra C7).
    - Sem autoplay: o som só toca quando a pessoa aperta o play; tocar um comercial pausa os outros.
 
+4) Vídeos de cada sistema (dados/videos_vertentes.json, bloco #videos da página do próprio sistema, até 6 por sistema)
+   - Lista vazia = o bloco não aparece. Os comerciais do Banho & Tosa entram aqui depois da remontagem aprovada pelo dono
+     (.webm + capa .webp + legendas .vtt), só em /banho-tosa/.
+   - Mesmos tetos: vídeo <= 4 MB e capa <= 250 KB. Baixam só no play (preload="none").
+
 Enquanto "vitrine_scroll" for null, o site fica como está (nada vazio, nenhum pedido 404).
 Vídeos nunca entram no modo offline do celular (sw.js): só baixam quando a pessoa aperta o play.
 Depois de soltar os arquivos: python -X faulthandler tools/checar_site_estatico.py (confere nomes, caminhos e pesos).

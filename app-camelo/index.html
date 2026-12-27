@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-raiz="../" data-tema="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>Fluxo Camelô &amp; Ambulante — Aplicativo do Celular</title>
+  <meta name="description" content="Aplicativo para vender na rua: venda em 2 toques, troco na hora, fiado, compras no atacado e lucro livre do dia. Funciona sem internet, com os dados no seu celular.">
+  <link rel="canonical" href="https://erpfluxo.com.br/app-camelo/">
+  <meta property="og:site_name" content="Fluxo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://erpfluxo.com.br/app-camelo/">
+  <meta property="og:title" content="Fluxo Camelô &amp; Ambulante — Aplicativo do Celular">
+  <meta property="og:description" content="Aplicativo para vender na rua: venda em 2 toques, troco na hora, fiado, compras no atacado e lucro livre do dia. Funciona sem internet, com os dados no seu celular.">
+  <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fluxo: sistemas de gestão para o comércio de bairro">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fluxo Camelô &amp; Ambulante — Aplicativo do Celular">
+  <meta name="twitter:description" content="Aplicativo para vender na rua: venda em 2 toques, troco na hora, fiado, compras no atacado e lucro livre do dia. Funciona sem internet, com os dados no seu celular.">
+  <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
+  <link rel="icon" type="image/svg+xml" href="./icone-camelo.svg">
+  <link rel="apple-touch-icon" href="./icone-camelo-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./app_camelo.css">
+</head>
+<body data-sem-whats-fluxo>
+  <header class="topo">
+    <div class="topo-linha">
+      <img src="./icone-camelo.svg" alt="" width="36" height="36">
+      <h1>Fluxo Camelô</h1>
+      <button type="button" class="btn btn-topo" id="btn-instalar">Instalar</button>
+      <button type="button" class="btn btn-topo" id="btn-ajustes">Ajustes</button>
+    </div>
+    <div class="faixa-licenca" id="faixa-licenca" data-modo="ativar">
+      <span id="licenca-texto">Abrindo...</span>
+      <button type="button" class="btn btn-destaque btn-peq" id="btn-assinar">Assinar</button>
+    </div>
+  </header>
+
+  <main>
+    <noscript><p class="cartao">Ative o JavaScript do navegador para usar o aplicativo.</p></noscript>
+    <section class="cartao" id="bloqueio" aria-live="polite" hidden>
+      <h2 id="bloqueio-titulo">Comece seu teste grátis de 3 dias</h2>
+      <p id="bloqueio-texto"></p>
+      <div id="bloqueio-ativar">
+        <form id="form-ativar">
+          <div class="campo">
+            <label for="ativar-whats">Seu WhatsApp (opcional)</label>
+            <input type="tel" id="ativar-whats" placeholder="DDD + número" autocomplete="tel-national">
+            <small class="suave">Mantém o mesmo prazo de teste se você reinstalar.</small>
+          </div>
+          <div class="campo">
+            <label for="ativar-parceiro">Código de parceiro (opcional)</label>
+            <input type="text" id="ativar-parceiro" placeholder="PARC-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
+            <small class="suave">Com o código, o teste vai para 7 dias. O preço continua o mesmo.</small>
+          </div>
+          <button type="submit" class="btn btn-primario btn-largo" id="btn-ativar">Começar teste grátis de 3 dias</button>
+        </form>
+      </div>
+      <p class="aviso-status aviso-info" id="bloqueio-aviso" hidden></p>
+      <div class="botoes">
+        <button type="button" class="btn btn-primario" id="btn-confirmar-relogio" hidden>Confirmar agora</button>
+        <button type="button" class="btn btn-destaque" id="btn-bloqueio-assinar">Assinar ou usar código FLX-</button>
+        <button type="button" class="btn btn-claro" id="btn-bloqueio-copia">Guardar cópia dos meus dados</button>
+      </div>
+    </section>
+
+    <section class="alerta" id="aviso-sem-espaco" role="alert" hidden>Este celular não está deixando guardar os dados. Libere espaço, guarde uma cópia em Ajustes e não feche o aplicativo.</section>
+    <section class="alerta alerta-acao" id="aviso-renovar" hidden>
+      <span id="aviso-renovar-texto"></span>
+      <button type="button" class="btn btn-destaque btn-peq" id="btn-renovar">Renovar</button>
+    </section>
+    <section class="alerta alerta-acao" id="aviso-copia" hidden>
+      <span>Faz uma semana sem cópia. Guarde uma fora do celular.</span>
+      <button type="button" class="btn btn-destaque btn-peq" id="btn-copia-semana">Guardar</button>
+      <button type="button" class="btn btn-claro btn-peq" id="btn-copia-depois">Depois</button>
+    </section>
+
+    <div id="conteudo" class="conteudo" hidden></div>
+
+    <footer class="rodape">
+      <p id="rodape-situacao"></p>
+      <p><a href="../termos/" target="_blank" rel="noopener">Termos de Uso</a> · <a href="../privacidade/" target="_blank" rel="noopener">Privacidade</a> <span id="link-site">· <a href="../camelo/">Conhecer o Fluxo Camelô</a></span></p>
+      <p data-fornecedor>Fluxo · São Gonçalo – RJ · contato@erpfluxo.com.br · Equipe de Suporte · atendimento descrito nos Termos de Uso</p>
+    </footer>
+  </main>
+
+  <nav class="nav" id="nav" aria-label="Telas do aplicativo" hidden></nav>
+
+  <dialog class="painel" id="janela-assinar" aria-labelledby="titulo-assinar">
+    <div class="painel-cab">
+      <h2 id="titulo-assinar">Assinar Fluxo Camelô</h2>
+      <button type="button" class="btn btn-claro btn-peq" data-fechar>Fechar</button>
+    </div>
+    <p class="suave">Quando o pagamento cair, o aplicativo libera sozinho neste celular. Uma assinatura vale para um celular.</p>
+    <form id="form-assinar">
+      <div class="dupla">
+        <div class="campo">
+          <label for="chk-ciclo">Pagar</label>
+          <select id="chk-ciclo">
+            <option value="MENSAL">Todo mês</option>
+            <option value="SEMESTRAL">A cada 6 meses</option>
+            <option value="ANUAL">Uma vez por ano</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="chk-forma">Com</label>
+          <select id="chk-forma">
+            <option value="pix">Pix</option>
+            <option value="cartao">Cartão de crédito</option>
+          </select>
+        </div>
+      </div>
+      <p class="preco" aria-live="polite"><strong id="preco-valor">R$ 29,99/mês</strong> <span id="preco-detalhe">Tudo incluído.</span></p>
+      <div class="campo">
+        <label for="chk-nome">Nome completo</label>
+        <input type="text" id="chk-nome" autocomplete="name" maxlength="120">
+      </div>
+      <div class="dupla">
+        <div class="campo">
+          <label for="chk-doc">CPF ou CNPJ</label>
+          <input type="text" id="chk-doc" inputmode="numeric" placeholder="Só números" autocomplete="off" maxlength="18">
+        </div>
+        <div class="campo">
+          <label for="chk-whats">WhatsApp (opcional)</label>
+          <input type="tel" id="chk-whats" placeholder="DDD + número" autocomplete="tel-national" maxlength="20">
+        </div>
+      </div>
+      <div class="dupla">
+        <div class="campo">
+          <label for="chk-cupom">Cupom ou IND- (opcional)</label>
+          <input type="text" id="chk-cupom" autocomplete="off" maxlength="40">
+        </div>
+        <div class="campo">
+          <label for="chk-parceiro">Parceiro (opcional)</label>
+          <input type="text" id="chk-parceiro" placeholder="PARC-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
+        </div>
+      </div>
+      <label class="marcar">
+        <input type="checkbox" id="chk-termos">
+        <span>Li e aceito os <a href="../termos/" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+      </label>
+      <p class="suave">Você pode desistir em até 7 dias da contratação, com devolução do valor pago (CDC, art. 49).</p>
+      <button type="submit" class="btn btn-primario btn-largo" id="btn-pagar">Gerar pagamento</button>
+    </form>
+
+    <p class="aviso-status aviso-info" id="assinar-aviso" role="status" hidden></p>
+
+    <section id="pagamento" class="pagamento" hidden>
+      <strong id="pagamento-valor"></strong>
+      <div id="pagamento-pix-bloco">
+        <div class="qr" id="pagamento-qr"></div>
+        <div class="campo">
+          <label for="pagamento-pix">Pix copia e cola</label>
+          <input type="text" id="pagamento-pix" readonly>
+        </div>
+        <button type="button" class="btn btn-destaque btn-largo" id="btn-copiar-pix-assinatura">Copiar código Pix</button>
+      </div>
+      <a class="btn btn-destaque btn-largo" id="pagamento-link" target="_blank" rel="noopener noreferrer" hidden>Abrir página de pagamento</a>
+      <button type="button" class="btn btn-claro btn-largo" id="btn-ja-paguei">Já paguei</button>
+    </section>
+
+    <details>
+      <summary>Já tenho um código FLX-</summary>
+      <form id="form-codigo">
+        <div class="campo">
+          <label for="codigo-flx">Código de ativação</label>
+          <input type="text" id="codigo-flx" placeholder="FLX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+        </div>
+        <button type="submit" class="btn btn-primario btn-largo">Ativar com código</button>
+      </form>
+    </details>
+  </dialog>
+
+  <dialog class="painel" id="janela-instalar" aria-labelledby="titulo-instalar">
+    <div class="painel-cab">
+      <h2 id="titulo-instalar">Instalar no celular</h2>
+      <button type="button" class="btn btn-claro btn-peq" data-fechar>Fechar</button>
+    </div>
+    <h3>No Android (Chrome ou Edge)</h3>
+    <ol>
+      <li>Toque no menu <strong>⋮</strong>, no canto de cima.</li>
+      <li>Toque em <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+    </ol>
+    <h3>No iPhone (Safari)</h3>
+    <ol>
+      <li>Toque em <strong>Compartilhar</strong> (quadrado com a seta para cima).</li>
+      <li>Toque em <strong>Adicionar à Tela de Início</strong>.</li>
+    </ol>
+    <p class="suave">No iPhone, instale antes de anotar as vendas: o aplicativo da tela inicial guarda os dados separados do Safari.</p>
+  </dialog>
+
+  <script src="../assets/js/config_site.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/qrcode_svg.js" defer></script>
+  <script src="./nucleo_camelo.js" defer></script>
+  <script src="./telas_camelo.js" defer></script>
+  <script src="./app_camelo.js" defer></script>
+</body>
+</html>

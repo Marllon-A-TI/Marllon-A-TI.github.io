@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Fluxo Hortifrúti &amp; Mercearia">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#15803d"/>
+  <path d="M18 14h26v8H27v8h14v8H27v13h-9V14z" fill="#ffffff"/>
+  <circle cx="48" cy="48" r="8" fill="#f59e0b"/>
+  <ellipse cx="51" cy="38" rx="5" ry="2.6" transform="rotate(-24 51 38)" fill="#bbf7d0"/>
+</svg>

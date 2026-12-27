@@ -26,14 +26,84 @@
  *   lista de lojas autorizadas nem pacotes fiscais no aparelho); só a casca estática das duas páginas entra no cache.
  * Final-B1b: 404.html própria, demos com connect-src da api-cliente e App do Banho & Tosa na versão 0.15.4.
  * Final-B3: contraste >= 4,5:1 nas demos, no app, na loja e nos portais; títulos da Ajuda com 44px de toque.
+ * Etapa 4.1: Fluxo Mercado & Mercearia (/mercado/ e /demo/mercado/).
+ * Etapa 4.2: Fluxo Papelaria & Armarinho (/papelaria/ e /demo/papelaria/).
+ * Etapa 3-B: /equipamentos/ v2 (18 itens x 8 vertentes, 18 SVGs locais, Kit Sugerido e Lista WhatsApp;
+ *   /v1/publico/equipamentos vai direto pela rede, mantendo fallback instantâneo do JSON local).
+ * Etapa 4.3: Fluxo Beleza, Barbearia & Estética (/beleza/, /demo/beleza/ e /salao/agendar/).
+ * Etapa 4.4: Fluxo Açaíteria & Sorveteria (/acaiteria/ e /demo/acaiteria/).
+ * Extra-4: Fluxo Camelô & Ambulante (/camelo/, /demo/camelo/ e /app-camelo/). O app abre SEMPRE do que está guardado,
+ *   inteiro e da mesma versão: na rua com sinal ruim ele não pode esperar a rede. Só troca quando a VERSAO muda.
+ * Extra-3: Central /ferramentas/ com 4 calculadoras gratuitas por nicho em centavos inteiros (assets/js/ferramentas.js).
+ * Cliques-B: /loja/ com capa, logo, aberto/fechado, ordenação e "Sobre a loja"; agendamento do Beleza lendo os horários
+ *   da nuvem; contraste nas demos. A imagem assets/img/previa-catalogo.png é só para a prévia do WhatsApp (fora do precache).
+ * Etapa 5B-1: links dos 7 instaladores 0.16.0 (fim do "em preparação"), novidades da 0.16.0 em /changelog/ e /status/.
+ * Dia 2 da v0.17.0: Fluxo Moda, Roupas & Calçados (/moda/ e /demo/moda/), Fluxo Material de Construção & Ferragens
+ * (/construcao/ e /demo/construcao/), Fluxo Assistência Técnica & Oficina (/assistencia/ e /demo/assistencia/),
+ * Fluxo Distribuidora de Bebidas & Adega (/adega/ e /demo/adega/) e Fluxo Hamburgueria & Lanchonete (/lanchonete/ e /demo/lanchonete/), com os 12 instaladores publicados.
+ * Consolidação da v0.17.0: menu curto igual em todas as páginas, logo própria nas demos, prévia de link (assets/img/og/, fora do
+ *   precache) e gancho dos vídeos por sistema (dados/videos_vertentes.json, sempre da rede).
+ * Comerciais do Fluxo Banho & Tosa retirados até a remontagem aprovada: /banho-tosa/ mostra só as provas reais.
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-22-dldde8e1";
-/* Caches que não são do modo offline do site e nunca podem ser apagados (ver app-banho-tosa/app_bt.js). */
-var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1"];
+var VERSAO = "fluxo-site-v2026-12-27-v0170c";
+/* Caches que não são do modo offline do site e nunca podem ser apagados (prazo do teste grátis dos apps de celular). */
+var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1", "fluxo-camelo-espelho-v1"];
 var ARQUIVOS = [
+  "./assets/img/marcas/acaiteria.svg",
+  "./assets/img/marcas/adega.svg",
+  "./assets/img/marcas/assistencia.svg",
+  "./assets/img/marcas/beleza.svg",
+  "./assets/img/marcas/construcao.svg",
+  "./assets/img/marcas/hortifruti.svg",
+  "./assets/img/marcas/lanchonete.svg",
+  "./assets/img/marcas/mercado.svg",
+  "./assets/img/marcas/moda.svg",
+  "./assets/img/marcas/papelaria.svg",
+  "./assets/img/marcas/perfumaria.svg",
+  "./assets/js/videos_vertente.js",
+  "./acaiteria/index.html",
+  "./camelo/index.html",
+  "./construcao/index.html",
+  "./assets/css/demo_construcao.css",
+  "./assets/js/demo_construcao.js",
+  "./demo/construcao/index.html",
+  "./assets/img/construcao/cimento.svg",
+  "./assets/img/construcao/eletrica.svg",
+  "./assets/img/construcao/ferramenta.svg",
+  "./assets/img/construcao/hidraulica.svg",
+  "./assets/img/construcao/parafuso.svg",
+  "./assets/img/construcao/piso.svg",
+  "./assets/img/construcao/tinta.svg",
+  "./assistencia/index.html",
+  "./assets/css/demo_assistencia.css",
+  "./assets/js/demo_assistencia.js",
+  "./demo/assistencia/index.html",
+  "./assets/img/assistencia/bateria.svg",
+  "./assets/img/assistencia/cabo.svg",
+  "./assets/img/assistencia/placa.svg",
+  "./assets/img/assistencia/tela.svg",
+  "./adega/index.html",
+  "./assets/css/demo_adega.css",
+  "./assets/js/demo_adega.js",
+  "./demo/adega/index.html",
+  "./assets/img/adega/garrafa.svg",
+  "./assets/img/adega/lata.svg",
+  "./assets/img/adega/destilado.svg",
+  "./assets/img/adega/gelo.svg",
+  "./assets/img/adega/combo.svg",
+  "./lanchonete/index.html",
+  "./assets/css/demo_lanchonete.css",
+  "./assets/js/demo_lanchonete.js",
+  "./demo/lanchonete/index.html",
+  "./assets/img/lanchonete/lanche.svg",
+  "./assets/img/lanchonete/hotdog.svg",
+  "./assets/img/lanchonete/batata.svg",
+  "./assets/img/lanchonete/bebida.svg",
+  "./assets/img/lanchonete/sobremesa.svg",
+  "./moda/index.html",
   "./ajuda/index.html",
   "./app-banho-tosa/app_bt.css",
   "./app-banho-tosa/app_bt.js",
@@ -43,11 +113,28 @@ var ARQUIVOS = [
   "./app-banho-tosa/icone-bt.svg",
   "./app-banho-tosa/index.html",
   "./app-banho-tosa/manifest.webmanifest",
+  "./app-camelo/app_camelo.css",
+  "./app-camelo/app_camelo.js",
+  "./app-camelo/icone-camelo-192.png",
+  "./app-camelo/icone-camelo-512.png",
+  "./app-camelo/icone-camelo-maskable-512.png",
+  "./app-camelo/icone-camelo.svg",
+  "./app-camelo/index.html",
+  "./app-camelo/manifest.webmanifest",
+  "./app-camelo/nucleo_camelo.js",
+  "./app-camelo/telas_camelo.js",
   "./assets/css/ajuda.css",
   "./assets/css/assinar.css",
+  "./assets/css/camelo.css",
   "./assets/css/completo.css",
   "./assets/css/demo.css",
+  "./assets/css/demo_acaiteria.css",
+  "./assets/css/demo_moda.css",
+  "./assets/css/demo_beleza.css",
+  "./assets/css/demo_camelo.css",
   "./assets/css/demo_hortifruti.css",
+  "./assets/css/demo_mercado.css",
+  "./assets/css/demo_papelaria.css",
   "./assets/css/demo_perfumaria.css",
   "./assets/css/dono.css",
   "./assets/css/editorial.css",
@@ -115,11 +202,14 @@ var ARQUIVOS = [
   "./assets/js/config_site.js",
   "./assets/js/creditos_fotos.js",
   "./assets/js/demo.js",
+  "./assets/js/demo_acaiteria.js",
+  "./assets/js/demo_moda.js",
   "./assets/js/demo_banho_tosa.js",
   "./assets/js/demo_hortifruti.js",
   "./assets/js/diagnostico.js",
   "./assets/js/dono.js",
   "./assets/js/editorial.js",
+  "./assets/js/ferramentas.js",
   "./assets/js/fotos_produtos.js",
   "./assets/js/promocoes_estado.js",
   "./assets/js/provas_lightbox.js",
@@ -129,19 +219,25 @@ var ARQUIVOS = [
   "./assets/vendor/fluxo-erp/app.css",
   "./assets/vendor/fluxo-erp/logo.svg",
   "./assinar/index.html",
-  "./ativos/ferramentas.js",
   "./avaliar/index.html",
   "./baixar/index.html",
   "./banho-tosa/agendar/agendar.css",
   "./banho-tosa/agendar/agendar.js",
   "./banho-tosa/agendar/index.html",
   "./banho-tosa/index.html",
+  "./beleza/index.html",
   "./changelog/index.html",
   "./contador/contador.css",
   "./contador/contador.js",
   "./contador/index.html",
+  "./demo/acaiteria/index.html",
+  "./demo/moda/index.html",
   "./demo/banho-tosa/index.html",
+  "./demo/beleza/index.html",
+  "./demo/camelo/index.html",
   "./demo/hortifruti/index.html",
+  "./demo/mercado/index.html",
+  "./demo/papelaria/index.html",
   "./demo/petshop/index.html",
   "./diagnostico/index.html",
   "./dono/index.html",
@@ -153,6 +249,8 @@ var ARQUIVOS = [
   "./guias/lucro-real-taxa-maquininha/index.html",
   "./guias/sistema-offline-pet-shop-nfce-rj/index.html",
   "./hortifruti/index.html",
+  "./mercado/index.html",
+  "./papelaria/index.html",
   "./index.html",
   "./loja/index.html",
   "./loja/loja.css",
@@ -198,10 +296,69 @@ var ARQUIVOS = [
   "./rj/regiao-dos-lagos/index.html",
   "./rj/serrana/index.html",
   "./rj/sul-fluminense/index.html",
+  "./salao/agendar/agendar.css",
+  "./salao/agendar/agendar.js",
+  "./salao/agendar/index.html",
   "./seguranca/index.html",
   "./status/index.html",
   "./status/status.css",
   "./status/status.js",
+  "./assets/img/mercado/acucar-1kg.svg",
+  "./assets/img/mercado/agua-500ml.svg",
+  "./assets/img/mercado/arroz-5kg.svg",
+  "./assets/img/mercado/biscoito-chocolate.svg",
+  "./assets/img/mercado/biscoito-morango.svg",
+  "./assets/img/mercado/cafe-500g.svg",
+  "./assets/img/mercado/cerveja-pilsen.svg",
+  "./assets/img/mercado/cerveja-puro-malte.svg",
+  "./assets/img/mercado/detergente.svg",
+  "./assets/img/mercado/farinha-trigo.svg",
+  "./assets/img/mercado/feijao-1kg.svg",
+  "./assets/img/mercado/iogurte-morango.svg",
+  "./assets/img/mercado/leite-1l.svg",
+  "./assets/img/mercado/macarrao-500g.svg",
+  "./assets/img/mercado/molho-tomate.svg",
+  "./assets/img/mercado/mussarela.svg",
+  "./assets/img/mercado/oleo-900ml.svg",
+  "./assets/img/mercado/pao-frances.svg",
+  "./assets/img/mercado/papel-higienico.svg",
+  "./assets/img/mercado/presunto.svg",
+  "./assets/img/mercado/refri-cola-2l.svg",
+  "./assets/img/mercado/refri-cola-lata.svg",
+  "./assets/img/mercado/refri-guarana-lata.svg",
+  "./assets/img/mercado/refri-laranja-lata.svg",
+  "./assets/img/mercado/suco-uva.svg",
+  "./assets/img/moda/bolsa.svg",
+  "./assets/img/moda/calca.svg",
+  "./assets/img/moda/camiseta.svg",
+  "./assets/img/moda/casaco.svg",
+  "./assets/img/moda/tenis.svg",
+  "./assets/img/moda/vestido.svg",
+  "./assets/img/papelaria/apontador.svg",
+  "./assets/img/papelaria/borracha-branca.svg",
+  "./assets/img/papelaria/botao-colorido.svg",
+  "./assets/img/papelaria/caderno-10m.svg",
+  "./assets/img/papelaria/caderno-brochura.svg",
+  "./assets/img/papelaria/caneta-azul.svg",
+  "./assets/img/papelaria/caneta-preta.svg",
+  "./assets/img/papelaria/cola-branca.svg",
+  "./assets/img/papelaria/elastico-branco.svg",
+  "./assets/img/papelaria/encadernacao.svg",
+  "./assets/img/papelaria/estojo-duplo.svg",
+  "./assets/img/papelaria/fita-cetim.svg",
+  "./assets/img/papelaria/lapis-cor-24.svg",
+  "./assets/img/papelaria/lapis-grafite.svg",
+  "./assets/img/papelaria/linha-costura.svg",
+  "./assets/img/papelaria/marca-texto.svg",
+  "./assets/img/papelaria/mochila-escolar.svg",
+  "./assets/img/papelaria/pasta-elastico.svg",
+  "./assets/img/papelaria/plastificacao.svg",
+  "./assets/img/papelaria/regua-30cm.svg",
+  "./assets/img/papelaria/renda-guipir.svg",
+  "./assets/img/papelaria/sulfite-a4.svg",
+  "./assets/img/papelaria/tesoura-escolar.svg",
+  "./assets/img/papelaria/xerox-cor.svg",
+  "./assets/img/papelaria/xerox-pb.svg",
   "./assets/img/perfumaria/base_liquida.svg",
   "./assets/img/perfumaria/batom_matte.svg",
   "./assets/img/perfumaria/body_splash.svg",
@@ -220,6 +377,10 @@ var ARQUIVOS = [
   "./assets/img/perfumaria/perfume_intenso.svg",
   "./assets/img/perfumaria/sacola_presente.svg",
   "./assets/img/perfumaria/vale_presente.svg",
+  "./assets/js/demo_beleza.js",
+  "./assets/js/demo_camelo.js",
+  "./assets/js/demo_mercado.js",
+  "./assets/js/demo_papelaria.js",
   "./assets/js/demo_perfumaria.js",
   "./demo/perfumaria/index.html",
   "./perfumaria/index.html",
@@ -254,7 +415,33 @@ var ARQUIVOS = [
   "./assets/img/produtos/servico-tosa-higienica.webp",
   "./assets/img/produtos/servico-tosa.webp",
   "./assets/img/produtos/shampoo-neutro-500ml.webp",
-  "./assets/img/produtos/tapete-higienico-30un.webp"
+  "./assets/img/produtos/tapete-higienico-30un.webp",
+  "./assets/css/vitrine.css",
+  "./assets/js/equipamentos.js",
+  "./assets/data/equipamentos_recomendados.json",
+  "./comparativo/index.html",
+  "./equipamentos/index.html",
+  "./migrar/index.html",
+  "./assets/img/equipamentos/balanca.svg",
+  "./assets/img/equipamentos/bobina.svg",
+  "./assets/img/equipamentos/etiquetadora.svg",
+  "./assets/img/equipamentos/gaveta.svg",
+  "./assets/img/equipamentos/impressora58.svg",
+  "./assets/img/equipamentos/impressora80.svg",
+  "./assets/img/equipamentos/leitor.svg",
+  "./assets/img/equipamentos/suporte.svg",
+  "./assets/img/equipamentos/suporte-tablet.svg",
+  "./assets/img/equipamentos/rolos-mx5500.svg",
+  "./assets/img/equipamentos/impressora-etiqueta.svg",
+  "./assets/img/equipamentos/rolos-adesiva.svg",
+  "./assets/img/equipamentos/leitor-mesa.svg",
+  "./assets/img/equipamentos/nobreak.svg",
+  "./assets/img/equipamentos/seladora.svg",
+  "./assets/img/equipamentos/display-qr.svg",
+  "./assets/img/equipamentos/ring-light.svg",
+  "./assets/img/equipamentos/encadernadora.svg",
+  "./assets/img/equipamentos/bag-delivery.svg",
+  "./assets/img/equipamentos/aplicador-tag.svg"
 ];
 
 var RE_SEMPRE_REDE = /(\.html|\.json|\.webmanifest|\/|\/config_site\.js)$/i;
@@ -263,7 +450,8 @@ self.addEventListener("install", function (ev) {
   self.skipWaiting();
   ev.waitUntil(
     caches.open(VERSAO).then(function (cache) {
-      return cache.addAll(ARQUIVOS);
+      /* confere com o servidor: a cópia do navegador pode ser da versão anterior */
+      return cache.addAll(ARQUIVOS.map(function (a) { return new Request(a, { cache: "no-cache" }); }));
     })
   );
 });
@@ -331,14 +519,26 @@ self.addEventListener("fetch", function (ev) {
   if (url.pathname.indexOf("/public/v1/contador") >= 0 || url.pathname.indexOf("/public/v1/loja/") >= 0) {
     return; /* Catálogo online da loja e Portal do Contador (sessão, lojas autorizadas, pacotes fiscais): só rede, nunca cache */
   }
-  if (url.pathname.indexOf("/public/v1/dono") >= 0 || url.pathname === "/health") {
-    return; /* App do Dono (sessão, catálogo, comandos) e estado dos serviços do /status/: só rede, nunca cache */
+  if (url.pathname.indexOf("/public/v1/dono") >= 0 || url.pathname === "/health" || url.pathname.indexOf("/public/v1/agendar/") >= 0 || url.pathname.indexOf("/v1/publico/equipamentos") >= 0) {
+    return; /* App do Dono, autoagendamento público, equipamentos vivos e /status/: só rede, nunca cache */
   }
   if (url.origin !== self.location.origin || url.pathname.indexOf("/dados/") >= 0) {
     return; /* fora do site ou dado vivo: vai direto para a rede */
   }
   if (url.pathname.indexOf("/assets/media/") >= 0 || /\.(webm|mp4)$/i.test(url.pathname)) {
     return; /* vídeo e manifesto de mídia: sempre da rede, nunca guardados no celular */
+  }
+  if (url.pathname.indexOf("/app-camelo/") >= 0 || (req.mode !== "navigate" && String(req.referrer).indexOf("/app-camelo/") >= 0)) {
+    /* App do Camelô (e o que ele carrega): guardado primeiro, sem esperar o sinal da rua. */
+    var alvo = url.pathname.charAt(url.pathname.length - 1) === "/" ? new Request(url.origin + url.pathname + "index.html") : req;
+    ev.respondWith(
+      doSite(alvo).then(function (guardado) {
+        return guardado || fetch(req).then(function (resp) {
+          return guardar(req, resp);
+        });
+      })
+    );
+    return;
   }
   if (req.mode === "navigate" || RE_SEMPRE_REDE.test(url.pathname) || url.pathname.indexOf("/app-banho-tosa/") >= 0) {
     /* Rede primeiro: o visitante sempre vê a versão publicada; o cache só entra sem internet. */
