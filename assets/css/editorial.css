@@ -655,7 +655,8 @@
 
 /* Comerciais oficiais: o destaque largo em cima e os outros 4 em 2 x 2, na mesma largura dele. */
 @media (min-width: 641px) {
-  .cm-grade[data-comerciais-grade] {
+  .cm-grade[data-comerciais-grade],
+  .cm-grade.cm-grade-pares {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 960px;
     margin-left: auto;
@@ -664,7 +665,8 @@
 }
 
 @media (max-width: 640px) {
-  .cm-grade[data-comerciais-grade] {
+  .cm-grade[data-comerciais-grade],
+  .cm-grade.cm-grade-pares {
     grid-template-columns: minmax(0, 1fr);
   }
 }

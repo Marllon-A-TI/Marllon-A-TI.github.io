@@ -1,5 +1,56 @@
 {
   "versao": 1,
   "_como_usar": "Um item por vídeo REAL do sistema. Exemplo: {\"vertente\": \"hortifruti\", \"titulo\": \"Balança e tara em 1 clique\", \"descricao\": \"Até 200 letras.\", \"video\": \"https://media.erpfluxo.com.br/hortifruti/balanca.webm\", \"capa\": \"assets/img/videos/hortifruti-balanca.webp\"}. Opcionais: \"duracao\" em segundos (mostra 0:34), \"audio\": true (selo Com áudio) e \"legendas\": \"assets/media/nome.vtt\" (português). O vídeo aparece SÓ na página do sistema escrito em vertente (petshop, banho_tosa, petshop_completo, hortifruti, perfumaria, mercado, papelaria, servicos_salao, acaiteria, moda, construcao, assistencia, adega, lanchonete ou camelo). Lista vazia = nenhuma página mostra o bloco.",
-  "videos": []
+  "videos": [
+    {
+      "vertente": "banho_tosa",
+      "titulo": "O ritmo do seu Banho & Tosa",
+      "descricao": "Do sábado lotado no caderno à agenda organizada: o dia do salão, do primeiro banho ao caixa, com telas reais do Fluxo.",
+      "video": "assets/media/banho-01-ritmo-do-salao.webm",
+      "capa": "assets/media/banho-01-ritmo-do-salao.webp",
+      "legendas": "assets/media/banho-01-ritmo-do-salao.vtt",
+      "duracao": 50.37,
+      "audio": true
+    },
+    {
+      "vertente": "banho_tosa",
+      "titulo": "Agenda em 7 colunas e Sala de Espera",
+      "descricao": "A semana inteira na tela, sem marcar em dobro, e cada pet na sua etapa: aguardando, em atendimento e pronto.",
+      "video": "assets/media/banho-02-agenda-sala-espera.webm",
+      "capa": "assets/media/banho-02-agenda-sala-espera.webp",
+      "legendas": "assets/media/banho-02-agenda-sala-espera.vtt",
+      "duracao": 37.73,
+      "audio": true
+    },
+    {
+      "vertente": "banho_tosa",
+      "titulo": "Ficha do pet, alertas e Táxi Dog",
+      "descricao": "Selos AGRESSIVO e ALERGIA bem visíveis, histórico de cada pet e o Táxi Dog com endereço e horário.",
+      "video": "assets/media/banho-03-fichas-alertas-taxidog.webm",
+      "capa": "assets/media/banho-03-fichas-alertas-taxidog.webp",
+      "legendas": "assets/media/banho-03-fichas-alertas-taxidog.vtt",
+      "duracao": 36.62,
+      "audio": true
+    },
+    {
+      "vertente": "banho_tosa",
+      "titulo": "Pacotes, WhatsApp e caixa",
+      "descricao": "Baixa no pacote em 1 clique, Radar de Sumidos para chamar no WhatsApp e cobrança sem duplicar, com recibo.",
+      "video": "assets/media/banho-04-pacotes-whatsapp-caixa.webm",
+      "capa": "assets/media/banho-04-pacotes-whatsapp-caixa.webp",
+      "legendas": "assets/media/banho-04-pacotes-whatsapp-caixa.vtt",
+      "duracao": 36.57,
+      "audio": true
+    },
+    {
+      "vertente": "banho_tosa",
+      "titulo": "No celular, pelo Wi-Fi do salão",
+      "descricao": "Agenda, fichas, pacotes e caixa no celular da equipe. Para o dono ver as vendas à distância, precisa de internet.",
+      "video": "assets/media/banho-05-app-celular-sem-internet.webm",
+      "capa": "assets/media/banho-05-app-celular-sem-internet.webp",
+      "legendas": "assets/media/banho-05-app-celular-sem-internet.vtt",
+      "duracao": 41.33,
+      "audio": true
+    }
+  ]
 }

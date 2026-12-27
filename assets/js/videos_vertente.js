@@ -1,6 +1,6 @@
 /* Vídeos de cada sistema (dados/videos_vertentes.json). O bloco só aparece na página do próprio sistema e só quando o
    manifesto tem vídeo real dele: sem vídeo, nada muda na página. Capa .webp local e preload="none": o vídeo só baixa
-   quando a pessoa aperta o play. */
+   quando a pessoa aperta o play. Com 3 ou 5 vídeos, o primeiro vira o destaque largo e os outros ficam em pares, como na Home. */
 (function () {
   "use strict";
 
@@ -9,9 +9,9 @@
   var RE_LEGENDAS = /^assets\/media\/[a-z0-9][a-z0-9_-]*\.vtt$/;
   var MAX_VIDEOS = 6;
 
-  function criarCartao(item, raiz, aoFalhar) {
+  function criarCartao(item, raiz, grande, aoFalhar) {
     var cartao = document.createElement("article");
-    cartao.className = "cm-cartao";
+    cartao.className = grande ? "cm-cartao cm-destaque" : "cm-cartao";
     var moldura = document.createElement("div");
     moldura.className = "cm-moldura";
     var video = document.createElement("video");
@@ -78,10 +78,17 @@
       return v && v.vertente === vertente && v.titulo && RE_VIDEO.test(v.video) && RE_CAPA.test(v.capa);
     }).slice(0, MAX_VIDEOS);
     function atualizar() {
-      bloco.hidden = !grade.querySelector("video");
+      bloco.hidden = !bloco.querySelector("video");
+    }
+    if (lista.length > 1 && lista.length % 2 === 1) {
+      var destaque = document.createElement("div");
+      destaque.className = "cm-destaque-area";
+      destaque.appendChild(criarCartao(lista.shift(), raiz, true, atualizar));
+      grade.parentNode.insertBefore(destaque, grade);
+      grade.classList.add("cm-grade-pares");
     }
     lista.forEach(function (v) {
-      grade.appendChild(criarCartao(v, raiz, atualizar));
+      grade.appendChild(criarCartao(v, raiz, false, atualizar));
     });
     atualizar();
   }

@@ -43,7 +43,7 @@
  * Fluxo Distribuidora de Bebidas & Adega (/adega/ e /demo/adega/) e Fluxo Hamburgueria & Lanchonete (/lanchonete/ e /demo/lanchonete/), com os 12 instaladores publicados.
  * Consolidação da v0.17.0: menu curto igual em todas as páginas, logo própria nas demos, prévia de link (assets/img/og/, fora do
  *   precache) e gancho dos vídeos por sistema (dados/videos_vertentes.json, sempre da rede).
- * Comerciais do Fluxo Banho & Tosa retirados até a remontagem aprovada: /banho-tosa/ mostra só as provas reais.
+ * Os 5 comerciais v3.2 do Fluxo Banho & Tosa, com legendas, só em /banho-tosa/, e 3 telas novas do salão em /por-dentro/.
  * Painel suspenso de "Sistemas" no menu, página própria do Combo Pet (/combo-pet/) e tabela das 15 ofertas (/comparar/).
  * Barra do topo larga com Equipamentos e Testar grátis, 15 páginas no mesmo padrão e conversao.js (anúncios, desligado sem IDs).
  * Endereço de página sem a barra final ("/adega") volta a abrir para quem já tem o modo offline instalado.
@@ -51,7 +51,7 @@
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-27-v0170h";
+var VERSAO = "fluxo-site-v2026-12-27-v0170i";
 /* Caches que não são do modo offline do site e nunca podem ser apagados (prazo do teste grátis dos apps de celular). */
 var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1", "fluxo-camelo-espelho-v1"];
 var ARQUIVOS = [
