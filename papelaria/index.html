@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/conversao.js" defer></script>
   <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
@@ -47,10 +48,12 @@
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
         <li><a class="menu-sistemas" data-mega-sistemas href="../#ofertas">Sistemas</a></li>
+        <li><a href="../equipamentos/">Equipamentos</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=papelaria&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
+        <li><a class="menu-testar" href="../papelaria/#download">Testar grátis</a></li>
       </ul>
     </div>
   </header>
@@ -63,7 +66,7 @@
           <h1 class="ed-display">Lista escolar em 1 clique. Xerox, fita por metro e caderno no mesmo balcão.</h1>
           <p class="lead">Sistema feito para papelaria, bazar e armarinho de bairro. Monte orçamentos de escola sem refazer conta, lance cópias e encadernação junto com material escolar, venda aviamentos por metro e remarque categorias inteiras com segurança.</p>
           <div class="botoes">
-            <a class="botao botao-primario" href="../demo/papelaria/">Testar a demonstração agora</a>
+            <a class="botao botao-primario" href="../demo/papelaria/">Testar a demonstração</a>
             <a class="botao botao-contorno-claro" href="#download" data-download-papelaria data-download-direto-papelaria>Baixar e testar 3 dias grátis</a>
             <a class="botao botao-contorno-claro" href="../assinar/?oferta=papelaria&amp;isolado=1">Assinar por R$ 49,99/mês</a>
           </div>
@@ -72,12 +75,17 @@
             <li>3 dias grátis sem cartão</li>
             <li>7 dias com código de parceiro</li>
           </ul>
+          <ul class="heroi-completo">
+            <li><strong>Lista escolar</strong>vira orçamento em 1 clique</li>
+            <li><strong>Xerox e fita</strong>por cópia ou por metro no balcão</li>
+            <li><strong>Reajuste em lote</strong>com prévia antes de mudar</li>
+          </ul>
           <p class="selo-confianca"><strong>Notas ilimitadas (sem cobrança por nota emitida)</strong></p>
         </div>
 
         <figure class="janela janela-real" data-inclinar>
           <div class="janela-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/papelaria_pdv_balcao.webp" data-prova-largura="1366" data-prova-altura="1080" data-prova-titulo="Caderno, Fita por Metro e Xerox na mesma venda" data-prova-legenda="Misture mercadorias, armarinho por metro (MT) e serviços rápidos de balcão sem erro fiscal." data-prova-alt="Balcão de vendas do Fluxo Papelaria misturando caderno universitário, fita de cetim por metro e serviços de cópia e encadernação"><img src="../assets/img/provas/papelaria_pdv_balcao.webp" alt="Balcão de vendas do Fluxo Papelaria misturando caderno universitário, fita de cetim por metro e serviços de cópia e encadernação" width="1366" height="1080" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
+          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/papelaria_pdv_balcao.webp" data-prova-largura="1366" data-prova-altura="1060" data-prova-titulo="Caderno, Fita por Metro e Xerox na mesma venda" data-prova-legenda="Misture mercadorias, armarinho por metro (MT) e serviços rápidos de balcão sem erro fiscal." data-prova-alt="Balcão de vendas do Fluxo Papelaria misturando caderno universitário, fita de cetim por metro e serviços de cópia e encadernação"><img src="../assets/img/provas/papelaria_pdv_balcao.webp" alt="Balcão de vendas do Fluxo Papelaria misturando caderno universitário, fita de cetim por metro e serviços de cópia e encadernação" width="1366" height="1060" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
           <figcaption class="janela-legenda">Tela real do Fluxo Papelaria · dados de exemplo · <a href="../por-dentro/">ver todas as telas reais</a></figcaption>
         </figure>
       </div>
@@ -155,8 +163,9 @@
           <h2 class="ed-titulo">Veja o Fluxo Papelaria por dentro</h2>
           <p>Telas reais com dados de exemplo. Clique para ampliar.</p>
         </div>
-        <ul class="provas-grade">
+        <ul class="provas-grade provas-grade-alinhada">
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/papelaria_lista_escolar.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Lista Escolar → Orçamento em 1 clique" data-prova-legenda="Desmarque o que o cliente já tem em casa, veja itens com estoque baixo na hora e gere o orçamento pronto." data-prova-alt="Tela de Montar Orçamento a partir da Lista Escolar do Fluxo Papelaria com itens marcados, aviso de estoque baixo e botão Gerar Orçamento"><img src="../assets/img/provas/papelaria_lista_escolar.webp" alt="Tela de Montar Orçamento a partir da Lista Escolar do Fluxo Papelaria com itens marcados, aviso de estoque baixo e botão Gerar Orçamento" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Lista Escolar → Orçamento em 1 clique</strong><span>Desmarque o que o cliente já tem em casa, veja itens com estoque baixo na hora e gere o orçamento pronto.</span></figcaption></figure></li>
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/papelaria_modelos_lista.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Modelos de lista escolar por escola e série" data-prova-legenda="Cadastre a lista de cada escola uma vez e monte o orçamento do cliente em 1 clique." data-prova-alt="Modelos de lista escolar do Fluxo Papelaria com duas escolas, total estimado e o botão Montar Orçamento"><img src="../assets/img/provas/papelaria_modelos_lista.webp" alt="Modelos de lista escolar do Fluxo Papelaria com duas escolas, total estimado e o botão Montar Orçamento" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Modelos de lista escolar por escola e série</strong><span>Cadastre a lista de cada escola uma vez e monte o orçamento do cliente em 1 clique.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/papelaria_reajuste_lote.webp" data-prova-largura="1366" data-prova-altura="920" data-prova-titulo="Reajuste de Preço em Lote com prévia" data-prova-legenda="Filtre por categoria ou marca, simule o percentual com arredondamento e confira a nova margem antes de aplicar." data-prova-alt="Tela de Reajuste de Preço em Lote do Fluxo Papelaria mostrando a prévia linha a linha de preço atual, preço novo e nova margem"><img src="../assets/img/provas/papelaria_reajuste_lote.webp" alt="Tela de Reajuste de Preço em Lote do Fluxo Papelaria mostrando a prévia linha a linha de preço atual, preço novo e nova margem" width="1366" height="920" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Reajuste de Preço em Lote com prévia</strong><span>Filtre por categoria ou marca, simule o percentual com arredondamento e confira a nova margem antes de aplicar.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/papelaria_etiquetas_miudezas.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Código interno e Etiquetas para Miudezas" data-prova-legenda="Gere códigos internos seguros para botões, fitas e lápis avulso e imprima etiquetas em lote na térmica ou folha A4." data-prova-alt="Tela de Etiquetas do Fluxo Papelaria com miudezas, gerador de código interno e opções de impressão em lote"><img src="../assets/img/provas/papelaria_etiquetas_miudezas.webp" alt="Tela de Etiquetas do Fluxo Papelaria com miudezas, gerador de código interno e opções de impressão em lote" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Código interno e Etiquetas para Miudezas</strong><span>Gere códigos internos seguros para botões, fitas e lápis avulso e imprima etiquetas em lote na térmica ou folha A4.</span></figcaption></figure></li>
         </ul>

@@ -43,3 +43,13 @@
   .telas-celular { gap: 10px; }
   .telas-celular img { border-width: 4px; border-radius: 18px; }
 }
+
+/* Galeria do aplicativo: 4 celulares da mesma altura (2 por linha no celular). */
+.galeria-celular { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; }
+.galeria-celular img { display: block; width: 100%; max-width: 270px; height: auto; margin: 0 auto 16px; border: 6px solid #0f172a; border-radius: 26px; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22); }
+.galeria-celular h3 { margin: 0 0 4px; font-size: 1.05rem; text-align: center; }
+.galeria-celular p { margin: 0; color: #475569; font-size: 0.95rem; text-align: center; }
+@media (max-width: 900px) {
+  .galeria-celular { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .galeria-celular img { border-width: 4px; border-radius: 18px; }
+}

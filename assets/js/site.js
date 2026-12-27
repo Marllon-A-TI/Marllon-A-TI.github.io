@@ -134,6 +134,20 @@
     }
   }
 
+  /* Galerias curtas: depois que a página abriu, busca as telas que faltam para ninguém rolar até um cartão vazio.
+     Quem está economizando dados continua recebendo cada tela só quando chega perto dela. */
+  function adiantarGalerias() {
+    var rede = navigator.connection || {};
+    var imagens = document.querySelectorAll(".provas-grade-alinhada img[loading=lazy], .galeria-celular img[loading=lazy]");
+    if (rede.saveData || imagens.length > 12) {
+      return;
+    }
+    window.setTimeout(function () {
+      Array.prototype.forEach.call(imagens, function (img) { img.loading = "eager"; });
+    }, 600);
+  }
+  window.addEventListener("load", adiantarGalerias);
+
   /* No celular e no /assinar/ o botão fica dentro da barra do topo: ali ele nunca passa por cima de texto nem do Total.
      No computador, nas outras páginas, continua flutuando no canto. Página sem barra: vai para o fim da página, no fluxo. */
   function posicionarWhats(botao) {
@@ -297,6 +311,12 @@
       ["camelo", "Camelô & Ambulante (App)", "Só no celular, sem computador"]
     ]]
   ];
+
+  /* Pasta → nome do sistema, para o conversao.js dizer no WhatsApp de qual página a pessoa veio. */
+  window.FLUXO_SISTEMAS = {};
+  MEGA_COLUNAS.forEach(function (coluna) {
+    coluna[1].forEach(function (s) { window.FLUXO_SISTEMAS[s[0]] = s[1].replace(" (App)", ""); });
+  });
 
   function montarMegaMenu(aqui) {
     var painel = el("div", "mega");
@@ -1074,7 +1094,7 @@
       demos[j].addEventListener("click", function (ev) {
         var href = String(ev.currentTarget.getAttribute("href") || "");
         var vDemo = href.indexOf("banho-tosa") >= 0 ? "banho_tosa"
-          : (href.indexOf("mercado") >= 0 ? "mercado" : href.indexOf("papelaria") >= 0 ? "papelaria" : href.indexOf("beleza") >= 0 ? "servicos_salao" : href.indexOf("acaiteria") >= 0 ? "acaiteria" : href.indexOf("release-moda") >= 0 ? "moda" : href.indexOf("release-construcao") >= 0 ? "construcao" : href.indexOf("release-assistencia") >= 0 ? "assistencia" : href.indexOf("release-adega") >= 0 ? "adega" : href.indexOf("release-lanchonete") >= 0 ? "lanchonete" : href.indexOf("hortifruti") >= 0 ? "hortifruti"
+          : (href.indexOf("mercado") >= 0 ? "mercado" : href.indexOf("papelaria") >= 0 ? "papelaria" : href.indexOf("beleza") >= 0 ? "servicos_salao" : href.indexOf("acaiteria") >= 0 ? "acaiteria" : href.indexOf("moda") >= 0 ? "moda" : href.indexOf("construcao") >= 0 ? "construcao" : href.indexOf("assistencia") >= 0 ? "assistencia" : href.indexOf("adega") >= 0 ? "adega" : href.indexOf("lanchonete") >= 0 ? "lanchonete" : href.indexOf("camelo") >= 0 ? "camelo" : href.indexOf("hortifruti") >= 0 ? "hortifruti"
             : (href.indexOf("perfumaria") >= 0 ? "perfumaria" : "petshop"));
         enviarEventoFunil("demo_iniciado", vDemo);
       });

@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/conversao.js" defer></script>
   <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
@@ -47,10 +48,12 @@
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
         <li><a class="menu-sistemas" data-mega-sistemas href="../#ofertas">Sistemas</a></li>
+        <li><a href="../equipamentos/">Equipamentos</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=hortifruti&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
+        <li><a class="menu-testar" href="../hortifruti/#download">Testar grátis</a></li>
       </ul>
     </div>
   </header>
@@ -61,9 +64,9 @@
         <div>
           <span class="selo">Novo · Plano Único Completo · R$ 49,99/mês</span>
           <h1 class="ed-display">Feito para o ritmo do Hortifrúti, Sacolão e Mercearia.</h1>
-          <p class="lead">Balcão de Vendas <strong>Modo Caixa Rápido (Express)</strong> por código PLU, leitor de barras e etiqueta de balança com tara em 1 clique, <strong>Suporte Universal a Balanças (novas e antigas — cabo serial, adaptador USB ou balança em modo teclado)</strong>, <strong>Alteração de Preços do Dia</strong>, <strong>Entrada Rápida CEASA</strong>, <strong>Tabela PLU</strong>, <strong>Troco Rápido</strong>, Perdas &amp; Quebras no Lucro Real, Encarte do Dia e NFC-e pronta para 2027 (Regras Fiscais por Categoria). Tudo incluso por R$ 49,99/mês.</p>
+          <p class="lead">Caixa rápido por código PLU, leitor de barras e <strong>etiqueta de balança com tara em 1 clique</strong>. Mude os preços do dia de uma vez, lance a compra da CEASA e veja o que venceu ou estragou <strong>sair do lucro de verdade</strong>. Balança nova ou antiga, por cabo ou USB.</p>
           <div class="botoes">
-            <a class="botao botao-primario" href="../demo/hortifruti/">Testar Demo Interativo Agora</a>
+            <a class="botao botao-primario" href="../demo/hortifruti/">Testar a demonstração</a>
             <a class="botao botao-contorno-claro" href="#download" data-download-hortifruti data-download-direto-hortifruti>Baixar e testar 3 dias grátis</a>
             <a class="botao botao-contorno-claro" href="../assinar/?oferta=hortifruti&amp;isolado=1">Assinar por R$ 49,99/mês</a>
           </div>
@@ -162,7 +165,7 @@
           <h2 class="ed-titulo">Veja o Fluxo Hortifrúti &amp; Mercearia por dentro</h2>
           <p>Capturas reais sobre loja de exemplo. Clique em qualquer imagem para ampliar em tela cheia.</p>
         </div>
-        <ul class="provas-grade">
+        <ul class="provas-grade provas-grade-alinhada">
           <li>
             <figure class="prova-cartao">
               <button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/hortifruti_dashboard.webp" data-prova-largura="1280" data-prova-altura="800" data-prova-titulo="Painel do Hortifrúti &amp; Mercearia" data-prova-legenda="Vendas pagas hoje, perdas e quebras de perecíveis no Lucro Real e resumo das formas de pagamento." data-prova-alt="Painel do Fluxo Hortifrúti e Mercearia com indicadores do dia, vendas da semana e cartão de perdas e quebras"><img src="../assets/img/provas/hortifruti_dashboard.webp" alt="Painel do Fluxo Hortifrúti e Mercearia com indicadores do dia, vendas da semana e cartão de perdas e quebras" width="1280" height="800" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button>
@@ -265,7 +268,7 @@
     <section class="secao secao-alt" id="download">
       <div class="recipiente">
         <div class="secao-cabeca">
-          <span class="sobretitulo">Download grátis · v0.15.0</span>
+          <span class="sobretitulo">Download grátis</span>
           <h2>Baixe o Fluxo Hortifrúti &amp; Mercearia e teste 3 dias grátis</h2>
           <p>A instalação custa R$ 0,00 e leva poucos minutos em qualquer computador Windows 10 ou 11 (64 bits).</p>
         </div>

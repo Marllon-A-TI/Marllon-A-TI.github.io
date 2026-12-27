@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/conversao.js" defer></script>
   <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
@@ -47,10 +48,12 @@
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
         <li><a class="menu-sistemas" data-mega-sistemas href="../#ofertas">Sistemas</a></li>
+        <li><a href="../equipamentos/">Equipamentos</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=adega&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
+        <li><a class="menu-testar" href="../adega/#download">Testar grátis</a></li>
       </ul>
     </div>
   </header>
@@ -63,7 +66,7 @@
           <h1 class="ed-display">Gelada no preço certo, casco no nome certo e combo sem furo no estoque.</h1>
           <p class="lead">Sistema para <strong>adegas, distribuidoras e depósitos de bebidas</strong>: preço natural e gelada, controle de casco retornável, Kit Festa e entrega da noite, tudo no mesmo caixa.</p>
           <div class="botoes">
-            <a class="botao botao-primario" href="../demo/adega/">Testar a demonstração agora</a>
+            <a class="botao botao-primario" href="../demo/adega/">Testar a demonstração</a>
             <a class="botao botao-contorno-claro" href="#download" data-download-adega data-download-direto-adega>Baixar e testar 3 dias grátis</a>
             <a class="botao botao-contorno-claro" href="../assinar/?oferta=adega&amp;isolado=1">Assinar por R$ 49,99/mês</a>
           </div>
@@ -72,6 +75,12 @@
             <li>Instalação R$ 0,00 · 3 dias grátis sem cartão</li>
             <li>NFC-e RJ inclusa · 0% de comissão no /loja/</li>
           </ul>
+          <ul class="heroi-completo">
+            <li><strong>Gelada ou natural</strong>2 preços no mesmo produto</li>
+            <li><strong>Casco no nome certo</strong>quem levou e quanto deve</li>
+            <li><strong>Kit Festa</strong>o combo baixa cada item</li>
+          </ul>
+          <p class="selo-confianca"><strong>Notas ilimitadas (sem cobrança por nota emitida)</strong></p>
         </div>
 
         <figure class="janela janela-real" data-inclinar>
@@ -154,9 +163,10 @@
           <h2 class="ed-titulo">Veja o Fluxo Adega por dentro</h2>
           <p>Telas reais do sistema com dados de exemplo. Clique em qualquer tela para ampliar.</p>
         </div>
-        <ul class="provas-grade">
+        <ul class="provas-grade provas-grade-alinhada">
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/adega_controle_cascos.webp" data-prova-largura="1366" data-prova-altura="1000" data-prova-titulo="Controle de cascos retornáveis" data-prova-legenda="Quem está devendo garrafa, quanto vale e quantos vazios há na loja. Receba o casco em 1 clique e devolva a caução." data-prova-alt="Tela Cascos Retornáveis do Fluxo Adega com vazios na loja, cascos com clientes e o botão Receber casco"><img src="../assets/img/provas/adega_controle_cascos.webp" alt="Tela Cascos Retornáveis do Fluxo Adega com vazios na loja, cascos com clientes e o botão Receber casco" width="1366" height="1000" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Cascos na ponta do lápis</strong><span>Quem está devendo, quanto vale e quantos vazios há na loja.</span></figcaption></figure></li>
-          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/adega_combos_festa.webp" data-prova-largura="1366" data-prova-altura="640" data-prova-titulo="Combos e Kit Festa com baixa de cada item" data-prova-legenda="Preço fechado, itens de dentro e quantos dá para montar com o estoque de agora. A venda baixa todos os itens ou nenhum." data-prova-alt="Tela Combos e Kit Festa do Fluxo Adega com três combos, os itens de cada um e quantos dá para montar"><img src="../assets/img/provas/adega_combos_festa.webp" alt="Tela Combos e Kit Festa do Fluxo Adega com três combos, os itens de cada um e quantos dá para montar" width="1366" height="640" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Combos que baixam cada item</strong><span>Vende o combo inteiro ou não vende: nenhum item fica errado no estoque.</span></figcaption></figure></li>
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/adega_combos_festa.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Combos e Kit Festa com baixa de cada item" data-prova-legenda="Preço fechado, itens de dentro e quantos dá para montar com o estoque de agora. A venda baixa todos os itens ou nenhum." data-prova-alt="Tela Combos e Kit Festa do Fluxo Adega com três combos, os itens de cada um e quantos dá para montar"><img src="../assets/img/provas/adega_combos_festa.webp" alt="Tela Combos e Kit Festa do Fluxo Adega com três combos, os itens de cada um e quantos dá para montar" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Combos que baixam cada item</strong><span>Vende o combo inteiro ou não vende: nenhum item fica errado no estoque.</span></figcaption></figure></li>
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/adega_abrir_fardo.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Fardo aberto em unidades" data-prova-legenda="O fardo fechado vira latas soltas com o custo certo, e cada abertura fica registrada." data-prova-alt="Tela de abertura de fardo do Fluxo Adega com a abertura de um fardo de cerveja registrada e o custo por unidade"><img src="../assets/img/provas/adega_abrir_fardo.webp" alt="Tela de abertura de fardo do Fluxo Adega com a abertura de um fardo de cerveja registrada e o custo por unidade" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Fardo aberto em unidades</strong><span>O fardo fechado vira latas soltas com o custo certo, e cada abertura fica registrada.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/adega_loja_delivery.webp" data-prova-largura="1366" data-prova-altura="1120" data-prova-titulo="Catálogo Online para o delivery da noite" data-prova-legenda="A página /loja/ aberta à noite, com bebida natural ou gelada, combos e o aviso de venda só para maiores de 18 anos." data-prova-alt="Catálogo Online da Adega Modelo aberto à noite, com combos, cervejas natural e gelada e aviso de maiores de 18 anos"><img src="../assets/img/provas/adega_loja_delivery.webp" alt="Catálogo Online da Adega Modelo aberto à noite, com combos, cervejas natural e gelada e aviso de maiores de 18 anos" width="1366" height="1120" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Catálogo aberto à noite</strong><span>O cliente escolhe natural ou gelada e o pedido chega montado no WhatsApp.</span></figcaption></figure></li>
         </ul>
       </div>

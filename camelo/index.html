@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/camelo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/conversao.js" defer></script>
   <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/promocoes_estado.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fluxo Camelô & Ambulante","operatingSystem":"Android, iOS","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"29.99","priceCurrency":"BRL"}}</script>
@@ -45,10 +46,12 @@
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
         <li><a class="menu-sistemas" data-mega-sistemas href="../#ofertas">Sistemas</a></li>
+        <li><a href="../equipamentos/">Equipamentos</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=camelo&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
+        <li><a class="menu-testar" href="../app-camelo/">Testar grátis</a></li>
       </ul>
     </div>
   </header>
@@ -70,6 +73,12 @@
             <li>3 dias grátis, sem cartão</li>
             <li>Android e iPhone</li>
           </ul>
+          <ul class="heroi-completo">
+            <li><strong>Venda em 2 toques</strong>com o troco já na tela</li>
+            <li><strong>Lucro livre do dia</strong>separado do dinheiro da mercadoria</li>
+            <li><strong>Fiado anotado</strong>cobrança pronta no WhatsApp</li>
+          </ul>
+          <p class="selo-confianca"><strong>Suas vendas ficam só no seu celular</strong></p>
         </div>
         <figure>
           <div class="telas-celular">
@@ -132,7 +141,38 @@
       </div>
     </section>
 
-    <section class="secao">
+    <section class="secao" id="telas-camelo">
+      <div class="recipiente">
+        <div class="secao-cabeca">
+          <h2 class="ed-titulo">Veja o aplicativo por dentro</h2>
+          <p>Telas reais com uma banca de exemplo.</p>
+        </div>
+        <ul class="galeria-celular">
+          <li>
+            <img src="../assets/img/camelo/tela_compras.webp" width="780" height="1500" alt="Tela Compras do Fluxo Camelô com 20 garrafinhas por R$ 120,00, custo de R$ 6,00 e sobra de R$ 9,00 por unidade" loading="lazy" decoding="async">
+            <h3>Lote vira custo por unidade</h3>
+            <p>Digite quantas comprou e quanto pagou: o aplicativo diz quanto custou cada uma e quanto sobra na venda.</p>
+          </li>
+          <li>
+            <img src="../assets/img/camelo/tela_fiado.webp" width="780" height="1500" alt="Tela Fiado do Fluxo Camelô com o total na rua e os botões Cobrar no WhatsApp e Recebi" loading="lazy" decoding="async">
+            <h3>Fiado com cobrança pronta</h3>
+            <p>Quem levou, quanto deve e a mensagem para cobrar no WhatsApp.</p>
+          </li>
+          <li>
+            <img src="../assets/img/camelo/tela_gastos.webp" width="780" height="1500" alt="Tela Gastos do Fluxo Camelô com os botões Passagem, Almoço e Embalagem e o total do dia" loading="lazy" decoding="async">
+            <h3>Gastos da rua em segundos</h3>
+            <p>Passagem, almoço e embalagem saem do resultado do dia.</p>
+          </li>
+          <li>
+            <img src="../assets/img/camelo/tela_fechamento.webp" width="780" height="1500" alt="Tela Hoje do Fluxo Camelô com o lucro livre para casa e o botão Copiar fechamento para o WhatsApp" loading="lazy" decoding="async">
+            <h3>Fechamento do dia</h3>
+            <p>O lucro que é seu e o resumo pronto para copiar.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao faixa-clara">
       <div class="recipiente conta-dia">
         <div>
           <h2 class="ed-titulo">Dinheiro na mão ainda não é lucro</h2>
@@ -151,7 +191,7 @@
       </div>
     </section>
 
-    <section class="secao faixa-clara" id="planos">
+    <section class="secao" id="planos">
       <div class="recipiente">
         <div class="secao-cabeca">
           <h2 class="ed-titulo">Um preço só, sem parte das suas vendas</h2>
@@ -182,7 +222,7 @@
       </div>
     </section>
 
-    <section class="secao" id="instalar">
+    <section class="secao faixa-clara" id="instalar">
       <div class="recipiente">
         <div class="secao-cabeca">
           <h2 class="ed-titulo">Para começar, só o celular</h2>
@@ -207,7 +247,7 @@
       </div>
     </section>
 
-    <section class="secao faixa-clara" id="perguntas">
+    <section class="secao" id="perguntas">
       <div class="recipiente">
         <div class="secao-cabeca">
           <h2 class="ed-titulo">Perguntas de quem vende na rua</h2>

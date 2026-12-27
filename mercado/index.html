@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/conversao.js" defer></script>
   <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
@@ -47,10 +48,12 @@
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
         <li><a class="menu-sistemas" data-mega-sistemas href="../#ofertas">Sistemas</a></li>
+        <li><a href="../equipamentos/">Equipamentos</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=mercado&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
+        <li><a class="menu-testar" href="../mercado/#download">Testar grátis</a></li>
       </ul>
     </div>
   </header>
@@ -63,7 +66,7 @@
           <h1 class="ed-display">Leve 3, pague 2. O caixa faz a conta.</h1>
           <p class="lead">Sistema para mercado de bairro, mercearia e loja de bebidas. Promoção calculada na hora, preço no corredor para o cliente e fardo que vira unidade em 1 clique.</p>
           <div class="botoes">
-            <a class="botao botao-primario" href="../demo/mercado/">Testar a demonstração agora</a>
+            <a class="botao botao-primario" href="../demo/mercado/">Testar a demonstração</a>
             <a class="botao botao-contorno-claro" href="#download" data-download-mercado data-download-direto-mercado>Baixar e testar 3 dias grátis</a>
             <a class="botao botao-contorno-claro" href="../assinar/?oferta=mercado&amp;isolado=1">Assinar por R$ 49,99/mês</a>
           </div>
@@ -72,12 +75,17 @@
             <li>3 dias grátis sem cartão</li>
             <li>7 dias com código de parceiro</li>
           </ul>
+          <ul class="heroi-completo">
+            <li><strong>Promoção no caixa</strong>Leve 3 Pague 2 calculado na hora</li>
+            <li><strong>Preço no corredor</strong>o cliente consulta sozinho</li>
+            <li><strong>Fardo vira unidade</strong>1 clique, com o custo certo</li>
+          </ul>
           <p class="selo-confianca"><strong>Notas ilimitadas (sem cobrança por nota emitida)</strong></p>
         </div>
 
         <figure class="janela janela-real" data-inclinar>
           <div class="janela-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/mercado_pdv_promocao.webp" data-prova-largura="1366" data-prova-altura="1180" data-prova-titulo="Leve 3, pague 2 aplicado no caixa" data-prova-legenda="Três refrigerantes de sabores diferentes: a promoção entra sozinha e o cliente vê quanto economizou." data-prova-alt="Balcão de vendas do Fluxo Mercado com três refrigerantes e a promoção leve 3 pague 2 descontada no total"><img src="../assets/img/provas/mercado_pdv_promocao.webp" alt="Balcão de vendas do Fluxo Mercado com três refrigerantes e a promoção leve 3 pague 2 descontada no total" width="1366" height="1180" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
+          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/mercado_pdv_promocao.webp" data-prova-largura="1366" data-prova-altura="1060" data-prova-titulo="Leve 3, pague 2 aplicado no caixa" data-prova-legenda="Três refrigerantes de sabores diferentes: a promoção entra sozinha e o cliente vê quanto economizou." data-prova-alt="Balcão de vendas do Fluxo Mercado com três refrigerantes e a promoção leve 3 pague 2 descontada no total"><img src="../assets/img/provas/mercado_pdv_promocao.webp" alt="Balcão de vendas do Fluxo Mercado com três refrigerantes e a promoção leve 3 pague 2 descontada no total" width="1366" height="1060" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
           <figcaption class="janela-legenda">Tela real do Fluxo Mercado · dados de exemplo · <a href="../por-dentro/">ver todas as telas reais</a></figcaption>
         </figure>
       </div>
@@ -155,7 +163,8 @@
           <h2 class="ed-titulo">Veja o Fluxo Mercado por dentro</h2>
           <p>Telas reais com dados de exemplo. Clique para ampliar.</p>
         </div>
-        <ul class="provas-grade">
+        <ul class="provas-grade provas-grade-alinhada">
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/mercado_painel_dia.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Painel do dia do mercado" data-prova-legenda="Vendas, saldo, compromissos dos próximos 7 dias, perdas e lotes vencendo na mesma tela." data-prova-alt="Painel do dia do Fluxo Mercado com vendas pagas, saldo, compromissos, perdas e formas de pagamento"><img src="../assets/img/provas/mercado_painel_dia.webp" alt="Painel do dia do Fluxo Mercado com vendas pagas, saldo, compromissos, perdas e formas de pagamento" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Painel do dia do mercado</strong><span>Vendas, saldo, compromissos dos próximos 7 dias, perdas e lotes vencendo na mesma tela.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/mercado_promocoes.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Promoções do caixa" data-prova-legenda="Leve X, pague Y e pack com preço fechado: escolha os produtos, o período e o caixa faz a conta." data-prova-alt="Tela de promoções do Fluxo Mercado com uma oferta leve 3 pague 2 e um pack de 6 cervejas"><img src="../assets/img/provas/mercado_promocoes.webp" alt="Tela de promoções do Fluxo Mercado com uma oferta leve 3 pague 2 e um pack de 6 cervejas" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Promoções do caixa</strong><span>Leve X, pague Y e pack com preço fechado: escolha os produtos, o período e o caixa faz a conta.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/mercado_busca_preco.webp" data-prova-largura="1366" data-prova-altura="768" data-prova-titulo="Busca-Preço para o cliente" data-prova-legenda="O cliente passa o produto no leitor e vê o preço e a promoção em letra grande, sem chamar ninguém." data-prova-alt="Tela de consulta de preço do Fluxo Mercado com o nome do produto, o preço grande e a promoção do dia"><img src="../assets/img/provas/mercado_busca_preco.webp" alt="Tela de consulta de preço do Fluxo Mercado com o nome do produto, o preço grande e a promoção do dia" width="1366" height="768" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Busca-Preço para o cliente</strong><span>O cliente passa o produto no leitor e vê o preço e a promoção em letra grande, sem chamar ninguém.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/mercado_abrir_fardo.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Abrir Fardo → Unidade" data-prova-legenda="Abriu o fardo na gôndola? O estoque baixa 1 fechado e soma as unidades, com o custo de cada uma." data-prova-alt="Tela Abrir Fardo do Fluxo Mercado com o fardo, as unidades soltas e o histórico de aberturas"><img src="../assets/img/provas/mercado_abrir_fardo.webp" alt="Tela Abrir Fardo do Fluxo Mercado com o fardo, as unidades soltas e o histórico de aberturas" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Abrir Fardo → Unidade</strong><span>Abriu o fardo na gôndola? O estoque baixa 1 fechado e soma as unidades, com o custo de cada uma.</span></figcaption></figure></li>

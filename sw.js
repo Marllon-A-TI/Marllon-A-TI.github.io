@@ -45,11 +45,13 @@
  *   precache) e gancho dos vídeos por sistema (dados/videos_vertentes.json, sempre da rede).
  * Comerciais do Fluxo Banho & Tosa retirados até a remontagem aprovada: /banho-tosa/ mostra só as provas reais.
  * Painel suspenso de "Sistemas" no menu, página própria do Combo Pet (/combo-pet/) e tabela das 15 ofertas (/comparar/).
+ * Barra do topo larga com Equipamentos e Testar grátis, 15 páginas no mesmo padrão e conversao.js (anúncios, desligado sem IDs).
+ * Endereço de página sem a barra final ("/adega") volta a abrir para quem já tem o modo offline instalado.
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-27-v0170f";
+var VERSAO = "fluxo-site-v2026-12-27-v0170g";
 /* Caches que não são do modo offline do site e nunca podem ser apagados (prazo do teste grátis dos apps de celular). */
 var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1", "fluxo-camelo-espelho-v1"];
 var ARQUIVOS = [
@@ -64,6 +66,7 @@ var ARQUIVOS = [
   "./assets/img/marcas/moda.svg",
   "./assets/img/marcas/papelaria.svg",
   "./assets/img/marcas/perfumaria.svg",
+  "./assets/js/conversao.js",
   "./assets/js/videos_vertente.js",
   "./acaiteria/index.html",
   "./camelo/index.html",
@@ -548,6 +551,9 @@ self.addEventListener("fetch", function (ev) {
     ev.respondWith(
       fetch(req.mode === "navigate" ? new Request(req.url, { cache: "no-cache", credentials: "same-origin" })
         : new Request(req, { cache: "no-cache" })).then(function (resp) {
+        if (req.mode === "navigate" && resp.redirected) {
+          return Response.redirect(resp.url, 302); /* "/adega" → "/adega/": o navegador recusa a resposta já redirecionada */
+        }
         return guardar(req, resp);
       }).catch(function () {
         return doCache(req);

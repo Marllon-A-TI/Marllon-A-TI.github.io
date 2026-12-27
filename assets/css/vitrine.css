@@ -523,3 +523,14 @@ body.vit-com-barra {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@media (min-width: 1200px) {
+  .vit-grade {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .vit-grade .vit-item {
+    padding: 20px;
+  }
+}

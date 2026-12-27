@@ -14,6 +14,10 @@
   var apiBaseUrl = USAR_DOMINIO_API_PROPRIO ? API_BASE_DOMINIO_PROPRIO : API_BASE_CLOUD_RUN;
 
   window.FLUXO_SITE_CONFIG = Object.freeze({
+    /* Anúncios pagos: vazio = nenhum script de fora do site. Passo a passo em TRAFEGO_PAGO_IDS.md. */
+    META_PIXEL_ID: "",
+    GOOGLE_ADS_ID: "",
+    GOOGLE_ADS_LABEL_LEAD: "",
     /* Controle central da URL base da API pública (Cloud Run atual <-> https://api.erpfluxo.com.br). */
     usarDominioApiProprio: USAR_DOMINIO_API_PROPRIO,
     apiBaseUrl: apiBaseUrl,

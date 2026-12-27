@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/conversao.js" defer></script>
   <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
@@ -47,10 +48,12 @@
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
         <li><a class="menu-sistemas" data-mega-sistemas href="../#ofertas">Sistemas</a></li>
+        <li><a href="../equipamentos/">Equipamentos</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=servicos_salao&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
+        <li><a class="menu-testar" href="../beleza/#download">Testar grátis</a></li>
       </ul>
     </div>
   </header>
@@ -61,9 +64,9 @@
         <div>
           <span class="selo">Novo · Plano Único Completo · R$ 49,99/mês</span>
           <h1 class="ed-display">Agenda cheia, comissões exatas e clube de clientes — sem taxa por profissional.</h1>
-          <p class="lead">Sistema adaptável em 1 clique para <strong>barbearias, salões de beleza, esmalterias, estúdios de cílios/sobrancelhas e clínicas de estética</strong>. Profissionais ilimitados, Clube &amp; Pacotes, Lei do Salão Parceiro, salas/cabines e ficha técnica com fotos Antes/Depois no próprio computador.</p>
+          <p class="lead">Para <strong>barbearias, salões, esmalterias, estúdios de cílios e clínicas de estética</strong>. Agenda por profissional e cabine, clube e pacotes, comissão pela Lei do Salão Parceiro e ficha com fotos Antes/Depois guardadas no próprio computador.</p>
           <div class="botoes">
-            <a class="botao botao-primario" href="../demo/beleza/">Testar a demonstração agora</a>
+            <a class="botao botao-primario" href="../demo/beleza/">Testar a demonstração</a>
             <a class="botao botao-contorno-claro" href="#download" data-download-beleza data-download-direto-beleza>Baixar e testar 3 dias grátis</a>
             <a class="botao botao-contorno-claro" href="../assinar/?oferta=servicos_salao&amp;isolado=1">Assinar por R$ 49,99/mês</a>
           </div>
@@ -72,12 +75,17 @@
             <li>3 dias grátis sem cartão (7 dias com parceiro)</li>
             <li>Qualquer maquininha · cancelamento livre</li>
           </ul>
+          <ul class="heroi-completo">
+            <li><strong>Agenda sem conflito</strong>por profissional, sala e cabine</li>
+            <li><strong>Comissão exata</strong>taxa e insumo já descontados</li>
+            <li><strong>Clube &amp; pacotes</strong>saldo de sessões sem caderno</li>
+          </ul>
           <p class="selo-confianca"><strong>Clube de Assinatura, Pacotes e Comissões Salão Parceiro já incluídos</strong></p>
         </div>
 
         <figure class="janela janela-real" data-inclinar>
           <div class="janela-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/salao_agenda_salas.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Agenda por profissional, salas/cabines e sinal Pix" data-prova-legenda="Grade por profissional com bloqueio automático de conflito de cadeira e cabine, encaixe por ordem de chegada e lembrete no WhatsApp." data-prova-alt="Agenda diária do Fluxo Beleza, Barbearia e Estética com profissionais, salas e cabines, encaixe e sinal Pix local"><img src="../assets/img/provas/salao_agenda_salas.webp" alt="Agenda diária do Fluxo Beleza, Barbearia e Estética com profissionais, salas e cabines, encaixe e sinal Pix local" width="1366" height="860" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
+          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/salao_agenda_salas.webp" data-prova-largura="1366" data-prova-altura="980" data-prova-titulo="Agenda por profissional, salas/cabines e sinal Pix" data-prova-legenda="Grade por profissional com bloqueio automático de conflito de cadeira e cabine, encaixe por ordem de chegada e lembrete no WhatsApp." data-prova-alt="Agenda diária do Fluxo Beleza, Barbearia e Estética com profissionais, salas e cabines, encaixe e sinal Pix local"><img src="../assets/img/provas/salao_agenda_salas.webp" alt="Agenda diária do Fluxo Beleza, Barbearia e Estética com profissionais, salas e cabines, encaixe e sinal Pix local" width="1366" height="980" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
           <figcaption class="janela-legenda">Tela real do Fluxo Beleza · dados de exemplo · <a href="../por-dentro/">ver todas as telas reais</a></figcaption>
         </figure>
       </div>
@@ -187,8 +195,9 @@
           <h2 class="ed-titulo">Veja o Fluxo Beleza por dentro</h2>
           <p>Telas reais com dados de exemplo. Clique para ampliar.</p>
         </div>
-        <ul class="provas-grade">
-          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/salao_comanda_comissoes.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Comanda multiprofissional e Comissões (Salão Parceiro)" data-prova-legenda="Extrato individual por profissional com dedução opcional de taxa da maquininha e custo de insumo, pronto para acerto Salão Parceiro ou MEI." data-prova-alt="Tela de Comissões do Fluxo Beleza mostrando comanda multiprofissional, dedução de taxa e insumo e extrato por profissional"><img src="../assets/img/provas/salao_comanda_comissoes.webp" alt="Tela de Comissões do Fluxo Beleza mostrando comanda multiprofissional, dedução de taxa e insumo e extrato por profissional" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Comanda multiprofissional e Comissões</strong><span>Dedução opcional de taxa da maquininha e insumo com extrato auditado por profissional.</span></figcaption></figure></li>
+        <ul class="provas-grade provas-grade-alinhada">
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/salao_comanda_aberta.webp" data-prova-largura="1366" data-prova-altura="840" data-prova-titulo="Comanda com vários profissionais" data-prova-legenda="Serviço e produto na mesma comanda, com o profissional, o pacote usado e a comissão de cada item." data-prova-alt="Comanda aberta do Fluxo Beleza com corte pago pelo clube, pomada de revenda, comissão e fechamento em Pix"><img src="../assets/img/provas/salao_comanda_aberta.webp" alt="Comanda aberta do Fluxo Beleza com corte pago pelo clube, pomada de revenda, comissão e fechamento em Pix" width="1366" height="840" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Comanda com vários profissionais</strong><span>Serviço e produto na mesma comanda, com o profissional, o pacote usado e a comissão de cada item.</span></figcaption></figure></li>
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/salao_comanda_comissoes.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Comanda multiprofissional e Comissões (Salão Parceiro)" data-prova-legenda="Extrato individual por profissional com dedução opcional de taxa da maquininha e custo de insumo, pronto para acerto Salão Parceiro ou MEI." data-prova-alt="Tela de Comissões do Fluxo Beleza mostrando comanda multiprofissional, dedução de taxa e insumo e extrato por profissional"><img src="../assets/img/provas/salao_comanda_comissoes.webp" alt="Tela de Comissões do Fluxo Beleza mostrando comanda multiprofissional, dedução de taxa e insumo e extrato por profissional" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Comissão de cada profissional</strong><span>Dedução opcional de taxa da maquininha e insumo com extrato auditado por profissional.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/salao_clube_pacotes.webp" data-prova-largura="1366" data-prova-altura="840" data-prova-titulo="Clube de Assinatura Mensal e Pacotes de Sessões" data-prova-legenda="Controle clubes mensais (ex.: Corte 4x/mês) e pacotes (ex.: 10 sessões) com baixa automática de créditos e rateio de comissão." data-prova-alt="Tela de Clube de Assinatura e Pacotes de Sessões do Fluxo Beleza com saldo de sessões, situação e rateio de comissão"><img src="../assets/img/provas/salao_clube_pacotes.webp" alt="Tela de Clube de Assinatura e Pacotes de Sessões do Fluxo Beleza com saldo de sessões, situação e rateio de comissão" width="1366" height="840" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Clube de Assinatura &amp; Pacotes</strong><span>Saldo automático de sessões, situação em dia/atrasado e rateio de comissão para a equipe.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/salao_ficha_retorno.webp" data-prova-largura="1366" data-prova-altura="920" data-prova-titulo="Ficha Técnica, Anamnese e Termo de Consentimento (LGPD)" data-prova-legenda="Guarde fórmula de tintura, mapa de cílios, anamnese estética, Termo em PDF e Fotos Antes/Depois 100% locais com consentimento." data-prova-alt="Ficha Técnica e Anamnese do Fluxo Beleza com fórmula de tintura, mapa de cílios, aviso estético e fotos locais"><img src="../assets/img/provas/salao_ficha_retorno.webp" alt="Ficha Técnica e Anamnese do Fluxo Beleza com fórmula de tintura, mapa de cílios, aviso estético e fotos locais" width="1366" height="920" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Ficha Técnica, Anamnese &amp; Fotos Locais</strong><span>Fórmula de tintura, mapa de cílios, Termo PDF e Antes/Depois com consentimento no computador.</span></figcaption></figure></li>
         </ul>

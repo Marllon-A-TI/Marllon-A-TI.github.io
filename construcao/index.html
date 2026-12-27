@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/conversao.js" defer></script>
   <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
@@ -47,10 +48,12 @@
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
         <li><a class="menu-sistemas" data-mega-sistemas href="../#ofertas">Sistemas</a></li>
+        <li><a href="../equipamentos/">Equipamentos</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=construcao&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
+        <li><a class="menu-testar" href="../construcao/#download">Testar grátis</a></li>
       </ul>
     </div>
   </header>
@@ -63,7 +66,7 @@
           <h1 class="ed-display">O piso na conta certa. O cimento na obra, com o saldo sempre anotado.</h1>
           <p class="lead">Sistema para <strong>depósitos de material de construção e lojas de ferragens</strong>: calculadora de m², venda por metro, m², quilo e litro, entrega em obra por viagens e orçamento que vira venda, tudo no mesmo caixa.</p>
           <div class="botoes">
-            <a class="botao botao-primario" href="../demo/construcao/">Testar a demonstração agora</a>
+            <a class="botao botao-primario" href="../demo/construcao/">Testar a demonstração</a>
             <a class="botao botao-contorno-claro" href="#download" data-download-construcao data-download-direto-construcao>Baixar e testar 3 dias grátis</a>
             <a class="botao botao-contorno-claro" href="../assinar/?oferta=construcao&amp;isolado=1">Assinar por R$ 49,99/mês</a>
           </div>
@@ -72,11 +75,17 @@
             <li>Instalação R$ 0,00 · 3 dias grátis sem cartão</li>
             <li>NFC-e RJ inclusa · 0% de comissão no /loja/</li>
           </ul>
+          <ul class="heroi-completo">
+            <li><strong>Conta de m²</strong>caixas certas, já com a quebra</li>
+            <li><strong>Venda fracionada</strong>metro, m², quilo e litro</li>
+            <li><strong>Entrega em viagens</strong>saldo de cada obra anotado</li>
+          </ul>
+          <p class="selo-confianca"><strong>Notas ilimitadas (sem cobrança por nota emitida)</strong></p>
         </div>
 
         <figure class="janela janela-real" data-inclinar>
           <div class="janela-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/construcao_calculadora_m2.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Calculadora de m²: das medidas às caixas de piso" data-prova-legenda="Largura × comprimento com a margem de quebra. O sistema arredonda para a caixa fechada e leva para a venda ou o orçamento." data-prova-alt="Calculadora de m² do Fluxo Construção com porcelanato, 4 por 5 metros, 10% de quebra e o resultado de 11 caixas"><img src="../assets/img/provas/construcao_calculadora_m2.webp" alt="Calculadora de m² do Fluxo Construção com porcelanato, 4 por 5 metros, 10% de quebra e o resultado de 11 caixas" width="1366" height="820" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
+          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/construcao_pdv_fracionado.webp" data-prova-largura="1366" data-prova-altura="1060" data-prova-titulo="Balcão com venda por metro, m² e quilo" data-prova-legenda="Fio por metro, piso por m² e prego a quilo na mesma venda, com a conta exata e o peso vindo da balança." data-prova-alt="Balcão de vendas do Fluxo Construção com 12,50 metros de fio, 14,40 m² de piso e 0,750 kg de prego no mesmo pedido"><img src="../assets/img/provas/construcao_pdv_fracionado.webp" alt="Balcão de vendas do Fluxo Construção com 12,50 metros de fio, 14,40 m² de piso e 0,750 kg de prego no mesmo pedido" width="1366" height="1060" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
           <figcaption class="janela-legenda">Tela real do Fluxo Material de Construção &amp; Ferragens · dados de exemplo · <a href="../por-dentro/">ver todas as telas reais</a></figcaption>
         </figure>
       </div>
@@ -154,8 +163,9 @@
           <h2 class="ed-titulo">Veja o Fluxo Construção por dentro</h2>
           <p>Telas reais do sistema com dados de exemplo. Clique em qualquer tela para ampliar.</p>
         </div>
-        <ul class="provas-grade">
-          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/construcao_pdv_fracionado.webp" data-prova-largura="1366" data-prova-altura="1180" data-prova-titulo="Balcão com venda por metro, m² e quilo" data-prova-legenda="Fio por metro, piso por m² e prego a quilo na mesma venda, com a conta exata e o peso vindo da balança." data-prova-alt="Balcão de vendas do Fluxo Construção com 12,50 metros de fio, 14,40 m² de piso e 0,750 kg de prego no mesmo pedido"><img src="../assets/img/provas/construcao_pdv_fracionado.webp" alt="Balcão de vendas do Fluxo Construção com 12,50 metros de fio, 14,40 m² de piso e 0,750 kg de prego no mesmo pedido" width="1366" height="1180" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Metro, m² e quilo na mesma venda</strong><span>Fio, piso e prego no mesmo pedido, com a conta exata e o peso da balança.</span></figcaption></figure></li>
+        <ul class="provas-grade provas-grade-alinhada">
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/construcao_calculadora_m2.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Calculadora de m²: das medidas às caixas de piso" data-prova-legenda="Largura × comprimento com a margem de quebra. O sistema arredonda para a caixa fechada e leva para a venda ou o orçamento." data-prova-alt="Calculadora de m² do Fluxo Construção com porcelanato, 4 por 5 metros, 10% de quebra e o resultado de 11 caixas"><img src="../assets/img/provas/construcao_calculadora_m2.webp" alt="Calculadora de m² do Fluxo Construção com porcelanato, 4 por 5 metros, 10% de quebra e o resultado de 11 caixas" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Calculadora de m²: das medidas às caixas de piso</strong><span>Largura × comprimento com a margem de quebra. O sistema arredonda para a caixa fechada e leva para a venda ou o orçamento.</span></figcaption></figure></li>
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/construcao_obras_abertas.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Obras com material a entregar" data-prova-legenda="Cada obra com o que falta levar e o material já vendido que ainda ocupa espaço no depósito." data-prova-alt="Entregas em Obra do Fluxo Construção com duas obras abertas e o saldo de cimento, fio, argamassa e tubo"><img src="../assets/img/provas/construcao_obras_abertas.webp" alt="Entregas em Obra do Fluxo Construção com duas obras abertas e o saldo de cimento, fio, argamassa e tubo" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Obras com material a entregar</strong><span>Cada obra com o que falta levar e o material já vendido que ainda ocupa espaço no depósito.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/construcao_entrega_obra.webp" data-prova-largura="1366" data-prova-altura="1080" data-prova-titulo="Entrega em obra por viagens, com o saldo certo" data-prova-legenda="O cliente pagou tudo e recebe aos poucos: veja o que já foi, quem recebeu e o que ainda falta entregar." data-prova-alt="Entrega em obra do Fluxo Construção com 50 sacos de cimento comprados, 35 entregues em duas viagens com romaneio e 15 a entregar"><img src="../assets/img/provas/construcao_entrega_obra.webp" alt="Entrega em obra do Fluxo Construção com 50 sacos de cimento comprados, 35 entregues em duas viagens com romaneio e 15 a entregar" width="1366" height="1080" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Entrega em obra com saldo</strong><span>O que já foi em cada viagem, quem recebeu e o que ainda falta entregar.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/construcao_orcamento_obra.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Orçamento de obra que vira venda e entrega" data-prova-legenda="Materiais, quantidades e total prontos para o WhatsApp. Aprovou? Converte em venda e já programa a entrega." data-prova-alt="Orçamento de reforma do Fluxo Construção com piso, argamassa, tinta, fio e prego, pronto para virar venda ou entrega na obra"><img src="../assets/img/provas/construcao_orcamento_obra.webp" alt="Orçamento de reforma do Fluxo Construção com piso, argamassa, tinta, fio e prego, pronto para virar venda ou entrega na obra" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Orçamento de obra</strong><span>Materiais e total prontos para enviar; aprovado, vira venda e entrega.</span></figcaption></figure></li>
         </ul>

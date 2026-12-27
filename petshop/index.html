@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/conversao.js" defer></script>
   <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
@@ -47,21 +48,23 @@
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
         <li><a class="menu-sistemas" data-mega-sistemas href="../#ofertas">Sistemas</a></li>
+        <li><a href="../equipamentos/">Equipamentos</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=petshop&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
+        <li><a class="menu-testar" href="../petshop/#download">Testar grátis</a></li>
       </ul>
     </div>
   </header>
 
   <main id="conteudo">
-    <section class="heroi">
+    <section class="heroi heroi-petshop">
       <div class="recipiente heroi-grade">
         <div>
           <span class="selo">Pet Shop &amp; Casa de Ração · Plano Único Completo</span>
           <h1 class="ed-display">A operação completa da sua loja de ração, do balcão ao financeiro.</h1>
-          <p class="lead">Por <strong>R$ 69,99/mês</strong>, você recebe o sistema inteiro no computador da loja: Balcão ágil, ração a granel em 1 clique, Catálogo de Vendas, Assistente Lateral local, Leitor de nota (arquivo, PDF ou foto) local, Controle Remoto do Dono e NFC-e própria mirando 2027.</p>
+          <p class="lead">O sistema inteiro no computador da loja por <strong>R$ 69,99/mês</strong>: balcão ágil, ração a granel em 1 clique, catálogo de vendas, entrada de nota por arquivo, PDF ou foto e Controle Remoto do Dono.</p>
           <div class="botoes">
             <a class="botao botao-primario" href="../demo/petshop/">Testar demonstração</a>
             <a class="botao botao-contorno-claro" href="#download" data-download-petshop>Baixar e testar 3 dias grátis</a>
@@ -72,6 +75,12 @@
             <li>Outros Aparelhos na loja sem taxa (sem internet)</li>
             <li>NFC-e própria inclusa (RJ · pronta para 2027)</li>
           </ul>
+          <ul class="heroi-completo">
+            <li><strong>Saco vira granel</strong>1 clique, com o custo certo por quilo</li>
+            <li><strong>Balcão + entrega</strong>pedido, taxa e entregador na mesma tela</li>
+            <li><strong>NFC-e própria</strong>inclusa e pronta para 2027 (RJ)</li>
+          </ul>
+          <p class="selo-confianca"><strong>Notas ilimitadas (sem cobrança por nota emitida)</strong></p>
         </div>
 
         <figure class="janela janela-real">
@@ -167,6 +176,21 @@
     </section>
 
 <!-- tudo-fluxo:inicio -->
+    <section class="secao" id="telas-petshop" data-revelar>
+      <div class="recipiente">
+        <div class="secao-cabeca">
+          <h2 class="ed-titulo">Veja o Fluxo Pet Shop por dentro</h2>
+          <p>Telas reais do sistema com dados de exemplo. Clique em qualquer tela para ampliar.</p>
+        </div>
+        <ul class="provas-grade provas-grade-alinhada">
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/pdv_entregas.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Balcão de Vendas com entrega" data-prova-legenda="Produtos com foto e estoque, pedido montado e os dados da entrega na mesma tela." data-prova-alt="Balcão de vendas do Fluxo com cartões de produtos, pedido em andamento e campos de entrega"><img src="../assets/img/provas/pdv_entregas.webp" alt="Balcão de vendas do Fluxo com cartões de produtos, pedido em andamento e campos de entrega" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Balcão de Vendas com entrega</strong><span>Produtos com foto e estoque, pedido montado e os dados da entrega na mesma tela.</span></figcaption></figure></li>
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/granel_estoque.webp" data-prova-largura="1280" data-prova-altura="800" data-prova-titulo="Ração a granel e estoque" data-prova-legenda="Abrir saco: o saco fechado vira quilos a granel com custo proporcional e lote." data-prova-alt="Tela de ração a granel do Fluxo com abertura de saco, lotes e estoque em quilos"><img src="../assets/img/provas/granel_estoque.webp" alt="Tela de ração a granel do Fluxo com abertura de saco, lotes e estoque em quilos" width="1280" height="800" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Ração a granel e estoque</strong><span>Abrir saco: o saco fechado vira quilos a granel com custo proporcional e lote.</span></figcaption></figure></li>
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/catalogo_vendas.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Catálogo de Vendas / Encarte do Dia" data-prova-legenda="Gere encarte PNG para Stories/Feed, PDF com fotos e lista pronta para WhatsApp a R$ 0,00." data-prova-alt="Tela de Catálogo de Vendas do Fluxo com seleção de produtos, preço promocional e exportação para WhatsApp e PDF"><img src="../assets/img/provas/catalogo_vendas.webp" alt="Tela de Catálogo de Vendas do Fluxo com seleção de produtos, preço promocional e exportação para WhatsApp e PDF" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Catálogo de Vendas / Encarte do Dia</strong><span>Gere encarte PNG para Stories/Feed, PDF com fotos e lista pronta para WhatsApp a R$ 0,00.</span></figcaption></figure></li>
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/financeiro_caixa.webp" data-prova-largura="1280" data-prova-altura="800" data-prova-titulo="Financeiro e contas a pagar" data-prova-legenda="Boletos e contas com vencimento, fiados a receber e o resumo do mês." data-prova-alt="Tela financeira do Fluxo com contas a pagar, boletos de fornecedores e valores a receber"><img src="../assets/img/provas/financeiro_caixa.webp" alt="Tela financeira do Fluxo com contas a pagar, boletos de fornecedores e valores a receber" width="1280" height="800" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Financeiro e contas a pagar</strong><span>Boletos e contas com vencimento, fiados a receber e o resumo do mês.</span></figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="secao faixa-clara tf-secao" id="tudo-o-que-vem" aria-labelledby="t-tudo-o-que-vem" data-revelar>
       <div class="recipiente">
         <div class="secao-cabeca">

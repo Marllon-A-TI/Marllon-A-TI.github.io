@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="assets/css/seo.css">
   <script src="assets/js/config_site.js" defer></script>
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/conversao.js" defer></script>
   <script src="assets/js/provas_lightbox.js" defer></script>
   <script src="assets/js/editorial.js" defer></script>
   <script src="assets/js/promocoes_estado.js" defer></script>
@@ -47,10 +48,12 @@
       <ul class="menu" id="menu-principal">
         <li><a href="./" aria-current="page">Início</a></li>
         <li><a class="menu-sistemas" data-mega-sistemas href="./#ofertas">Sistemas</a></li>
+        <li><a href="./equipamentos/">Equipamentos</a></li>
         <li><a href="./por-dentro/">Por dentro</a></li>
         <li><a href="./promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="./assinar/">Assinar</a></li>
         <li><a href="./ajuda/">Ajuda</a></li>
+        <li><a class="menu-testar" href="./baixar/">Testar grátis</a></li>
       </ul>
     </div>
   </header>
@@ -85,7 +88,7 @@
         <figure class="janela janela-real" data-inclinar>
           <div class="janela-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
           <button type="button" class="janela-real-botao" data-prova-src="assets/img/provas/dashboard_svg.webp" data-prova-largura="1280" data-prova-altura="800" data-prova-titulo="Painel do dia (Dashboard)" data-prova-legenda="4 indicadores no topo, vendas de segunda a domingo com trilha de meta e as formas de pagamento." data-prova-alt="Painel do Fluxo com vendas pagas hoje, saldo do dia, compromissos de 7 dias, fiados, barras da semana e anel das formas de pagamento"><img src="assets/img/provas/dashboard_svg.webp" alt="Painel do Fluxo com vendas pagas hoje, saldo do dia, compromissos de 7 dias, fiados, barras da semana e anel das formas de pagamento" width="1280" height="800" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
-          <figcaption class="janela-legenda">Telas reais do Fluxo · dados de exemplo · <a href="por-dentro/">ver todas as 72 telas e impressos</a></figcaption>
+          <figcaption class="janela-legenda">Telas reais do Fluxo · dados de exemplo · <a href="por-dentro/">ver todas as 85 telas e impressos</a></figcaption>
         </figure>
       </div>
     </section>
@@ -428,10 +431,53 @@
           </article>
         </div>
 
-        <p class="faixa-em-breve">Ainda no caderno, na planilha ou em outro sistema? <a href="comparativo/">Veja a comparação honesta</a> · <a href="migrar/">Traga sua planilha</a> · <a href="equipamentos/">Equipamentos para o balcão</a></p>
+        <p class="faixa-em-breve">Ainda no caderno, na planilha ou em outro sistema? <a href="comparativo/">Veja a comparação honesta</a> · <a href="migrar/">Traga sua planilha</a></p>
 
         <div class="seo-aviso-fiscal">
           <strong>Não sabe qual escolher?</strong> Responda 4 perguntas rápidas no navegador e veja qual oferta encaixa na sua loja: <a href="diagnostico/">Fazer diagnóstico rápido</a> · <a href="promocoes/">Ver promoções vigentes</a>.
+        </div>
+      </div>
+    </section>
+
+    <section class="secao faixa-escura equip" id="equipamentos" aria-labelledby="t-equipamentos">
+      <div class="recipiente">
+        <div class="equip-topo">
+          <div class="secao-cabeca">
+            <span class="ed-kicker">Para montar o balcão</span>
+            <h2 class="ed-titulo" id="t-equipamentos">Os equipamentos que trabalham junto com o Fluxo</h2>
+            <p>Nenhum é obrigatório: dá para começar só com o computador. Quando a fila crescer, veja o que combina com a sua loja.</p>
+          </div>
+          <a class="botao botao-claro" href="equipamentos/">Ver todos os equipamentos</a>
+        </div>
+        <ul class="equip-grade">
+          <li class="equip-item">
+            <span class="equip-icone"><img src="assets/img/equipamentos/impressora80.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+            <h3>Impressora térmica</h3>
+            <p>80 mm com corte automático ou 58 mm compacta, para cupom, comanda e Pix.</p>
+          </li>
+          <li class="equip-item">
+            <span class="equip-icone"><img src="assets/img/equipamentos/leitor.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+            <h3>Leitor de código de barras</h3>
+            <p>Com fio USB ou de mesa. Lê a etiqueta do produto e o código no celular do cliente.</p>
+          </li>
+          <li class="equip-item">
+            <span class="equip-icone"><img src="assets/img/equipamentos/balanca.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+            <h3>Balança</h3>
+            <p>Etiqueta de peso lida no caixa ou ligação por cabo, para granel, fruta e açaí.</p>
+          </li>
+          <li class="equip-item">
+            <span class="equip-icone"><img src="assets/img/equipamentos/gaveta.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+            <h3>Gaveta de dinheiro</h3>
+            <p>Liga na impressora e abre sozinha quando a venda termina.</p>
+          </li>
+        </ul>
+        <div class="equip-kit">
+          <span class="equip-kit-icones" aria-hidden="true"><img src="assets/img/equipamentos/impressora58.svg" alt="" width="48" height="48" loading="lazy" decoding="async"><img src="assets/img/equipamentos/leitor.svg" alt="" width="48" height="48" loading="lazy" decoding="async"><img src="assets/img/equipamentos/gaveta.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+          <div>
+            <h3>Kit pronto para o seu comércio</h3>
+            <p>Escolha o tipo de loja e receba a lista do que é essencial e do que é reposição, pronta para mandar no WhatsApp.</p>
+          </div>
+          <a class="botao botao-primario" href="equipamentos/">Montar meu kit</a>
         </div>
       </div>
     </section>
@@ -572,7 +618,7 @@
 
         <div class="tf-painel" role="tabpanel" id="tf-painel-balcao" aria-labelledby="tf-aba-balcao" tabindex="0">
           <h3 class="tf-painel-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="M12 16v4"/></svg>Balcão de Vendas &amp; Entregas</h3>
-          <figure class="prova-mini"><button type="button" class="prova-mini-botao" data-prova-src="assets/img/provas/pdv_entregas.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Balcão de Vendas com entrega" data-prova-legenda="Produtos com foto e estoque, pedido montado e os dados da entrega na mesma tela." data-prova-alt="Balcão de vendas do Fluxo com cartões de produtos, pedido em andamento e campos de entrega"><img src="assets/img/provas/pdv_entregas.webp" alt="Balcão de vendas do Fluxo com cartões de produtos, pedido em andamento e campos de entrega" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Balcão de Vendas com entrega</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Produtos com foto e estoque, pedido montado e os dados da entrega na mesma tela.<span class="prova-mini-links"><a href="por-dentro/">Ver todas as 34 telas</a><a href="demo/petshop/">Testar na Demo</a></span></figcaption></figure>
+          <figure class="prova-mini"><button type="button" class="prova-mini-botao" data-prova-src="assets/img/provas/pdv_entregas.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Balcão de Vendas com entrega" data-prova-legenda="Produtos com foto e estoque, pedido montado e os dados da entrega na mesma tela." data-prova-alt="Balcão de vendas do Fluxo com cartões de produtos, pedido em andamento e campos de entrega"><img src="assets/img/provas/pdv_entregas.webp" alt="Balcão de vendas do Fluxo com cartões de produtos, pedido em andamento e campos de entrega" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Balcão de Vendas com entrega</strong><span class="prova-mini-selo">Tela real do sistema · dados de exemplo</span>Produtos com foto e estoque, pedido montado e os dados da entrega na mesma tela.<span class="prova-mini-links"><a href="por-dentro/">Ver todas as 85 telas</a><a href="demo/petshop/">Testar na Demo</a></span></figcaption></figure>
           <ul class="tf-itens">
             <li class="tf-item"><h4>Leitor de código de barras e balança com código de barras</h4><p>Bipou, entrou no pedido. Código PLU curto e tara rápida no Hortifrúti, busca imediata em todas as vertentes.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Plano Único Completo</li></ul></li>
             <li class="tf-item"><h4>Pagamento dividido</h4><p>Pix, dinheiro, cartão e fiado na mesma venda, com o troco calculado sozinho.</p><ul class="tags" aria-label="Disponibilidade"><li class="tag tag-basico">Plano Único Completo</li></ul></li>
@@ -927,7 +973,7 @@
           </div>
           <div class="botoes">
             <a class="botao botao-claro" href="baixar/">Baixar instalador (3 dias grátis)</a>
-            <a class="botao botao-contorno-claro" href="por-dentro/">Ver todas as 72 telas</a>
+            <a class="botao botao-contorno-claro" href="por-dentro/">Ver todas as 85 telas</a>
             <a class="botao botao-contorno-claro" href="assinar/">Assinar Plano Único</a>
           </div>
         </div>

@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/conversao.js" defer></script>
   <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
@@ -47,10 +48,12 @@
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
         <li><a class="menu-sistemas" data-mega-sistemas href="../#ofertas">Sistemas</a></li>
+        <li><a href="../equipamentos/">Equipamentos</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=lanchonete&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
+        <li><a class="menu-testar" href="../lanchonete/#download">Testar grátis</a></li>
       </ul>
     </div>
   </header>
@@ -63,7 +66,7 @@
           <h1 class="ed-display">O pedido chega certo na chapa, e a entrega sai com a taxa certa.</h1>
           <p class="lead">Sistema para <strong>hamburguerias, lanchonetes e food trucks</strong>: monte o lanche do jeito do cliente, acompanhe a cozinha por senha e cobre a entrega por bairro, tudo no mesmo caixa.</p>
           <div class="botoes">
-            <a class="botao botao-primario" href="../demo/lanchonete/">Testar a demonstração agora</a>
+            <a class="botao botao-primario" href="../demo/lanchonete/">Testar a demonstração</a>
             <a class="botao botao-contorno-claro" href="#download" data-download-lanchonete data-download-direto-lanchonete>Baixar e testar 3 dias grátis</a>
             <a class="botao botao-contorno-claro" href="../assinar/?oferta=lanchonete&amp;isolado=1">Assinar por R$ 49,99/mês</a>
           </div>
@@ -72,6 +75,12 @@
             <li>Instalação R$ 0,00 · 3 dias grátis sem cartão</li>
             <li>NFC-e RJ inclusa · 0% de comissão no /loja/</li>
           </ul>
+          <ul class="heroi-completo">
+            <li><strong>Lanche do seu jeito</strong>ponto, retirada e adicional</li>
+            <li><strong>Cozinha por senha</strong>cada pedido na sua etapa</li>
+            <li><strong>Taxa por bairro</strong>a entrega sai com o valor certo</li>
+          </ul>
+          <p class="selo-confianca"><strong>Notas ilimitadas (sem cobrança por nota emitida)</strong></p>
         </div>
 
         <figure class="janela janela-real" data-inclinar>
@@ -154,8 +163,9 @@
           <h2 class="ed-titulo">Veja o Fluxo Lanchonete por dentro</h2>
           <p>Telas reais do sistema com dados de exemplo. Clique em qualquer tela para ampliar.</p>
         </div>
-        <ul class="provas-grade">
+        <ul class="provas-grade provas-grade-alinhada">
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/lanchonete_tela_cozinha.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Tela de Cozinha" data-prova-legenda="Cada senha com as observações em destaque e o tempo de espera: amarelo depois de 15 minutos, vermelho depois de 25." data-prova-alt="Tela de Cozinha do Fluxo Lanchonete com as colunas Na fila, Na chapa e Pronto e o tempo de cada senha"><img src="../assets/img/provas/lanchonete_tela_cozinha.webp" alt="Tela de Cozinha do Fluxo Lanchonete com as colunas Na fila, Na chapa e Pronto e o tempo de cada senha" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Cozinha sem grito</strong><span>Cada senha com as observações em destaque e o tempo de espera.</span></figcaption></figure></li>
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/lanchonete_ficha_tecnica.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Ficha técnica: custo e lucro de cada lanche" data-prova-legenda="Diga o que cada lanche gasta. A venda baixa os ingredientes e a tela mostra o lucro de verdade." data-prova-alt="Ficha técnica do Fluxo Lanchonete com ingredientes, custo, preço de venda e lucro de quatro lanches"><img src="../assets/img/provas/lanchonete_ficha_tecnica.webp" alt="Ficha técnica do Fluxo Lanchonete com ingredientes, custo, preço de venda e lucro de quatro lanches" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Ficha técnica: custo e lucro de cada lanche</strong><span>Diga o que cada lanche gasta. A venda baixa os ingredientes e a tela mostra o lucro de verdade.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/lanchonete_comanda_chapa.webp" data-prova-largura="900" data-prova-altura="640" data-prova-titulo="Comanda da Chapa" data-prova-legenda="Papel de 58 mm ou 80 mm com a senha grande e o que muda no lanche, sem preço." data-prova-alt="Comanda da Chapa do Fluxo Lanchonete com a senha 042, o lanche sem cebola e os extras de bacon e cheddar"><img src="../assets/img/provas/lanchonete_comanda_chapa.webp" alt="Comanda da Chapa do Fluxo Lanchonete com a senha 042, o lanche sem cebola e os extras de bacon e cheddar" width="900" height="640" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Comanda da Chapa</strong><span>Senha grande e só o que muda no lanche, em 58 ou 80 mm e sem preço.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/lanchonete_taxas_bairro.webp" data-prova-largura="1366" data-prova-altura="1140" data-prova-titulo="Taxa por bairro no cardápio online" data-prova-legenda="O cliente escolhe o bairro, vê a taxa e o tempo e envia o pedido pelo WhatsApp da loja, sem comissão." data-prova-alt="Cardápio online da Hamburgueria Modelo com o bairro escolhido, a taxa de entrega e o total do pedido"><img src="../assets/img/provas/lanchonete_taxas_bairro.webp" alt="Cardápio online da Hamburgueria Modelo com o bairro escolhido, a taxa de entrega e o total do pedido" width="1366" height="1140" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Taxa por bairro</strong><span>O cliente vê a taxa e o tempo antes de mandar o pedido.</span></figcaption></figure></li>
         </ul>

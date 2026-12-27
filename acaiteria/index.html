@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="../assets/css/seo.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/conversao.js" defer></script>
   <script src="../assets/js/videos_vertente.js" defer></script>
   <script src="../assets/js/provas_lightbox.js" defer></script>
   <script src="../assets/js/editorial.js" defer></script>
@@ -47,10 +48,12 @@
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
         <li><a class="menu-sistemas" data-mega-sistemas href="../#ofertas">Sistemas</a></li>
+        <li><a href="../equipamentos/">Equipamentos</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/?oferta=acaiteria&amp;isolado=1">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
+        <li><a class="menu-testar" href="../acaiteria/#download">Testar grátis</a></li>
       </ul>
     </div>
   </header>
@@ -61,9 +64,9 @@
         <div>
           <span class="selo">Novo · Plano Único Completo · R$ 49,99/mês</span>
           <h1 class="ed-display">Copo montado, self-service no peso e fila de bancada — tudo no mesmo caixa, sem travar no calor.</h1>
-          <p class="lead">Sistema feito sob medida para <strong>açaíterias, sorveterias, gelaterias e lojas de açaí no copo ou no quilo</strong>. Montador 3 toques com limite de adicionais grátis, Tara 1 clique + Happy Hour do Quilo no mesmo cupom, Via da Bancada com senha, Ficha Técnica do balde de 10 L, Mesas/Comandas e Catálogo Online sem comissão.</p>
+          <p class="lead">Para <strong>açaiterias, sorveterias e gelaterias</strong>, no copo ou no quilo. Monte o copo em 3 toques, pese com tara em 1 clique, mande a senha para a bancada e saiba quanto rende cada balde de 10 litros.</p>
           <div class="botoes">
-            <a class="botao botao-primario" href="../demo/acaiteria/">Testar a demonstração agora</a>
+            <a class="botao botao-primario" href="../demo/acaiteria/">Testar a demonstração</a>
             <a class="botao botao-contorno-claro" href="#download" data-download-acaiteria data-download-direto-acaiteria>Baixar e testar 3 dias grátis</a>
             <a class="botao botao-contorno-claro" href="../assinar/?oferta=acaiteria&amp;isolado=1">Assinar por R$ 49,99/mês</a>
           </div>
@@ -72,12 +75,17 @@
             <li>3 dias grátis sem cartão (7 dias com parceiro)</li>
             <li>NFC-e RJ inclusa · 0% de comissão no /loja/</li>
           </ul>
+          <ul class="heroi-completo">
+            <li><strong>Copo em 3 toques</strong>adicional extra cobrado sozinho</li>
+            <li><strong>Tara em 1 clique</strong>copo e quilo no mesmo cupom</li>
+            <li><strong>Senha na bancada</strong>o pedido certo, na ordem certa</li>
+          </ul>
           <p class="selo-confianca"><strong>Montador de Copos, Tara + Happy Hour, Bancada com Senha e Ficha Técnica já inclusos</strong></p>
         </div>
 
         <figure class="janela janela-real" data-inclinar>
           <div class="janela-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/acaiteria_montador_copos.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Montador Rápido de Copos, Tigelas & Barcas (3 toques)" data-prova-legenda="Escolha o tamanho, meio a meio e acompanhamentos: até o limite é grátis e o excedente + premium somam automaticamente no servidor." data-prova-alt="Tela do Montador de Copos e Barcas do Fluxo Açaíteria com limite de adicionais grátis, adicional extra, premium e resumo ao vivo"><img src="../assets/img/provas/acaiteria_montador_copos.webp" alt="Tela do Montador de Copos e Barcas do Fluxo Açaíteria com limite de adicionais grátis, adicional extra, premium e resumo ao vivo" width="1366" height="860" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
+          <button type="button" class="janela-real-botao" data-prova-src="../assets/img/provas/acaiteria_montador_copos.webp" data-prova-largura="1366" data-prova-altura="960" data-prova-titulo="Montador Rápido de Copos, Tigelas & Barcas (3 toques)" data-prova-legenda="Escolha o tamanho, meio a meio e acompanhamentos: até o limite é grátis e o excedente + premium somam automaticamente no servidor." data-prova-alt="Tela do Montador de Copos e Barcas do Fluxo Açaíteria com limite de adicionais grátis, adicional extra, premium e resumo ao vivo"><img src="../assets/img/provas/acaiteria_montador_copos.webp" alt="Tela do Montador de Copos e Barcas do Fluxo Açaíteria com limite de adicionais grátis, adicional extra, premium e resumo ao vivo" width="1366" height="960" fetchpriority="high" decoding="async"><span class="prova-ver">Ver na tela</span></button>
           <figcaption class="janela-legenda">Tela real do Fluxo Açaíteria &amp; Sorveteria · dados de exemplo · <a href="../por-dentro/">ver todas as telas reais</a></figcaption>
         </figure>
       </div>
@@ -155,8 +163,9 @@
           <h2 class="ed-titulo">Veja o Fluxo Açaíteria &amp; Sorveteria por dentro</h2>
           <p>Telas reais do sistema com dados de exemplo. Clique em qualquer tela para ampliar.</p>
         </div>
-        <ul class="provas-grade">
+        <ul class="provas-grade provas-grade-alinhada">
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/acaiteria_hibrido_happy_hour.webp" data-prova-largura="1366" data-prova-altura="840" data-prova-titulo="Modo Híbrido: Tara em 1 clique + Happy Hour do Quilo" data-prova-legenda="Cadastre taras de potes e tigelas e configure o Happy Hour do Quilo por dia e horário para cobrar o peso líquido sem erro no mesmo cupom." data-prova-alt="Tela de Taras de Recipientes e Happy Hour do Quilo do Fluxo Açaíteria com regras por dia da semana e faixa de horário"><img src="../assets/img/provas/acaiteria_hibrido_happy_hour.webp" alt="Tela de Taras de Recipientes e Happy Hour do Quilo do Fluxo Açaíteria com regras por dia da semana e faixa de horário" width="1366" height="840" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Taras 1 clique &amp; Happy Hour do Quilo</strong><span>Peso líquido exato na balança e preço promocional por faixa de horário no mesmo cupom.</span></figcaption></figure></li>
+          <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/acaiteria_mesas_comandas.webp" data-prova-largura="1366" data-prova-altura="820" data-prova-titulo="Mesas e comandas" data-prova-legenda="Copo montado e self-service por quilo na mesma mesa, com conferência parcial e pagamento dividido." data-prova-alt="Comanda da Mesa 04 do Fluxo Açaíteria com copo montado, açaí por quilo e o fechamento no caixa"><img src="../assets/img/provas/acaiteria_mesas_comandas.webp" alt="Comanda da Mesa 04 do Fluxo Açaíteria com copo montado, açaí por quilo e o fechamento no caixa" width="1366" height="820" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Mesas e comandas</strong><span>Copo montado e self-service por quilo na mesma mesa, com conferência parcial e pagamento dividido.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/acaiteria_bancada_senhas.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Fila de Preparo com Senha (#042) + Selo JÁ PAGO" data-prova-legenda="Organize a bancada em Preparando, Pronto e Entregue, imprima a Via da Bancada 58/80mm e destaque pedidos JÁ PAGO sem cobrar em dobro." data-prova-alt="Tela da Fila de Preparo e Senhas do Fluxo Açaíteria exibindo senha 042 preparando, senha 041 pronta com selo já pago e botão Via da Bancada"><img src="../assets/img/provas/acaiteria_bancada_senhas.webp" alt="Tela da Fila de Preparo e Senhas do Fluxo Açaíteria exibindo senha 042 preparando, senha 041 pronta com selo já pago e botão Via da Bancada" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Fila de Preparo, Senha #042 &amp; JÁ PAGO</strong><span>Via da Bancada em 58/80 mm separada do recibo e controle explícito de pedidos pagos por fora.</span></figcaption></figure></li>
           <li><figure class="prova-cartao"><button type="button" class="prova-cartao-botao" data-prova-src="../assets/img/provas/acaiteria_ficha_tecnica_cmv.webp" data-prova-largura="1366" data-prova-altura="860" data-prova-titulo="Ficha Técnica de Insumos, Baixa Automática e CMV" data-prova-legenda="Vincule Copo 500 ml e Barca 1 L ao Balde de Açaí 10 L, copo, tampa e colher: cada venda baixa insumos e mostra o CMV e Lucro Real." data-prova-alt="Tela de Ficha Técnica de Insumos do Fluxo Açaíteria com receitas de Copo 500 ml e Barca 1 L, CMV e margem real calculada"><img src="../assets/img/provas/acaiteria_ficha_tecnica_cmv.webp" alt="Tela de Ficha Técnica de Insumos do Fluxo Açaíteria com receitas de Copo 500 ml e Barca 1 L, CMV e margem real calculada" width="1366" height="860" loading="lazy" decoding="async"><span class="prova-ver">Ver na tela</span></button><figcaption><strong>Ficha Técnica, Balde 10 L &amp; Lucro Real</strong><span>Baixa automática de açaí, copo, tampa e colher em cada venda com CMV exato por item.</span></figcaption></figure></li>
         </ul>

@@ -26,9 +26,11 @@
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/editorial.css">
   <link rel="stylesheet" href="../assets/css/vitrine.css">
   <script src="../assets/js/config_site.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/conversao.js" defer></script>
   <script src="../assets/js/promocoes_estado.js" defer></script>
   <script src="../assets/js/equipamentos.js" defer></script>
 </head>
@@ -41,21 +43,41 @@
       <ul class="menu" id="menu-principal">
         <li><a href="../">Início</a></li>
         <li><a class="menu-sistemas" data-mega-sistemas href="../#ofertas">Sistemas</a></li>
+        <li><a href="../equipamentos/" aria-current="page">Equipamentos</a></li>
         <li><a href="../por-dentro/">Por dentro</a></li>
         <li><a href="../promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="../assinar/">Assinar</a></li>
         <li><a href="../ajuda/">Ajuda</a></li>
+        <li><a class="menu-testar" href="../baixar/">Testar grátis</a></li>
       </ul>
     </div>
   </header>
 
-  <main class="secao" id="conteudo">
-    <div class="recipiente">
-      <div class="secao-cabeca">
-        <span class="sobretitulo">Para montar o balcão</span>
-        <h1>Equipamentos &amp; Acessórios Recomendados</h1>
-        <p>Escolha o seu tipo de comércio para ver o kit sugerido, separar o que é essencial do que é reposição mensal e montar a sua lista de compras para o WhatsApp. O Fluxo funciona sem nenhum deles: compre só o que fizer sentido para o seu caixa.</p>
+  <main id="conteudo">
+    <section class="heroi heroi-equip">
+      <div class="recipiente heroi-grade">
+        <div>
+          <span class="selo">Para montar o balcão</span>
+          <h1 class="ed-display">Equipamentos que funcionam com o Fluxo</h1>
+          <p class="lead">Escolha o seu tipo de comércio, veja o kit sugerido e monte a lista de compras para o WhatsApp. O Fluxo funciona sem nenhum deles: compre só o que fizer sentido para o seu caixa.</p>
+          <div class="botoes">
+            <a class="botao botao-primario" href="#vit-catalogo">Ver o kit da minha loja</a>
+            <a class="botao botao-contorno-claro" data-link-contato data-contato-assunto="Quero conferir um equipamento antes de comprar" href="../termos/">Tirar dúvida antes de comprar</a>
+          </div>
+        </div>
+        <ul class="equip-vitrine">
+          <li><img src="../assets/img/equipamentos/impressora80.svg" alt="" width="48" height="48" decoding="async"><span>Impressora 80 ou 58 mm</span></li>
+          <li><img src="../assets/img/equipamentos/leitor.svg" alt="" width="48" height="48" decoding="async"><span>Leitor de código de barras</span></li>
+          <li><img src="../assets/img/equipamentos/balanca.svg" alt="" width="48" height="48" decoding="async"><span>Balança com etiqueta ou cabo</span></li>
+          <li><img src="../assets/img/equipamentos/gaveta.svg" alt="" width="48" height="48" decoding="async"><span>Gaveta de dinheiro</span></li>
+          <li><img src="../assets/img/equipamentos/impressora-etiqueta.svg" alt="" width="48" height="48" decoding="async"><span>Impressora de etiquetas</span></li>
+          <li><img src="../assets/img/equipamentos/nobreak.svg" alt="" width="48" height="48" decoding="async"><span>No-break para o caixa</span></li>
+        </ul>
       </div>
+    </section>
+
+    <div class="secao">
+    <div class="recipiente">
 
       <section class="vit-controles" id="vit-catalogo" aria-label="Filtros da vitrine de equipamentos">
         <div class="provas-filtros" id="vit-filtros" role="group" aria-label="Filtrar pelo tipo de loja"></div>
@@ -113,6 +135,7 @@
       </section>
 
       <p class="vit-indicacao">Links de indicação: você compra direto no Mercado Livre ou Amazon com garantia da loja, sem pagar nada a mais por isso. O Fluxo pode receber uma comissão por essas compras.</p>
+    </div>
     </div>
   </main>
 
