@@ -264,11 +264,170 @@
       botao.setAttribute("aria-expanded", aberto ? "true" : "false");
     });
     menu.addEventListener("click", function (ev) {
-      if (ev.target && ev.target.tagName === "A") {
+      if (ev.target && ev.target.closest && ev.target.closest("a")) {
         menu.classList.remove("aberto");
         botao.setAttribute("aria-expanded", "false");
       }
     });
+    ligarMegaMenu(menu);
+  }
+
+  /* Painel suspenso de "Sistemas": 15 sistemas em 3 colunas. Mora aqui (e não no HTML) para que a página de um sistema
+     nunca cite outro no próprio texto. Sem este script, "Sistemas" segue como link para a lista da página inicial. */
+  var MEGA_COLUNAS = [
+    ["Pet & Beleza", [
+      ["banho-tosa", "Banho & Tosa", "Agenda, fichas e Táxi Dog"],
+      ["petshop", "Pet Shop & Casa de Ração", "Balcão, granel e entregas"],
+      ["combo-pet", "Combo Pet (Loja + Banho)", "Os dois no mesmo caixa"],
+      ["beleza", "Beleza, Barbearia & Estética", "Agenda, comanda e comissões"]
+    ]],
+    ["Varejo & Comércio", [
+      ["hortifruti", "Hortifrúti & Mercearia", "Peso, validade e perdas"],
+      ["perfumaria", "Perfumaria & Cosméticos", "Kits, vale-presente e revista"],
+      ["mercado", "Mercado & Mercearia", "Leve 3 Pague 2 e busca-preço"],
+      ["papelaria", "Papelaria & Armarinho", "Lista escolar e xerox"],
+      ["moda", "Moda, Roupas & Calçados", "Grade, malinha e trocas"],
+      ["construcao", "Material de Construção", "Conta de m² e entrega em obra"]
+    ]],
+    ["Alimentação, Serviços & Rua", [
+      ["acaiteria", "Açaiteria & Sorveteria", "Copo montado e self-service"],
+      ["lanchonete", "Hamburgueria & Lanchonete", "Tela de cozinha e combos"],
+      ["adega", "Distribuidora & Adega", "Gelada, cascos e combos"],
+      ["assistencia", "Assistência Técnica", "Ordem de serviço e garantia"],
+      ["camelo", "Camelô & Ambulante (App)", "Só no celular, sem computador"]
+    ]]
+  ];
+
+  function montarMegaMenu(aqui) {
+    var painel = el("div", "mega");
+    painel.id = "mega-sistemas";
+    var colunas = el("div", "mega-colunas");
+    MEGA_COLUNAS.forEach(function (coluna, n) {
+      var bloco = el("div", "mega-coluna");
+      var titulo = el("p", "mega-titulo", coluna[0]);
+      titulo.id = "mega-titulo-" + (n + 1);
+      var lista = el("ul", "mega-lista");
+      lista.setAttribute("aria-labelledby", titulo.id);
+      coluna[1].forEach(function (item) {
+        var li = el("li");
+        var link = el("a", "mega-item");
+        link.href = raiz + item[0] + "/";
+        if (item[0] === aqui) {
+          link.setAttribute("aria-current", "page");
+        }
+        link.appendChild(el("span", "mega-nome", item[1]));
+        link.appendChild(el("span", "mega-sub", item[2]));
+        li.appendChild(link);
+        lista.appendChild(li);
+      });
+      bloco.appendChild(titulo);
+      bloco.appendChild(lista);
+      colunas.appendChild(bloco);
+    });
+    painel.appendChild(colunas);
+    var pe = el("div", "mega-pe");
+    var diagnostico = el("a", "mega-pe-link mega-pe-destaque", "Não sabe qual escolher? Faça o diagnóstico rápido →");
+    diagnostico.href = raiz + "diagnostico/";
+    var comparar = el("a", "mega-pe-link", "Comparar todas as ofertas");
+    comparar.href = raiz + "comparar/";
+    pe.appendChild(diagnostico);
+    pe.appendChild(comparar);
+    painel.appendChild(pe);
+    return painel;
+  }
+
+  function ligarMegaMenu(menu) {
+    var link = menu.querySelector("[data-mega-sistemas]");
+    if (!link) {
+      return;
+    }
+    var item = link.parentNode;
+    var pastas = [];
+    MEGA_COLUNAS.forEach(function (coluna) {
+      coluna[1].forEach(function (s) { pastas.push(s[0]); });
+    });
+    /* A pasta logo abaixo da raiz do site: "/adega/" → "adega" (vale também aberto do disco). */
+    var partes = window.location.pathname.replace(/[^/]*$/, "").split("/").filter(Boolean);
+    var nivel = (raiz.match(/\.\.\//g) || []).length;
+    var pasta = nivel === 1 ? partes[partes.length - 1] : "";
+    var aqui = pastas.indexOf(pasta) >= 0 ? pasta : "";
+    var gatilho = el("button", "menu-sistemas", "Sistemas");
+    gatilho.type = "button";
+    gatilho.setAttribute("aria-expanded", "false");
+    gatilho.setAttribute("aria-controls", "mega-sistemas");
+    gatilho.classList.toggle("menu-sistemas-aqui", !!aqui);
+    item.classList.add("menu-item-mega");
+    item.replaceChild(gatilho, link);
+    item.appendChild(montarMegaMenu(aqui));
+
+    var largo = window.matchMedia("(min-width: 901px)");
+    var espera = 0;
+    var porMouse = false; /* aberto só por passar o mouse: o clique seguinte fixa, em vez de fechar */
+    function aberto() {
+      return item.classList.contains("mega-aberto");
+    }
+    function definir(abrir) {
+      window.clearTimeout(espera);
+      item.classList.toggle("mega-aberto", abrir);
+      gatilho.setAttribute("aria-expanded", abrir ? "true" : "false");
+      if (!abrir) {
+        porMouse = false;
+      }
+    }
+    gatilho.addEventListener("click", function () {
+      if (aberto() && porMouse) {
+        window.clearTimeout(espera);
+        porMouse = false;
+        return;
+      }
+      definir(!aberto());
+    });
+    item.addEventListener("pointerenter", function (ev) {
+      if (ev.pointerType !== "mouse" || !largo.matches) {
+        return;
+      }
+      window.clearTimeout(espera);
+      if (!aberto()) {
+        espera = window.setTimeout(function () {
+          definir(true);
+          porMouse = true;
+        }, 80);
+      }
+    });
+    item.addEventListener("pointerleave", function (ev) {
+      if (ev.pointerType !== "mouse" || !largo.matches) {
+        return;
+      }
+      window.clearTimeout(espera);
+      if (porMouse) {
+        espera = window.setTimeout(function () { definir(false); }, 220);
+      }
+    });
+    item.addEventListener("focusout", function (ev) {
+      if (largo.matches && ev.relatedTarget && !item.contains(ev.relatedTarget)) {
+        definir(false);
+      }
+    });
+    item.addEventListener("click", function (ev) {
+      if (ev.target.closest("a")) {
+        definir(false);
+      }
+    });
+    document.addEventListener("click", function (ev) {
+      if (largo.matches && aberto() && !item.contains(ev.target)) {
+        definir(false);
+      }
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && aberto()) {
+        var dentro = item.contains(document.activeElement);
+        definir(false);
+        if (dentro) {
+          gatilho.focus();
+        }
+      }
+    });
+    largo.addEventListener("change", function () { definir(false); });
   }
 
   /* Endereço do instalador vindo de config_site.js: https://...exe ou caminho relativo do site terminando em .exe.

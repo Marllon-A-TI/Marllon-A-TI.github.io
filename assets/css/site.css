@@ -2793,6 +2793,11 @@ main h2 {
   body:has(.barra-celular) {
     padding-bottom: 66px;
   }
+
+  body:has(.barra-celular) .topo .menu.aberto {
+    max-height: calc(100vh - 68px - 62px);
+    max-height: calc(100dvh - 68px - 62px); /* o último link do menu para acima da barra "Assinar" */
+  }
 }
 
 /* ===================== v0.13.47 — Provas visuais reais (Ver na tela, lightbox, /por-dentro/) ===================== */
@@ -3101,23 +3106,34 @@ html.provas-lb-aberto { overflow: hidden; }
 }
 
 /* ===================== v0.14.1 — Multi-Comércios, Hortifrúti, Plano Único, NFC-e 2027 e Fix /por-dentro/ ===================== */
-.ofertas.ofertas-4 {
+.ofertas.ofertas-vitrine {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)); /* v0.17.0: 15 ofertas em 5 linhas de 3 */
-  gap: 18px;
+  gap: 30px 26px;
 }
 
-.ofertas.ofertas-4 .oferta {
-  padding: 22px 18px;
+.ofertas.ofertas-vitrine .oferta {
+  padding: 28px 24px 24px;
   display: flex;
   flex-direction: column;
 }
 
-.ofertas.ofertas-4 .oferta .botoes {
-  margin-top: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+.ofertas.ofertas-vitrine .oferta .botoes {
+  margin-top: auto; /* principal na largura toda e os 2 secundários lado a lado, sempre na base do cartão */
+}
+
+.ofertas.ofertas-vitrine .oferta .botoes .botao {
+  min-width: 0;
+}
+
+.ofertas.ofertas-vitrine .oferta > .etiqueta {
+  align-self: flex-start;
+}
+
+/* Linha pet no topo da vitrine: Banho & Tosa, Pet Shop e Combo Pet. */
+.ofertas.ofertas-vitrine .oferta-topo {
+  border: 2px solid var(--royal);
+  box-shadow: 0 1px 2px rgba(29, 78, 216, 0.12), 0 20px 44px rgba(29, 78, 216, 0.14);
 }
 
 .oferta-hortifruti {
@@ -3447,24 +3463,24 @@ html.provas-lb-aberto { overflow: hidden; }
 }
 
 /* v0.17.0: 15 ofertas com o mesmo cartão, em 5 linhas de 3. No tablet são 7 linhas de 2 e o Camelô (só celular) fecha sozinho na largura toda. */
-.ofertas.ofertas-4 .oferta-combo {
+.ofertas.ofertas-vitrine .oferta-combo {
   grid-column: auto;
   display: flex;
   flex-direction: column;
 }
 
-.ofertas.ofertas-4 .oferta-combo > .lista-check,
-.ofertas.ofertas-4 .oferta-camelo > .lista-check {
+.ofertas.ofertas-vitrine .oferta-combo > .lista-check,
+.ofertas.ofertas-vitrine .oferta-camelo > .lista-check {
   margin: 14px 0 16px;
 }
 
-.ofertas.ofertas-4 .oferta-combo > .botoes {
+.ofertas.ofertas-vitrine .oferta-combo > .botoes {
   align-self: stretch;
   margin-top: auto;
 }
 
 @media (min-width: 681px) and (max-width: 1120px) {
-  .ofertas.ofertas-4 .oferta-camelo {
+  .ofertas.ofertas-vitrine .oferta-camelo {
     grid-column: 1 / -1;
   }
 }
@@ -3575,13 +3591,13 @@ html.provas-lb-aberto { overflow: hidden; }
 }
 
 @media (max-width: 1120px) {
-  .ofertas.ofertas-4 {
+  .ofertas.ofertas-vitrine {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 680px) {
-  .ofertas.ofertas-4 {
+  .ofertas.ofertas-vitrine {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -3799,5 +3815,261 @@ html.provas-lb-aberto { overflow: hidden; }
   .whats-flutuante.whats-no-topo {
     padding: 6px 10px;
     font-size: 0.78rem;
+  }
+}
+
+/* Painel suspenso de "Sistemas" (montado pelo site.js): 3 colunas no computador, sanfona dentro do menu no celular. */
+.topo .menu .menu-sistemas {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: var(--raio-p);
+  background: transparent;
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.menu .menu-sistemas::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.menu .mega-aberto .menu-sistemas::after {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.topo .menu .menu-sistemas:hover,
+.topo .menu .menu-sistemas-aqui,
+.topo .menu .mega-aberto .menu-sistemas {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.mega {
+  display: none;
+}
+
+.mega-aberto .mega {
+  display: block;
+}
+
+.mega-titulo {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.mega-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topo .menu .mega .mega-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  white-space: normal;
+}
+
+.mega-nome {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mega-sub {
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+@media (min-width: 901px) {
+  .topo .menu .menu-sistemas {
+    padding: 8px 12px;
+  }
+
+  /* O item ocupa a altura da barra: o mouse desce até o painel sem passar por um vão. */
+  .menu .menu-item-mega {
+    display: flex;
+    align-items: center;
+    min-height: 68px;
+  }
+
+  .mega {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    z-index: var(--z-menu);
+    width: min(1040px, calc(100vw - 48px));
+    max-height: calc(100vh - 68px - 84px); /* sobra o canto do WhatsApp em qualquer altura de tela */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(-50%);
+    border: 1px solid var(--borda);
+    border-top: 0;
+    border-radius: 0 0 var(--raio-g) var(--raio-g);
+    background: var(--cartao);
+    color: var(--texto);
+    box-shadow: 0 24px 48px rgba(2, 8, 23, 0.28);
+  }
+
+  .mega-aberto .mega {
+    animation: megaDescer 0.15s ease-out;
+  }
+
+  .mega-colunas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 20px;
+    padding: 20px 24px 16px;
+  }
+
+  .mega-titulo {
+    padding: 0 12px 8px;
+    color: var(--texto-2);
+  }
+
+  .topo .menu .mega .mega-item {
+    padding: 7px 12px;
+    color: var(--texto);
+    font-size: 0.95rem;
+  }
+
+  .mega-sub {
+    color: var(--texto-2);
+  }
+
+  .topo .menu .mega .mega-item:hover,
+  .topo .menu .mega .mega-item:focus-visible,
+  .topo .menu .mega .mega-item[aria-current="page"] {
+    background: var(--royal-claro);
+    color: var(--royal-escuro);
+  }
+
+  .mega-item:hover .mega-sub,
+  .mega-item:focus-visible .mega-sub,
+  .mega-item[aria-current="page"] .mega-sub {
+    color: #334155;
+  }
+
+  .mega-pe {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 24px;
+    border-top: 1px solid var(--borda);
+    background: var(--superficie);
+  }
+
+  .topo .menu .mega .mega-pe-link {
+    color: var(--royal);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .topo .menu .mega .mega-pe-link:hover,
+  .topo .menu .mega .mega-pe-link:focus-visible {
+    background: var(--royal-claro);
+    color: var(--royal-escuro);
+  }
+}
+
+@keyframes megaDescer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  /* Com a sanfona aberta o menu fica mais alto que a tela: ele rola por dentro. */
+  .menu.aberto {
+    max-height: calc(100vh - 68px);
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .topo .menu > li > a,
+  .topo .menu .menu-sistemas {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 1rem;
+  }
+
+  .topo .menu .menu-sistemas {
+    justify-content: space-between;
+  }
+
+  .menu .menu-sistemas::after {
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+  }
+
+  .mega {
+    margin: 4px 0 8px;
+    padding: 4px 0 4px 12px;
+    border-left: 2px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .mega-titulo {
+    padding: 12px 10px 4px;
+    color: #93c5fd;
+  }
+
+  .topo .menu .mega .mega-item {
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 0.98rem;
+  }
+
+  .mega-sub {
+    color: var(--texto-claro);
+  }
+
+  .mega-pe {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .topo .menu .mega .mega-pe-link {
+    display: flex;
+    min-height: 44px;
+    padding: 6px 10px;
+    color: #bfdbfe;
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mega-aberto .mega {
+    animation: none;
+  }
+
+  .menu .menu-sistemas::after {
+    transition: none;
   }
 }

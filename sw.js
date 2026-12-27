@@ -44,11 +44,12 @@
  * Consolidação da v0.17.0: menu curto igual em todas as páginas, logo própria nas demos, prévia de link (assets/img/og/, fora do
  *   precache) e gancho dos vídeos por sistema (dados/videos_vertentes.json, sempre da rede).
  * Comerciais do Fluxo Banho & Tosa retirados até a remontagem aprovada: /banho-tosa/ mostra só as provas reais.
+ * Painel suspenso de "Sistemas" no menu, página própria do Combo Pet (/combo-pet/) e tabela das 15 ofertas (/comparar/).
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-27-v0170e";
+var VERSAO = "fluxo-site-v2026-12-27-v0170f";
 /* Caches que não são do modo offline do site e nunca podem ser apagados (prazo do teste grátis dos apps de celular). */
 var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1", "fluxo-camelo-espelho-v1"];
 var ARQUIVOS = [
@@ -66,6 +67,8 @@ var ARQUIVOS = [
   "./assets/js/videos_vertente.js",
   "./acaiteria/index.html",
   "./camelo/index.html",
+  "./combo-pet/index.html",
+  "./comparar/index.html",
   "./construcao/index.html",
   "./assets/css/demo_construcao.css",
   "./assets/js/demo_construcao.js",

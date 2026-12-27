@@ -46,7 +46,7 @@
       <button type="button" class="menu-botao" data-menu-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
       <ul class="menu" id="menu-principal">
         <li><a href="./" aria-current="page">Início</a></li>
-        <li><a href="./#ofertas">Sistemas</a></li>
+        <li><a class="menu-sistemas" data-mega-sistemas href="./#ofertas">Sistemas</a></li>
         <li><a href="./por-dentro/">Por dentro</a></li>
         <li><a href="./promocoes/" data-nav-promocoes>Promoções<span class="nav-promo-dot" data-nav-promo-dot hidden aria-hidden="true"></span></a></li>
         <li><a class="menu-cta" href="./assinar/">Assinar</a></li>
@@ -93,9 +93,9 @@
     <section class="secao faixa-escura comerciais cm-vazio" hidden id="comerciais" data-comerciais="inicio" aria-labelledby="t-comerciais">
       <div class="recipiente">
         <div class="secao-cabeca">
-          <span class="ed-kicker">Comerciais oficiais</span>
+          <span class="ed-kicker">Comerciais oficiais do Pet Shop</span>
           <h2 id="t-comerciais">Simples no balcão. Gigante no controle.</h2>
-          <p>Filmes curtos com narração e telas reais do sistema. Aperte o play com o som ligado: o vídeo só baixa quando você toca.</p>
+          <p>Estes 5 filmes são os comerciais oficiais do <a href="petshop/">Fluxo Pet Shop</a>, com narração e telas reais. Cada sistema tem a <a href="#ofertas">sua própria página</a>, com as telas dele. O vídeo só baixa quando você aperta o play.</p>
         </div>
         <div class="cm-destaque-area" data-comerciais-destaque></div>
         <div class="cm-grade" data-comerciais-grade hidden></div>
@@ -111,8 +111,8 @@
         </div>
 
         <p class="selo-garantias">Instalação R$ 0,00 · 3 dias grátis sem cartão · Direito de arrependimento de 7 dias (CDC, art. 49) · Seus dados exportáveis sempre</p>
-        <div class="ofertas ofertas-4">
-          <article class="cartao oferta" data-vertente-bloco="banho_tosa">
+        <div class="ofertas ofertas-vitrine">
+          <article class="cartao oferta oferta-topo" data-vertente-bloco="banho_tosa">
             <span class="etiqueta">Estética pet · PC e Celular</span>
             <h3>Fluxo Banho &amp; Tosa</h3>
             <p class="oferta-preco"><strong>R$ 49,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
@@ -133,7 +133,7 @@
             </div>
           </article>
 
-          <article class="cartao oferta" data-vertente-bloco="petshop">
+          <article class="cartao oferta oferta-topo" data-vertente-bloco="petshop">
             <span class="etiqueta">Varejo pet · Operação completa</span>
             <h3>Fluxo Pet Shop &amp; Casa de Ração</h3>
             <p class="oferta-preco"><strong>R$ 69,99</strong>/mês <span class="selo-unico">Plano Único Completo</span></p>
@@ -154,7 +154,7 @@
             </div>
           </article>
 
-          <article class="cartao oferta oferta-combo" data-vertente-bloco="petshop_completo">
+          <article class="cartao oferta oferta-combo oferta-topo" data-vertente-bloco="petshop_completo">
             <div class="combo-info">
               <span class="selo-economia">Combo · economia R$ 39,99/mês</span>
               <h3>Fluxo Combo (Pet Shop + Banho &amp; Tosa)</h3>
@@ -170,7 +170,7 @@
               <li class="incluso-nfce">NFC-e própria inclusa para produtos (RJ · pronta para 2027)</li>
             </ul>
             <div class="botoes">
-              <a class="botao botao-primario oferta-acao-inteira" href="petshop/#combo">Ver Combo completo</a>
+              <a class="botao botao-primario oferta-acao-inteira" href="combo-pet/">Conhecer Combo Pet</a>
               <a class="botao botao-secundario" href="assinar/?produto=petshop_completo">Assinar Combo</a>
               <a class="botao botao-secundario" href="baixar/" data-download-petshop>Testar 3 dias</a>
             </div>
@@ -945,20 +945,21 @@
         <div>
           <h4>Sistemas</h4>
           <ul>
+            <li><a href="banho-tosa/">Banho &amp; Tosa</a></li>
+            <li><a href="petshop/">Pet Shop &amp; Casa de Ração</a></li>
+            <li><a href="combo-pet/">Combo Pet (Loja + Banho)</a></li>
+            <li><a href="hortifruti/">Hortifrúti &amp; Mercearia</a></li>
+            <li><a href="perfumaria/">Perfumaria &amp; Cosméticos</a></li>
+            <li><a href="mercado/">Mercado &amp; Mercearia</a></li>
+            <li><a href="papelaria/">Papelaria &amp; Armarinho</a></li>
+            <li><a href="beleza/">Beleza, Barbearia &amp; Estética</a></li>
             <li><a href="acaiteria/">Açaíteria &amp; Sorveteria</a></li>
+            <li><a href="moda/">Moda, Roupas &amp; Calçados</a></li>
             <li><a href="construcao/">Material de Construção &amp; Ferragens</a></li>
             <li><a href="assistencia/">Assistência Técnica &amp; Oficina</a></li>
             <li><a href="adega/">Distribuidora de Bebidas &amp; Adega</a></li>
             <li><a href="lanchonete/">Hamburgueria &amp; Lanchonete</a></li>
-            <li><a href="moda/">Moda, Roupas &amp; Calçados</a></li>
             <li><a href="camelo/">Camelô &amp; Ambulante</a></li>
-            <li><a href="beleza/">Beleza, Barbearia &amp; Estética</a></li>
-            <li><a href="papelaria/">Papelaria &amp; Armarinho</a></li>
-            <li><a href="mercado/">Mercado &amp; Mercearia</a></li>
-            <li><a href="hortifruti/">Hortifrúti &amp; Mercearia</a></li>
-            <li><a href="perfumaria/">Perfumaria &amp; Cosméticos</a></li>
-            <li><a href="petshop/">Pet Shop &amp; Casa de Ração</a></li>
-            <li><a href="banho-tosa/">Banho &amp; Tosa</a></li>
             <li><a href="app-banho-tosa/">App Celular Banho &amp; Tosa</a></li>
             <li><a href="dono/">Controle Remoto do Dono</a></li>
             <li><a href="promocoes/">Promoções</a></li>

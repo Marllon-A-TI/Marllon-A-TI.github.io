@@ -416,6 +416,10 @@ body.vit-com-barra {
   font-weight: 600;
 }
 
+.vit-ofertas td.vit-fluxo {
+  white-space: nowrap;
+}
+
 .vit-blocos {
   margin-top: 40px;
 }
@@ -497,6 +501,10 @@ body.vit-com-barra {
   .vit-comparacao tbody th {
     width: auto;
     background: var(--marinho);
+    color: #ffffff;
+  }
+
+  .vit-ofertas tbody th a {
     color: #ffffff;
   }
 
