@@ -1224,6 +1224,10 @@
     if (parceiro) {
       payload.codigo_parceiro = parceiro;
     }
+    var origem = typeof window.fluxoAtribuicao === "function" ? window.fluxoAtribuicao() : null;
+    if (origem) {
+      payload.atribuicao = origem; /* de qual anúncio veio: sem dado pessoal, nunca muda preço nem trava o pedido */
+    }
     if (typeof window.fluxoEnviarEventoFunil === "function") {
       window.fluxoEnviarEventoFunil("checkout_iniciado", estado.edicao);
     }

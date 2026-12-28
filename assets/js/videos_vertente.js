@@ -1,6 +1,6 @@
 /* Vídeos de cada sistema (dados/videos_vertentes.json). O bloco só aparece na página do próprio sistema e só quando o
    manifesto tem vídeo real dele: sem vídeo, nada muda na página. Capa .webp local e preload="none": o vídeo só baixa
-   quando a pessoa aperta o play. Com 3 ou 5 vídeos, o primeiro vira o destaque largo e os outros ficam em pares, como na Home. */
+   quando a pessoa aperta o play. Com 1, 3 ou 5 vídeos, o primeiro vira o destaque largo e os outros ficam em pares, como na Home. */
 (function () {
   "use strict";
 
@@ -80,12 +80,13 @@
     function atualizar() {
       bloco.hidden = !bloco.querySelector("video");
     }
-    if (lista.length > 1 && lista.length % 2 === 1) {
+    if (lista.length % 2 === 1) {
       var destaque = document.createElement("div");
       destaque.className = "cm-destaque-area";
       destaque.appendChild(criarCartao(lista.shift(), raiz, true, atualizar));
       grade.parentNode.insertBefore(destaque, grade);
       grade.classList.add("cm-grade-pares");
+      grade.hidden = lista.length === 0;
     }
     lista.forEach(function (v) {
       grade.appendChild(criarCartao(v, raiz, false, atualizar));

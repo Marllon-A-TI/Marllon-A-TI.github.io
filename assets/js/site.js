@@ -924,107 +924,174 @@
   else { iniciar(); }
 })();
 
-/* v0.13.34 — Tracking First-Party do funil (POST /public/v1/eventos-funil, zero PII, zero script externo). */
+/* Origem da visita e funil próprio (POST /public/v1/eventos-funil): zero dado pessoal, zero cookie, zero script externo.
+ * A campanha (UTM) e o sistema de entrada ficam só no sessionStorage desta aba; conversao.js e assinar.js leem daqui. */
 (function () {
   "use strict";
 
   var cfg = window.FLUXO_SITE_CONFIG || {};
   var API_BASE = String(cfg.urlApiCheckout || "https://fluxo-api-cliente-45065395815.southamerica-east1.run.app").replace(/\/+$/, "");
+  var CHAVE = "fluxo_campanha_v1";
+  var CHAVE_VERTENTE = "fluxo_vertente_vista_v1";
+  var CHAVE_CONTADOS = "fluxo_eventos_contados_v1";
   var EVENTOS_OK = { visita: true, demo_iniciado: true, quiz_concluido: true, download_24h: true, checkout_iniciado: true };
+  /* Só a nuvem nova conhece estes; a antiga responde 400 e eles param de sair nesta aba (os de cima seguem iguais). */
+  var EVENTOS_NOVOS = { whatsapp_clique: true, diagnostico_aberto: true, assinar_aberto: true };
   var VERTENTES_OK = { petshop: true, banho_tosa: true, petshop_completo: true, mercado: true, papelaria: true, servicos_salao: true, acaiteria: true, moda: true, construcao: true, assistencia: true, adega: true, lanchonete: true, camelo: true, hortifruti: true, perfumaria: true, geral: true };
-  var UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+  var PASTAS_COM_OUTRO_NOME = { "combo-pet": "petshop_completo", beleza: "servicos_salao", salao: "servicos_salao" };
+  var UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  var UTMS_DO_FUNIL = UTMS.slice(0, 4); /* o contrato do funil não tem utm_term: ele vai só no pedido de assinatura */
+  var CLIQUES = ["fbclid", "gclid", "ttclid"];
+  var ORIGEM_DO_CLIQUE = { fbclid: "facebook", gclid: "google_ads", ttclid: "tiktok_ads" };
   var RE_UTM = /^[a-z0-9][a-z0-9_.\-]{0,39}$/;
-  var RE_PII = /@|\d{8,}|\d{3}\.\d{3}\.\d{3}|\(\d{2}\)/;
+  var RE_CLIQUE = /^[\w.\-]{8,500}$/;
+  var RE_PII = /@|\d{8,}|\d{3}\.\d{3}\.\d{3}|\(\d{2}\)/; /* e-mail, CPF ou telefone colado na URL nunca é guardado */
 
-  function limparUtm(valor) {
-    var v = String(valor || "").trim().toLowerCase();
-    if (!v || RE_PII.test(v) || !RE_UTM.test(v)) {
-      return "";
+  function ler(chave) {
+    try {
+      return JSON.parse(window.sessionStorage.getItem(chave) || "null");
+    } catch (_e) {
+      return null;
     }
-    return v;
   }
 
-  function capturarUtms() {
-    var salvo = {};
+  function gravar(chave, valor) {
     try {
-      var bruto = window.sessionStorage.getItem("fluxo_utms_v1");
-      if (bruto) {
-        salvo = JSON.parse(bruto) || {};
-      }
+      window.sessionStorage.setItem(chave, JSON.stringify(valor));
     } catch (_e) {
-      salvo = {};
+      /* navegador sem armazenamento: a origem vale só nesta página */
     }
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var mudou = false;
-      for (var i = 0; i < UTMS.length; i += 1) {
-        var chave = UTMS[i];
-        var limpo = limparUtm(params.get(chave));
-        if (limpo) {
-          salvo[chave] = limpo;
-          mudou = true;
-        }
-      }
-      if (mudou) {
-        window.sessionStorage.setItem("fluxo_utms_v1", JSON.stringify(salvo));
-      }
-    } catch (_e2) {
-      /* sessionStorage indisponível */
+  }
+
+  /* "Gancho A – Dor" vira "gancho-a-dor": é o único formato que a nuvem aceita. */
+  function limparUtm(valor) {
+    var bruto = String(valor || "").trim();
+    if (!bruto || RE_PII.test(bruto)) {
+      return "";
     }
-    return salvo;
+    var v = bruto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^a-z0-9_.\-]+/g, "-").replace(/^[^a-z0-9]+/, "").slice(0, 40).replace(/[-.]+$/, "");
+    return RE_UTM.test(v) && !RE_PII.test(v) ? v : "";
+  }
+
+  /* ---------- Sistema (vertente) da página, do endereço ou da visita ---------- */
+  function vertenteDoCaminho(caminho) {
+    var partes = String(caminho || "").toLowerCase().split("/");
+    for (var i = 0; i < partes.length; i += 1) {
+      var pasta = partes[i].replace(/^app-/, "");
+      var v = PASTAS_COM_OUTRO_NOME[pasta] || pasta.replace(/-/g, "_");
+      if (v !== "geral" && Object.prototype.hasOwnProperty.call(VERTENTES_OK, v)) {
+        return v;
+      }
+    }
+    return String(caminho || "").indexOf("banho-tosa") >= 0 ? "banho_tosa" : ""; /* guia /guias/gestao-banho-tosa-... */
+  }
+
+  function nomeDoSistema(vertente) {
+    var nomes = window.FLUXO_SISTEMAS || {};
+    var pasta = Object.keys(nomes).filter(function (p) { return vertenteDoCaminho(p) === vertente; })[0];
+    return pasta ? nomes[pasta] : "";
   }
 
   function vertenteDaPagina(explicita) {
     var v = String(explicita || document.documentElement.getAttribute("data-vertente") || "").trim().toLowerCase();
-    if (VERTENTES_OK[v]) {
-      return v;
-    }
-    var p = String(window.location.pathname || "").toLowerCase();
-    if (p.indexOf("/mercado") >= 0) {
-      return "mercado";
-    }
-    if (p.indexOf("/papelaria") >= 0) {
-      return "papelaria";
-    }
-    if (p.indexOf("/beleza") >= 0 || p.indexOf("/salao/") >= 0) {
-      return "servicos_salao";
-    }
-    if (p.indexOf("/construcao") >= 0) {
-      return "construcao";
-    }
-    if (p.indexOf("/assistencia") >= 0) {
-      return "assistencia";
-    }
-    if (p.indexOf("/adega") >= 0) {
-      return "adega";
-    }
-    if (p.indexOf("/lanchonete") >= 0) {
-      return "lanchonete";
-    }
-    if (p.indexOf("/moda") >= 0) {
-      return "moda";
-    }
-    if (p.indexOf("/acaiteria") >= 0) {
-      return "acaiteria";
-    }
-    if (p.indexOf("camelo") >= 0) {
-      return "camelo";
-    }
-    if (p.indexOf("perfumaria") >= 0) {
-      return "perfumaria";
-    }
-    if (p.indexOf("hortifruti") >= 0) {
-      return "hortifruti";
-    }
-    if (p.indexOf("banho-tosa") >= 0) {
-      return "banho_tosa";
-    }
-    if (p.indexOf("petshop") >= 0) {
-      return "petshop";
-    }
-    return "geral";
+    return VERTENTES_OK[v] ? v : (vertenteDoCaminho(window.location.pathname) || "geral");
   }
 
+  function vertenteDoEndereco() {
+    var p = new URLSearchParams(window.location.search);
+    var v = String(p.get("oferta") || p.get("produto") || p.get("nicho") || "").trim().toLowerCase();
+    return VERTENTES_OK[v] ? v : "";
+  }
+
+  /* Em /baixar/, /assinar/ e outras páginas comuns vale o último sistema que a pessoa abriu. */
+  function vertenteDaVisita() {
+    var v = vertenteDaPagina();
+    if (v === "geral") {
+      v = vertenteDoEndereco() || String(ler(CHAVE_VERTENTE) || "") || campanha().nicho;
+    }
+    return VERTENTES_OK[v] ? v : "geral";
+  }
+
+  /* ---------- Campanha ---------- */
+  function campanha() {
+    var c = ler(CHAVE);
+    return c && typeof c === "object" ? c : {};
+  }
+
+  /* Um anúncio novo substitui o anterior inteiro; navegar sem parâmetros não apaga nada. */
+  function capturar() {
+    var params = new URLSearchParams(window.location.search);
+    var nova = {};
+    UTMS.forEach(function (k) {
+      var v = limparUtm(params.get(k));
+      if (v) {
+        nova[k] = v;
+      }
+    });
+    CLIQUES.forEach(function (k) {
+      var v = String(params.get(k) || "").trim();
+      if (RE_CLIQUE.test(v)) {
+        nova[k] = v;
+        nova.utm_source = nova.utm_source || ORIGEM_DO_CLIQUE[k];
+      }
+    });
+    var vertente = vertenteDaPagina();
+    vertente = vertente === "geral" ? vertenteDoEndereco() : vertente;
+    if (Object.keys(nova).length) {
+      nova.nicho = vertente || "geral";
+      nova.sistema = nomeDoSistema(vertente);
+      nova.em_ms = Date.now();
+      gravar(CHAVE, nova);
+      limparEndereco(params);
+    }
+    if (vertente) {
+      gravar(CHAVE_VERTENTE, vertente);
+    }
+  }
+
+  /* Só nas idas internas em aba nova (ver levarParaAbaNova): já guardou, então o endereço volta a ficar limpo. */
+  function limparEndereco(params) {
+    if (!document.referrer || document.referrer.indexOf(window.location.origin + "/") !== 0) {
+      return;
+    }
+    UTMS.concat(CLIQUES).forEach(function (k) { params.delete(k); });
+    var resto = params.toString();
+    window.history.replaceState(window.history.state, "", window.location.pathname + (resto ? "?" + resto : "") + window.location.hash);
+  }
+
+  /* Vai junto do pedido de assinatura. O código do clique (Meta/Google) só segue se a pessoa tocou em "Aceitar". */
+  function atribuicao() {
+    var c = campanha();
+    var saida = {};
+    UTMS.forEach(function (k) {
+      if (c[k]) {
+        saida[k] = c[k];
+      }
+    });
+    if (!Object.keys(saida).length) {
+      return null;
+    }
+    saida.nicho = c.nicho || "geral";
+    var aceitou = "";
+    try {
+      aceitou = window.localStorage.getItem("fluxo_anuncios_v1");
+    } catch (_e) {
+      /* sem armazenamento: vale como "não" */
+    }
+    if (aceitou === "sim" && (c.fbclid || c.gclid)) {
+      saida.anuncios_aceitos = true;
+      saida.clique_em_ms = c.em_ms;
+      ["fbclid", "gclid"].forEach(function (k) {
+        if (c[k]) {
+          saida[k] = c[k];
+        }
+      });
+    }
+    return saida;
+  }
+
+  /* ---------- Envio ---------- */
   function podeEnviarFunil() {
     if (typeof window.fetch !== "function") {
       return false;
@@ -1034,20 +1101,20 @@
       || Boolean(cfg.permitirApiLocal);
   }
 
-  function enviarEventoFunil(evento, vertenteExplicita) {
-    if (!EVENTOS_OK[evento] || !podeEnviarFunil()) {
+  function enviarEventoFunil(evento, vertenteExplicita, pagina) {
+    var novo = Object.prototype.hasOwnProperty.call(EVENTOS_NOVOS, evento);
+    if ((!EVENTOS_OK[evento] && !novo) || !podeEnviarFunil() || (novo && jaContou("nuvem-antiga"))) {
       return;
     }
-    var utms = capturarUtms();
-    var payload = {
-      evento: evento,
-      vertente_id: vertenteDaPagina(vertenteExplicita)
-    };
-    for (var i = 0; i < UTMS.length; i += 1) {
-      var k = UTMS[i];
-      if (utms[k]) {
-        payload[k] = utms[k];
+    var c = campanha();
+    var payload = { evento: evento, vertente_id: vertenteDaPagina(vertenteExplicita) };
+    UTMS_DO_FUNIL.forEach(function (k) {
+      if (c[k]) {
+        payload[k] = c[k];
       }
+    });
+    if (novo && pagina) {
+      payload.pagina = pagina;
     }
     try {
       fetch(API_BASE + "/public/v1/eventos-funil", {
@@ -1055,6 +1122,10 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
         keepalive: true
+      }).then(function (r) {
+        if (novo && r.status === 400) {
+          contarUmaVez("nuvem-antiga");
+        }
       }).catch(function () {
         /* falha silenciosa: nunca bloqueia a navegação */
       });
@@ -1063,42 +1134,103 @@
     }
   }
 
-  window.fluxoEnviarEventoFunil = enviarEventoFunil;
-
-  /* Uma contagem por visita: o botão que leva a /baixar/ e o botão de lá não podem contar duas vezes. */
-  function contarDownload() {
-    try {
-      if (window.sessionStorage.getItem("fluxo_download_contado")) {
-        return;
-      }
-      window.sessionStorage.setItem("fluxo_download_contado", "1");
-    } catch (_e) {
-      /* sessionStorage indisponível: conta mesmo assim */
-    }
-    var vAtual = vertenteDaPagina();
-    enviarEventoFunil(
-      "download_24h",
-      vAtual === "banho_tosa" ? "banho_tosa" : (vAtual === "hortifruti" || vAtual === "mercado" || vAtual === "papelaria" || vAtual === "servicos_salao" || vAtual === "acaiteria" || vAtual === "moda" || vAtual === "construcao" || vAtual === "assistencia" || vAtual === "adega" || vAtual === "lanchonete" ? vAtual : (vAtual === "perfumaria" ? "perfumaria" : "petshop"))
-    );
+  function jaContou(marca) {
+    return (ler(CHAVE_CONTADOS) || []).indexOf(marca) >= 0;
   }
 
+  /* Recarregar a página ou clicar duas vezes não vira duas pessoas. */
+  function contarUmaVez(marca) {
+    if (jaContou(marca)) {
+      return false;
+    }
+    gravar(CHAVE_CONTADOS, (ler(CHAVE_CONTADOS) || []).concat(marca));
+    return true;
+  }
+
+  /* ---------- Cliques que valem como conversão ---------- */
+  function nomeDaPagina() {
+    var p = window.location.pathname.toLowerCase().replace(/(index)?\.html$/, "").replace(/^\/+|\/+$/g, "").replace(/[^a-z0-9]+/g, "-");
+    return p.slice(0, 40).replace(/^-+|-+$/g, "") || "inicio";
+  }
+
+  function ehTesteGratis(link) {
+    return /\.exe$/i.test(link.pathname) || /\/app-(camelo|banho-tosa)\/(index\.html)?$/.test(link.pathname);
+  }
+
+  function ehWhatsDaEquipe(link) {
+    var numero = String(cfg.whatsappComercial || "").replace(/\D/g, "");
+    return Boolean(numero) && link.hostname === "wa.me" && link.pathname.replace(/\D/g, "") === numero;
+  }
+
+  /* O arquivo baixado diz qual é o sistema; o instalador do Pet Shop também serve ao Banho & Tosa e ao Combo. */
+  function vertenteDoArquivo(link) {
+    var nome = (/-release-([a-z\-]+)\//.exec(link.pathname) || [])[1] || link.pathname;
+    var v = vertenteDoCaminho(nome) || vertenteDaVisita();
+    var visita = vertenteDaVisita();
+    return v === "petshop" && (visita === "banho_tosa" || visita === "petshop_completo") ? visita : v;
+  }
+
+  /* Aba nova nasce sem o sessionStorage: a origem viaja no link só nesse clique e some do endereço ao chegar. */
+  function levarParaAbaNova(link, ev) {
+    var abaNova = link.target === "_blank" || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button === 1;
+    var c = campanha();
+    if (!abaNova || !c.utm_source && !c.utm_campaign || link.origin !== window.location.origin || !/(\/|\.html)$/.test(link.pathname)) {
+      return;
+    }
+    var original = link.getAttribute("href");
+    var url = new URL(link.href);
+    UTMS.concat(CLIQUES).forEach(function (k) {
+      if (c[k]) {
+        url.searchParams.set(k, c[k]);
+      }
+    });
+    link.setAttribute("href", url.href);
+    window.setTimeout(function () { link.setAttribute("href", original); }, 0);
+  }
+
+  function aoClicar(ev) {
+    var link = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!link || (ev.type === "auxclick" && ev.button !== 1)) {
+      return;
+    }
+    if (ehWhatsDaEquipe(link)) {
+      if (contarUmaVez("whats:" + nomeDaPagina())) {
+        enviarEventoFunil("whatsapp_clique", vertenteDaVisita(), nomeDaPagina());
+      }
+    } else if (ehTesteGratis(link)) {
+      var v = vertenteDoArquivo(link);
+      if (contarUmaVez("baixar:" + v)) {
+        enviarEventoFunil("download_24h", v);
+      }
+    } else {
+      levarParaAbaNova(link, ev);
+    }
+  }
+
+  /* Contar na chegada (e não no botão) pega também quem veio do anúncio direto para a demonstração. */
+  function contarChegada() {
+    var p = window.location.pathname;
+    var v = vertenteDaVisita();
+    if (/\/demo\/[a-z\-]+\//.test(p) && contarUmaVez("demo:" + vertenteDaPagina())) {
+      enviarEventoFunil("demo_iniciado");
+    } else if (/\/diagnostico\//.test(p) && contarUmaVez("diagnostico")) {
+      enviarEventoFunil("diagnostico_aberto", v, nomeDaPagina());
+    } else if (/\/assinar\//.test(p) && contarUmaVez("assinar:" + v)) {
+      enviarEventoFunil("assinar_aberto", v, nomeDaPagina());
+    }
+  }
+
+  capturar();
+  window.fluxoEnviarEventoFunil = enviarEventoFunil;
+  window.fluxoCampanha = campanha;
+  window.fluxoAtribuicao = atribuicao;
+  window.fluxoEhWhatsDaEquipe = ehWhatsDaEquipe;
+  window.fluxoEhTesteGratis = ehTesteGratis;
+  document.addEventListener("click", aoClicar, true);
+  document.addEventListener("auxclick", aoClicar, true);
   document.addEventListener("DOMContentLoaded", function () {
-    capturarUtms();
     enviarEventoFunil("visita");
-    var downloads = document.querySelectorAll("[data-download-petshop], [data-download-hortifruti], [data-download-perfumaria], [data-download-direto-mercado][download], [data-download-direto-papelaria][download], [data-download-direto-beleza][download], [data-download-direto-acaiteria][download], [data-download-direto-moda][download], [data-download-direto-construcao][download], [data-download-direto-assistencia][download], [data-download-direto-adega][download], [data-download-direto-lanchonete][download]");
-    for (var i = 0; i < downloads.length; i += 1) {
-      downloads[i].addEventListener("click", contarDownload);
-    }
-    var demos = document.querySelectorAll('a[href*="demo/"]');
-    for (var j = 0; j < demos.length; j += 1) {
-      demos[j].addEventListener("click", function (ev) {
-        var href = String(ev.currentTarget.getAttribute("href") || "");
-        var vDemo = href.indexOf("banho-tosa") >= 0 ? "banho_tosa"
-          : (href.indexOf("mercado") >= 0 ? "mercado" : href.indexOf("papelaria") >= 0 ? "papelaria" : href.indexOf("beleza") >= 0 ? "servicos_salao" : href.indexOf("acaiteria") >= 0 ? "acaiteria" : href.indexOf("moda") >= 0 ? "moda" : href.indexOf("construcao") >= 0 ? "construcao" : href.indexOf("assistencia") >= 0 ? "assistencia" : href.indexOf("adega") >= 0 ? "adega" : href.indexOf("lanchonete") >= 0 ? "lanchonete" : href.indexOf("camelo") >= 0 ? "camelo" : href.indexOf("hortifruti") >= 0 ? "hortifruti"
-            : (href.indexOf("perfumaria") >= 0 ? "perfumaria" : "petshop"));
-        enviarEventoFunil("demo_iniciado", vDemo);
-      });
-    }
+    contarChegada();
   });
 })();
 

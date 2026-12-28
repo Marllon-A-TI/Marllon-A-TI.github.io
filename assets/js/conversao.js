@@ -5,14 +5,9 @@
   "use strict";
 
   var cfg = window.FLUXO_SITE_CONFIG || {};
-  var CHAVE = "fluxo_campanha_v1";
   var CHAVE_SISTEMA = "fluxo_ultimo_sistema_v1";
   var CHAVE_ESCOLHA = "fluxo_anuncios_v1";
-  var UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
-  var CLIQUES = ["gclid", "fbclid"];
-  var RE_UTM = /^[\wÀ-ÿ .+\-|:]{1,100}$/;
-  var RE_CLIQUE = /^[\w.\-]{8,500}$/;
-  var RE_PII = /@|\d{3}\.\d{3}\.\d{3}-?\d{2}|\(\d{2}\)/; /* e-mail, CPF ou telefone colado na URL nunca é guardado */
+  var MARCAS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid", "ttclid"];
 
   var idMeta = validar(cfg.META_PIXEL_ID, /^\d{10,20}$/);
   var idAds = validar(cfg.GOOGLE_ADS_ID, /^AW-\d{6,15}$/);
@@ -52,37 +47,21 @@
     return "";
   }
 
+  /* Quem lê o endereço e guarda a campanha é o site.js (um lugar só); aqui ela é apenas consultada. */
   function campanha() {
-    try {
-      var v = JSON.parse(ler("sessionStorage", CHAVE) || "{}");
-      return v && typeof v === "object" ? v : {};
-    } catch (_e) {
-      return {};
-    }
+    return typeof window.fluxoCampanha === "function" ? window.fluxoCampanha() : {};
   }
 
-  /* Um anúncio novo substitui o anterior inteiro; navegar sem parâmetros não apaga nada. */
-  function capturar() {
-    var params = new URLSearchParams(window.location.search);
-    var nova = {};
-    UTMS.concat(CLIQUES).forEach(function (chave) {
-      var v = String(params.get(chave) || "").trim();
-      if ((CLIQUES.indexOf(chave) >= 0 ? RE_CLIQUE : RE_UTM).test(v) && (CLIQUES.indexOf(chave) >= 0 || !RE_PII.test(v))) {
-        nova[chave] = v;
-      }
-    });
+  function guardarSistema() {
     var sistema = sistemaDaPagina();
-    if (Object.keys(nova).length) {
-      nova.sistema = sistema;
-      gravar("sessionStorage", CHAVE, JSON.stringify(nova));
-    }
     if (sistema) {
       gravar("sessionStorage", CHAVE_SISTEMA, sistema);
     }
   }
 
   function veioDeAnuncio(c) {
-    return UTMS.concat(CLIQUES).some(function (k) { return Boolean(c[k]); });
+    /* Link da bio ou de mensagem tem campanha, mas não é anúncio: a frase do WhatsApp não pode dizer que é. */
+    return MARCAS.some(function (k) { return Boolean(c[k]); }) && !/_bio$|^whatsapp$|^indicacao$/.test(c.utm_source || "");
   }
 
   function frasePara(c) {
@@ -94,11 +73,6 @@
   }
 
   /* ---------- WhatsApp da equipe (os links que mandam mensagem para outras pessoas não mudam) ---------- */
-  function ehWhatsDaEquipe(link) {
-    var numero = String(cfg.whatsappComercial || "").replace(/\D/g, "");
-    return Boolean(numero) && link.hostname === "wa.me" && link.pathname.replace(/\D/g, "") === numero;
-  }
-
   function anotarOrigem(link) {
     var frase = frasePara(campanha());
     var url = new URL(link.href);
@@ -111,8 +85,7 @@
 
   /* ---------- Eventos ---------- */
   function detalhes() {
-    var c = campanha();
-    return { content_name: sistemaDaPagina() || c.sistema || "Fluxo", content_category: "sistema de gestão" };
+    return { content_name: sistemaDaPagina() || campanha().sistema || "Fluxo", content_category: "sistema de gestão" };
   }
 
   function enviar(evento) {
@@ -132,20 +105,15 @@
     }
   }
 
-  function ehTesteGratis(link) {
-    return /\.exe$/i.test(link.pathname) || /\/app-camelo\/(index\.html)?$/.test(link.pathname) ||
-      /\/app-banho-tosa\/(index\.html)?$/.test(link.pathname);
-  }
-
   function aoClicar(ev) {
     var link = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (!link) {
       return;
     }
-    if (ehWhatsDaEquipe(link)) {
+    if (window.fluxoEhWhatsDaEquipe(link)) {
       anotarOrigem(link);
       enviar("Lead");
-    } else if (ehTesteGratis(link)) {
+    } else if (window.fluxoEhTesteGratis(link)) {
       enviar("StartTrial");
     } else if (/\/assinar\/(index\.html)?$/.test(link.pathname) && !/\/assinar\//.test(window.location.pathname)) {
       enviar("InitiateCheckout");
@@ -217,7 +185,7 @@
   }
 
   function iniciar() {
-    capturar();
+    guardarSistema();
     document.addEventListener("click", aoClicar, true);
     document.addEventListener("auxclick", aoClicar, true);
     if (!idMeta && !idAds) {

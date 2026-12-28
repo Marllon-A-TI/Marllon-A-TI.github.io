@@ -23,8 +23,10 @@ Mídia do site (plug-and-play). Caminhos no manifesto são relativos a esta past
    - Sem autoplay: o som só toca quando a pessoa aperta o play; tocar um comercial pausa os outros.
 
 4) Vídeos de cada sistema (dados/videos_vertentes.json, bloco #videos da página do próprio sistema, até 6 por sistema)
-   - Lista vazia = o bloco não aparece. Com 3 ou 5 vídeos, o primeiro da lista vira o destaque largo e os outros ficam em pares.
+   - Lista vazia = o bloco não aparece. Com 1, 3 ou 5 vídeos, o primeiro da lista vira o destaque largo e os outros ficam em pares.
    - banho-01 a banho-05: os 5 comerciais v3.2 do Banho & Tosa (.webm + capa .webp + legendas .vtt em LF), só em /banho-tosa/.
+   - hortifruti-01 a hortifruti-05 e os <sistema>-completo: aprovados em 28/12/2026, cada um só na página do próprio sistema.
+     Assistência Técnica ainda sem vídeo (aguarda ajuste de pronúncia).
    - Mesmos tetos: vídeo <= 4 MB e capa <= 250 KB. Baixam só no play (preload="none").
 
 Enquanto "vitrine_scroll" for null, o site fica como está (nada vazio, nenhum pedido 404).

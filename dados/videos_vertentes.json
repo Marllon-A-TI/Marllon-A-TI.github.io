@@ -51,6 +51,166 @@
       "legendas": "assets/media/banho-05-app-celular-sem-internet.vtt",
       "duracao": 41.33,
       "audio": true
+    },
+    {
+      "vertente": "hortifruti",
+      "titulo": "O ritmo do seu sacolão",
+      "descricao": "Do caminhão das 5h ao fechamento do caixa: balança, CEASA, perdas e encarte do dia, com telas reais do Fluxo.",
+      "video": "assets/media/hortifruti-01-ritmo-do-sacolao.webm",
+      "capa": "assets/media/hortifruti-01-ritmo-do-sacolao.webp",
+      "legendas": "assets/media/hortifruti-01-ritmo-do-sacolao.vtt",
+      "duracao": 50.87,
+      "audio": true
+    },
+    {
+      "vertente": "hortifruti",
+      "titulo": "Balança, códigos PLU e tara",
+      "descricao": "Balança por cabo, USB ou etiqueta, tabela de códigos para imprimir, desconto da tara e preço de atacado no balcão.",
+      "video": "assets/media/hortifruti-02-balanca-plu-tara.webm",
+      "capa": "assets/media/hortifruti-02-balanca-plu-tara.webp",
+      "legendas": "assets/media/hortifruti-02-balanca-plu-tara.vtt",
+      "duracao": 37.17,
+      "audio": true
+    },
+    {
+      "vertente": "hortifruti",
+      "titulo": "CEASA, perdas e validade",
+      "descricao": "O custo por quilo sai na entrada das caixas, a validade aparece em dias e horas e a perda se registra em 2 cliques.",
+      "video": "assets/media/hortifruti-03-ceasa-perdas-validade.webm",
+      "capa": "assets/media/hortifruti-03-ceasa-perdas-validade.webp",
+      "legendas": "assets/media/hortifruti-03-ceasa-perdas-validade.vtt",
+      "duracao": 40.81,
+      "audio": true
+    },
+    {
+      "vertente": "hortifruti",
+      "titulo": "Encarte do dia e etiquetas",
+      "descricao": "Preços do Dia em lote, etiquetas de gôndola, encarte para Stories e PDF e pedidos no WhatsApp sem comissão.",
+      "video": "assets/media/hortifruti-04-encarte-etiquetas-loja.webm",
+      "capa": "assets/media/hortifruti-04-encarte-etiquetas-loja.webp",
+      "legendas": "assets/media/hortifruti-04-encarte-etiquetas-loja.vtt",
+      "duracao": 37.51,
+      "audio": true
+    },
+    {
+      "vertente": "hortifruti",
+      "titulo": "Mais caixas, NFC-e e controle",
+      "descricao": "Outros aparelhos no Wi-Fi da loja, orçamentos, painel do dono pela internet e NFC-e própria no RJ.",
+      "video": "assets/media/hortifruti-05-nfce-contador-controle.webm",
+      "capa": "assets/media/hortifruti-05-nfce-contador-controle.webp",
+      "legendas": "assets/media/hortifruti-05-nfce-contador-controle.vtt",
+      "duracao": 41.14,
+      "audio": true
+    },
+    {
+      "vertente": "petshop_completo",
+      "titulo": "Pet shop e banho no mesmo caixa",
+      "descricao": "Agenda do banho, ração a granel e entrega num só pagamento. NFC-e no RJ para os produtos e recibo no banho.",
+      "video": "assets/media/combo-pet-completo.webm",
+      "capa": "assets/media/combo-pet-completo.webp",
+      "legendas": "assets/media/combo-pet-completo.vtt",
+      "duracao": 35.08,
+      "audio": true
+    },
+    {
+      "vertente": "servicos_salao",
+      "titulo": "Agenda, comanda e comissão certas",
+      "descricao": "Agenda por profissional e cabine, comanda com serviço e produto, comissão exata e clube mensal com baixa automática.",
+      "video": "assets/media/beleza-completo.webm",
+      "capa": "assets/media/beleza-completo.webp",
+      "legendas": "assets/media/beleza-completo.vtt",
+      "duracao": 37.38,
+      "audio": true
+    },
+    {
+      "vertente": "acaiteria",
+      "titulo": "Montador, balança e bancada",
+      "descricao": "Tamanho, meio a meio e extras em 3 toques, quilo com tara, bancada com senha e NFC-e própria no RJ.",
+      "video": "assets/media/acaiteria-completo.webm",
+      "capa": "assets/media/acaiteria-completo.webp",
+      "legendas": "assets/media/acaiteria-completo.vtt",
+      "duracao": 37.07,
+      "audio": true
+    },
+    {
+      "vertente": "mercado",
+      "titulo": "Promoção, fardo e validade",
+      "descricao": "Leve 3, Pague 2 entra sozinho, o cliente consulta o preço, o fardo vira unidades e a NFC-e própria sai no RJ.",
+      "video": "assets/media/mercado-completo.webm",
+      "capa": "assets/media/mercado-completo.webp",
+      "legendas": "assets/media/mercado-completo.vtt",
+      "duracao": 36.02,
+      "audio": true
+    },
+    {
+      "vertente": "lanchonete",
+      "titulo": "Do pedido à chapa sem erro",
+      "descricao": "Ponto da carne, extras e combo somam na hora, a cozinha vê cada senha e a NFC-e própria sai no RJ.",
+      "video": "assets/media/lanchonete-completo.webm",
+      "capa": "assets/media/lanchonete-completo.webp",
+      "legendas": "assets/media/lanchonete-completo.vtt",
+      "duracao": 36.96,
+      "audio": true
+    },
+    {
+      "vertente": "perfumaria",
+      "titulo": "Kits, vale-presente e fidelidade",
+      "descricao": "Kit presente com baixa em cada item, vale-presente com código único, fidelidade no WhatsApp e NFC-e própria no RJ.",
+      "video": "assets/media/perfumaria-completo.webm",
+      "capa": "assets/media/perfumaria-completo.webp",
+      "legendas": "assets/media/perfumaria-completo.vtt",
+      "duracao": 37.73,
+      "audio": true
+    },
+    {
+      "vertente": "moda",
+      "titulo": "Grade, malinha e troca fácil",
+      "descricao": "Tamanho e cor na grade, malinha em casa com retorno certo, troca com vale-crédito e NFC-e própria no RJ.",
+      "video": "assets/media/moda-completo.webm",
+      "capa": "assets/media/moda-completo.webp",
+      "legendas": "assets/media/moda-completo.vtt",
+      "duracao": 33.88,
+      "audio": true
+    },
+    {
+      "vertente": "papelaria",
+      "titulo": "Lista escolar em 1 clique",
+      "descricao": "A lista de cada escola cadastrada uma vez, orçamento em 1 clique, xerox no recibo e NFC-e dos produtos no RJ.",
+      "video": "assets/media/papelaria-completo.webm",
+      "capa": "assets/media/papelaria-completo.webp",
+      "legendas": "assets/media/papelaria-completo.vtt",
+      "duracao": 35.51,
+      "audio": true
+    },
+    {
+      "vertente": "adega",
+      "titulo": "Gelada, casco e delivery",
+      "descricao": "Gelada e natural no mesmo estoque, caução do casco fora da nota, Kit Festa, entrega +18 e NFC-e própria no RJ.",
+      "video": "assets/media/adega-completo.webm",
+      "capa": "assets/media/adega-completo.webp",
+      "legendas": "assets/media/adega-completo.vtt",
+      "duracao": 36.27,
+      "audio": true
+    },
+    {
+      "vertente": "construcao",
+      "titulo": "Metro quadrado e entrega em obra",
+      "descricao": "Piso em caixas fechadas, entrega por viagens com romaneio, venda por metro ou quilo e NFC-e própria no RJ.",
+      "video": "assets/media/construcao-completo.webm",
+      "capa": "assets/media/construcao-completo.webp",
+      "legendas": "assets/media/construcao-completo.vtt",
+      "duracao": 37.27,
+      "audio": true
+    },
+    {
+      "vertente": "camelo",
+      "titulo": "Venda, troco e lucro no celular",
+      "descricao": "Venda em 2 toques com troco e Pix, dinheiro da reposição separado, fiado e compras anotadas mesmo sem sinal.",
+      "video": "assets/media/camelo-completo.webm",
+      "capa": "assets/media/camelo-completo.webp",
+      "legendas": "assets/media/camelo-completo.vtt",
+      "duracao": 35.08,
+      "audio": true
     }
   ]
 }

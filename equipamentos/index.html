@@ -6,14 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://fluxo-api-cliente-45065395815.southamerica-east1.run.app https://api.erpfluxo.com.br; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="same-origin">
   <title>Equipamentos para o balcão por tipo de loja — Fluxo</title>
-  <meta name="description" content="Vitrine de equipamentos recomendados por tipo de comércio: impressora térmica, leitor 2D, no-break, balança, etiquetas e acessórios com lista de compras para WhatsApp.">
+  <meta name="description" content="Guia de equipamentos para cada tipo de loja: o que é, como ajuda no caixa e como liga no Fluxo. Monte a sua lista e compre no Mercado Livre ou na Amazon.">
   <link rel="canonical" href="https://erpfluxo.com.br/equipamentos/">
   <meta property="og:site_name" content="Fluxo">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://erpfluxo.com.br/equipamentos/">
   <meta property="og:title" content="Equipamentos para o balcão por tipo de loja — Fluxo">
-  <meta property="og:description" content="Vitrine de equipamentos recomendados por tipo de comércio: impressora térmica, leitor 2D, no-break, balança, etiquetas e acessórios com lista de compras para WhatsApp.">
+  <meta property="og:description" content="Guia de equipamentos para cada tipo de loja: o que é, como ajuda no caixa e como liga no Fluxo. Monte a sua lista e compre no Mercado Livre ou na Amazon.">
   <meta property="og:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Fluxo: sistemas de gestão para o comércio de bairro">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Equipamentos para o balcão por tipo de loja — Fluxo">
-  <meta name="twitter:description" content="Vitrine de equipamentos recomendados por tipo de comércio: impressora térmica, leitor 2D, no-break, balança, etiquetas e acessórios com lista de compras para WhatsApp.">
+  <meta name="twitter:description" content="Guia de equipamentos para cada tipo de loja: o que é, como ajuda no caixa e como liga no Fluxo. Monte a sua lista e compre no Mercado Livre ou na Amazon.">
   <meta name="twitter:image" content="https://erpfluxo.com.br/assets/img/og/fluxo.png">
   <meta name="theme-color" content="#0b1930">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -59,13 +59,13 @@
         <div>
           <span class="selo">Para montar o balcão</span>
           <h1 class="ed-display">Equipamentos que funcionam com o Fluxo</h1>
-          <p class="lead">Escolha o seu tipo de comércio, veja o kit sugerido e monte a lista de compras para o WhatsApp. O Fluxo funciona sem nenhum deles: compre só o que fizer sentido para o seu caixa.</p>
+          <p class="lead">Escolha a sua loja e veja, em português simples, para que serve cada aparelho, como ele ajuda no caixa e como liga no Fluxo. O sistema funciona sem nenhum deles: compre só o que fizer sentido para você.</p>
           <div class="botoes">
             <a class="botao botao-primario" href="#vit-catalogo">Ver o kit da minha loja</a>
             <a class="botao botao-contorno-claro" data-link-contato data-contato-assunto="Quero conferir um equipamento antes de comprar" href="../termos/">Tirar dúvida antes de comprar</a>
           </div>
         </div>
-        <ul class="equip-vitrine">
+        <ul class="equip-vitrine" id="vit-topo">
           <li><img src="../assets/img/equipamentos/impressora80.svg" alt="" width="48" height="48" decoding="async"><span>Impressora 80 ou 58 mm</span></li>
           <li><img src="../assets/img/equipamentos/leitor.svg" alt="" width="48" height="48" decoding="async"><span>Leitor de código de barras</span></li>
           <li><img src="../assets/img/equipamentos/balanca.svg" alt="" width="48" height="48" decoding="async"><span>Balança com etiqueta ou cabo</span></li>
@@ -79,76 +79,112 @@
     <div class="secao">
     <div class="recipiente">
 
-      <section class="vit-controles" id="vit-catalogo" aria-label="Filtros da vitrine de equipamentos">
-        <div class="provas-filtros" id="vit-filtros" role="group" aria-label="Filtrar pelo tipo de loja"></div>
+      <section class="vit-controles" id="vit-catalogo" aria-labelledby="vit-controles-titulo">
+        <h2 id="vit-controles-titulo">Qual é a sua loja?</h2>
+        <div class="provas-filtros vit-filtros" id="vit-filtros" role="group" aria-label="Filtrar pelo tipo de loja"></div>
+        <div class="vit-escolha">
+          <label for="vit-select-loja">Tipo de loja</label>
+          <select id="vit-select-loja"><option value="todos">Todas as lojas</option></select>
+        </div>
+        <div class="vit-busca-linha">
+          <div class="vit-busca">
+            <label for="vit-busca">Buscar por nome ou uso</label>
+            <input type="search" id="vit-busca" maxlength="60" autocomplete="off" placeholder="Ex.: cupom, etiqueta, Pix">
+          </div>
+          <button type="button" class="vit-btn-destaques" id="vit-btn-destaques" data-filtro-destaques aria-pressed="false" hidden>Ver destaques</button>
+        </div>
         <div class="vit-barra-estado">
           <p class="vit-estado" id="vit-estado" aria-live="polite">A lista aparece quando a página é aberta pela internet.</p>
-          <div class="vit-estado-extras">
-            <button type="button" class="vit-btn-destaques" id="vit-btn-destaques" data-filtro-destaques aria-pressed="false" hidden>Ver destaques</button>
-            <span class="vit-selo-verificado" id="vit-selo-verificado" hidden>Links conferidos automaticamente</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="cartao vit-kit" id="vit-kit" aria-labelledby="vit-kit-titulo" hidden>
-        <div class="vit-kit-texto">
-          <span class="vit-kit-tag" id="vit-kit-tag">Kit sugerido</span>
-          <h2 id="vit-kit-titulo">O que a loja geralmente usa para começar</h2>
-          <p id="vit-kit-desc"></p>
-        </div>
-        <div class="vit-kit-acoes">
-          <button type="button" class="botao botao-secundario botao-pequeno" id="vit-kit-marcar">Marcar essenciais na minha lista</button>
+          <span class="vit-selo-verificado" id="vit-selo-verificado" hidden>Links conferidos automaticamente</span>
         </div>
       </section>
 
       <noscript><p>Para ver a lista, ative o JavaScript do navegador.</p></noscript>
 
+      <div class="cartao vit-kit vit-recebida" id="vit-lista-recebida" role="status" hidden>
+        <p class="vit-kit-texto" id="vit-lista-recebida-texto"></p>
+        <button type="button" class="botao botao-secundario botao-pequeno" id="vit-ver-todos">Ver todos os itens</button>
+      </div>
+
+      <div class="vit-vazio" id="vit-vazio" hidden>
+        <p id="vit-vazio-texto"></p>
+        <button type="button" class="botao botao-secundario botao-pequeno" id="vit-limpar-busca">Limpar busca e filtros</button>
+      </div>
+
       <div id="vit-lista">
-        <section class="vit-secao" id="vit-secao-essenciais" aria-labelledby="vit-titulo-essenciais" hidden>
-          <div class="vit-secao-topo">
-            <h2 id="vit-titulo-essenciais">Essenciais para o balcão</h2>
-            <p class="vit-secao-sub" id="vit-sub-essenciais">Os itens principais para começar a operar com agilidade.</p>
+        <section class="vit-secao" id="vit-secao-essenciais" aria-labelledby="vit-kit-titulo" hidden>
+          <div class="cartao vit-kit" id="vit-kit">
+            <div class="vit-kit-texto">
+              <h2 id="vit-kit-titulo">Kit essencial para começar</h2>
+              <p id="vit-kit-desc"></p>
+            </div>
+            <button type="button" class="botao botao-secundario botao-pequeno" id="vit-kit-marcar">Adicionar o kit à minha lista</button>
           </div>
           <div class="vit-grade" id="vit-grade-essenciais"></div>
         </section>
 
-        <section class="vit-secao" id="vit-secao-recompra" aria-labelledby="vit-titulo-recompra" hidden>
+        <section class="vit-secao" id="vit-secao-agilizar" aria-labelledby="vit-titulo-agilizar" hidden>
           <div class="vit-secao-topo">
-            <h2 id="vit-titulo-recompra">Para agilizar e repor todo mês</h2>
-            <p class="vit-secao-sub">Acessórios extras e insumos de reposição contínua para não faltar no movimento.</p>
+            <h2 id="vit-titulo-agilizar">Para agilizar e vender mais</h2>
+            <p class="vit-secao-sub">Compre depois, quando o movimento pedir.</p>
+          </div>
+          <div class="vit-grade" id="vit-grade-agilizar"></div>
+        </section>
+
+        <section class="vit-secao vit-secao-recompra" id="vit-secao-recompra" aria-labelledby="vit-titulo-recompra" hidden>
+          <div class="vit-secao-topo">
+            <h2 id="vit-titulo-recompra">Reposição mensal</h2>
+            <p class="vit-secao-sub">O que acaba e não pode faltar. Comprar para o mês inteiro evita correria e costuma sair mais barato.</p>
           </div>
           <div class="vit-grade" id="vit-grade-recompra"></div>
         </section>
-
-        <div class="vit-grade" id="vit-grade-geral"></div>
       </div>
+
+      <section class="vit-legenda" aria-labelledby="vit-legenda-titulo">
+        <h2 id="vit-legenda-titulo">Como cada aparelho liga no Fluxo</h2>
+        <dl>
+          <div><dt>USB Plug &amp; Play</dt><dd>Encaixou no computador, funcionou. Não instala nada.</dd></div>
+          <div><dt>USB + programa do fabricante</dt><dd>Encaixe e instale o programa que vem com o aparelho. É uma vez só.</dd></div>
+          <div><dt>Bluetooth</dt><dd>Liga sem fio. Você conecta uma vez e o aparelho lembra.</dd></div>
+          <div data-so-peso><dt>Serial/USB auto-detectado</dt><dd>É o cabo da balança. Um clique e o Fluxo procura a marca sozinho.</dd></div>
+          <div><dt>Liga na impressora</dt><dd>O cabo vai na impressora de cupom, não no computador.</dd></div>
+          <div><dt>Uso na loja / sem cabo</dt><dd>Não conversa com o sistema. Ajuda no trabalho do dia a dia.</dd></div>
+        </dl>
+      </section>
 
       <section class="cartao vit-dica" aria-labelledby="dica-titulo">
         <h2 id="dica-titulo">Dica antes de comprar</h2>
         <ul>
           <li>Confira se o anúncio diz que funciona no Windows 10 ou 11.</li>
           <li>Impressora de comprovante precisa do programa do próprio fabricante instalado no computador.</li>
-          <li>Em lojas que vendem por peso, veja a marca, o modelo e o tipo de cabo da balança e pergunte para a nossa equipe antes de fechar a compra.</li>
+          <li data-so-peso>Em lojas que vendem por peso, veja a marca, o modelo e o tipo de cabo da balança e pergunte para a nossa equipe antes de fechar a compra.</li>
           <li>Preço, prazo e garantia são sempre os que a loja parceira mostrar na hora da compra.</li>
         </ul>
         <p class="vit-chamada"><a class="botao botao-secundario" data-link-contato data-contato-assunto="Quero conferir um equipamento antes de comprar" href="../termos/">Perguntar antes de comprar</a></p>
       </section>
 
-      <p class="vit-indicacao">Links de indicação: você compra direto no Mercado Livre ou Amazon com garantia da loja, sem pagar nada a mais por isso. O Fluxo pode receber uma comissão por essas compras.</p>
+      <div class="vit-indicacao">
+        <p>Links de indicação: você compra direto no Mercado Livre ou na Amazon, com a garantia da loja e sem pagar nada a mais por isso. O Fluxo pode receber uma comissão por essas compras.</p>
+        <p id="vit-amazon-aviso" hidden>Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas.</p>
+      </div>
     </div>
     </div>
   </main>
 
   <aside class="vit-barra-lista" id="vit-barra-lista" aria-label="Minha lista de compras" hidden>
-    <div class="recipiente vit-barra-lista-inner">
-      <div class="vit-barra-info">
-        <strong id="vit-barra-contagem">0 itens na minha lista</strong>
-        <span class="vit-barra-feedback" id="vit-barra-feedback" aria-live="polite"></span>
-      </div>
-      <div class="vit-barra-acoes">
-        <button type="button" class="botao botao-primario botao-pequeno" id="vit-lista-whats">Enviar lista no WhatsApp</button>
-        <button type="button" class="botao botao-secundario botao-pequeno" id="vit-lista-copiar">Copiar lista</button>
-        <button type="button" class="vit-barra-limpar" id="vit-lista-limpar">Limpar</button>
+    <div class="recipiente">
+      <ul class="vit-barra-itens" id="vit-barra-itens" hidden></ul>
+      <div class="vit-barra-lista-inner">
+        <div class="vit-barra-info">
+          <strong id="vit-barra-contagem">0 itens na minha lista</strong>
+          <button type="button" class="vit-barra-limpar" id="vit-lista-ver" aria-expanded="false" aria-controls="vit-barra-itens">Ver itens</button>
+          <button type="button" class="vit-barra-limpar" id="vit-lista-limpar">Limpar</button>
+          <span class="vit-barra-feedback" id="vit-barra-feedback" aria-live="polite"></span>
+        </div>
+        <div class="vit-barra-acoes">
+          <button type="button" class="botao botao-primario botao-pequeno" id="vit-lista-whats">Enviar no WhatsApp</button>
+          <button type="button" class="botao botao-secundario botao-pequeno" id="vit-lista-copiar">Copiar lista</button>
+        </div>
       </div>
     </div>
   </aside>

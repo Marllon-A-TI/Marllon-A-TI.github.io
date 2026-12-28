@@ -47,11 +47,13 @@
  * Painel suspenso de "Sistemas" no menu, página própria do Combo Pet (/combo-pet/) e tabela das 15 ofertas (/comparar/).
  * Barra do topo larga com Equipamentos e Testar grátis, 15 páginas no mesmo padrão e conversao.js (anúncios, desligado sem IDs).
  * Endereço de página sem a barra final ("/adega") volta a abrir para quem já tem o modo offline instalado.
+ * Guia /equipamentos/ v3: 50 itens x 15 lojas, ficha educativa, busca e lista de compras. Os desenhos entram no modo offline; as fotos
+ *   de assets/img/equipamentos/fotos/ não (são pesadas): entram no cache quando aparecem.
  * Ao mudar qualquer arquivo, troque a VERSAO (o publicador do Hub já troca sozinho).
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-28-dl4f860f";
+var VERSAO = "fluxo-site-v2026-12-28-videos1";
 /* Caches que não são do modo offline do site e nunca podem ser apagados (prazo do teste grátis dos apps de celular). */
 var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1", "fluxo-camelo-espelho-v1"];
 var ARQUIVOS = [
@@ -428,26 +430,56 @@ var ARQUIVOS = [
   "./comparativo/index.html",
   "./equipamentos/index.html",
   "./migrar/index.html",
+  "./assets/img/equipamentos/aplicador-tag.svg",
+  "./assets/img/equipamentos/bag-delivery.svg",
+  "./assets/img/equipamentos/balanca-etiquetadora.svg",
   "./assets/img/equipamentos/balanca.svg",
   "./assets/img/equipamentos/bobina.svg",
+  "./assets/img/equipamentos/bobina58.svg",
+  "./assets/img/equipamentos/carrinho-carga.svg",
+  "./assets/img/equipamentos/copo-acai.svg",
+  "./assets/img/equipamentos/descartaveis.svg",
+  "./assets/img/equipamentos/display-qr.svg",
+  "./assets/img/equipamentos/embalagem-lanche.svg",
+  "./assets/img/equipamentos/embalagem-presente.svg",
+  "./assets/img/equipamentos/encadernadora.svg",
+  "./assets/img/equipamentos/espirais.svg",
+  "./assets/img/equipamentos/estacao-solda.svg",
+  "./assets/img/equipamentos/estanho-solda.svg",
+  "./assets/img/equipamentos/etiqueta-balanca.svg",
+  "./assets/img/equipamentos/etiqueta-os.svg",
   "./assets/img/equipamentos/etiquetadora.svg",
   "./assets/img/equipamentos/gaveta.svg",
+  "./assets/img/equipamentos/impressora-bluetooth.svg",
+  "./assets/img/equipamentos/impressora-cozinha.svg",
+  "./assets/img/equipamentos/impressora-etiqueta.svg",
   "./assets/img/equipamentos/impressora58.svg",
   "./assets/img/equipamentos/impressora80.svg",
-  "./assets/img/equipamentos/leitor.svg",
-  "./assets/img/equipamentos/suporte.svg",
-  "./assets/img/equipamentos/suporte-tablet.svg",
-  "./assets/img/equipamentos/rolos-mx5500.svg",
-  "./assets/img/equipamentos/impressora-etiqueta.svg",
-  "./assets/img/equipamentos/rolos-adesiva.svg",
+  "./assets/img/equipamentos/laminas-tosa.svg",
   "./assets/img/equipamentos/leitor-mesa.svg",
+  "./assets/img/equipamentos/leitor-sem-fio.svg",
+  "./assets/img/equipamentos/leitor.svg",
+  "./assets/img/equipamentos/manta-esd.svg",
+  "./assets/img/equipamentos/maquina-tosa.svg",
+  "./assets/img/equipamentos/medidor-fios.svg",
+  "./assets/img/equipamentos/mini-pc.svg",
   "./assets/img/equipamentos/nobreak.svg",
-  "./assets/img/equipamentos/seladora.svg",
-  "./assets/img/equipamentos/display-qr.svg",
+  "./assets/img/equipamentos/papel-a4.svg",
+  "./assets/img/equipamentos/pinos-tags.svg",
+  "./assets/img/equipamentos/placa-preco.svg",
+  "./assets/img/equipamentos/plastificadora.svg",
+  "./assets/img/equipamentos/pochete.svg",
+  "./assets/img/equipamentos/polaseal.svg",
+  "./assets/img/equipamentos/power-bank.svg",
   "./assets/img/equipamentos/ring-light.svg",
-  "./assets/img/equipamentos/encadernadora.svg",
-  "./assets/img/equipamentos/bag-delivery.svg",
-  "./assets/img/equipamentos/aplicador-tag.svg"
+  "./assets/img/equipamentos/rolos-adesiva.svg",
+  "./assets/img/equipamentos/rolos-mx5500.svg",
+  "./assets/img/equipamentos/saco-picotado.svg",
+  "./assets/img/equipamentos/seladora.svg",
+  "./assets/img/equipamentos/shampoo-pet.svg",
+  "./assets/img/equipamentos/soprador.svg",
+  "./assets/img/equipamentos/suporte-tablet.svg",
+  "./assets/img/equipamentos/suporte.svg"
 ];
 
 var RE_SEMPRE_REDE = /(\.html|\.json|\.webmanifest|\/|\/config_site\.js)$/i;

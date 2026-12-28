@@ -794,20 +794,6 @@
       return;
     }
     var query = "?produto=petshop";
-    try {
-      var bruto = window.sessionStorage.getItem("fluxo_utms_v1");
-      if (bruto) {
-        var utms = JSON.parse(bruto) || {};
-        var chaves = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
-        for (var i = 0; i < chaves.length; i += 1) {
-          if (utms[chaves[i]]) {
-            query += "&" + chaves[i] + "=" + encodeURIComponent(String(utms[chaves[i]]));
-          }
-        }
-      }
-    } catch (_e) {
-      /* sessionStorage indisponível */
-    }
     var barra = document.createElement("div");
     barra.id = "demo-cta-pos-acao";
     barra.className = "demo-cta-barra";
