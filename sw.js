@@ -53,7 +53,7 @@
  */
 "use strict";
 
-var VERSAO = "fluxo-site-v2026-12-28-videos1";
+var VERSAO = "fluxo-site-v2026-12-28-videos2";
 /* Caches que não são do modo offline do site e nunca podem ser apagados (prazo do teste grátis dos apps de celular). */
 var CACHES_PRESERVADOS = ["fluxo-bt-espelho-v1", "fluxo-camelo-espelho-v1"];
 var ARQUIVOS = [

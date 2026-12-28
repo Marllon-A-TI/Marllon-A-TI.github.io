@@ -211,6 +211,16 @@
       "legendas": "assets/media/camelo-completo.vtt",
       "duracao": 35.08,
       "audio": true
+    },
+    {
+      "vertente": "assistencia",
+      "titulo": "Da bancada à entrega, com garantia",
+      "descricao": "Fila de OS com status e técnico, protocolo em 2 vias, peças e mão de obra na mesma OS e garantia de 90 dias por série ou IMEI.",
+      "video": "assets/media/assistencia-completo.webm",
+      "capa": "assets/media/assistencia-completo.webp",
+      "legendas": "assets/media/assistencia-completo.vtt",
+      "duracao": 33.54,
+      "audio": true
     }
   ]
 }
