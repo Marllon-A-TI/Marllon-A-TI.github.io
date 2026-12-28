@@ -8,7 +8,7 @@
   var T = window.FluxoCameloTelas;
   var h = T.h;
   var APP = "camelo";
-  var VERSAO_APP = "0.17.0";
+  var VERSAO_APP = "0.18.0";
   var TERMOS_VERSAO = "2026-12";
   var DB_NOME = "fluxo_camelo_db";
   var DB_STORE = "estado";
